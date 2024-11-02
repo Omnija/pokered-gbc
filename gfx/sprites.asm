@@ -156,8 +156,12 @@ ChanseySprite::          INCBIN "gfx/pokemon/icons/chansey.2bpp"
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 BrockSprite::    		 INCBIN "gfx/sprites/brock.2bpp"
 MistySprite::    		 INCBIN "gfx/sprites/misty.2bpp"
-SabrinaSprite::    		 INCBIN "gfx/sprites/misty.2bpp"
+SabrinaSprite::    		 INCBIN "gfx/sprites/sabrina.2bpp"
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Mew under the truck
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+BlankSprite::    		 INCBIN "gfx/sprites/blank.2bpp"
 ; Unused
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;

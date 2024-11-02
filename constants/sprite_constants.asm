@@ -114,7 +114,11 @@ FIRST_STILL_SPRITE EQU const_value
 	const SPRITE_BROCK           		 ; $3c
 	const SPRITE_MISTY           		 ; $3c
 	const SPRITE_SABRINA           		 ; $3c
-
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Mew under the truck
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+	const SPRITE_BLANK          		 ; $3c
+	
 ; Unused
 ;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Soldier Trainer

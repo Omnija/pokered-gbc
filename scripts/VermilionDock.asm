@@ -216,7 +216,29 @@ endr
 
 VermilionDock_TextPointers:
 	dw VermilionDockText1
+	dw VermilionDockText2
 
 VermilionDockText1:
 	text_far _VermilionDockText1
 	text_end
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Mew under the truck
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+VermilionDockText2:
+	text_asm
+	ld hl, VermilionDockText3
+	call PrintText	
+	lb bc, MEW, 5
+	call GivePokemon
+	jr nc, .party_full
+	ld a, HS_VERMILION_DOCK_MEW_GIFT
+	ld [wMissableObjectIndex], a
+	predef HideObject
+.party_full
+	jp TextScriptEnd
+	
+VermilionDockText3:
+	text_far _VermilionDockText2
+	text_end
+	

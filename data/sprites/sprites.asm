@@ -120,7 +120,12 @@ SpriteSheetPointerTable:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	overworld_sprite BrockSprite, 4    		; SPRITE_BROCK
 	overworld_sprite MistySprite, 4    		; SPRITE_MISTY
-	overworld_sprite SabrinaSprite, 4    		; SPRITE_MISTY
+	overworld_sprite SabrinaSprite, 4    	; SPRITE_SABRINA
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Mew under the truck
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	overworld_sprite BlankSprite, 4    		; SPRITE_Empty
 
 ; Unused
 

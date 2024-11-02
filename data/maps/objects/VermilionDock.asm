@@ -8,5 +8,6 @@ VermilionDock_Object:
 	def_signs
 
 	def_objects
+	object SPRITE_BLANK, 21, 0, STAY, NONE, 2 ; person
 
 	def_warps_to VERMILION_DOCK
