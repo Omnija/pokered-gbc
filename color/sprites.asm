@@ -651,6 +651,12 @@ ENDC
 	db SPR_PAL_BROWN
 	; 0x00: SPRITE_SABRINA
 	db SPR_PAL_ORANGE
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Mew under the truck
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+	; 0x00: SPRITE_SABRINA
+	db SPR_PAL_RANDOM
 
 
 

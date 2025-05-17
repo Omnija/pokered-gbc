@@ -23,6 +23,7 @@
 	- Infinite TM uses
 	- Overworld Face the Trainers when seen
 	- Running Shoes/Bike/Surf by Holding (B)
+	- Push B in wild battle moves to Run
 	- Field Moves with (Select)
 	- Trainer Rematches
 	- Deleter/Relearner/Tutor [Psychics house]

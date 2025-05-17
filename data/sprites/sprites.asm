@@ -128,7 +128,6 @@ SpriteSheetPointerTable:
 	overworld_sprite BlankSprite, 4    		; SPRITE_Empty
 
 ; Unused
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Soldier Trainer
 ;;;;;;;;;;;;;;;;;;;;;;;;;;
