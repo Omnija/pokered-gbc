@@ -31,3 +31,53 @@ _GrotesqueDexEntry::
 	next "ot see. Dangerous"
 	next "and just ugly."
 	dex
+	
+_DroserasaurDexEntry::
+	text "The plant blooms"
+	next "when it is"
+	next "absorbing solar"
+
+	page "energy. It stays"
+	next "on the move to"
+	next "seek sunlight"
+	dex
+	
+_ChariliskDexEntry::
+	text "Spits fire that"
+	next "is hot enough to"
+	next "melt boulders."
+
+	page "Known to cause"
+	next "forest fires"
+	next "unintentionally"
+	dex
+	
+_SpiritoiseDexEntry::
+	text "A brutal #MON"
+	next "with pressurized"
+	next "water jets on its"
+
+	page "shell. They are"
+	next "used for high"
+	next "speed tackles"
+	dex
+	
+_PolikingDexEntry::
+	text "An adept swimmer"
+	next "at both the front"
+	next "crawl and breast"
+
+	page "stroke. Easily"
+	next "overtakes the best"
+	next "human swimmers"
+	dex
+
+_KleavorDexEntry::
+	text "With ninja-like"
+	next "agility and speed,"
+	next "it can create the"
+
+	page "illusion that"
+	next "there is more"
+	next "than one"
+	dex

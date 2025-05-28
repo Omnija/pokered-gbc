@@ -125,20 +125,20 @@ PokedexEntryPointers:
 	dw MetapodDexEntry
 	dw ButterfreeDexEntry
 	dw MachampDexEntry
-	dw MissingNoDexEntry
+	dw DroserasaurDexEntry		; dw MissingNoDexEntry
 	dw GolduckDexEntry
 	dw HypnoDexEntry
 	dw GolbatDexEntry
 	dw MewtwoDexEntry
 	dw SnorlaxDexEntry
 	dw MagikarpDexEntry
-	dw MissingNoDexEntry
-	dw MissingNoDexEntry
+	dw ChariliskDexEntry		; dw MissingNoDexEntry
+	dw SpiritoiseDexEntry		; dw MissingNoDexEntry
 	dw MukDexEntry
-	dw MissingNoDexEntry
+	dw PolikingDexEntry		; dw MissingNoDexEntry
 	dw KinglerDexEntry
 	dw CloysterDexEntry
-	dw MissingNoDexEntry
+	dw KleavorDexEntry		; dw MissingNoDexEntry
 	dw ElectrodeDexEntry
 	dw ClefableDexEntry
 	dw WeezingDexEntry
@@ -1076,6 +1076,14 @@ MachampDexEntry:
 	dw 2870
 	text_far _MachampDexEntry
 	text_end
+	
+DroserasaurDexEntry:
+	db "SEED@"
+	db 6,7
+	dw 2210
+	text_far _DroserasaurDexEntry
+	text_end
+
 
 GolduckDexEntry:
 	db "DUCK@"
@@ -1118,12 +1126,33 @@ MagikarpDexEntry:
 	dw 220
 	text_far _MagikarpDexEntry
 	text_end
+	
+ChariliskDexEntry:
+	db "FLAME@"
+	db 5,7
+	dw 2000
+	text_far _ChariliskDexEntry
+	text_end
+	
+SpiritoiseDexEntry:
+	db "SHELLFISH@"
+	db 5,3
+	dw 1890
+	text_far _SpiritoiseDexEntry
+	text_end
 
 MukDexEntry:
 	db "SLUDGE@"
 	db 3,11
 	dw 660
 	text_far _MukDexEntry
+	text_end
+
+PolikingDexEntry:
+	db "TADPOLE@"
+	db 5,11
+	dw 1590
+	text_far _PolikingDexEntry
 	text_end
 
 KinglerDexEntry:
@@ -1138,6 +1167,13 @@ CloysterDexEntry:
 	db 4,11
 	dw 2920
 	text_far _CloysterDexEntry
+	text_end
+
+KleavorDexEntry:
+	db "MANTIS@"
+	db 5,11
+	dw 196
+	text_far _KleavorDexEntry
 	text_end
 
 ElectrodeDexEntry:

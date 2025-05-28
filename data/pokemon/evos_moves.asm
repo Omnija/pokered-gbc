@@ -128,20 +128,20 @@ EvosMovesPointerTable:
 	dw MetapodEvosMoves
 	dw ButterfreeEvosMoves
 	dw MachampEvosMoves
-	dw MissingNo7FEvosMoves
+	dw DroserasaurEvosMoves		; dw MissingNo7FEvosMoves
 	dw GolduckEvosMoves
 	dw HypnoEvosMoves
 	dw GolbatEvosMoves
 	dw MewtwoEvosMoves
 	dw SnorlaxEvosMoves
 	dw MagikarpEvosMoves
-	dw MissingNo86EvosMoves
-	dw MissingNo87EvosMoves
+	dw ChariliskEvosMoves		; dw MissingNo86EvosMoves
+	dw SpiritoiseEvosMoves		; dw MissingNo87EvosMoves
 	dw MukEvosMoves
-	dw MissingNo8AEvosMoves
+	dw PolikingEvosMoves		; dw MissingNo8AEvosMoves
 	dw KinglerEvosMoves
 	dw CloysterEvosMoves
-	dw MissingNo8CEvosMoves
+	dw KleavorEvosMoves		; dw MissingNo8CEvosMoves
 	dw ElectrodeEvosMoves
 	dw ClefableEvosMoves
 	dw WeezingEvosMoves
@@ -291,6 +291,7 @@ SlowbroEvosMoves:
 IvysaurEvosMoves:
 ; Evolutions
 	db EV_LEVEL, 32, VENUSAUR
+	db EV_ITEM, MOON_STONE, 1, DROSERASAUR
 	db 0
 ; Learnset
 	db 7, LEECH_SEED
@@ -485,6 +486,7 @@ ScytherEvosMoves:
 ; Evolutions
 	db EV_TRADE, 1, SCIZOR
 	db EV_ITEM, LINK_CABLE, 1, SCIZOR
+	db EV_MAP, ROCK_TUNNEL_B1F, KLEAVOR		; Map Evolution
 	db 0
 ; Learnset
 	db 17, LEER
@@ -1604,6 +1606,7 @@ PoliwhirlEvosMoves:
 	db EV_TRADE, 1, POLITOED
 	db EV_ITEM, LINK_CABLE, 1, POLITOED
 	db EV_ITEM, WATER_STONE, 1, POLIWRATH
+	db EV_ITEM, MOON_STONE, 1, POLIKING
 	db 0
 ; Learnset
 	db 16, HYPNOSIS
@@ -1803,11 +1806,24 @@ MachampEvosMoves:
 	db 52, SUBMISSION
 	db 0
 
-MissingNo7FEvosMoves:
+DroserasaurEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db 7, LEECH_SEED
+	db 13, VINE_WHIP
+	db 22, BODY_SLAM
+	db 30, RAZOR_LEAF
+	db 43, GROWTH
+	db 45, DRAGON_RAGE
+	db 55, SLEEP_POWDER
+	db 60, HYPER_BEAM
 	db 0
+;MissingNo7FEvosMoves:
+; Evolutions
+;	db 0
+; Learnset
+;	db 0
 
 GolduckEvosMoves:
 ; Evolutions
@@ -1873,17 +1889,41 @@ MagikarpEvosMoves:
 	db 15, TACKLE
 	db 0
 
-MissingNo86EvosMoves:
+ChariliskEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db 9, EMBER
+	db 15, LEER
+	db 24, RAGE
+	db 36, SLASH
+	db 43, FLAMETHROWER
+	db 45, DRAGON_RAGE
+	db 60, HYPER_BEAM
 	db 0
+;MissingNo86EvosMoves:
+; Evolutions
+;	db 0
+; Learnset
+;	db 0
 
-MissingNo87EvosMoves:
+SpiritoiseEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db 8, BUBBLE
+	db 15, WATER_GUN
+	db 24, BITE
+	db 31, WITHDRAW
+	db 42, SKULL_BASH
+	db 45, DRAGON_RAGE
+	db 60, HYPER_BEAM
 	db 0
+;MissingNo87EvosMoves:
+; Evolutions
+;	db 0
+; Learnset
+;	db 0
 
 MukEvosMoves:
 ; Evolutions
@@ -1897,11 +1937,23 @@ MukEvosMoves:
 	db 60, ACID_ARMOR
 	db 0
 
-MissingNo8AEvosMoves:
+PolikingEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db 28, CRUNCH
+	db 35, BODY_SLAM
+	db 41, HARDEN
+	db 39, SKULL_BASH
+	db 47, HYDRO_PUMP
+	db 48, DOUBLE_EDGE
+	db 56, HYPER_BEAM
 	db 0
+;MissingNo8AEvosMoves:
+; Evolutions
+;	db 0
+; Learnset
+;	db 0
 
 KinglerEvosMoves:
 ; Evolutions
@@ -1921,11 +1973,25 @@ CloysterEvosMoves:
 	db 50, SPIKE_CANNON
 	db 0
 
-MissingNo8CEvosMoves:
+KleavorEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db 4, FURY_SWIPES
+	db 12, ROCK_THROW
+	db 20, FOCUS_ENERGY
+	db 24, DOUBLE_TEAM
+	db 29, SLASH
+	db 32, AGILITY
+	db 36, ROCK_SLIDE
+	db 44, SWORDS_DANCE
+
 	db 0
+;MissingNo8CEvosMoves:
+; Evolutions
+;	db 0
+; Learnset
+;	db 0
 
 ElectrodeEvosMoves:
 ; Evolutions
@@ -2311,6 +2377,7 @@ SquirtleEvosMoves:
 CharmeleonEvosMoves:
 ; Evolutions
 	db EV_LEVEL, 36, CHARIZARD
+	db EV_ITEM, MOON_STONE, 1, CHARILISK
 	db 0
 ; Learnset
 	db 9, EMBER
@@ -2324,6 +2391,7 @@ CharmeleonEvosMoves:
 WartortleEvosMoves:
 ; Evolutions
 	db EV_LEVEL, 36, BLASTOISE
+	db EV_ITEM, MOON_STONE, 1, SPIRITOISE
 	db 0
 ; Learnset
 	db 8, BUBBLE

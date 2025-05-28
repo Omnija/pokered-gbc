@@ -97,6 +97,16 @@
 			- Hitmonlee  [Move - MEGA KICK]
 			- Hitmonchan [Move - MEGA PUNCH]
 			- Hitmontop  [Move - COUNTER]
+		- Ivysaur Evolution
+			- Drosesaur 	[Moon Stone]
+		- Charmeleon Evolution
+			- Charilisk		[Moon Stone]
+		- Warturtle Evolution	
+			- Spiritoise 	[Moon Stone]
+		- Poliwhirl Evolution	
+			- Poliking	 	[Moon Stone]
+		- Scyther Evolution	
+			- Kleavor		[Rock Tunnel B1f]
 			
 	- New pokemons
 		- Manboo line [Group 1, 3 & 4] Super Rod

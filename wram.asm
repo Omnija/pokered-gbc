@@ -545,7 +545,7 @@ wDeletableMoves::
 ; List of move ids that can be deleted (Move Deleter)
 ; First byte is the number of moves in this list.
 ; List is terminated with $ff
-	ds 1
+	ds 2
 
 NEXTU
 	ds 10

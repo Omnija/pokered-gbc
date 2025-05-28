@@ -8,12 +8,15 @@
 	const DEX_BULBASAUR  ; 1
 	const DEX_IVYSAUR    ; 2
 	const DEX_VENUSAUR   ; 3
+	const DEX_DROSERASAUR ; 42	; New pokemon
 	const DEX_CHARMANDER ; 4
 	const DEX_CHARMELEON ; 5
 	const DEX_CHARIZARD  ; 6
+	const DEX_CHARILISK  ; 42	; New pokemon
 	const DEX_SQUIRTLE   ; 7
 	const DEX_WARTORTLE  ; 8
 	const DEX_BLASTOISE  ; 9
+	const DEX_SPIRITOISE ; 42	; New pokemon
 	const DEX_CATERPIE   ; 10
 	const DEX_METAPOD    ; 11
 	const DEX_BUTTERFREE ; 12
@@ -69,6 +72,7 @@
 	const DEX_POLIWHIRL  ; 61
 	const DEX_POLIWRATH  ; 62
 	const DEX_POLITOED   ; 62	; New pokemon
+	const DEX_POLIKING	 ; 42	; New pokemon
 	const DEX_ABRA       ; 63
 	const DEX_KADABRA    ; 64
 	const DEX_ALAKAZAM   ; 65
@@ -141,6 +145,7 @@
 	const DEX_MR_MIME    ; 122
 	const DEX_SCYTHER    ; 123
 	const DEX_SCIZOR     ; 123	; New pokemon
+	const DEX_KLEAVOR	 ; 42	; New pokemon
 	const DEX_JYNX       ; 124
 	const DEX_ELECTABUZZ ; 125
 	const DEX_MAGMAR     ; 126

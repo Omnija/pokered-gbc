@@ -133,20 +133,20 @@
 	const METAPOD            ; $7C
 	const BUTTERFREE         ; $7D
 	const MACHAMP            ; $7E
-	const_skip               ; $7F
+	const DROSERASAUR        ; $78		; const_skip               ; $7F
 	const GOLDUCK            ; $80
 	const HYPNO              ; $81
 	const GOLBAT             ; $82
 	const MEWTWO             ; $83
 	const SNORLAX            ; $84
 	const MAGIKARP           ; $85
-	const_skip               ; $86
-	const_skip               ; $87
+	const CHARILISK          ; $78		; const_skip               ; $86
+	const SPIRITOISE         ; $78		; const_skip               ; $87
 	const MUK                ; $88
-	const_skip               ; $89
+	const POLIKING           ; $78		; const_skip               ; $89
 	const KINGLER            ; $8A
 	const CLOYSTER           ; $8B
-	const_skip               ; $8C
+	const KLEAVOR            ; $78		; const_skip               ; $8C
 	const ELECTRODE          ; $8D
 	const CLEFABLE           ; $8E
 	const WEEZING            ; $8F
