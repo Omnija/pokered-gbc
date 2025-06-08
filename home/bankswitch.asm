@@ -33,3 +33,12 @@ Bankswitch::
 	ldh [hLoadedROMBank], a
 	ld [MBC1RomBank], a
 	ret
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Free some space in the Home BANK
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+SetCurBank::
+	ldh [hLoadedROMBank], a
+	ld [MBC1RomBank], a
+	ret
+	
