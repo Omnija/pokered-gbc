@@ -2296,6 +2296,7 @@ DisplayBattleMenu::
 ; Adding Push B in wild battle moves to Run
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;	jr nz, .leftColumn ; if left was pressed, jump
+	jp nz, .leftColumn ; if left was pressed, jump
 	bit BIT_B_BUTTON, a
 	jr nz, .BButtonPressed
 	
