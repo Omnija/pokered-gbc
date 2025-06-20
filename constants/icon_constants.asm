@@ -27,12 +27,15 @@ ICONOFFSET EQU $40 ; difference between alternating icon frames' tile IDs
 	const ICON_BULBASAUR   ; BULBASAUR
 ;	const ICON_IVYSAUR     ; IVYSAUR
 ;	const ICON_VENUSAUR    ; VENUSAUR
+;	const ICON_DRASORASAUR   ; DRASORASAUR 	; New pokemon
 	const ICON_CHARMANDER  ; CHARMANDER
 ;	const ICON_CHARMELEON  ; CHARMELEON
 ;	const ICON_CHARIZARD   ; CHARIZARD
+;	const ICON_CHARILISK   ; CHARILISK	; New pokemon
 	const ICON_SQUIRTLE    ; SQUIRTLE
 ;	const ICON_WARTORTLE   ; WARTORTLE
 ;	const ICON_BLASTOISE   ; BLASTOISE
+;	const ICON_SPIRITOISE   ; SPIRITOISE	; New pokemon
 	const ICON_CATERPIE    ; CATERPIE
 ;	const ICON_METAPOD     ; METAPOD
 ;	const ICON_BUTTERFREE  ; BUTTERFREE
@@ -160,6 +163,7 @@ ICONOFFSET EQU $40 ; difference between alternating icon frames' tile IDs
 	const ICON_MR__MIME    ; MR__MIME
 	const ICON_SCYTHER     ; SCYTHER
 ;	const ICON_SCIZOR      ; SCIZOR		; New pokemon
+;	const ICON_KLEAVOR     ; KLEAVOR	; New pokemon
 	const ICON_JYNX        ; JYNX
 	const ICON_ELECTABUZZ  ; ELECTABUZZ
 	const ICON_MAGMAR      ; MAGMAR

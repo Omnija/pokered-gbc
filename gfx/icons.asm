@@ -1,7 +1,6 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Party Menu ICONS
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
 MonIcons::
 ;INCBIN "gfx/pokemon/icons/null.2bpp"		; null
 INCBIN "gfx/pokemon/icons/bulbasaur.2bpp"   ; bulbasaur

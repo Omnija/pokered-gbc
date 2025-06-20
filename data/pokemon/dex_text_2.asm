@@ -73,11 +73,11 @@ _PolikingDexEntry::
 	dex
 
 _KleavorDexEntry::
-	text "With ninja-like"
-	next "agility and speed,"
-	next "it can create the"
+	text "A violent creature"
+	next "that fells tower-"
+	next "ing trees with it's"
 
-	page "illusion that"
-	next "there is more"
-	next "than one"
+	page "crude axes and"
+	next "shields itself"
+	next "with hard stone"
 	dex
