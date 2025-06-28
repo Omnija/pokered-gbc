@@ -190,3 +190,6 @@ MoveNames::
 	db "DAZZLING GLEAM@"
 	db "MOONLIGHT@"
 	db "BABYDOLL EYES@"
+
+;Normal
+	db "EXTREME SPEED@"

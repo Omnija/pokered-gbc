@@ -201,6 +201,8 @@ NUM_ATTACKS EQU const_value - 1
 	const MOONLIGHT		 	; Moonlight
 	const BABYDOLL_EYES		; Baby Doll Eyes
 
+;Normal
+	const EXTREME_SPEED		; Extreme Speed
 
 	; Moves do double duty as animation identifiers.
 

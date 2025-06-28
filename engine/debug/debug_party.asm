@@ -22,17 +22,12 @@ SetIshiharaTeam:
 
 IshiharaTeam:
 	db EXEGGUTOR, 90
-IF DEF(_DEBUG)
-	db METAPOD, 9
-ELSE
-	db MEW, 20
-ENDC
+	db ARCANINE, 50
 	db JOLTEON, 56
 	db DUGTRIO, 56
 	db ARTICUNO, 57
-IF DEF(_DEBUG)
 	db PIKACHU, 5
-ENDC
+
 	db -1 ; end
 
 DebugStart:
@@ -69,6 +64,7 @@ IF DEF(_DEBUG)
 	ld a, 15
 	ld [hli], a
 	ld [hl], a
+	
 
 	; Jolteon gets Thunderbolt.
 	ld hl, wPartyMon3Moves + 3

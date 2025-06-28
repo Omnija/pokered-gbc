@@ -419,6 +419,7 @@ ArcanineEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db 50, EXTREME_SPEED
 	db 0
 
 MewEvosMoves:
@@ -1037,6 +1038,7 @@ DragoniteEvosMoves:
 	db 20, AGILITY
 	db 35, SLAM
 	db 45, DRAGON_RAGE
+	db 50, EXTREME_SPEED
 	db 60, HYPER_BEAM
 	db 0
 

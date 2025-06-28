@@ -191,6 +191,9 @@ AttackAnimationPointers:
 	dw MoonlightAnim
 	dw BabydollEyesAnim
 	
+;Normal
+	dw ExtremeSpeedAnim
+	
 	dw ShowPicAnim
 	dw EnemyFlashAnim
 	dw PlayerFlashAnim
@@ -812,6 +815,7 @@ AgilityAnim:
 ;;;;;;;;;;;;;;;;;;	
 ; New Type Moves
 ;;;;;;;;;;;;;;;;;;
+ExtremeSpeedAnim:
 FeintAttackAnim:
 QuickAttackAnim:
 	battle_anim QUICK_ATTACK, SE_SLIDE_MON_OFF

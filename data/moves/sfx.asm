@@ -192,4 +192,7 @@ MoveSoundTable:
 	db SFX_BATTLE_25,          $00, $80 ; Moonlight
 	db SFX_NOT_VERY_EFFECTIVE, $09, $ff ; Baby Doll Eyes
 	
+;Normal
+	db SFX_BATTLE_25,          $0a, $10 ; Extreme Speed
+	
 	db SFX_BATTLE_0B,          $00, $80

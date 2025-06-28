@@ -75,6 +75,8 @@
 	- Left Shore can spawn Pokémon - missingno fix
 	- Map location on continue info
 	- Mew under the truck (gift)
+	- Implement move priority system
+	- Improve the Catching System
 	
 	- New Evolutions
 		- Lickilong [Lvl 32]
@@ -139,6 +141,9 @@
 		-Dazzling Gleam
 		-Moonlight
 		-Baby Doll Eyes
+
+	[Normal]
+		-Extreme Speed
 	
 [Yellow Features]
 

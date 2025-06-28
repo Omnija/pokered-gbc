@@ -201,4 +201,5 @@ MoveEnd:
 	move DAZZLING_GLEAM,	NO_ADDITIONAL_EFFECT,    80, FAIRY,    100, 10 ; Dazzling Gleam
 	move MOONLIGHT, 	HEAL_EFFECT,                  0, FAIRY,    100, 20 ; Moonlight
 	move BABYDOLL_EYES,	ATTACK_DOWN1_EFFECT,          0, FAIRY,    100, 30 ; Baby Doll Eyes
-
+;Normal
+	move EXTREME_SPEED, NO_ADDITIONAL_EFFECT,        80, NORMAL,   100, 5 ; Extreme Speed
