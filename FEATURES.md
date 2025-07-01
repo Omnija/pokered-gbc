@@ -31,7 +31,7 @@
 	- Item Bag Sort (Start)
 	- Automatic Repel [Pop up]
 	- Experience on Capture + EXP_ALL
-	- Independent Party Menu Icons [Pre-Evolutions]
+	- Independent Party Menu Icons
 	- Pokemon Genders
 	- Pokemon Shiny [Palettes Needs Work or better code]
 	- Individual Trainer [DV's/ Names/ Levels/ Movesets]
@@ -79,38 +79,46 @@
 	- Improve the Catching System
 	
 	- New Evolutions
-		- Lickilong [Lvl 32]
-		- Crobat    [Lvl 36]
-		- Swandoe   [Lvl 32]
-		- Steelix   [Trade]
-		- Kingdra   [Trade]
-		- Scizor    [Trade]
-		- Tangaline [Trade]
-		- Murmuder  [Lvl 32]
-		- Politoed  [Trade]
-		- Kissley 	[Trade]
+		- Lickitung Evolution
+			- Lickilong [Lvl 32]
+		- Goldbat Evolution
+			- Crobat    [Lvl 36]
+		- Farfetch'd Evolution
+			- Swandoe   [Lvl 32]
+		- Onix Evolution
+			- Steelix   [Trade]
+		- Seadra Evolution
+			- Kingdra   [Trade]
+		- Tangela Evolution
+			- Tangaline [Trade]
+		- Shellder Evolution
+			- Murmuder  [Lvl 32]
+		- Chansey Evolution
+			- Kissley 	[Trade]
 		- Eevee Evolutions
 			- Leafeon	[Leaf Stone]
 			- Espeon	[Lvl Route 16/18]
 			- Umbreon	[Moon Stone]
 			- Glaceon	[Seafoam Island B4]
 			- Sylveon	[Trade/Lvl Route 5]
-		- Hitmon
+		- Hitmon Evolution
 			- Hitmonlee  [Move - MEGA KICK]
 			- Hitmonchan [Move - MEGA PUNCH]
 			- Hitmontop  [Move - COUNTER]
 		- Ivysaur Evolution
-			- Drosesaur 	[Moon Stone]
+			- Droserasor	[Moon Stone]
 		- Charmeleon Evolution
 			- Charilisk		[Moon Stone]
 		- Warturtle Evolution	
 			- Spiritoise 	[Moon Stone]
 		- Poliwhirl Evolution	
+			- Politoed 		[Trade]
 			- Poliking	 	[Moon Stone]
 		- Scyther Evolution	
+			- Scizor   		[Trade]
 			- Kleavor		[Rock Tunnel B1f]
 			
-	- New pokemons
+	- New pokemons Evolution Lines
 		- Manboo line [Group 1, 3 & 4] Super Rod
 
 [ New TYPE Moves ]
@@ -119,7 +127,7 @@
 	
 		-Metal Claw
 		-Bullet Punch
-		-lash Cannon
+		-Flash Cannon
 		-Iron Strike
 		-Meteor Mash
 		-Iron Defense

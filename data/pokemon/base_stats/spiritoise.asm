@@ -1,6 +1,6 @@
 	db DEX_SPIRITOISE ; pokedex id
 
-	db  79,  90, 90,  90,  85
+	db  75,  90, 75,  105,  85
 	;   hp  atk  def  spd  spc
 
 	db WATER, DRAGON ; type

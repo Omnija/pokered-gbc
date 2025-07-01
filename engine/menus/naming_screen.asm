@@ -95,7 +95,12 @@ DisplayNamingScreen:
 
 	call LoadHpBarAndStatusTilePatterns
 	call LoadEDTile
-	farcall LoadMonPartySpriteGfx
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding All Unique Party Menu Sprite Icons
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;	farcall LoadMonPartySpriteGfx
+
 	hlcoord 0, 4
 	ld b, 9
 	ld c, 18
@@ -472,7 +477,13 @@ PrintNamingText:
 	ld a, [wcf91]
 	ld [wMonPartySpriteSpecies], a
 	push af
-	farcall WriteMonPartySpriteOAMBySpecies
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding All Unique Party Menu Sprite Icons
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;	farcall WriteMonPartySpriteOAMBySpecies
+	farcall LoadSinglePartyMonSprite
+	
 	pop af
 	ld [wd11e], a
 	call GetMonName

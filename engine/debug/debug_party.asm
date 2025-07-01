@@ -26,7 +26,7 @@ IshiharaTeam:
 	db JOLTEON, 56
 	db DUGTRIO, 56
 	db ARTICUNO, 57
-	db PIKACHU, 5
+	db GLACEON, 5
 
 	db -1 ; end
 

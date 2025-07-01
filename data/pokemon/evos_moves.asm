@@ -867,9 +867,11 @@ MagnetonEvosMoves:
 	db 21, SONICBOOM
 	db 25, THUNDERSHOCK
 	db 29, SUPERSONIC
-	db 38, THUNDER_WAVE
-	db 46, SWIFT
-	db 54, SCREECH
+	db 32, SWIFT
+	db 38, SLAM
+	db 44, FLASH_CANNON
+	db 48, IRON_DEFENSE
+	db 55, THUNDER
 	db 0
 
 KoffingEvosMoves:
@@ -1052,11 +1054,14 @@ MurmuderEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 15, BIND
-	db 19, ROCK_THROW
-	db 25, RAGE
-	db 33, SLAM
-	db 43, HARDEN
+	db 12, BIND
+	db 18, ROCK_THROW
+	db 24, BITE
+	db 30, SLAM
+	db 42, SLAM
+	db 54, IRON_DEFENSE
+	db 60, IRON_STRIKE
+	db 66, HYDRO_PUMP
 	db 0
 
 ;MissingNo44EvosMoves:
@@ -1901,6 +1906,7 @@ ChariliskEvosMoves:
 	db 36, SLASH
 	db 43, FLAMETHROWER
 	db 45, DRAGON_RAGE
+	db 55, EXTREME_SPEED
 	db 60, HYPER_BEAM
 	db 0
 ;MissingNo86EvosMoves:
@@ -1919,6 +1925,7 @@ SpiritoiseEvosMoves:
 	db 31, WITHDRAW
 	db 42, SKULL_BASH
 	db 45, DRAGON_RAGE
+	db 55, EXTREME_SPEED
 	db 60, HYPER_BEAM
 	db 0
 ;MissingNo87EvosMoves:

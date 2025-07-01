@@ -174,3 +174,4 @@ Random2Zero::
 	ld a, $be
 	ld [hli], a
 	ld [hl], $ef
+	ret

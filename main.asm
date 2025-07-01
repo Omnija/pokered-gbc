@@ -431,12 +431,6 @@ INCLUDE "color/animations.asm"
 ; Relocated to Pics
 ;;;;;;;;;;;;;;;;;;;;;;;
 
-SECTION "Party Menu Icons", ROMX
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Party Menu Icons
-;;;;;;;;;;;;;;;;;;;;;;;	;;;
-INCLUDE "gfx/icons.asm"
-
 SECTION "Pokemon Features", ROMX
 ;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Shiny/Gender

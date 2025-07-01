@@ -1,6 +1,6 @@
 	db DEX_MURMUDER ; pokedex id
 
-	db  75,  90, 185,  45,  90
+	db  75,  75, 155,  45,  45
 	;   hp  atk  def  spd  spc
 
 	db WATER, STEEL ; type
@@ -10,7 +10,7 @@
 	INCBIN "gfx/pokemon/front/murmuder.pic", 0, 1 ; sprite dimensions
 	dw MurmuderPicFront, MurmuderPicBack
 
-	db WITHDRAW, SUPERSONIC, CLAMP, AURORA_BEAM ; level 1 learnset
+	db WITHDRAW, SUPERSONIC, CLAMP, WATER_GUN ; level 1 learnset
 	db GROWTH_SLOW ; growth rate
 
 	; tm/hm learnset

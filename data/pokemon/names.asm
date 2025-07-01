@@ -135,7 +135,7 @@ MonsterNames::
 	db "SNORLAX@@@"
 	db "MAGIKARP@@"
 	db "CHARILISK@"		; db "MISSINGNO."
-	db "EMPERURTLE"		; db "MISSINGNO."
+	db "SPIRITOISE"		; db "MISSINGNO."
 	db "MUK@@@@@@@"
 	db "POLIKING@@"		; db "MISSINGNO."
 	db "KINGLER@@@"

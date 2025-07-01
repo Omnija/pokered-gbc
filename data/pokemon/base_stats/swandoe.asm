@@ -3,14 +3,14 @@
 	db  62,  135,  95,  65,  68
 	;   hp  atk  def  spd  spc
 
-	db FIGHTING, FLYING ; type
+	db NORMAL, FLYING ; type
 	db 45 ; catch rate
 	db 177 ; base exp
 
 	INCBIN "gfx/pokemon/front/swandoe.pic", 0, 1 ; sprite dimensions
 	dw SwandoePicFront, SwandoePicBack
 
-	db PECK, SAND_ATTACK, NO_MOVE, NO_MOVE ; level 1 learnset
+	db PECK, SAND_ATTACK, GUST, NO_MOVE ; level 1 learnset
 	db GROWTH_MEDIUM_FAST ; growth rate
 
 	; tm/hm learnset

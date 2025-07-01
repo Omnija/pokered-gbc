@@ -620,43 +620,48 @@ Trade_AnimCircledMon:
 	xor $3c ; make link cable flash
 	ldh [rBGP], a
 	ld hl, wOAMBuffer + $02
-	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Party Menu ICONS
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	ld a, [hl]
-	bit 2, a
-	jr z, .firstFrame
-	sub 8
-.firstFrame
-	add 4
-	ld bc, 4
-rept 3
-	ld [hl], a
-	add hl, bc
-	inc a
-endr
-	ld [hl], a
-	add hl, bc
 	ld de, $4
-	ld c, $10
 	
-;	ld de, $4
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding All Unique Party Menu Sprite Icons
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;	ld c, $14
-.loop
+;.loop
+	ld c, $4
+.mon_loop
+	ld a, [hl]
+	xor 2
+	ld [hl], a
+	add hl, de
+	dec c
+	jr nz, .mon_loop
+	ld c, $10
+.circle_loop
+
 	ld a, [hl]
 	xor ICONOFFSET
 	ld [hl], a
 	add hl, de
 	dec c
-	jr nz, .loop
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding All Unique Party Menu Sprite Icons
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;	jr nz, .loop
+	jr nz, .circle_loop
+	
 	pop hl
 	pop bc
 	pop de
 	ret
 
 Trade_WriteCircledMonOAM:
-	farcall WriteMonPartySpriteOAMBySpecies
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding All Unique Party Menu Sprite Icons
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;	farcall WriteMonPartySpriteOAMBySpecies
+	farcall LoadSinglePartyMonSprite
+
 	call Trade_WriteCircleOAM
 
 Trade_AddOffsetsToOAMCoords:

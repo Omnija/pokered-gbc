@@ -887,11 +887,11 @@ SwitchPartyMon::
 	ld a, [wCurrentMenuItem]
 	call SwitchPartyMon_ClearGfx
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Party Menu Icons
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	jp RedrawPartyMenu_ReloadSprites
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding All Unique Party Menu Sprite Icons
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;	jp RedrawPartyMenu_
+	jp RedrawPartyMenu_ReloadSprites
 
 SwitchPartyMon_ClearGfx:
 	push af

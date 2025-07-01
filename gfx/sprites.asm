@@ -142,15 +142,15 @@ Officer_JennySprite::    INCBIN "gfx/sprites/officer_jenny.2bpp"
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Daycare Ditto
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-DittoSprite::            INCBIN "gfx/pokemon/icons/ditto.2bpp"
+DittoSprite::            INCBIN "gfx/sprites/ditto.2bpp"
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Bulbasaur Gift - Yellow
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-BulbasaurSprite::        INCBIN "gfx/pokemon/icons/bulbasaur.2bpp"
+BulbasaurSprite::        INCBIN "gfx/sprites/bulbasaur.2bpp"
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Chansey - Yellow
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
-ChanseySprite::          INCBIN "gfx/pokemon/icons/chansey.2bpp"
+ChanseySprite::          INCBIN "gfx/sprites/chansey.2bpp"
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Missing Gym Leaders
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
