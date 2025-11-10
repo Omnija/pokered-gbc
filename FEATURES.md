@@ -50,8 +50,7 @@
 		- Trainer [NEW]
 		- Overworld Sprite [UNUSED_GUARD]
 	- Shiny pokedex status screen [Sort of glitchy]
-		- Hold (Select + data) to enable
-		- Hold (Start + data) to disable
+		- Hold (Select + data) to enable (try twice)
 	- RNG state on boot is initialized to a random number
 	- Allow renaming traded pokemon [Disabled 1OTID Check]
 	- Struggle is now using [Unused Neutral] type [BIRD]

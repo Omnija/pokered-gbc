@@ -1124,12 +1124,20 @@ _MonName1Text::
 	text "<USER>@"
 	text_end
 
-_Used1Text::
-	text_start
-	line "used @"
-	text_end
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Remove Some Japanese Text Grammar Functions
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;_Used1Text::
+;	text_start
+;	line "used @"
+;	text_end
 
-_Used2Text::
+;_Used2Text::
+;	text_start
+;	line "used @"
+;	text_end
+	
+_UsedText::
 	text_start
 	line "used @"
 	text_end
@@ -1143,23 +1151,30 @@ _CF4BText::
 	text_ram wcf4b
 	text "@"
 
-_ExclamationPoint1Text::
-	text "!"
-	done
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Remove Some Japanese Text Grammar Functions
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;_ExclamationPoint1Text::
+;	text "!"
+;	done
 
-_ExclamationPoint2Text::
-	text "!"
-	done
+;_ExclamationPoint2Text::
+;	text "!"
+;	done
 
-_ExclamationPoint3Text::
-	text "!"
-	done
+;_ExclamationPoint3Text::
+;	text "!"
+;	done
 
-_ExclamationPoint4Text::
-	text "!"
-	done
+;_ExclamationPoint4Text::
+;	text "!"
+;	done
 
-_ExclamationPoint5Text::
+;_ExclamationPoint5Text::
+;	text "!"
+;	done
+
+_ExclamationPointText::
 	text "!"
 	done
 
@@ -1174,10 +1189,13 @@ _KeptGoingAndCrashedText::
 	cont "crashed!"
 	prompt
 
-_UnaffectedText::
-	text "<TARGET>'s"
-	line "unaffected!"
-	prompt
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Remove Some Japanese Text Grammar Functions
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;_UnaffectedText::
+;	text "<TARGET>'s"
+;	line "unaffected!"
+;	prompt
 
 _DoesntAffectMonText::
 	text "It doesn't affect"

@@ -402,17 +402,14 @@ SetPal_Pokedex:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	ldh a, [hJoyHeld]
 	bit 2, a ; Select button
+	
+	ld hl, wShinyMonFlag
+	res 0, [hl]
 	jp z, .SelectNotHeld
-	callfar ShinyDisplayScreen
+	
+	ld hl, wShinyMonFlag
+	set 0, [hl]
 .SelectNotHeld
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; START button is being held DISABLE
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	ldh a, [hJoyHeld]
-	bit 3, a ; Start button
-	jp z, .SelectNotHeld2
-	callfar ShinyDisableScreen
-.SelectNotHeld2
 
 	farcall LoadSGBPalette
 

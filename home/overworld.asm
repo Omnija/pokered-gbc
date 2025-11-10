@@ -252,9 +252,9 @@ OverworldLoopLessDelay::
 .noSpinning
 	call UpdateSprites
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;Running Shoe Effect - Joenote
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Running Shoe Effect - Joenote
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 .moveAhead2
 	ld hl, wFlags_0xcd60
 	res 2, [hl]
