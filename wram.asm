@@ -2922,7 +2922,15 @@ wFossilMon::
 ; mon that will result from the item
 	ds 1
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Pokedex Remember Your Position
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+IF DEF(_DEBUG)
+wPokedexPlace1:: db
+wPokedexPlace2:: db
+ELSE
 	ds 2
+ENDC
 
 wEnemyMonOrTrainerClass::
 ; trainer classes start at OPP_ID_OFFSET
