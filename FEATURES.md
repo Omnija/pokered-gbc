@@ -76,6 +76,8 @@
 	- Mew under the truck (gift)
 	- Implement move priority system
 	- Improve the Catching System
+	- Restored Gym leader names on trainer card
+	- Improved Fishing Rod Encounters (rod data needs to be updated)
 	
 	- New Evolutions
 		- Lickitung Evolution

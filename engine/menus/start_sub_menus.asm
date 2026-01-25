@@ -548,199 +548,98 @@ DrawTrainerInfo:
 	
 	predef DisplayPicCenteredOrUpperRight
 	call DisableLCD
-	coord hl, 0, 2
+	hlcoord 0, 2
 	ld a, " "
 	call TrainerInfo_DrawVerticalLine
-	coord hl, 1, 2
+	hlcoord 1, 2
 	call TrainerInfo_DrawVerticalLine
-	ld hl, vChars2 + $70
-	ld de, vChars2
-	ld bc, $70 * 4
+	ld hl, vChars2 tile $07
+	ld de, vChars2 tile $00
+	ld bc, $1c tiles
 	call CopyData
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Changing Status Screen Design
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	; Display top name and bottom badge image
-	coord hl, 1, 0
-	ld de, TrainerInfo_NameHeadingText
-	call PlaceString
-	coord hl, 1, 10
-	ld de, TrainerInfo_BadgeHeadingText
-	call PlaceString
-	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Changing Status Screen Design
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	ld hl, TrainerCardGraphics + $0010 ; trainer card tile patterns
-	ld de, vChars2 + $700
-	ld bc, $00F0
-	
-;	ld hl, TrainerInfoTextBoxTileGraphics ; trainer info text box tile patterns
-;	ld de, vChars2 + $770
-;	ld bc, $0080
-
-	; Blank out gym and badge names
+	ld hl, TrainerInfoTextBoxTileGraphics ; trainer info text box tile patterns
+	ld de, vChars2 tile $77
+	ld bc, 8 tiles
 	push bc
-	call TrainerInfo_FarCopyData2
-	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-; Remove Leader Blank Names
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;	ld hl, BlankLeaderNames
-;	ld de, vChars2 + $600
-;	ld bc, $0170
-    ld hl, CircleTile
-    ld de, vChars2 tile $76
-    ld bc, 1 tiles
-
+	call TrainerInfo_FarCopyData
+	ld hl, BlankLeaderNames
+	ld de, vChars2 tile $60
+	ld bc, $17 tiles
 	call TrainerInfo_FarCopyData
 	pop bc
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Changing Status Screen Design
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-	; Adds additional chars and tiles
-	push bc
-	ld hl, TrainerCardGraphics + $0010 ; trainer card tile patterns
-	ld de, vChars2 + $700
-	ld bc, $00F0
-	call TrainerInfo_FarCopyData2
-	pop bc
-	
-	
 	ld hl, BadgeNumbersTileGraphics  ; badge number tile patterns
-	ld de, vChars1 + $580
+	ld de, vChars1 tile $58
 	call TrainerInfo_FarCopyData
-	
 	ld hl, GymLeaderFaceAndBadgeTileGraphics  ; gym leader face and badge tile patterns
-	ld de, vChars2 + $200
-	ld bc, $0400
-	ld a, $03
+	ld de, vChars2 tile $20
+	ld bc, 8 * 8 tiles
+	ld a, BANK(GymLeaderFaceAndBadgeTileGraphics)
 	call FarCopyData2
-
 	ld hl, TextBoxGraphics
-	ld de, $00d0
+	ld de, 13 tiles
 	add hl, de ; hl = colon tile pattern
-	ld de, vChars1 + $560
-	ld bc, $0010
-	ld a, $04
-
+	ld de, vChars1 tile $56
+	ld bc, 1 tiles
+	ld a, BANK(TextBoxGraphics)
 	push bc
 	call FarCopyData2
 	pop bc
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Changing Status Screen Design
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-	; Display Outter box tile pattern
-	ld hl, TrainerCardGraphics ; background tile pattern
-	ld de, vChars1 + $570
-	ld bc, $0010
-	ld a, $04
-	
-;	ld hl, TrainerInfoTextBoxTileGraphics + $80  ; background tile pattern
-;	ld de, vChars1 + $570
-
-	call TrainerInfo_FarCopyData2
+	ld hl, TrainerInfoTextBoxTileGraphics tile 8  ; background tile pattern
+	ld de, vChars1 tile $57
+	call TrainerInfo_FarCopyData
 	call EnableLCD
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Changing Status Screen Design
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-	; Setup outter box border and tiles
-	ld a, $d7 ; border tile
-	coord hl, 0, 0
-	ld [hl], a
-	coord hl, 19, 17
-	ld [hl], a
-	coord hl, 19, 0
-	ld de, SCREEN_WIDTH - 1
-	ld c, SCREEN_HEIGHT - 1
-.sides_loop
+	ld hl, wTrainerInfoTextBoxWidthPlus1
+	ld a, 18 + 1
 	ld [hli], a
-	ld [hl], a
-	add hl, de
-	dec c
-	jr nz, .sides_loop
-	coord hl, 6, 0
-	ld c, 13
-	call TrainerInfo_DrawHorizontalLine
-	coord hl, 6, 10
-	ld c, 13
-	call TrainerInfo_DrawHorizontalLine
-	coord hl, 1, 17
-	ld c, 18
-	call TrainerInfo_DrawHorizontalLine
-	ld a, $72 ; Line under name
-	coord hl, 1, 3
-	ld c, 13
-	call TrainerInfo_DrawHorizontalLine
-	ld [hl], $73 ; stripe right end tile
-;	coord hl, 18, 1
-;	ld [hl], $71 ; top right corner tile
-	coord hl, 1, 9
-	ld [hl], $70 ; bottom left corner tile
-	coord hl, 18, 11
-	ld [hl], $71 ; top right corner tile
-	coord hl, 1, 16
-	ld [hl], $70 ; bottom left corner tile
-	
-	; Setup outter box border and tiles
-;	ld hl, wTrainerInfoTextBoxWidthPlus1
-;	ld a, 18 + 1
-;	ld [hli], a
-;	dec a
-;	ld [hli], a
-;	ld [hl], 1
-;	coord hl, 0, 0
-;	call TrainerInfo_DrawTextBox
-;	ld hl, wTrainerInfoTextBoxWidthPlus1
-;	ld a, 16 + 1
-;	ld [hli], a
-;	dec a
-;	ld [hli], a
-;	ld [hl], 3
-;	coord hl, 1, 10
-;	call TrainerInfo_DrawTextBox
-;	coord hl, 0, 10
-;	ld a, $d7
-;	call TrainerInfo_DrawVerticalLine
-;	coord hl, 19, 10
-;	call TrainerInfo_DrawVerticalLine
-	
-	; Displaying badges text image
-;	coord hl, 6, 9
-;	ld de, TrainerInfo_BadgesText
-;	call PlaceString
+	dec a
+	ld [hli], a
+	ld [hl], 1
+	hlcoord 0, 0
+	call TrainerInfo_DrawTextBox
+	ld hl, wTrainerInfoTextBoxWidthPlus1
+	ld a, 16 + 1
+	ld [hli], a
+	dec a
+	ld [hli], a
+	ld [hl], 3
+	hlcoord 1, 10
+	call TrainerInfo_DrawTextBox
+	hlcoord 0, 10
+	ld a, $d7
+	call TrainerInfo_DrawVerticalLine
+	hlcoord 19, 10
+	call TrainerInfo_DrawVerticalLine
+	hlcoord 6, 9
+	ld de, TrainerInfo_BadgesText
+	call PlaceString
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Changing Status Screen Design
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	; Displaying text for each
-	coord hl, 2, 2
+	coord hl, 2, 1
 	ld de, TrainerInfo_NameMoneyTimeText
 	call PlaceString
 	
 	; Displaying Player Name
-	coord hl, 7, 2
+	coord hl, 7, 1
 	ld de, wPlayerName
 	call PlaceString
 	
 	; Displaying Player ID
-	coord hl, 5, 4
+	coord hl, 7, 3
 	ld de, wPlayerID
 	lb bc, LEADING_ZEROES | 2, 5
 	call PrintNumber ; ID number
 	
-	
 	; Displaying Player Money
-	hlcoord 8, 6 ; 8, 4
+	hlcoord 8, 5 ; 8, 4
 	ld de, wPlayerMoney
 	ld c, $e3
 	call PrintBCDNumber
 	
 	; Displaying Player Time
-	hlcoord 9, 8 ; 9, 6
+	hlcoord 9, 7 ; 9, 6
 	ld de, wPlayTimeHours ; hours
 	lb bc, LEFT_ALIGN | 1, 3
 	call PrintNumber
@@ -754,51 +653,19 @@ TrainerInfo_FarCopyData:
 	ld a, BANK(TrainerInfoTextBoxTileGraphics)
 	jp FarCopyData2
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Changing Status Screen Design
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-TrainerInfo_FarCopyData2:
-	ld a, BANK(TrainerCardGraphics)
-	jp FarCopyData2
-
 TrainerInfo_NameMoneyTimeText:
 	db   "NAME/"
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Changing Status Screen Design
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	next $74,$75,"/" ; ID No
-;	next "ID/"
+	next "IDNo/"
 	
-	next "MONEY/"
+	next "MONEY/"	
 	next "TIME/@"
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Changing Status Screen Design
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-TrainerInfo_NameHeadingText:
-	db $76,$77,$78,$79,$7A,"@"
-TrainerInfo_BadgeHeadingText:
-	db $76,$7B,$7C,$7D,$7E,"@"
-	
-; $76 is a circle tile
-;TrainerInfo_BadgesText:
-;	db $76,"BADGES",$76,"@"
-	
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Changing Status Screen Design
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; draws a horizontal line
-; INPUT:
-; hl = address of left tile in the line
-; a = tile ID
-; c = length
-TrainerInfo_DrawHorizontalLine:
-.loop
-	ld [hli], a
-	dec c
-	jr nz, .loop
-	ret
+; $75 is a circle tile
+TrainerInfo_BadgesText:
+	db $75,"BADGES",$75,"@"
 
 ; draws a text box on the trainer info screen
 ; height is always 6

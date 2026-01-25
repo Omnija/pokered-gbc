@@ -90,9 +90,7 @@ INCLUDE "engine/events/hidden_objects/book_or_sculpture.asm"
 INCLUDE "engine/events/hidden_objects/elevator.asm"
 INCLUDE "engine/events/hidden_objects/town_map.asm"
 INCLUDE "engine/events/hidden_objects/pokemon_stuff.asm"
-
-INCLUDE "color/update_hp_bar.asm"
-
+;INCLUDE "color/update_hp_bar.asm" ; moved to battle engine 1
 
 SECTION "Font Graphics", ROMX
 
@@ -117,6 +115,7 @@ INCLUDE "engine/battle/get_trainer_name.asm"
 INCLUDE "engine/math/random.asm"
 
 INCLUDE "color/status_screen.asm"
+INCLUDE "color/update_hp_bar.asm"
 
 IF GEN_2_GRAPHICS
 EXPBarGraphics:  INCBIN "gfx/gs/exp_bar.2bpp"
