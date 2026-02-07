@@ -101,7 +101,7 @@ MapHSPointers:
 	dw NoHS
 	dw NoHS
 ;	dw NoHS
-	dw VermilionDockMewGiftHS
+	dw VermilionDockHS
 	dw NoHS
 	dw SSAnne2FHS
 	dw NoHS
@@ -572,9 +572,9 @@ SeafoamIslandsB4FHS:
 	db SEAFOAM_ISLANDS_B4F, $02, HIDE
 	db SEAFOAM_ISLANDS_B4F, $03, SHOW
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Mew under the truck
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-VermilionDockMewGiftHS:
-	db VERMILION_DOCK, $01, SHOW
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding mew under the truck
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+VermilionDockHS:
+	db VERMILION_DOCK, $01, HIDE
 	db $FF, $01, SHOW ; end

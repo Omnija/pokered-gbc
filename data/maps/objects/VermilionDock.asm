@@ -8,6 +8,9 @@ VermilionDock_Object:
 	def_signs
 
 	def_objects
-	object SPRITE_BLANK, 21, 0, STAY, NONE, 2 ; person
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Mew under the truck
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+	object SPRITE_MONSTER, 21,  0, STAY, DOWN, 2, MEW, 5
 
 	def_warps_to VERMILION_DOCK
