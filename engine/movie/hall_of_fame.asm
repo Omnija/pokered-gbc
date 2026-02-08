@@ -188,7 +188,7 @@ HoFLoadPlayerPics:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	ld a, [wPlayerGender] ; Adding gender check
 	and a      ; Adding gender check
- 	jr z, .AreGirl1
+ 	jr nz, .AreGirl1
 
 	ld de, RedPicFront
 	ld a, BANK(RedPicFront)
@@ -198,7 +198,7 @@ HoFLoadPlayerPics:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 	jr .Routine ; skip the girl stuff and go to main routine
 .AreGirl1
-ld de, GreenPicFront
+	ld de, GreenPicFront
 	ld a, BANK(GreenPicFront)
 .Routine ; resume original routine
 	
@@ -215,7 +215,7 @@ ld de, GreenPicFront
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 	ld a, [wPlayerGender] ; Adding gender check
 	and a      ; Adding gender check
- 	jr z, .AreGirl2
+ 	jr nz, .AreGirl2
 	
 	ld de, RedPicBack
 	ld a, BANK(RedPicBack)
