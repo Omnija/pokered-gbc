@@ -2263,7 +2263,12 @@ wPseudoItemID::
 wUnusedD153::
 	ds 1
 
-	ds 2
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Trainers are not Pokemon
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;	ds 2
+wIsTrainerBattle:: db
+wWasTrainerBattle:: db
 
 wEvoStoneItemID::
 	ds 1

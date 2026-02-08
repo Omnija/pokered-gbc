@@ -11,6 +11,6 @@ VermilionDock_Object:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Mew under the truck
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-	object SPRITE_MONSTER, 21,  0, STAY, DOWN, 2, MEW, 5
+	object SPRITE_MONSTER, 21,  0, STAY, DOWN, 2, MEW, 5 | OW_POKEMON
 
 	def_warps_to VERMILION_DOCK

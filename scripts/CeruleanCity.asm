@@ -156,6 +156,12 @@ CeruleanCityScript1:
 	ld a, $9
 .done
 	ld [wTrainerNo], a
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Trainers are not Pokemon
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	ld a, 1
+	ld [wIsTrainerBattle], a
 
 	xor a
 	ldh [hJoyHeld], a
@@ -168,6 +174,13 @@ CeruleanCityScript2:
 	ld a, [wIsInBattle]
 	cp $ff
 	jp z, CeruleanCityScript_1948c
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Trainers are not Pokemon
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	xor a
+	ld [wIsTrainerBattle], a
+	
 	call CeruleanCityScript_1955d
 	ld a, $f0
 	ld [wJoyIgnore], a

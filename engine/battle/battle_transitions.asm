@@ -81,9 +81,16 @@ BattleTransitions:
 	dw BattleTransition_Split             ; %111
 
 GetBattleTransitionID_WildOrTrainer:
-	ld a, [wCurOpponent]
-	cp OPP_ID_OFFSET
-	jr nc, .trainer
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Trainers are not Pokemon
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;	ld a, [wCurOpponent]
+;	cp OPP_ID_OFFSET
+;	jr nc, .trainer
+	ld a, [wIsTrainerBattle]
+	and a
+	jr nz, .trainer
+
 	res 0, c
 	ret
 .trainer

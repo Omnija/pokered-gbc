@@ -54,4 +54,9 @@ LEFT       EQU $D2
 RIGHT      EQU $D3
 NONE       EQU $FF
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Trainers are not Pokemon
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+DEF OW_POKEMON EQU $80
+
 BOULDER_MOVEMENT_BYTE_2 EQU $10

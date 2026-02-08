@@ -123,6 +123,11 @@ TryDoWildEncounter:
 	ret
 .willEncounter
 	xor a
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Trainers are not Pokemon
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	ld [wIsTrainerBattle], a
+	
 	ret
 
 
