@@ -78,6 +78,8 @@
 	- Improve the Catching System
 	- Restored Gym leader names on trainer card
 	- Improved Fishing Rod Encounters (rod data needs to be updated)
+	- Added Expand Dex Entries
+	- Added Quantity Increments
 	
 	- New Evolutions
 		- Lickitung Evolution

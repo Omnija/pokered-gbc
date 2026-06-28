@@ -400,6 +400,7 @@ SetPal_Pokedex:
 ; Adding Dex Shiny Colours - Joenote
 ; SELECT button is being held ENABLE
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+IF DEF(_DEBUG)
 	ldh a, [hJoyHeld]
 	bit 2, a ; Select button
 	
@@ -410,6 +411,7 @@ SetPal_Pokedex:
 	ld hl, wShinyMonFlag
 	set 0, [hl]
 .SelectNotHeld
+ENDC
 
 	farcall LoadSGBPalette
 

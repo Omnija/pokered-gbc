@@ -457,8 +457,6 @@ PrintStatsBox:
 	call Joypad
 	ld a, [hJoyHeld]
 	bit 2, a
-	jr z, .checkstart
-
 
 	jr z, .checkstart
 	ld de, wLoadedMonAttackExp

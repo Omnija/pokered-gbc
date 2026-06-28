@@ -494,3 +494,4 @@ SECTION "Moved Codes", ROMX
 ; Adding overworld anim to gfx engine
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "engine/gfx/load_animated_tiles.asm"
+INCLUDE "engine/menus/quantity_menu.asm"
