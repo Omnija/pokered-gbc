@@ -265,6 +265,30 @@ OverworldLoopLessDelay::
 	bit 6, a ; jumping a ledge?
 	jr nz, .normalPlayerSpriteAdvancement
 ;	call DoBikeSpeedup
+
+; ===================================
+; Adding Player Running Animation 
+; ===================================
+    ; Check if we're in a valid state for running
+    ld a, [wWalkBikeSurfState]
+    cp $00           ; Only walking state (0)
+    jr nz, .continueMovement
+    
+    ; Update running flag from B button
+    ld a, [hJoyHeld]
+    and B_BUTTON
+    ld b, a
+    ld a, [wPlayerIsRunning]
+    cp b
+    jr z, .continueMovement
+    
+    ; State changed - update flag and reload
+    ld a, b
+    ld [wPlayerIsRunning], a
+    call LoadWalkingPlayerSpriteGraphics
+
+.continueMovement
+; ===================================
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	call TrackRunBikeSpeed
 .speedloop

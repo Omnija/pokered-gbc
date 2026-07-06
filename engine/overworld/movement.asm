@@ -70,29 +70,31 @@ UpdatePlayerSprite:
 	inc a
 	ld [hl], a
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding increase player animation
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Disabled to allow running animation
+; ====================================
 ;joenote - If B is being held to go faster and full joypad is enabled (i.e. not in a cutscene),
 ;Then increase player animation speed by 25%
-	push bc
-	ld c, 4
-	ld b, a
-	ld a, [wJoyIgnore]
-	and a
-	jr nz, .doneSpeed
-	ld a, [hJoyHeld]
-	and B_BUTTON
-	jr z, .doneSpeed
-	ld c, 3
-.doneSpeed
-	ld a, b
-	cp c
-	pop bc
-	jr c, .calcImageIndex	;joenote - prevents interframe counter from increasing forever
+;	push bc
+;	ld c, 4
+;	ld b, a
+;	ld a, [wJoyIgnore]
+;	and a
+;	jr nz, .doneSpeed
+;	ld a, [hJoyHeld]
+;	and B_BUTTON
+;	jr z, .doneSpeed
+;	ld c, 3
+;.doneSpeed
+;	ld a, b
+;	cp c
+;	pop bc
+;	jr c, .calcImageIndex	;joenote - prevents interframe counter from increasing forever
 
-;	cp 4
-;	jr nz, .calcImageIndex
+	cp 4
+	jr nz, .calcImageIndex
 	
 	xor a
 	ld [hl], a

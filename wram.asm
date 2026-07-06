@@ -2897,6 +2897,14 @@ wPlayerGender::
 	; $00 = male
 	; $01 = female
 	ds 1
+	
+; ===================================
+; Adding Player Running Animation 
+; ===================================
+wPlayerIsRunning::
+   ; $00 = walking
+   ; $01 = running
+   ds 1
 
 wObtainedHiddenItemsFlags::
 	ds 14

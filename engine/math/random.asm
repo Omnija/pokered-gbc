@@ -1,6 +1,6 @@
 Random_::
 
-IF Def(_DEBUG)
+IF DEF(_DEBUG)
 ; Generate a random 16-bit value.
 	ldh a, [rDIV]
 	ld b, a

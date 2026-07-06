@@ -35,9 +35,11 @@ SECTION "NPC Sprites 2", ROMX
 IF DEF(_RED)
 RedBikeSprite::          INCBIN "gfx/sprites/red_bike.2bpp"
 RedSprite::              INCBIN "gfx/sprites/red.2bpp"
+RedRunSprite::           INCBIN "gfx/sprites/red_run.2bpp"
 ELSE
 RedBikeSprite::          INCBIN "gfx/sprites/blue_bike.2bpp"
 RedSprite::              INCBIN "gfx/sprites/blue.2bpp"
+RedRunSprite::           INCBIN "gfx/sprites/blue_run.2bpp"
 ENDC
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -46,9 +48,11 @@ ENDC
 IF DEF(_RED)
 GreenBikeSprite::        INCBIN "gfx/sprites/green_bike.2bpp"
 GreenSprite::            INCBIN "gfx/sprites/green.2bpp"
+GreenRunSprite::         INCBIN "gfx/sprites/green_run.2bpp"
 ELSE
 GreenBikeSprite::        INCBIN "gfx/sprites/yellow_bike.2bpp"
 GreenSprite::            INCBIN "gfx/sprites/yellow.2bpp"
+GreenRunSprite::         INCBIN "gfx/sprites/yellow_run.2bpp"
 ENDC
 
 IF DEF(_RED)
@@ -85,19 +89,20 @@ MiddleAgedWomanSprite::  INCBIN "gfx/sprites/middle_aged_woman.2bpp"
 BrunetteGirlSprite::     INCBIN "gfx/sprites/brunette_girl.2bpp"
 LanceSprite::            INCBIN "gfx/sprites/lance.2bpp"
 MomSprite::              INCBIN "gfx/sprites/mom.2bpp"
-BaldingGuySprite::       INCBIN "gfx/sprites/balding_guy.2bpp"
-LittleBoySprite::        INCBIN "gfx/sprites/little_boy.2bpp"
-GameboyKidSprite::       INCBIN "gfx/sprites/gameboy_kid.2bpp"
-FairySprite::            INCBIN "gfx/sprites/fairy.2bpp"
+; Relocated to "NPC Sprites 3"
+;BaldingGuySprite::       INCBIN "gfx/sprites/balding_guy.2bpp"
+;LittleBoySprite::        INCBIN "gfx/sprites/little_boy.2bpp"
+;GameboyKidSprite::       INCBIN "gfx/sprites/gameboy_kid.2bpp"
+;FairySprite::            INCBIN "gfx/sprites/fairy.2bpp"
 ; Relocated to "NPC Sprites 3"
 ;AgathaSprite::           INCBIN "gfx/sprites/agatha.2bpp"
 ;BrunoSprite::            INCBIN "gfx/sprites/bruno.2bpp"
 ;LoreleiSprite::          INCBIN "gfx/sprites/lorelei.2bpp"
 ;SeelSprite::             INCBIN "gfx/sprites/seel.2bpp"
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Surfing Sprite
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Surfing/Swimming Sprite
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 IF DEF(_RED)
 ;SurfingSprite::          INCBIN "gfx/sprites/red_surf.2bpp"
 SurfingMSprite::          INCBIN "gfx/sprites/red_swim.2bpp"
@@ -113,13 +118,16 @@ ENDC
 
 
 SECTION "NPC Sprites 3", ROMX
+BaldingGuySprite::       INCBIN "gfx/sprites/balding_guy.2bpp"
+LittleBoySprite::        INCBIN "gfx/sprites/little_boy.2bpp"
+GameboyKidSprite::       INCBIN "gfx/sprites/gameboy_kid.2bpp"
+FairySprite::            INCBIN "gfx/sprites/fairy.2bpp"
 AgathaSprite::           INCBIN "gfx/sprites/agatha.2bpp"
 BrunoSprite::            INCBIN "gfx/sprites/bruno.2bpp"
 LoreleiSprite::          INCBIN "gfx/sprites/lorelei.2bpp"
 SeelSprite::             INCBIN "gfx/sprites/seel.2bpp"
 
 ; NEW! animated sprites added here
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Swimmer ♀ Trainer
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -138,7 +146,6 @@ LaprasSprite::           INCBIN "gfx/sprites/lapras_surf.2bpp"
 Officer_JennySprite::    INCBIN "gfx/sprites/officer_jenny.2bpp"
 
 ; NEW! still sprites added here
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Daycare Ditto
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -157,13 +164,11 @@ ChanseySprite::          INCBIN "gfx/sprites/chansey.2bpp"
 BrockSprite::    		 INCBIN "gfx/sprites/brock.2bpp"
 MistySprite::    		 INCBIN "gfx/sprites/misty.2bpp"
 SabrinaSprite::    		 INCBIN "gfx/sprites/sabrina.2bpp"
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Mew under the truck
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 BlankSprite::    		 INCBIN "gfx/sprites/blank.2bpp"
 ; Unused
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Soldier Trainer
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;

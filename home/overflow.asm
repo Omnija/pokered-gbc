@@ -12,6 +12,21 @@ LoadWalkingPlayerSpriteGraphicsCall::
  	jr z, .AreBoy1
 	ld de, GreenSprite
 .AreBoy1
+
+; ===================================
+; Adding Player Running Animation 
+; ===================================
+    ld a, [wPlayerIsRunning]  ; Check if the player is running
+    and a
+    jr z, .IsNotRunning         ; If not, load the normal sprite
+	ld de, RedRunSprite
+	ld a, [wPlayerGender] ; Adding gender check
+	and a      ; Adding gender check
+ 	jr z, .RunningBoy
+	ld de, GreenRunSprite
+.RunningBoy
+.IsNotRunning
+
 	ld hl, vNPCSprites
 	ret
 
