@@ -31,6 +31,12 @@ HOF_TEAM_CAPACITY EQU 50
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	const EV_MAP   ; 4
 	const EV_MOVE  ; 5
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding the Evolution Moves System
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Evolution Moves
+DEF EVOLUTION_MOVE EQU 254	
 
 MAX_EVOLUTIONS EQU 3
 EVOLUTION_SIZE EQU 4

@@ -281,6 +281,11 @@ Evolution_PartyMonLoop: ; loop over party mons
 	call LearnMoveFromLevelUp
 .skipfix_end	
 ;	call LearnMoveFromLevelUp
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding the Evolution Moves System
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	call LearnEvolutionMoves
 	
 	pop hl
 	predef SetPartyMonTypes
@@ -390,6 +395,20 @@ Evolution_ReloadTilesetTilePatterns:
 	cp LINK_STATE_TRADING
 	ret z
 	jp ReloadTilesetTilePatterns
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding the Evolution Moves System
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+LearnEvolutionMoves:
+	ld a, [wCurEnemyLVL]
+	push af
+	ld a, EVOLUTION_MOVE ; 254
+	ld [wCurEnemyLVL], a
+	call LearnMoveFromLevelUp
+	pop af
+	ld [wCurEnemyLVL], a
+	ret
+
 
 LearnMoveFromLevelUp:
 	ld hl, EvosMovesPointerTable

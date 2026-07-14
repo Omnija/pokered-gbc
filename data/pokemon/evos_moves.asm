@@ -522,6 +522,7 @@ BlastoiseEvosMoves:
 	db 31, WITHDRAW
 	db 42, SKULL_BASH
 	db 52, HYDRO_PUMP
+	db EVOLUTION_MOVE, FLASH_CANNON
 	db 0
 
 PinsirEvosMoves:
@@ -749,6 +750,7 @@ ArbokEvosMoves:
 	db 27, GLARE
 	db 36, SCREECH
 	db 47, ACID
+	db EVOLUTION_MOVE, CRUNCH
 	db 0
 
 ParasectEvosMoves:
@@ -1786,6 +1788,7 @@ MetapodEvosMoves:
 	db EV_LEVEL, 10, BUTTERFREE
 	db 0
 ; Learnset
+	db EVOLUTION_MOVE, HARDEN
 	db 0
 
 ButterfreeEvosMoves:
@@ -1800,6 +1803,7 @@ ButterfreeEvosMoves:
 	db 21, SUPERSONIC
 	db 26, WHIRLWIND
 	db 32, PSYBEAM
+	db EVOLUTION_MOVE, GUST
 	db 0
 
 MachampEvosMoves:
@@ -2150,6 +2154,7 @@ VenusaurEvosMoves:
 	db 43, GROWTH
 	db 55, SLEEP_POWDER
 	db 65, SOLARBEAM
+	db EVOLUTION_MOVE, PETAL_DANCE
 	db 0
 
 TentacruelEvosMoves:
@@ -2421,6 +2426,7 @@ CharizardEvosMoves:
 	db 36, SLASH
 	db 46, FLAMETHROWER
 	db 55, FIRE_SPIN
+	db EVOLUTION_MOVE, WING_ATTACK
 	db 0
 
 MissingNoB5EvosMoves:

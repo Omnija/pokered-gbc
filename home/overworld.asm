@@ -274,6 +274,12 @@ OverworldLoopLessDelay::
     cp $00           ; Only walking state (0)
     jr nz, .continueMovement
     
+; Check walking speed walking
+;	ld hl, wd732
+;	ld a, [wWalkCounter]
+;	cp $08
+;	jr nz, .continueMovement
+	
     ; Update running flag from B button
     ld a, [hJoyHeld]
     and B_BUTTON
@@ -1961,6 +1967,7 @@ LoadSurfingPlayerSpriteGraphics::
 	jr LoadPlayerSpriteGraphicsCommon
 
 LoadBikePlayerSpriteGraphics::
+;	ld hl, vNPCSprites
 	callfar LoadBikePlayerSpriteGraphicsCall
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 

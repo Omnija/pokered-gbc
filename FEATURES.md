@@ -81,6 +81,7 @@
 	- Expand Dex Entries
 	- Quantity Increments
 	- Running Animation
+	- Learn Moves on Evolution
 	
 	- New Evolutions
 		- Lickitung Evolution
