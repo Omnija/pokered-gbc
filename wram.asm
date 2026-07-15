@@ -2286,17 +2286,38 @@ wPartyCount::   ds 1
 wPartySpecies:: ds PARTY_LENGTH
 wPartyEnd::     ds 1
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Use Cut, Surf, and Strength From the Overworld
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 wPartyMons::
-wPartyMon1:: party_struct wPartyMon1
-wPartyMon2:: party_struct wPartyMon2
-wPartyMon3:: party_struct wPartyMon3
-wPartyMon4:: party_struct wPartyMon4
-wPartyMon5:: party_struct wPartyMon5
-wPartyMon6:: party_struct wPartyMon6
+; wPartyMon1 - wPartyMon6
+FOR n, 1, PARTY_LENGTH + 1
+wPartyMon{d:n}:: party_struct wPartyMon{d:n}
+ENDR
 
-wPartyMonOT::    ds NAME_LENGTH * PARTY_LENGTH
-wPartyMonNicks:: ds NAME_LENGTH * PARTY_LENGTH
+wPartyMonOT::
+; wPartyMonOT1 - wPartyMonOT6
+FOR n, 1, PARTY_LENGTH + 1
+wPartyMonOT{d:n}:: ds NAME_LENGTH
+ENDR
+
+wPartyMonNicks::
+; wPartyMonNick1 - wPartyMonNick6
+FOR n, 1, PARTY_LENGTH + 1
+wPartyMonNick{d:n}:: ds NAME_LENGTH
+ENDR
 wPartyMonNicksEnd::
+;wPartyMons::
+;wPartyMon1:: party_struct wPartyMon1
+;wPartyMon2:: party_struct wPartyMon2
+;wPartyMon3:: party_struct wPartyMon3
+;wPartyMon4:: party_struct wPartyMon4
+;wPartyMon5:: party_struct wPartyMon5
+;wPartyMon6:: party_struct wPartyMon6
+
+;wPartyMonOT::    ds NAME_LENGTH * PARTY_LENGTH
+;wPartyMonNicks:: ds NAME_LENGTH * PARTY_LENGTH
+;wPartyMonNicksEnd::
 
 wPartyDataEnd::
 
@@ -2987,8 +3008,12 @@ wWhichDungeonWarp::
 ; which dungeon warp within the source map was used
 	ds 1
 
-wUnusedD71F::
-	ds 1
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Use Cut, Surf, and Strength From the Overworld
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+wSearchedMove:: db
+;wUnusedD71F::
+;	ds 1
 
 	ds 8
 

@@ -273,6 +273,7 @@ NidokingEvosMoves:
 	db 8, HORN_ATTACK
 	db 14, POISON_STING
 	db 23, THRASH
+	db EVOLUTION_MOVE, THRASH
 	db 0
 
 SlowbroEvosMoves:
@@ -286,6 +287,7 @@ SlowbroEvosMoves:
 	db 37, WITHDRAW
 	db 44, AMNESIA
 	db 55, PSYCHIC_M
+	db EVOLUTION_MOVE, WITHDRAW
 	db 0
 
 IvysaurEvosMoves:
@@ -307,7 +309,7 @@ ExeggutorEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 28, STOMP
+	db EVOLUTION_MOVE, STOMP
 	db 0
 
 LickitungEvosMoves:
@@ -376,6 +378,7 @@ NidoqueenEvosMoves:
 	db 8, SCRATCH
 	db 14, POISON_STING
 	db 23, BODY_SLAM
+	db EVOLUTION_MOVE, BODY_SLAM
 	db 0
 
 CuboneEvosMoves:
@@ -419,7 +422,7 @@ ArcanineEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 50, EXTREME_SPEED
+	db EVOLUTION_MOVE, EXTREME_SPEED
 	db 0
 
 MewEvosMoves:
@@ -587,7 +590,7 @@ CrobatEvosMoves:
 	db 41, HAZE
 	db 48, DARK_PULSE
 	db 55, CONFUSE_RAY
-	db 69, LEECH_LIFE 
+	db 69, LEECH_LIFE
 	db 0
 
 GrowlitheEvosMoves:
@@ -665,6 +668,7 @@ KadabraEvosMoves:
 	db 31, RECOVER
 	db 38, PSYCHIC_M
 	db 42, REFLECT
+	db EVOLUTION_MOVE, PSYBEAM
 	db 0
 
 GravelerEvosMoves:
@@ -728,6 +732,7 @@ HitmonleeEvosMoves:
 	db 43, FOCUS_ENERGY
 	db 48, HI_JUMP_KICK
 	db 53, MEGA_KICK
+	db EVOLUTION_MOVE, DOUBLE_KICK
 	db 0
 
 HitmonchanEvosMoves:
@@ -874,6 +879,7 @@ MagnetonEvosMoves:
 	db 44, FLASH_CANNON
 	db 48, IRON_DEFENSE
 	db 55, THUNDER
+	db EVOLUTION_MOVE, TRI_ATTACK
 	db 0
 
 KoffingEvosMoves:
@@ -988,6 +994,7 @@ TangalineEvosMoves:
 	db 38, RAZOR_LEAF
 	db 49, SLAM
 	db 52, SOLARBEAM
+	db EVOLUTION_MOVE, PETAL_DANCE
 	db 0
 
 
@@ -1044,6 +1051,7 @@ DragoniteEvosMoves:
 	db 45, DRAGON_RAGE
 	db 50, EXTREME_SPEED
 	db 60, HYPER_BEAM
+	db EVOLUTION_MOVE, WING_ATTACK
 	db 0
 
 ;MissingNo43EvosMoves:
@@ -1289,6 +1297,7 @@ RaichuEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db EVOLUTION_MOVE, THUNDERPUNCH
 	db 0
 
 ;MissingNo56EvosMoves:
@@ -1428,11 +1437,12 @@ HitmontopEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 33, ROLLING_KICK
+;	db 33, ROLLING_KICK
 	db 38, JUMP_KICK
 	db 43, FOCUS_ENERGY
 	db 48, MEGA_KICK
 	db 53, COUNTER
+	db EVOLUTION_MOVE, ROLLING_KICK
 	db 0
 
 SandshrewEvosMoves:
@@ -1632,6 +1642,7 @@ PoliwrathEvosMoves:
 ; Learnset
 	db 16, HYPNOSIS
 	db 19, WATER_GUN
+	db EVOLUTION_MOVE, SUBMISSION
 	db 0
 
 WeedleEvosMoves:
@@ -1646,6 +1657,7 @@ KakunaEvosMoves:
 	db EV_LEVEL, 10, BEEDRILL
 	db 0
 ; Learnset
+	db EVOLUTION_MOVE, HARDEN
 	db 0
 
 BeedrillEvosMoves:
@@ -1658,6 +1670,7 @@ BeedrillEvosMoves:
 	db 25, RAGE
 	db 30, PIN_MISSILE
 	db 35, AGILITY
+	db EVOLUTION_MOVE, TWINEEDLE
 	db 0
 
 ;MissingNo73EvosMoves:
@@ -1701,6 +1714,7 @@ PrimeapeEvosMoves:
 	db 27, FOCUS_ENERGY
 	db 37, SEISMIC_TOSS
 	db 46, THRASH
+	db EVOLUTION_MOVE, RAGE
 	db 0
 
 DugtrioEvosMoves:
@@ -1712,6 +1726,7 @@ DugtrioEvosMoves:
 	db 24, SAND_ATTACK
 	db 35, SLASH
 	db 47, EARTHQUAKE
+	db EVOLUTION_MOVE, TRI_ATTACK
 	db 0
 
 VenomothEvosMoves:
@@ -1724,6 +1739,7 @@ VenomothEvosMoves:
 	db 38, PSYBEAM
 	db 43, SLEEP_POWDER
 	db 50, PSYCHIC_M
+	db EVOLUTION_MOVE, GUST
 	db 0
 
 DewgongEvosMoves:
@@ -1869,6 +1885,7 @@ GolbatEvosMoves:
 	db 21, CONFUSE_RAY
 	db 32, WING_ATTACK
 	db 43, HAZE
+	db EVOLUTION_MOVE, CRUNCH
 	db 0
 
 MewtwoEvosMoves:
@@ -1984,6 +2001,7 @@ CloysterEvosMoves:
 	db 0
 ; Learnset
 	db 50, SPIKE_CANNON
+	db EVOLUTION_MOVE, SPIKE_CANNON
 	db 0
 
 KleavorEvosMoves:
@@ -1997,7 +2015,7 @@ KleavorEvosMoves:
 	db 29, SLASH
 	db 32, AGILITY
 	db 36, ROCK_SLIDE
-	db 44, SWORDS_DANCE
+	db EVOLUTION_MOVE, SWORDS_DANCE
 
 	db 0
 ;MissingNo8CEvosMoves:
@@ -2021,13 +2039,14 @@ ClefableEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 1, METRONOME
+;	db 1, METRONOME
 	db 16, SLAM
 	db 22, LOVELY_KISS 
 	db 32, DEFENSE_CURL
 	db 38, MOONLIGHT
 	db 40, SWIFT
 	db 50, MOONBLAST
+	db EVOLUTION_MOVE, METRONOME
 	db 0
 
 WeezingEvosMoves:
@@ -2050,6 +2069,7 @@ PersianEvosMoves:
 	db 24, SCREECH
 	db 37, FURY_SWIPES
 	db 51, SLASH
+	db EVOLUTION_MOVE, SWIFT
 	db 0
 
 MarowakEvosMoves:
@@ -2061,6 +2081,7 @@ MarowakEvosMoves:
 	db 41, THRASH
 	db 48, BONEMERANG
 	db 55, RAGE
+	db EVOLUTION_MOVE, SWORDS_DANCE
 	db 0
 
 MissingNo92EvosMoves:
@@ -2249,6 +2270,7 @@ RapidashEvosMoves:
 	db 39, FIRE_SPIN
 	db 47, TAKE_DOWN
 	db 55, AGILITY
+	db EVOLUTION_MOVE, FURY_ATTACK
 	db 0
 
 RattataEvosMoves:

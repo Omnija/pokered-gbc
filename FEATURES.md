@@ -23,8 +23,7 @@
 	- Infinite TM uses
 	- Overworld Face the Trainers when seen
 	- Running Shoes/Bike/Surf by Holding (B)
-	- Push B in wild battle moves to Run
-	- Field Moves with (Select)
+	- Push B in wild battle to move cursor to Run
 	- Trainer Rematches
 	- Deleter/Relearner/Tutor [Psychics house]
 	- Info Menu
@@ -74,14 +73,14 @@
 	- Left Shore can spawn Pokémon - missingno fix
 	- Map location on continue info
 	- Mew under the truck (gift)
-	- Implement move priority system
+	- Move priority system
 	- Improve the Catching System
 	- Restored Gym leader names on trainer card
 	- Improved Fishing Rod Encounters (rod data needs to be updated)
 	- Expand Dex Entries
 	- Quantity Increments
 	- Running Animation
-	- Learn Moves on Evolution
+	- Learn Moves on Evolving
 	
 	- New Evolutions
 		- Lickitung Evolution

@@ -66,7 +66,6 @@ INCLUDE "engine/events/poison.asm"
 INCLUDE "engine/overworld/tilesets.asm"
 INCLUDE "engine/overworld/daycare_exp.asm"
 INCLUDE "data/maps/hide_show_data.asm"
-INCLUDE "engine/overworld/field_moves.asm" ; Custom Function
 INCLUDE "engine/overworld/field_move_messages.asm"
 INCLUDE "engine/items/inventory.asm"
 INCLUDE "engine/overworld/wild_mons.asm"
@@ -90,7 +89,7 @@ INCLUDE "engine/events/hidden_objects/book_or_sculpture.asm"
 INCLUDE "engine/events/hidden_objects/elevator.asm"
 INCLUDE "engine/events/hidden_objects/town_map.asm"
 INCLUDE "engine/events/hidden_objects/pokemon_stuff.asm"
-;INCLUDE "color/update_hp_bar.asm" ; moved to battle engine 1
+INCLUDE "color/update_hp_bar.asm" ; moved to battle engine 1
 
 SECTION "Font Graphics", ROMX
 
@@ -115,7 +114,6 @@ INCLUDE "engine/battle/get_trainer_name.asm"
 INCLUDE "engine/math/random.asm"
 
 INCLUDE "color/status_screen.asm"
-INCLUDE "color/update_hp_bar.asm"
 
 IF GEN_2_GRAPHICS
 EXPBarGraphics:  INCBIN "gfx/gs/exp_bar.2bpp"
@@ -452,6 +450,7 @@ INCLUDE "data/trainers/parties.asm"
 ; Relocated from trainers.asm
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "data/trainers/encounter_types.asm"
+INCLUDE "engine/overworld/field_shortcuts.asm" ; Custom Function
 
 SECTION "NPC Features", ROMX
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
