@@ -3,7 +3,7 @@
 [Added to Game]
 
     - Alternative Version Differences
-	    - Start/Swim as Red/Blue or Leaf/Green
+	    - Start/Swim as Red/Blue or Green
 	    - Starting locations
 		- Rival Text
 		- Added trade only pokemon to the wild
@@ -17,6 +17,7 @@
 		- Trainer Card
 		- Restored Japanese Town Map
 		- Restored Celadon Hotel invisible PC
+		- Redesigned Red/Green faceless design
 
 	- Skip if move accuracy is 100%	
 	- Crystal Audio Engine

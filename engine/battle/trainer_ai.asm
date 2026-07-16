@@ -208,6 +208,14 @@ AIMoveChoiceModification3:
 	pop de
 	pop bc
 	pop hl
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Lorelei's Dewgong glitch fix
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	ld a, [wEnemyMovePower]
+	and a
+	jr z, .nextMove
+	
 	ld a, [wTypeEffectiveness]
 	cp $10
 	jr z, .nextMove
@@ -220,6 +228,13 @@ AIMoveChoiceModification3:
 	push bc
 	ld a, [wEnemyMoveType]
 	ld d, a
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Sabrina's Alakazam glitch fix
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	ld a, [wEnemyMoveNum]
+	ld e, a
+	
 	ld hl, wEnemyMonMoves  ; enemy moves
 	ld b, NUM_MOVES + 1
 	ld c, $0
@@ -230,6 +245,14 @@ AIMoveChoiceModification3:
 	and a
 	jr z, .done
 	call ReadMove
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Sabrina's Alakazam glitch fix
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	ld a, [wEnemyMoveNum]
+	cp e
+	jr z, .loopMoves
+	
 	ld a, [wEnemyMoveEffect]
 	cp SUPER_FANG_EFFECT
 	jr z, .betterMoveFound ; Super Fang is considered to be a better move

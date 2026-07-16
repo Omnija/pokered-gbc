@@ -272,7 +272,7 @@ NidokingEvosMoves:
 ; Learnset
 	db 8, HORN_ATTACK
 	db 14, POISON_STING
-	db 23, THRASH
+;	db 23, THRASH
 	db EVOLUTION_MOVE, THRASH
 	db 0
 
@@ -284,7 +284,7 @@ SlowbroEvosMoves:
 	db 22, HEADBUTT
 	db 27, GROWL
 	db 33, WATER_GUN
-	db 37, WITHDRAW
+;	db 37, WITHDRAW
 	db 44, AMNESIA
 	db 55, PSYCHIC_M
 	db EVOLUTION_MOVE, WITHDRAW
@@ -309,6 +309,7 @@ ExeggutorEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+;	db 28, STOMP
 	db EVOLUTION_MOVE, STOMP
 	db 0
 
@@ -377,7 +378,7 @@ NidoqueenEvosMoves:
 ; Learnset
 	db 8, SCRATCH
 	db 14, POISON_STING
-	db 23, BODY_SLAM
+;	db 23, BODY_SLAM
 	db EVOLUTION_MOVE, BODY_SLAM
 	db 0
 
@@ -439,11 +440,12 @@ GyaradosEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 20, BITE
+;	db 20, BITE
 	db 25, DRAGON_RAGE
 	db 32, LEER
 	db 41, HYDRO_PUMP
 	db 52, HYPER_BEAM
+	db EVOLUTION_MOVE, BITE
 	db 0
 
 ShellderEvosMoves:
@@ -664,7 +666,7 @@ KadabraEvosMoves:
 ; Learnset
 	db 16, CONFUSION
 	db 20, DISABLE
-	db 27, PSYBEAM
+;	db 27, PSYBEAM
 	db 31, RECOVER
 	db 38, PSYCHIC_M
 	db 42, REFLECT
@@ -1666,7 +1668,7 @@ BeedrillEvosMoves:
 ; Learnset
 	db 12, FURY_ATTACK
 	db 16, FOCUS_ENERGY
-	db 20, TWINEEDLE
+;	db 20, TWINEEDLE
 	db 25, RAGE
 	db 30, PIN_MISSILE
 	db 35, AGILITY
@@ -2000,7 +2002,7 @@ CloysterEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 50, SPIKE_CANNON
+;	db 50, SPIKE_CANNON
 	db EVOLUTION_MOVE, SPIKE_CANNON
 	db 0
 

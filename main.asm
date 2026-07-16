@@ -89,7 +89,7 @@ INCLUDE "engine/events/hidden_objects/book_or_sculpture.asm"
 INCLUDE "engine/events/hidden_objects/elevator.asm"
 INCLUDE "engine/events/hidden_objects/town_map.asm"
 INCLUDE "engine/events/hidden_objects/pokemon_stuff.asm"
-INCLUDE "color/update_hp_bar.asm" ; moved to battle engine 1
+INCLUDE "color/update_hp_bar.asm"
 
 SECTION "Font Graphics", ROMX
 
