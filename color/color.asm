@@ -388,6 +388,31 @@ ENDC
 
 ; Show pokedex data
 SetPal_Pokedex:
+
+; ===================================
+; SELECT button is being held ENABLE
+; ===================================
+IF DEF(_DEBUG)
+	ldh a, [hJoyHeld]     ; Changed back to hJoyHeld
+	bit 2, a ; Select button
+	jr z, .NotHeld
+	
+	; Select IS held - set shiny flag
+	ld hl, wShinyMonFlag
+	ld a, 1
+	ld [hl], a
+	jr .Done
+	
+.NotHeld
+	; Select NOT held - clear shiny flag
+	ld hl, wShinyMonFlag
+	xor a
+	ld [hl], a
+	
+.Done
+ENDC
+; ===================================
+
 	ld a, [wcf91]
 	call DeterminePaletteID
 	ld d, a
@@ -395,24 +420,6 @@ SetPal_Pokedex:
 
 	ld a, 2
 	ldh [rSVBK], a
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Dex Shiny Colours - Joenote
-; SELECT button is being held ENABLE
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-IF DEF(_DEBUG)
-	ldh a, [hJoyHeld]
-	bit 2, a ; Select button
-	
-	ld hl, wShinyMonFlag
-	res 0, [hl]
-	jp z, .SelectNotHeld
-	
-	ld hl, wShinyMonFlag
-	set 0, [hl]
-.SelectNotHeld
-ENDC
-
 	farcall LoadSGBPalette
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;

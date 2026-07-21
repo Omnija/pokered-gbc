@@ -22,11 +22,11 @@ SetIshiharaTeam:
 
 IshiharaTeam:
 	db EXEGGUTOR, 90
-	db ARCANINE, 50
-	db JOLTEON, 56
-	db DUGTRIO, 56
-	db ARTICUNO, 57
-	db KLEAVOR, 5
+;	db ARCANINE, 50
+;	db JOLTEON, 56
+;	db DUGTRIO, 56
+;	db ARTICUNO, 57
+;	db KLEAVOR, 5
 
 	db -1 ; end
 
@@ -135,19 +135,22 @@ DebugSetPokedexEntries:
 	ret
 
 DebugItemsList:
+	db POKE_BALL, 10
+	db GREAT_BALL, 99
+	db ULTRA_BALL, 10
+	db MASTER_BALL, 99
 	db BICYCLE, 1
 	db FULL_RESTORE, 99
 	db FULL_HEAL, 99
 	db ESCAPE_ROPE, 99
 	db RARE_CANDY, 99
-	db MASTER_BALL, 99
 	db TOWN_MAP, 1
 	db SECRET_KEY, 1
 	db CARD_KEY, 1
 	db S_S_TICKET, 1
 	db LIFT_KEY, 1
 	db EXP_ALL, 1
-	db OLD_ROD, 1
+
 	db SUPER_ROD, 1
 	db -1 ; end
 

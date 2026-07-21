@@ -41,6 +41,13 @@ EnterMap::
 
 OverworldLoop::
 	call DelayFrame
+
+; ========================================
+; Adding Player Running Animation 
+; Handle Running State (runs every frame)
+; ========================================
+    call HandleRunningState
+	
 OverworldLoopLessDelay::
 	call DelayFrame
 	call LoadGBPal
@@ -309,7 +316,10 @@ OverworldLoopLessDelay::
 
 .continueMovement
 ; ===================================
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Running Shoe Effect - Joenote
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	call TrackRunBikeSpeed
 .speedloop
 	ld a, [wUnusedD119]
@@ -318,7 +328,9 @@ OverworldLoopLessDelay::
 	jr z, .normalPlayerSpriteAdvancement
 	call DoBikeSpeedup
 	jr .speedloop
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Running Shoe Effect - Joenote
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 .normalPlayerSpriteAdvancement
 	call AdvancePlayerSprite
 	ld a, [wWalkCounter]
@@ -2441,3 +2453,27 @@ LoadDestinationWarpPosition::
 	ldh [hLoadedROMBank], a
 	ld [MBC1RomBank], a
 	ret
+
+; ========================================
+; Adding Player Running Animation 
+; Handle Running State (runs every frame)
+; ========================================
+HandleRunningState::
+    ; Check if we're in a valid state for running
+    ld a, [wWalkBikeSurfState]
+    cp $00           ; Only walking state (0)
+    ret nz
+    
+    ; Update running flag from B button
+    ld a, [hJoyHeld]
+    and B_BUTTON
+    ld b, a
+    ld a, [wPlayerIsRunning]
+    cp b
+    ret z
+    
+    ; State changed - update flag and reload
+    ld a, b
+    ld [wPlayerIsRunning], a
+    jp LoadWalkingPlayerSpriteGraphics
+	
