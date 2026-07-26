@@ -795,7 +795,7 @@ _EspeonDexEntry::
 
 	page "air currents and"
 	next "predict its enem-"
-	next "y’s actions"
+	next "y's actions"
 	dex
 	
 _UmbreonDexEntry::

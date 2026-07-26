@@ -12,6 +12,7 @@
 			
 	- Changes/Updates to the GFX
 		- Sprites
+		- Running Animation Sprites
 		- Pokedex Menu
 		- Status Screen
 		- Trainer Card
@@ -30,10 +31,9 @@
 	- Info Menu
 	- Item Bag Sort (Start)
 	- Automatic Repel [Pop up]
-	- Experience on Capture + EXP_ALL
 	- Independent Party Menu Icons
 	- Pokemon Genders
-	- Pokemon Shiny [Palettes Needs Work or better code]
+	- Shiny Pokemon + Palettes
 	- Individual Trainer [DV's/ Names/ Levels/ Movesets]
 	- Skipping move-learn on multi level-up
 	- Learn multiple moves on same level
@@ -49,8 +49,8 @@
 	- Rocket ♀ Trainer 
 		- Trainer [NEW]
 		- Overworld Sprite [UNUSED_GUARD]
-	- Shiny pokedex status screen [Sort of glitchy]
-		- Hold (Select + data) to enable (try twice)
+	- Shiny pokedex status screen [Debug Mode]
+		- Hold (Select + data)
 	- RNG state on boot is initialized to a random number
 	- Allow renaming traded pokemon [Disabled 1OTID Check]
 	- Struggle is now using [Unused Neutral] type [BIRD]
@@ -73,14 +73,13 @@
 	- Attack when woken up & sleep last max 6 turns
 	- Left Shore can spawn Pokémon - missingno fix
 	- Map location on continue info
-	- Mew under the truck (gift)
+	- Mew under the truck (gift) (might look into this alter)
 	- Move priority system
 	- Improve the Catching System
 	- Restored Gym leader names on trainer card
 	- Improved Fishing Rod Encounters (rod data needs to be updated)
 	- Expand Dex Entries
-	- Quantity Increments
-	- Running Animation
+	- Quantity Increments +10 or -10
 	- Learn Moves on Evolving
 	
 	- New Evolutions

@@ -8,6 +8,7 @@ LoadSGBPalette:
 	push bc
 
 	ld a, e
+	
 	ld l, d
 	ld h, 0
 	add hl, hl
@@ -25,8 +26,9 @@ LoadSGBPalette_Sprite:
 	ld a, 2
 	ldh [rSVBK], a
 	push bc
-
+	
 	ld a, e
+	
 	ld l, d
 	ld h, 0
 	add hl, hl
@@ -55,5 +57,55 @@ startPaletteTransfer:
 	pop af
 	ldh [rSVBK], a
 	ret
+
+; ==================================
+; New function for LoadSGBPalettes
+; ==================================
+LoadSGBPalette_Shiny:
+; SKIP SHINY IF NOT A POKEMON PALETTE
+; (Palette IDs >= NUM_MON_PALETTES are trainers/other)
+    ld a, d
+    cp NUM_MON_PALETTES
+    jr nc, .skipShiny
+; ==================================
+
+    ldh a, [rSVBK]
+    push af
+    ld a, 2
+    ldh [rSVBK], a
+    ld b, e
+    ld l, d
+    ld h, 0
+    add hl, hl
+    add hl, hl
+    add hl, hl
+    ld de, SuperPalettes
+    add hl, de
+    push de
+    ld de, NUM_MON_PALETTES * 8
+    add hl, de
+    pop de
+    ld a, b
+    ld de, W2_BgPaletteData
+    add a
+    add a
+    add a
+    add e
+    ld e, a
+    ld b, 8
+.palLoopShiny
+    ld a, [hli]
+    ld [de], a
+    inc de
+    dec b
+    jr nz, .palLoopShiny
+    pop af
+    ldh [rSVBK], a
+    ret
+	
+.skipShiny
+    call LoadSGBPalette
+    ret
+	
 
 INCLUDE "data/sgb/sgb_palettes.asm"

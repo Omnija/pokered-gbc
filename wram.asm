@@ -259,12 +259,11 @@ wTempMonDVs::
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 wTempMoveID::
 
-;;;;;;;;;;;;;;;;;
-; Adding Shiny
-;;;;;;;;;;;;;;;;;
-wShinyMonFlag:: ; cc97
-; Bit 0 is set if the mon should be shiny
-; Bit 1 is set for enemy mon animation, reset for player mon animation
+;============================
+; Adding Shiny flag checks
+;============================
+wShinyMonFlag::       db    ; Current battle shiny flag (cc97)
+wShinyMonFlagPlayer:: db    ; Saved player shiny flag
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Breeding System - Mateo

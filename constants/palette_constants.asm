@@ -314,4 +314,12 @@ IF GEN_2_GRAPHICS
 ; Adding Female Player Palette - Mateo
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	const PAL_HEROF         ; $EC
+	
+; ======================================
+; Adding SHINY palettes starting point
+; ======================================
+; Change this when adding/removing trainers or pokemons
+NUM_MON_PALETTES EQU 199
+; ======================================
+	
 ENDC

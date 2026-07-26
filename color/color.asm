@@ -78,21 +78,28 @@ SetPal_Battle:
 	ret
 
 SetPal_Battle_Common:
+; ==================================
+; Clear both flags at start
+; ==================================
+    xor a
+    ld [wShinyMonFlag], a
+    ld [wShinyMonFlagPlayer], a       ; <-- ADD THIS
 
-;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Shiny Palettes
-;;;;;;;;;;;;;;;;;;;;;;;;;
-	ld hl, wShinyMonFlag
-	res 0, [hl]
-	ld a, [wBattleMonSpecies]
-	and a
-	jr z, .getPalID
-	ld de, wBattleMonDVs
-	callfar IsMonShiny
-	jr z, .getPalID
-	ld hl, wShinyMonFlag
-	set 0, [hl]
+; ====================================
+; Check for Shiny - PLAYER
+; ====================================
+    ld hl, wShinyMonFlag
+    res 0, [hl]
+    ld a, [wBattleMonSpecies]
+    and a
+    jr z, .getPalID
+    ld de, wBattleMonDVs
+    callfar IsMonShiny
+    jr z, .getPalID
+    ld hl, wShinyMonFlag
+    set 0, [hl]
 .getPalID
+; ====================================
 
 	ld a, [wPlayerBattleStatus3]
 	bit TRANSFORMED, a
@@ -113,23 +120,29 @@ SetPal_Battle_Common:
 	ld b, a
 
 .getEnemyMonPal
+; =============================================
+; SAVE PLAYER FLAG (BEFORE ENEMY CHECK)
+; =============================================
+    ld a, [wShinyMonFlag]
+    ld [wShinyMonFlagPlayer], a       ; <-- ADD THIS
+; =============================================
 
-;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Shiny Palettes
-;;;;;;;;;;;;;;;;;;;;;;;;;
-	push bc
-	ld hl, wShinyMonFlag
-	res 0, [hl]
-	ld a, [wEnemyMonSpecies2]
-	and a
-	jr z, .getPalID2
-	ld de, wEnemyMonDVs
-	callfar IsMonShiny
-	jr z, .getPalID2
-	ld hl, wShinyMonFlag
-	set 0, [hl]
+; ====================================
+; Check for Shiny - ENEMY
+; ====================================
+    push bc
+    ld hl, wShinyMonFlag
+    res 0, [hl]
+    ld a, [wEnemyMonSpecies2]
+    and a
+    jr z, .getPalID2
+    ld de, wEnemyMonDVs
+    callfar IsMonShiny
+    jr z, .getPalID2
+    ld hl, wShinyMonFlag
+    set 0, [hl]
 .getPalID2
-	ld a, [wEnemyBattleStatus3]
+; ===================================
 
 	ld a, [wEnemyMonSpecies2]         ; enemy Pokemon ID (without transform effect?)
 	call DeterminePaletteID
@@ -149,13 +162,47 @@ SetPal_Battle_Common:
 	push bc
 	ld d, b
 	ld e, 0
-	farcall LoadSGBPalette
+	
+; ======================================
+; Player back sprite - use SAVED flag
+; ======================================
+    ld a, [wShinyMonFlagPlayer]       ; <-- CHANGED from wShinyMonFlag
+    and a
+    jr z, .playerNormal
+    farcall LoadSGBPalette_Shiny
+    jr .playerDone
+.playerNormal
+    farcall LoadSGBPalette
+.playerDone
+    ; ===================================
+;   farcall LoadSGBPalette
 
 	; Enemy palette
 	pop bc
 	ld d, c
 	ld e, 1
-	farcall LoadSGBPalette
+	
+; =====================================
+; Enemy front sprite - use CURRENT flag
+; =====================================
+    ld a, [wShinyMonFlag]
+    and a
+    jr z, .enemyNormal
+    
+    farcall LoadSGBPalette_Shiny
+    jr .enemyDone
+
+.enemyNormal
+    farcall LoadSGBPalette
+
+.enemyDone
+; ====================================
+    ; Clear both flags after battle
+    xor a
+    ld [wShinyMonFlag], a
+    ld [wShinyMonFlagPlayer], a
+; ====================================
+;   farcall LoadSGBPalette
 
 	; Player lifebar
 	ld a, [wPlayerHPBarColor]
@@ -180,7 +227,6 @@ ELSE
 ENDC
 	ld e, 4
 	farcall LoadSGBPalette
-
 
 	; Now set the tilemap
 
@@ -325,18 +371,40 @@ SetPal_StatusScreen:
 	ld e, 1
 	farcall LoadSGBPalette
 
-IF GEN_2_GRAPHICS
-	ld d, PAL_EXP
-	ld e, 4
-	farcall LoadSGBPalette
-ENDC
+	; Load Expbar palette
+    ld d, PAL_EXP
+    ld e, 2
+    farcall LoadSGBPalette
 
 	; Load pokemon palette
 	pop af
-	ld d, a
-	ld e, 0
-	farcall LoadSGBPalette
+	ld d, a          ; d = palette ID
+    ld e, 0          ; e = slot 0
 
+; =============================================
+; Adding Shiny - CHECK SHINY AND SET FLAG
+; =============================================
+    ; Save d and e in registers that won't be overwritten
+    push de          ; <-- SAVE palette ID and slot on stack
+	
+	; Now check DVs (this uses de, but we saved it)
+    ld de, wLoadedMonDVs
+    callfar IsMonShiny
+    jr z, .loadNormalPalette
+    
+    ; It's shiny - restore de and load shiny
+    pop de           ; <-- RESTORE palette ID and slot
+    farcall LoadSGBPalette_Shiny
+    jr .paletteLoaded
+
+.loadNormalPalette
+    ; It's normal - restore de and load normal
+    pop de           ; <-- RESTORE palette ID and slot
+    farcall LoadSGBPalette
+
+.paletteLoaded
+; =============================================
+;    farcall LoadSGBPalette
 
 	; Set palette map
 	xor a
@@ -373,9 +441,9 @@ ENDC
 
 IF GEN_2_GRAPHICS
 	; Player exp bar
-	ld hl, W2_TilesetPaletteMap + 11 + 5 * SCREEN_WIDTH
-	ld b, 8
-	ld a, 4
+	ld hl, W2_TilesetPaletteMap + 17 * SCREEN_WIDTH + 0
+	ld b, SCREEN_WIDTH
+	ld a, 2
 .expLoop
 	ld [hli], a
 	dec b
@@ -388,52 +456,56 @@ ENDC
 
 ; Show pokedex data
 SetPal_Pokedex:
+; =============================================
+; SELECT button held = force shiny (NO FLAGS)
+; =============================================
+    call ReadJoypad
+    
+    ldh a, [hJoyHeld]
+    bit 2, a                 ; Select button
+    jr nz, .ForceShiny
+    
+    ; Select NOT held - normal
+    ld a, [wcf91]
+    call DeterminePaletteID
+    ld d, a
+    ld e, 0
+    ld a, 2
+    ldh [rSVBK], a
+    farcall LoadSGBPalette
+    jr .PaletteDone
 
-; ===================================
-; SELECT button is being held ENABLE
-; ===================================
-IF DEF(_DEBUG)
-	ldh a, [hJoyHeld]     ; Changed back to hJoyHeld
-	bit 2, a ; Select button
-	jr z, .NotHeld
-	
-	; Select IS held - set shiny flag
-	ld hl, wShinyMonFlag
-	ld a, 1
-	ld [hl], a
-	jr .Done
-	
-.NotHeld
-	; Select NOT held - clear shiny flag
-	ld hl, wShinyMonFlag
-	xor a
-	ld [hl], a
-	
-.Done
-ENDC
-; ===================================
+.ForceShiny
+    ; Select IS held - shiny (NO FLAG)
+    ld a, [wcf91]
+    call DeterminePaletteID
+    ld d, a
+    ld e, 0
+    ld a, 2
+    ldh [rSVBK], a
+    farcall LoadSGBPalette_Shiny
 
-	ld a, [wcf91]
-	call DeterminePaletteID
-	ld d, a
-	ld e, 0
+.PaletteDone
+; =============================================
 
-	ld a, 2
-	ldh [rSVBK], a
-	farcall LoadSGBPalette
+;	ld a, [wcf91]
+;	call DeterminePaletteID
+;	ld d, a
+;	ld e, 0
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Changing Pokedex Colours
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;	ld a, 2
+;	ldh [rSVBK], a
+;	farcall LoadSGBPalette
 
-IF DEF(_BLUE)
-	ld d, PAL_BLUEMON
-ELSE
+;=================================
+; Changing Pokedex Boder Colours
+; ================================
+IF DEF(_RED)
 	ld d, PAL_REDMON
+ELSE
+	ld d, PAL_BLUEMON
 ENDC
-
 ;	ld d, PAL_REDBAR ; Red lifebar color (for pokeballs)
-
 	ld e, 1
 	farcall LoadSGBPalette
 
@@ -648,9 +720,9 @@ SetPal_Generic:
 	ld a, 2
 	ldh [rSVBK], a
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Changed Pokedex Page Colour
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
+; Changing Pokedex Boder Colours
+; ================================
 IF DEF(_RED)
 	ld d, PAL_REDMON
 ELSE

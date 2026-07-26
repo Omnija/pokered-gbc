@@ -113,6 +113,20 @@ StatusScreen:
 	ld b, $1
 	call CalcStats ; Recalculate stats
 .DontRecalculate
+
+; ========== SHINY CHECK ==========
+; Use wLoadedMonDVs (already loaded for this Pokémon)
+    ld de, wLoadedMonDVs
+    callfar IsMonShiny
+    ld hl, wShinyMonFlag
+    jr nz, .shinyStatus
+    res 0, [hl]          ; Not shiny - flag = 0
+    jr .shinyStatusDone
+.shinyStatus
+    set 0, [hl]          ; Shiny - flag = 1
+.shinyStatusDone
+; ==================================
+
 	ld hl, wd72c
 	set 1, [hl]
 	ld a, $33
@@ -182,20 +196,6 @@ ENDC
 	
 	ld hl, wStatusScreenHPBarColor
 	call GetHealthBarColor
-	
-;;;;;;;;;;;;;;;;
-; Adding Shiny
-;;;;;;;;;;;;;;;;
-	ld de, wLoadedMonDVs
-	callfar IsMonShiny
-	ld hl, wShinyMonFlag
-	jr nz, .shiny
-	res 0, [hl]
-	jr .setPal
-.shiny
-	set 0, [hl]
-.setPal
-
 	ld b, SET_PAL_STATUS_SCREEN
 	call StatusScreenHook ; HAX: Draws EXP bar if GEN_2_GRAPHICS is set
 	hlcoord 7, 11 ; 16, 6

@@ -11,7 +11,7 @@ ENDC
 
 GetRedPalID:
 	call ClearScreen
-IF GEN_2_GRAPHICS
+
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Female Player Palette - Mateo
@@ -19,15 +19,20 @@ IF GEN_2_GRAPHICS
 	ld a, [wPlayerGender]
 	and a
 	jr z, .male
+IF GEN_2_GRAPHICS
 	ld a, PAL_HEROF
-	jr .female
-.male
-	ld a, PAL_HERO
-.female
-
 ELSE
 	ld a, PAL_REDMON
 ENDC
+	jr .female
+.male
+IF GEN_2_GRAPHICS
+	ld a, PAL_HERO
+ELSE
+	ld a, PAL_REDMON
+ENDC
+.female
+
 	jr GotPalID
 
 GetRivalPalID:
@@ -37,6 +42,7 @@ IF GEN_2_GRAPHICS
 ELSE
 	ld a, PAL_MEWMON
 ENDC
+
 	jr GotPalID
 
 GotPalID:
