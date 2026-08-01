@@ -127,50 +127,40 @@ BrunoSprite::            INCBIN "gfx/sprites/bruno.2bpp"
 LoreleiSprite::          INCBIN "gfx/sprites/lorelei.2bpp"
 SeelSprite::             INCBIN "gfx/sprites/seel.2bpp"
 
-; NEW! animated sprites added here
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; NEW! animated sprites added
+;===============================
 ; Adding Swimmer ♀ Trainer
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
 SwimmerFSprite::         INCBIN "gfx/sprites/swimmer_f.2bpp"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===============================
 ; Adding Rocket ♀ Trainer
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
 RocketFSprite::          INCBIN "gfx/sprites/rocket_f.2bpp"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===============================
 ; Adding Fushsia City Lapras
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 LaprasSprite::           INCBIN "gfx/sprites/lapras_surf.2bpp"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===============================
 ; Adding Officer Jenny Gift - Yellow
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 Officer_JennySprite::    INCBIN "gfx/sprites/officer_jenny.2bpp"
-
-; NEW! still sprites added here
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Daycare Ditto
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-DittoSprite::            INCBIN "gfx/sprites/ditto.2bpp"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Bulbasaur Gift - Yellow
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-BulbasaurSprite::        INCBIN "gfx/sprites/bulbasaur.2bpp"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Chansey - Yellow
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
-ChanseySprite::          INCBIN "gfx/sprites/chansey.2bpp"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===============================
 ; Adding Missing Gym Leaders
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 BrockSprite::    		 INCBIN "gfx/sprites/brock.2bpp"
 MistySprite::    		 INCBIN "gfx/sprites/misty.2bpp"
 SabrinaSprite::    		 INCBIN "gfx/sprites/sabrina.2bpp"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Mew under the truck
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-BlankSprite::    		 INCBIN "gfx/sprites/blank.2bpp"
-; Unused
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Soldier Trainer
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;SoldierSprite::         INCBIN "gfx/sprites/soldier.2bpp"
 
+; NEW! still sprites added
+;===============================
+; Adding Daycare Ditto
+DittoSprite::            INCBIN "gfx/sprites/ditto.2bpp"
+;===============================
+; Adding Bulbasaur Gift
+BulbasaurSprite::        INCBIN "gfx/sprites/bulbasaur.2bpp"
+;===============================
+; Adding Chansey - Yellow
+ChanseySprite::          INCBIN "gfx/sprites/chansey.2bpp"
+;===============================
+; Adding Mew under the truck
+BlankSprite::    		 INCBIN "gfx/sprites/blank.2bpp"
+
+; Unused
+;===============================
+; Adding Soldier Trainer
+;SoldierSprite::         INCBIN "gfx/sprites/soldier.2bpp"

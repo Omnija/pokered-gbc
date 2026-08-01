@@ -159,17 +159,17 @@ _DayCareMText3::
     cont "Day Care Man."
     done
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Trainer Rematch - Joenote
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==============================
+; Adding Trainer Rematch
+;==============================
 _RematchTrainerText::
 	text "<PLAYER> is it time"
 	line "for a rematch?"
 	done
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 ; Adding Bulbasaur Gift - Yellow
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 MelanieText1::
 	text "I take care of"
 	line "injured #MON."
@@ -217,9 +217,9 @@ MelanieBulbasaurText::
 ;	text "SANDSHREW: Pikii!@"
 ;	text_end
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 ; Adding Charmander Gift - Yellow
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 _Route24DamianText1::
 	text "I'm not good at"
 	line "raising #MON."
@@ -284,9 +284,9 @@ _Route24DamianText8::
 	line "MANDER doing?"
 	done
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 ; Adding Squirtle Gift - Yellow
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 _OfficerJennyText1::
 	text "I just caught a"
 	line "SQUIRTLE that was"
@@ -369,11 +369,40 @@ _BoyGirlText::
     text "Play as a boy, or"
     line "as a girl?"
     done
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	
+;=================================
 ; Adding Chansey - Yellow
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 _NurseChanseyText::
 	text "CHANSEY: Chaaan"
 	line "sey!"
 	done
+;=========================
+; Adding trade back NPC
+;=========================
+_WannaTrade4Text::
+	text "Hello! I'am the"
+	line "#MON trader!"
+	para "Would you like"
+	line "help evolving"
+	cont "your #MON?"
+	done
+	
+_NoTrade4Text::
+	text "Ok, maybe next"
+	line "time then."
+	done
+	
+_Thanks4Text::
+	text "That's all for"
+	line "now. Bye!"
+	done
+
+_CannotDo4Text::
+    text "This #MON can't"
+    line "be traded! Bye!"
+    done
+	
+_Slash20Text::
+    text "/20@"
+	

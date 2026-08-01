@@ -3,6 +3,10 @@ CeladonMart1F_Script:
 
 CeladonMart1F_TextPointers:
 	dw CeladonMart1Text1
+;=========================
+; Adding trade back NPC
+;=========================
+	dw CeladonMart1FTraderText
 	dw CeladonMart1Text2
 	dw CeladonMart1Text3
 
@@ -17,3 +21,13 @@ CeladonMart1Text2:
 CeladonMart1Text3:
 	text_far _CeladonMart1Text3
 	text_end
+
+;=========================
+; Adding trade back NPC
+;=========================
+CeladonMart1FTraderText:
+	text_asm
+	ld a, TRADE_WITH_SELF
+	ld [wWhichTrade], a
+	predef DoInGameTradeDialogue
+	jp TextScriptEnd

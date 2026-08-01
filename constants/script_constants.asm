@@ -30,6 +30,10 @@ SLOTS_SOMEONESKEYS EQU $ff
 	const TRADE_FOR_DORIS
 	const TRADE_FOR_CRINKLES
 	const TRADE_FOR_SPOT
+;=========================
+; Adding trade back NPC
+;=========================
+	const TRADE_WITH_SELF
 
 ; in game trade dialog sets
 ; InGameTradeTextPointers indexes (see engine/events/in_game_trades.asm)
@@ -37,6 +41,10 @@ SLOTS_SOMEONESKEYS EQU $ff
 	const TRADE_DIALOGSET_CASUAL
 	const TRADE_DIALOGSET_POLITE
 	const TRADE_DIALOGSET_HAPPY
+;=========================
+; Adding trade back NPC
+;=========================
+	const TRADE_DIALOGSET_SELF
 
 ; badges
 ; wObtainedBadges and wBeatGymFlags bits

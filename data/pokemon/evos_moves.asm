@@ -1,7 +1,7 @@
 ; See constants/pokemon_data_constants.asm
 ; The max number of evolutions per monster is MAX_EVOLUTIONS
 
-EvosMovesPointerTable:
+EvosMovesPointerTable:: ; added : so it can be farcall
 	dw RhydonEvosMoves
 	dw KangaskhanEvosMoves
 	dw NidoranMEvosMoves
@@ -1521,8 +1521,8 @@ EeveeEvosMoves:
 	db EV_MAP, ROUTE_18, ESPEON		; Map Evolution
 	db EV_ITEM, MOON_STONE, 1, UMBREON
 	db EV_MAP,SEAFOAM_ISLANDS_B4F, GLACEON		; Map Evolution
-	db EV_MAP, ROUTE_5 ,SYLVEON					; Map Evolution/Fairy MOVE_EVO
-	db EV_TRADE, 1, SYLVEON		; Fairy MOVE_EVO
+	db EV_MAP, ROUTE_5, SYLVEON					; Map Evolution/Fairy MOVE_EVO
+	db EV_TRADE, 1, SYLVEON
 	db EV_ITEM, LINK_CABLE, 1, SYLVEON 
 	db 0
 ; Learnset

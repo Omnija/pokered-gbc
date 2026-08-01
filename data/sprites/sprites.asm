@@ -56,17 +56,17 @@ SpriteSheetPointerTable:
 	overworld_sprite FisherSprite, 12           ; SPRITE_FISHER
 	overworld_sprite KogaSprite, 12             ; SPRITE_KOGA
 	overworld_sprite GuardSprite, 12            ; SPRITE_GUARD
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;================================
 ; Adding Rocket ♀ Trainer
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;================================
 	overworld_sprite RocketFSprite, 12          ; SPRITE_ROCKET_F
 ;	overworld_sprite GuardSprite, 12            ; SPRITE_UNUSED_GUARD ^^
 	overworld_sprite MomSprite, 12              ; SPRITE_MOM
 	overworld_sprite BaldingGuySprite, 12       ; SPRITE_BALDING_GUY
 	overworld_sprite LittleBoySprite, 12        ; SPRITE_LITTLE_BOY
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;================================
 ; Adding Swimmer ♀ Trainer
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;================================
 	overworld_sprite SwimmerFSprite, 12         ; SPRITE_SWIMMER_F
 ;	overworld_sprite GameboyKidSprite, 12       ; SPRITE_UNUSED_GAMEBOY_KID ^^
 	overworld_sprite GameboyKidSprite, 12       ; SPRITE_GAMEBOY_KID
@@ -77,15 +77,17 @@ SpriteSheetPointerTable:
 	overworld_sprite SeelSprite, 12             ; SPRITE_SEEL
 	
 ; NEW! animated sprites added here
-	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;================================
 ; Adding Fushsia City Lapras
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	overworld_sprite LaprasSprite, 12           ; SPRITE_LAPRAS
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;================================
 ; Adding Squirtle Gift - Yellow
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	overworld_sprite Officer_JennySprite, 12    ; SPRITE_OFFICER_JENNY
+;================================
+; Adding Missing Gym Leaders
+	overworld_sprite BrockSprite, 12    		; SPRITE_BROCK
+	overworld_sprite MistySprite, 12    		; SPRITE_MISTY
+	overworld_sprite SabrinaSprite, 12    		; SPRITE_SABRINA
 
 ; Still sprites begins	
 	overworld_sprite PokeBallSprite, 4          ; SPRITE_POKE_BALL
@@ -101,34 +103,21 @@ SpriteSheetPointerTable:
 	overworld_sprite GamblerAsleepSprite, 4     ; SPRITE_UNUSED_GAMBLER_ASLEEP_2
 	overworld_sprite GamblerAsleepSprite, 4     ; SPRITE_GAMBLER_ASLEEP
 	
-; NEW! still sprites added here	
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; NEW! still sprites added
+;================================
 ; Adding Daycare Ditto
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	overworld_sprite DittoSprite, 4          	; SPRITE_DITTO
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;================================
 ; Adding Bulbasaur Gift - Yellow
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	overworld_sprite BulbasaurSprite, 4         ; SPRITE_BULBASAUR
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Chansey Pokecenters - Yellow
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;================================
+; Adding Chansey Pokecenters 
 	overworld_sprite ChanseySprite, 4    		; SPRITE_CHANSEY
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Missing Gym Leaders
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	overworld_sprite BrockSprite, 4    		; SPRITE_BROCK
-	overworld_sprite MistySprite, 4    		; SPRITE_MISTY
-	overworld_sprite SabrinaSprite, 4    	; SPRITE_SABRINA
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;================================
 ; Adding Mew under the truck
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	overworld_sprite BlankSprite, 4    		; SPRITE_Empty
+	overworld_sprite BlankSprite, 4    			; SPRITE_Empty
 
 ; Unused
-;;;;;;;;;;;;;;;;;;;;;;;;;;
+;================================
 ; Adding Soldier Trainer
-;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;	overworld_sprite SoldierSprite, 12          ; SPRITE_SOLDIER

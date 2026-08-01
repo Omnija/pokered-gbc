@@ -136,22 +136,37 @@ wSpriteStateData1::
 ; - D
 ; - E
 ; - F
+;======================================
+; New Loop-Based Sprite State Data
+; Sprite 1 (Player)
+;======================================
 wSpritePlayerStateData1::  spritestatedata1 wSpritePlayerStateData1
-wSprite01StateData1::      spritestatedata1 wSprite01StateData1
-wSprite02StateData1::      spritestatedata1 wSprite02StateData1
-wSprite03StateData1::      spritestatedata1 wSprite03StateData1
-wSprite04StateData1::      spritestatedata1 wSprite04StateData1
-wSprite05StateData1::      spritestatedata1 wSprite05StateData1
-wSprite06StateData1::      spritestatedata1 wSprite06StateData1
-wSprite07StateData1::      spritestatedata1 wSprite07StateData1
-wSprite08StateData1::      spritestatedata1 wSprite08StateData1
-wSprite09StateData1::      spritestatedata1 wSprite09StateData1
-wSprite10StateData1::      spritestatedata1 wSprite10StateData1
-wSprite11StateData1::      spritestatedata1 wSprite11StateData1
-wSprite12StateData1::      spritestatedata1 wSprite12StateData1
-wSprite13StateData1::      spritestatedata1 wSprite13StateData1
-wSprite14StateData1::      spritestatedata1 wSprite14StateData1
-wSprite15StateData1::      spritestatedata1 wSprite15StateData1
+
+; Sprites 1-15 (loop)
+FOR n, 1, 16
+    IF n < 10
+        wSprite0{d:n}StateData1::  spritestatedata1 wSprite0{d:n}StateData1
+    ELSE
+        wSprite{d:n}StateData1::  spritestatedata1 wSprite{d:n}StateData1
+    ENDC
+ENDR
+
+;wSpritePlayerStateData1::  spritestatedata1 wSpritePlayerStateData1
+;wSprite01StateData1::      spritestatedata1 wSprite01StateData1
+;wSprite02StateData1::      spritestatedata1 wSprite02StateData1
+;wSprite03StateData1::      spritestatedata1 wSprite03StateData1
+;wSprite04StateData1::      spritestatedata1 wSprite04StateData1
+;wSprite05StateData1::      spritestatedata1 wSprite05StateData1
+;wSprite06StateData1::      spritestatedata1 wSprite06StateData1
+;wSprite07StateData1::      spritestatedata1 wSprite07StateData1
+;wSprite08StateData1::      spritestatedata1 wSprite08StateData1
+;wSprite09StateData1::      spritestatedata1 wSprite09StateData1
+;wSprite10StateData1::      spritestatedata1 wSprite10StateData1
+;wSprite11StateData1::      spritestatedata1 wSprite11StateData1
+;wSprite12StateData1::      spritestatedata1 wSprite12StateData1
+;wSprite13StateData1::      spritestatedata1 wSprite13StateData1
+;wSprite14StateData1::      spritestatedata1 wSprite14StateData1
+;wSprite15StateData1::      spritestatedata1 wSprite15StateData1
 
 wSpriteStateData2::
 ; more data for all sprites on the current map
@@ -174,23 +189,38 @@ wSpriteStateData2::
 ; - D: picture ID
 ; - E: sprite image base offset (in video ram, player always has value 1, used to compute sprite image index)
 ; - F
+;======================================
+; New Loop-Based Sprite State Data
+; Sprite 2 (Player)
+;======================================
 wSpritePlayerStateData2::  spritestatedata2 wSpritePlayerStateData2
-wSprite01StateData2::      spritestatedata2 wSprite01StateData2
-wSprite02StateData2::      spritestatedata2 wSprite02StateData2
-wSprite03StateData2::      spritestatedata2 wSprite03StateData2
-wSprite04StateData2::      spritestatedata2 wSprite04StateData2
-wSprite05StateData2::      spritestatedata2 wSprite05StateData2
-wSprite06StateData2::      spritestatedata2 wSprite06StateData2
-wSprite07StateData2::      spritestatedata2 wSprite07StateData2
-wSprite08StateData2::      spritestatedata2 wSprite08StateData2
-wSprite09StateData2::      spritestatedata2 wSprite09StateData2
-wSprite10StateData2::      spritestatedata2 wSprite10StateData2
-wSprite11StateData2::      spritestatedata2 wSprite11StateData2
-wSprite12StateData2::      spritestatedata2 wSprite12StateData2
-wSprite13StateData2::      spritestatedata2 wSprite13StateData2
-wSprite14StateData2::      spritestatedata2 wSprite14StateData2
-wSprite15StateData2::      spritestatedata2 wSprite15StateData2
 
+; Sprites 1-15 (loop)
+FOR n, 1, 16
+    IF n < 10
+        wSprite0{d:n}StateData2::  spritestatedata2 wSprite0{d:n}StateData2
+    ELSE
+        wSprite{d:n}StateData2::  spritestatedata2 wSprite{d:n}StateData2
+    ENDC
+ENDR
+;======================================
+
+;wSpritePlayerStateData2::  spritestatedata2 wSpritePlayerStateData2
+;wSprite01StateData2::      spritestatedata2 wSprite01StateData2
+;wSprite02StateData2::      spritestatedata2 wSprite02StateData2
+;wSprite03StateData2::      spritestatedata2 wSprite03StateData2
+;wSprite04StateData2::      spritestatedata2 wSprite04StateData2
+;wSprite05StateData2::      spritestatedata2 wSprite05StateData2
+;wSprite06StateData2::      spritestatedata2 wSprite06StateData2
+;wSprite07StateData2::      spritestatedata2 wSprite07StateData2
+;wSprite08StateData2::      spritestatedata2 wSprite08StateData2
+;wSprite09StateData2::      spritestatedata2 wSprite09StateData2
+;wSprite10StateData2::      spritestatedata2 wSprite10StateData2
+;wSprite11StateData2::      spritestatedata2 wSprite11StateData2
+;wSprite12StateData2::      spritestatedata2 wSprite12StateData2
+;wSprite13StateData2::      spritestatedata2 wSprite13StateData2
+;wSprite14StateData2::      spritestatedata2 wSprite14StateData2
+;wSprite15StateData2::      spritestatedata2 wSprite15StateData2
 
 wSpriteDataEnd::
 
@@ -234,16 +264,13 @@ wTempPic::
 	ds 7 * 7 tiles
 ENDU
 
-;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================
 ; Adding Pokemon Genders
-;;;;;;;;;;;;;;;;;;;;;;;;;
 wGenderTemp::
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 ; Adding Individual Trainer DV's
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 wTempDVs::
-
+;=================================
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Status Screen DVs - Joenote
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -269,9 +296,9 @@ wShinyMonFlagPlayer:: db    ; Saved player shiny flag
 ; Adding Breeding System - Mateo
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 wExtraFlags::
-; bit 0 = 
-; bit 1 = Set means there is a baby at the Daycare
-; bit 2 = 
+; bit 0 = set means clear or not set yet
+; bit 1 = Set means you can rematch trainer
+; bit 2 = Set means there is a baby at the Daycare
 	ds 1
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -1600,9 +1627,9 @@ wTrainerName::
 ; unused trailing letters
 	ds 13
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding Individual Trainer Names
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 wCurTrainerName::
 	ds 13
 
@@ -3178,16 +3205,38 @@ wSerialEnemyDataBlock::
 wEnemyPartyCount:: ds 1
 wEnemyPartyMons::  ds PARTY_LENGTH + 1
 
+;========================================================
+; Adding Use Cut, Surf, and Strength From the Overworld
+; New Loop-Based Sprite State Data
+;========================================================
 wEnemyMons::
-wEnemyMon1:: party_struct wEnemyMon1
-wEnemyMon2:: party_struct wEnemyMon2
-wEnemyMon3:: party_struct wEnemyMon3
-wEnemyMon4:: party_struct wEnemyMon4
-wEnemyMon5:: party_struct wEnemyMon5
-wEnemyMon6:: party_struct wEnemyMon6
+; wEnemyMon1 - wEnemyMon6
+FOR n, 1, PARTY_LENGTH + 1
+    wEnemyMon{d:n}:: party_struct wEnemyMon{d:n}
+ENDR
 
-wEnemyMonOT::    ds NAME_LENGTH * PARTY_LENGTH
-wEnemyMonNicks:: ds NAME_LENGTH * PARTY_LENGTH
+wEnemyMonOT::
+; wEnemyMonOT1 - wEnemyMonOT6
+FOR n, 1, PARTY_LENGTH + 1
+    wEnemyMonOT{d:n}:: ds NAME_LENGTH
+ENDR
+
+wEnemyMonNicks::
+; wEnemyMonNick1 - wEnemyMonNick6
+FOR n, 1, PARTY_LENGTH + 1
+    wEnemyMonNick{d:n}:: ds NAME_LENGTH
+ENDR
+
+;wEnemyMons::
+;wEnemyMon1:: party_struct wEnemyMon1
+;wEnemyMon2:: party_struct wEnemyMon2
+;wEnemyMon3:: party_struct wEnemyMon3
+;wEnemyMon4:: party_struct wEnemyMon4
+;wEnemyMon5:: party_struct wEnemyMon5
+;wEnemyMon6:: party_struct wEnemyMon6
+
+;wEnemyMonOT::    ds NAME_LENGTH * PARTY_LENGTH
+;wEnemyMonNicks:: ds NAME_LENGTH * PARTY_LENGTH
 
 ENDU
 

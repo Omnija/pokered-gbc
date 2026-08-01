@@ -106,12 +106,15 @@ TalkToTrainer::
 	and a
 	jr z, .trainerNotYetFought     ; test trainer's flag
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Trainer Rematch - Joenote
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	call TrainerRematch
-	jr nz, .trainerNotYetFought
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; =============================================
+; Adding Trainer REMATCH CHECK talking trigger
+; =============================================
+    call TrainerRematch
+    jr nc, .noRematch       ; No carry = declined
+    jr .trainerNotYetFought ; Carry = accepted
+
+.noRematch
+; =============================================
 	
 	ld a, $6
 	call ReadTrainerHeaderInfo     ; print after battle text
@@ -160,12 +163,12 @@ ENDC
 	xor a ; EXCLAMATION_BUBBLE
 	ld [wWhichEmotionBubble], a
 	predef EmotionBubble
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 ; Adding Face Enemy Trainer
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 ;	ld a, D_RIGHT | D_LEFT | D_UP | D_DOWN
 	ld a, $ff
-	
+;============================	
 	ld [wJoyIgnore], a
 	xor a
 	ldh [hJoyHeld], a
@@ -179,12 +182,12 @@ DisplayEnemyTrainerTextAndStartBattle::
 	ld a, [wd730]
 	and $1
 	ret nz ; return if the enemy trainer hasn't finished walking to the player's sprite
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;============================
 ; Adding Face Enemy Trainer
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;============================
 	farcall FaceEnemyTrainer
 	xor a
-
+;============================
 	ld [wJoyIgnore], a
 	ld a, [wSpriteIndex]
 	ldh [hSpriteIndexOrTextID], a
@@ -547,23 +550,30 @@ PlayTrainerMusic::
 ;	ld [wNewSoundID], a
 	jp PlayMusic
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Trainer Rematch - Joenote
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; =============================================
+; Adding Trainer REMATCH CHECK flag script
+; =============================================
 TrainerRematch:
-	xor a
-;	CheckEvent EVENT_909
-	jr nz, .skip_rematch_choice
-	ld hl, RematchTrainerText
-	call PrintText
-	call YesNoChoice
-	ld a, [wCurrentMenuItem]
-	dec a
-	ret nz
-.skip_rematch_choice
-;	ResetEvent EVENT_909
-	xor a
-	ret
+    ld hl, wExtraFlags
+    bit 2, [hl]
+    jr z, .no_rematch
+    
+    ld hl, RematchTrainerText
+    call PrintText
+    call YesNoChoice
+    ld a, [wCurrentMenuItem]
+;    dec a
+    jr nz, .no_rematch
+    
+    ; Rematch accepted - clear flag
+    ld hl, wExtraFlags
+    res 2, [hl]
+    scf                     ; Set carry flag
+    ret
+
+.no_rematch
+    xor a                   ; Clear carry flag
+    ret
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Relocated to main.asm

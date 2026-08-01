@@ -291,6 +291,17 @@ HandlePokedexListMenu:
 
 .storeMaxSeenPokemon
 	ld a, b
+;===================================
+; Adding Max Seen PKMN Debug Glitch	
+;===================================
+IF DEF(_DEBUG)
+    cp NUM_POKEMON
+    jr c, .storeValue
+    ld a, NUM_POKEMON
+.storeValue
+ENDC
+;===================================
+	
 	ld [wDexMaxSeenMon], a
 .loop
 	xor a

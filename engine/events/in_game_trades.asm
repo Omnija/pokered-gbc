@@ -57,6 +57,15 @@ DoInGameTradeDialogue:
 	jr nz, .printText
 	call InGameTrade_DoTrade
 	jr c, .printText
+	
+;=========================
+; Adding trade back NPC
+;=========================
+	ld a, [wInGameTradeGiveMonSpecies]
+	cp NO_MON
+	jr z, .printText
+;=========================
+
 	ld hl, TradedForText
 	call PrintText
 .printText
@@ -97,23 +106,83 @@ InGameTrade_DoTrade:
 	pop af
 	ld a, $1
 	jp c, .tradeFailed ; jump if the player didn't select a pokemon
+	
+; =============================================
+; Adding trade back NPC
+; ONLY APPLY BLOCK FOR TRADE BACK NPC (NO_MON)
+; List below needs to be updated to new pkmn
+; =============================================
+    ld a, [wInGameTradeGiveMonSpecies]
+    cp NO_MON
+    jr nz, .skipTradeBlock   ; Skip block for normal trades
+    
+    ; This is the trade back NPC - apply the check
+    ld a, [wcf91]
+    ld hl, TradeEvoAllowList
+    call IsInList
+    jr c, .allowTrade
+    
+    ; Not allowed - set text index 5 and exit
+    ld a, 5
+    ld [wInGameTradeTextPointerTableIndex], a
+    scf
+    ret
+
+.allowTrade
+    ; Trade evolution allowed - continue
+    jr .skipTradeBlock
+
+.skipTradeBlock
+; =============================================
+
 	ld a, [wInGameTradeGiveMonSpecies]
+	
+;=========================
+; Adding trade back NPC
+;=========================
+	cp NO_MON
+	jr z, .skip_mon_check
+;=========================	
+
 	ld b, a
 	ld a, [wcf91]
 	cp b
-	ld a, $2
-	jr nz, .tradeFailed ; jump if the selected mon's species is not the required one
+	ld a, $2	
+;=========================
+; Adding trade back NPC
+;=========================
+;	jr nz, .tradeFailed ; jump if the selected mon's species is not the required one
+	jp nz, .tradeFailed 
+.skip_mon_check
+;=========================
+	
 	ld a, [wWhichPokemon]
 	ld hl, wPartyMon1Level
 	ld bc, wPartyMon2 - wPartyMon1
 	call AddNTimes
 	ld a, [hl]
 	ld [wCurEnemyLVL], a
+	
+;=========================
+; Adding trade back NPC
+;=========================
+	ld a, [wInGameTradeGiveMonSpecies]
+	cp NO_MON
+	jr z, .skip_flag_set
+;=========================
+
 	ld hl, wCompletedInGameTradeFlags
 	ld a, [wWhichTrade]
 	ld c, a
 	ld b, FLAG_SET
 	predef FlagActionPredef
+	
+;=========================
+; Adding trade back NPC
+;=========================
+.skip_flag_set	
+;=========================
+
 	ld hl, ConnectCableText
 	call PrintText
 	ld a, [wWhichPokemon]
@@ -121,7 +190,33 @@ InGameTrade_DoTrade:
 	ld a, [wCurEnemyLVL]
 	push af
 	call LoadHpBarAndStatusTilePatterns
+	
+;=========================
+; Adding trade back NPC
+;=========================
+	ld a, [wInGameTradeGiveMonSpecies]
+	cp NO_MON
+	jr nz, .normal_in_game_trade_data
+	call TradeSelf_PrepareTradeData
+	jr .self_trade_data
+.normal_in_game_trade_data
+;=========================	
+
 	call InGameTrade_PrepareTradeData
+	
+;=========================
+; Adding trade back NPC
+;=========================	
+.self_trade_data
+; =============================================
+; Adding All Unique Party Menu Sprite Icons 
+; LOAD POKEMON ICON FOR TRADE ANIMATION
+; =============================================
+    ld a, [wcf91]
+    ld [wMonPartySpriteSpecies], a
+    farcall LoadSinglePartyMonSprite
+; =============================================
+	
 	predef InternalClockTradeAnim
 	pop af
 	ld [wCurEnemyLVL], a
@@ -130,13 +225,34 @@ InGameTrade_DoTrade:
 	ld a, [wInGameTradeReceiveMonSpecies]
 	ld [wcf91], a
 	xor a
-	ld [wMonDataLocation], a ; not used
+	
+;=========================
+; Adding trade back NPC
+;=========================	
+	push af
+	ld a, [wInGameTradeGiveMonSpecies]
+	cp NO_MON
+	jr z, .skip_swap_mons
+	pop af	
+;	ld [wMonDataLocation], a ; not used
+;=========================
+
 	ld [wRemoveMonFromBox], a
 	call RemovePokemon
 	ld a, $80 ; prevent the player from naming the mon
 	ld [wMonDataLocation], a
 	call AddPartyMon
 	call InGameTrade_CopyDataToReceivedMon
+	
+;=========================
+; Adding trade back NPC
+;=========================	
+	ld a, [wPartyCount]
+	dec a
+	ld [wWhichPokemon], a
+.skip_swap_mons	
+;=========================
+
 	callfar EvolveTradeMon
 	call ClearScreen
 	call InGameTrade_RestoreScreen
@@ -161,9 +277,31 @@ InGameTrade_RestoreScreen:
 	call DelayFrames
 	farjp LoadWildData
 
+;=========================
+; Adding trade back NPC
+;=========================	
+TradeSelf_PrepareTradeData:
+	ld a, [wWhichPokemon]
+	ld hl, wPartySpecies
+	ld b, 0
+	ld c, a
+	add hl, bc
+	ld a, [hl]
+	ld [wTradedPlayerMonSpecies], a
+	ld [wInGameTradeReceiveMonSpecies], a
+	ld hl, wTradedPlayerMonSpecies
+	jr InGameTrade_PrepareTradeData.loaded_self_trade_instead
+;=========================	
+
 InGameTrade_PrepareTradeData:
 	ld hl, wTradedPlayerMonSpecies
 	ld a, [wInGameTradeGiveMonSpecies]
+;=========================
+; Adding trade back NPC
+;=========================
+.loaded_self_trade_instead
+;=========================
+	
 	ld [hli], a ; wTradedPlayerMonSpecies
 	ld a, [wInGameTradeReceiveMonSpecies]
 	ld [hl], a ; wTradedEnemyMonSpecies
@@ -252,6 +390,11 @@ InGameTradeTextPointers:
 	dw TradeTextPointers1
 	dw TradeTextPointers2
 	dw TradeTextPointers3
+;=========================
+; Adding trade back NPC
+;=========================
+	dw TradeTextPointers4
+;=========================
 
 TradeTextPointers1:
 	dw WannaTrade1Text
@@ -273,6 +416,18 @@ TradeTextPointers3:
 	dw WrongMon3Text
 	dw Thanks3Text
 	dw AfterTrade3Text
+
+;=========================
+; Adding trade back NPC
+;=========================
+TradeTextPointers4:
+	dw WannaTrade4Text
+	dw NoTrade4Text
+	dw WrongMon1Text
+	dw Thanks4Text
+	dw AfterTrade1Text
+	dw CannotDo4Text
+;=========================
 
 ConnectCableText:
 	text_far _ConnectCableText
@@ -343,3 +498,67 @@ Thanks3Text:
 AfterTrade3Text:
 	text_far _AfterTrade3Text
 	text_end
+
+;=========================
+; Adding trade back NPC
+;=========================
+WannaTrade4Text:
+	text_far _WannaTrade4Text
+	text_end
+	
+NoTrade4Text:
+	text_far _NoTrade4Text
+	text_end
+	
+Thanks4Text:
+	text_far _Thanks4Text
+	text_end
+	
+CannotDo4Text:
+	text_far _CannotDo4Text
+	text_end	
+;=========================
+; Adding trade back NPC
+;=========================
+IsInList:
+    ; Input: a = value to find, hl = list (terminated with 0)
+    ; Output: carry set if found, z set if not found
+    push hl
+    push bc
+    ld b, a
+.loop
+    ld a, [hli]
+    and a
+    jr z, .notFound
+    cp b
+    jr z, .found
+    jr .loop
+.found
+    pop bc
+    pop hl
+    scf
+    ret
+.notFound
+    pop bc
+    pop hl
+    and a
+    ret
+	
+;=========================
+; Only these are valid
+; Adding trade back NPC
+;=========================	
+TradeEvoAllowList:
+    db KADABRA
+    db MACHOKE
+    db GRAVELER
+    db HAUNTER
+	db ONIX
+	db SCYTHER
+	db CHANSEY
+	db TANGELA
+	db SEADRA
+	db EEVEE
+	db POLIWHIRL
+    db 0
+;=========================

@@ -450,7 +450,7 @@ INCLUDE "data/trainers/parties.asm"
 ; Relocated from trainers.asm
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "data/trainers/encounter_types.asm"
-INCLUDE "engine/overworld/field_shortcuts.asm" ; Custom Function
+INCLUDE "engine/overworld/item_shortcuts.asm" ; quick item shortcut
 
 SECTION "NPC Features", ROMX
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

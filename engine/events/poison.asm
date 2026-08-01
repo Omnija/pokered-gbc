@@ -23,7 +23,44 @@ ApplyOutOfBattlePoisonDamage:
 	ld a, [hli]
 	or b
 	jr z, .nextMon ; already fainted
-; subtract 1 from HP
+	
+; ===============================================
+; Adding POISON CHECK IF HP IS 1 - DON'T REDUCE
+; ===============================================
+;	ld a, [hl]              ; Current HP (low byte)
+;	cp 1
+;	jr z, .nextMon          ; If 1, skip damage (stop at 1 HP)
+; ===============================================
+; Adding POISON CHECK CURE POISON STATUS AT 1 HP
+; ===============================================
+    ; Check if HP is 1
+    ld a, [hl]              ; HP low byte
+    cp 1
+    jr nz, .applyDamage     ; If not 1, apply damage
+    dec hl
+    ld a, [hl]              ; HP high byte
+    inc hl
+    and a
+    jr nz, .applyDamage     ; If high byte > 0, apply damage
+    
+    ; HP is 1 - clear poison and skip damage
+    push hl
+    push de
+    ld a, [wWhichPokemon]
+    ld hl, wPartyMon1Status
+    ld bc, wPartyMon2 - wPartyMon1
+    call AddNTimes
+    ld a, [hl]
+    and $FF ^ (1 << PSN)    ; Clear poison bit
+    ld [hl], a
+    pop de
+    pop hl
+    jr .nextMon
+	
+.applyDamage
+    ; subtract 1 from HP
+; ===============================================
+
 	ld a, [hl]
 	dec a
 	ld [hld], a

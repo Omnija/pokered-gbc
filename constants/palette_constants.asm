@@ -77,12 +77,15 @@ IF GEN_2_GRAPHICS
 	const PAL_BULBASAUR  ; $25
 	const PAL_IVYSAUR    ; $26
 	const PAL_VENUSAUR   ; $27
+;	const PAL_DROSERASAUR; $4E		; New pokemon
 	const PAL_CHARMANDER ; $28
 	const PAL_CHARMELEON ; $29
 	const PAL_CHARIZARD  ; $2A
+;	const PAL_CHARILISK   ; $4E		; New pokemon
 	const PAL_SQUIRTLE   ; $2B
 	const PAL_WARTORTLE  ; $2C
 	const PAL_BLASTOISE  ; $2D
+;	const PAL_SPIRITOISE ; $4E		; New pokemon
 	const PAL_CATERPIE   ; $2E
 	const PAL_METAPOD    ; $2F
 	const PAL_BUTTERFREE ; $30
@@ -261,9 +264,9 @@ IF GEN_2_GRAPHICS
 	const PAL_BIKER         ; $C5
 	const PAL_BURGLAR       ; $C6
 	const PAL_ENGINEER      ; $C7
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 ; Adding Swimmer ♀ Trainer
-;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;=============================
 ;	const PAL_SWIMMER_F     ; $C8	
 ;	const PAL_JUGGLER       ; $C8
 	const PAL_FISHERMAN     ; $C9
@@ -300,15 +303,15 @@ IF GEN_2_GRAPHICS
 	const PAL_CHANNELER     ; $E8
 	const PAL_AGATHA        ; $E9
 	const PAL_LANCE         ; $EA
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================
 ; Adding Rocket ♀ Trainer
-;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;===========================
 ;	const PAL_ROCKET_F      ; $EB
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================
 ; Adding Soldier Trainer
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================
 ;	const PAL_SOLDIER       ; $ED
-	
+;===========================	
 	const PAL_HERO          ; $EC
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Female Player Palette - Mateo

@@ -10,7 +10,8 @@
 	const ROCK         ; $05
 	const BIRD         ; $06	; (Unused - Neutral)
 	const BUG          ; $07
-	const GHOST        ; $08
+;	const GHOST        ; $08
+	const DARK         ; $08  switched with ghost
 	const STEEL		   ; $09
 
 ;	const UNKNOWN	   ; $0A
@@ -24,7 +25,8 @@
 	const PSYCHIC_TYPE ; $18
 	const ICE          ; $19
 	const DRAGON       ; $1A
-	const DARK		   ; $1B
+;	const DARK		   ; $1B
+	const GHOST        ; $1B  switched with dark 
 	const FAIRY		   ; $1C
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -32,4 +34,4 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 PHYSICAL EQU $00
 SPECIAL  EQU $01
-SUPPORT  EQU $02
+STATUS   EQU $02

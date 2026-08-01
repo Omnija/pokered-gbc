@@ -8,7 +8,6 @@ LoadSGBPalette:
 	push bc
 
 	ld a, e
-	
 	ld l, d
 	ld h, 0
 	add hl, hl
@@ -28,7 +27,6 @@ LoadSGBPalette_Sprite:
 	push bc
 	
 	ld a, e
-	
 	ld l, d
 	ld h, 0
 	add hl, hl
@@ -58,9 +56,9 @@ startPaletteTransfer:
 	ldh [rSVBK], a
 	ret
 
-; ==================================
-; New function for LoadSGBPalettes
-; ==================================
+; ========================================
+; New function for LoadSGBPalettes Shiny
+; ========================================
 LoadSGBPalette_Shiny:
 ; SKIP SHINY IF NOT A POKEMON PALETTE
 ; (Palette IDs >= NUM_MON_PALETTES are trainers/other)

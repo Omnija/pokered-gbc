@@ -70,15 +70,18 @@
 	const SPRITE_LORELEI                 ; $3b
 	const SPRITE_SEEL                    ; $3c
 	
-; NEW! animated sprites added here
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; NEW! animated sprites added
+;===============================
 ; Adding Fushsia City Lapras
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	const SPRITE_LAPRAS                  ; $3c
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===============================
 ; Adding Squirtle Gift - Yellow
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	const SPRITE_OFFICER_JENNY           ; $3c
+;===============================
+; Adding Missing Gym Leaders
+	const SPRITE_BROCK           		 ; $3c
+	const SPRITE_MISTY           		 ; $3c
+	const SPRITE_SABRINA           		 ; $3c
 	
 ; overworld still sprites	
 FIRST_STILL_SPRITE EQU const_value
@@ -95,33 +98,22 @@ FIRST_STILL_SPRITE EQU const_value
 	const SPRITE_UNUSED_GAMBLER_ASLEEP_2 ; $47
 	const SPRITE_GAMBLER_ASLEEP          ; $48
 	
-; NEW! still sprites added here
-;;;;;;;;;;;;;;;;;;;;;;;;
+; NEW! STILL sprites added
+;===============================
 ; Adding Daycare Ditto
-;;;;;;;;;;;;;;;;;;;;;;;;
 	const SPRITE_DITTO    				 ; $49
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Bulbasaur Gift - Yellow
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===============================
+; Adding Bulbasaur Gift
 	const SPRITE_BULBASAUR   			 ; $50
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Chansey Pokecenters - Yellow
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===============================
+; Adding Chansey Pokecenters
 	const SPRITE_CHANSEY  				 ; $50
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Missing Gym Leaders
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	const SPRITE_BROCK           		 ; $3c
-	const SPRITE_MISTY           		 ; $3c
-	const SPRITE_SABRINA           		 ; $3c
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===============================
 ; Adding Mew under the truck
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 	const SPRITE_BLANK          		 ; $3c
 	
 ; Unused
-;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===============================
 ; Adding Soldier Trainer
-;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;	const SPRITE_SOLDIER   				 ; $32
 

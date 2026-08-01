@@ -15,7 +15,7 @@ DayCareManScript::
 	call CanBreed ; Check if it is in the No Breed List (legendaries and Ditto)
 	jp c, .cannotBreed
 	ld hl, wExtraFlags ; Extra Flags
-	bit 1, [hl] ; Check to see if there is a baby
+	bit 2, [hl] ; Check to see if there is a baby
 	jp z, .noEggs
 	ld a, [wPartyCount]
 	cp $06
@@ -31,7 +31,7 @@ DayCareManScript::
 	call GivePokemon
 	call SetupBabymonStats
 	ld hl, wExtraFlags ; Extra flags
-	res 1, [hl] ; Mark there not being a babymon at Day Care
+	res 2, [hl] ; Mark there not being a babymon at Day Care
 	ret
 	
 .NoDayCareMon ; Runs if you don't have a Pokemon in the Day Care
@@ -61,7 +61,7 @@ DayCareManScript::
 
 .nevermind
 	ld hl, wExtraFlags ; Extra Flags
-	res 1, [hl] ; Mark there not being a babymon at Day Care
+	res 2, [hl] ; Mark there not being a babymon at Day Care
 	ld hl, DayCareManText8 ; Ok, I'll give this to someone else, then
 	call PrintText
 	ret
@@ -263,11 +263,14 @@ MovementReset::
 	ld a, [wMovementCounter + 1]
 	cp a, $4
 	ret nz
-;	xor a
+	xor a
+	
 ;	ld hl, wBerryTreeFlags
 ;	; assumption: only 2 bytes used for flags
 ;	ld [hli],a
 ;	ld [hli],a
+
+    ld hl, wMovementCounter    ; Reset movement counter (might need to double check this)
 	; assumption: Step Counter immediately follows Breeding Flags
  	ld [hli],a               
 	ld [hl],a
@@ -276,6 +279,6 @@ MovementReset::
 	and a ; does the Day Care Lady have someone?
 	ret z
 	ld hl, wExtraFlags
-	set 1, [hl] ; Mark there being a babymon at Day Care
+	set 2, [hl] ; Mark there being a babymon at Day Care
 	ret
 	

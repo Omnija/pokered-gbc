@@ -2064,6 +2064,12 @@ RodResponse:
 	pop hl
 	pop af
 	ld [hl], a
+	
+; =============================================
+; Adding Fish Again - after no bites
+; =============================================
+    call FishAgain
+	
 	ret
 
 ; checks if fishing is possible and if so, runs initialization code common to all rods
@@ -2092,6 +2098,55 @@ FishingInit:
 .surfing
 	scf ; can't fish when surfing
 	ret
+
+; =============================================
+;  Adding Fish Again - Ask after fishing
+; =============================================
+FishAgain:
+    ; Check if battle started
+    ld a, [wIsInBattle]
+    and a
+    ret nz
+    
+    ; Check if caught something
+    ld a, [wCurOpponent]
+    and a
+    ret nz
+    
+    ; Check if facing water
+    call IsNextTileShoreOrWater
+    ret c
+    
+; =============================================
+; Ask "Fish again?" using the repel pattern
+; =============================================
+    push bc
+    ld a, [wcf91]          ; Last rod used
+    ld [wd11e], a
+    call GetItemName
+    call CopyStringToCF4B
+    ld hl, TextFishAgain
+    call PrintText
+    call YesNoChoice
+    ld a, [wCurrentMenuItem]
+    and a
+    jr nz, .saidNo
+    
+    ; Yes - fish again
+    pop bc
+    ld a, [wcf91]
+    ld [wPseudoItemID], a
+    call UseItem
+    jp FishAgain
+
+.saidNo
+    pop bc
+    ret
+
+TextFishAgain:
+    text "Did you want"
+	line "to fish again?@@"
+; =============================================
 
 ItemUseOaksParcel:
 	jp ItemUseNotYoursToUse

@@ -113,16 +113,19 @@ OverworldLoopLessDelay::
 	cp 2							; value used while surfing
 	jr z, .checkNextTileForSprite	; if we're surfing, skip to check if we're looking at a sign/sprite
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Field Moves - Joenote
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	ld a, [hJoyPressed]
-	bit 2, a	;is Select being pressed?
-	jr z, .notselect
-	callfar CheckForSmartHMuse	;this function jumps back to OverworldLoop on completion
-	jp OverworldLoop
+;==========================================================
+; Item Shortcuts - Select + A = Bike, Select + B = ????
+;==========================================================
+    ld a, [hJoyPressed]
+    bit BIT_SELECT, a
+    jr z, .notselect
+    
+    ; Select pressed - check for A or B
+    callfar CheckForSmartItems
+    jp OverworldLoop
+
 .notselect
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================
 	
 	call CheckForHiddenObjectOrBookshelfOrCardKeyDoor
 	ldh a, [hItemAlreadyFound]
@@ -356,6 +359,30 @@ OverworldLoopLessDelay::
 	callfar MovementReset
 .originalRoutine
 	
+; =============================================
+; Adding Trainer REMATCH CHECK walking trigger
+; =============================================
+	ld hl, wMovementCounter
+;   ld a, [hl]
+;	bit 7, a ; set to trigger every 128 steps
+
+    ld a, [hli]             ; Low byte
+    and a
+    jr nz, .rematch_not_ready
+    
+    ld a, [hl]              ; High byte
+    ; bit 0 is the 256-step mark
+    bit 0, a                ; 256, 512, 768... (every 256 steps!)
+
+    jr nz, .rematch_not_ready
+    
+    ; Every 128 steps - rematch ready
+    ld hl, wExtraFlags
+    set 2, [hl]              ; Bit 2 = rematch ready
+    
+.rematch_not_ready
+; =============================================
+	
 	ld a, [wd72c]
 	bit 0, a
 	jr z, .doneStepCounting
@@ -375,14 +402,16 @@ OverworldLoopLessDelay::
 	ld a, [wIsInBattle]
 	and a
 	jp nz, CheckWarpsNoCollision
-		
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Removed overworld poison effects
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;	predef ApplyOutOfBattlePoisonDamage ; also increment daycare mon exp
-;	ld a, [wOutOfBattleBlackout]
-;	and a
+	
+; =============================================
+; Remove overworld poison damage increments	
+; =============================================
+	; comment this line
+	predef ApplyOutOfBattlePoisonDamage ; also increment daycare mon exp
+; =============================================
 
+	ld a, [wOutOfBattleBlackout]
+	and a
 	jp nz, HandleBlackOut ; if all pokemon fainted
 .newBattle
 	call NewBattle

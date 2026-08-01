@@ -81,7 +81,10 @@
 	- Expand Dex Entries
 	- Quantity Increments +10 or -10
 	- Learn Moves on Evolving
-	
+	- Overworld poison stops at 1HP then status removed (Gen IV)
+	- Fish again if "Not even a nibble"
+	- Pokemon trade back NPC in Celedon Mart 1 (only allows trade evolution type)
+
 	- New Evolutions
 		- Lickitung Evolution
 			- Lickilong [Lvl 32]
@@ -174,7 +177,6 @@
 
 	- Save Delay
 	- Poke Center Healing Delay
-	- Overworld Poison Effects
 	- Unused Codes/Triggers/GFX
 	
 [Authors]

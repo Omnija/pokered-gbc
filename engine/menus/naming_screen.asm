@@ -478,11 +478,18 @@ PrintNamingText:
 	ld [wMonPartySpriteSpecies], a
 	push af
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; =============================================
 ; Adding All Unique Party Menu Sprite Icons
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; =============================================
 ;	farcall WriteMonPartySpriteOAMBySpecies
 	farcall LoadSinglePartyMonSprite
+	
+; =============================================
+; RELOAD FONT AFTER SPRITE LOADED
+; =============================================
+; Fixes cyrillic garbage text in naming screen
+	call LoadFontTilePatterns
+; =============================================
 	
 	pop af
 	ld [wd11e], a
