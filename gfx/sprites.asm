@@ -30,7 +30,7 @@ GamblerAsleepSprite::    INCBIN "gfx/sprites/gambler_asleep.2bpp"
 
 
 SECTION "NPC Sprites 2", ROMX
-
+;============================================================
 ; Adding Version Alternatives
 IF DEF(_RED)
 RedBikeSprite::          INCBIN "gfx/sprites/red_bike.2bpp"
@@ -42,9 +42,8 @@ RedSprite::              INCBIN "gfx/sprites/blue.2bpp"
 RedRunSprite::           INCBIN "gfx/sprites/blue_run.2bpp"
 ENDC
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;============================================================
 ; Adding Female Player - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 IF DEF(_RED)
 GreenBikeSprite::        INCBIN "gfx/sprites/green_bike.2bpp"
 GreenSprite::            INCBIN "gfx/sprites/green.2bpp"
@@ -54,6 +53,7 @@ GreenBikeSprite::        INCBIN "gfx/sprites/yellow_bike.2bpp"
 GreenSprite::            INCBIN "gfx/sprites/yellow.2bpp"
 GreenRunSprite::         INCBIN "gfx/sprites/yellow_run.2bpp"
 ENDC
+;============================================================
 
 IF DEF(_RED)
 BlueSprite::             INCBIN "gfx/sprites/blue.2bpp"
@@ -99,10 +99,8 @@ MomSprite::              INCBIN "gfx/sprites/mom.2bpp"
 ;BrunoSprite::            INCBIN "gfx/sprites/bruno.2bpp"
 ;LoreleiSprite::          INCBIN "gfx/sprites/lorelei.2bpp"
 ;SeelSprite::             INCBIN "gfx/sprites/seel.2bpp"
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;============================================================
 ; Adding Surfing/Swimming Sprite
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 IF DEF(_RED)
 ;SurfingSprite::          INCBIN "gfx/sprites/red_surf.2bpp"
 SurfingMSprite::          INCBIN "gfx/sprites/red_swim.2bpp"
@@ -115,7 +113,7 @@ SurfingFSprite::          INCBIN "gfx/sprites/green_swim.2bpp"
 ELSE
 SurfingFSprite::          INCBIN "gfx/sprites/yellow_swim.2bpp"
 ENDC
-
+;============================================================
 
 SECTION "NPC Sprites 3", ROMX
 BaldingGuySprite::       INCBIN "gfx/sprites/balding_guy.2bpp"

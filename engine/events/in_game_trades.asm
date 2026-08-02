@@ -313,11 +313,12 @@ InGameTrade_PrepareTradeData:
 	ld bc, NAME_LENGTH
 	call InGameTrade_CopyData
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================
 ; Adding Trading OT Names
-;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;===========================
 	ld hl, wCurTrainerName
 ;	ld hl, InGameTrade_TrainerString
+;===========================
 
 	ld de, wTradedEnemyMonOT
 	call InGameTrade_CopyData
@@ -354,11 +355,12 @@ InGameTrade_CopyDataToReceivedMon:
 	ld bc, NAME_LENGTH
 	call InGameTrade_GetReceivedMonPointer
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================
 ; Adding Trading OT Names
-;;;;;;;;;;;;;;;;;;;;;;;;;;;		
+;===========================		
 	ld hl, wCurTrainerName
 ;	ld hl, InGameTrade_TrainerString
+;===========================
 
 	ld bc, NAME_LENGTH
 	call CopyData
@@ -379,9 +381,9 @@ InGameTrade_GetReceivedMonPointer:
 	ld d, h
 	ret
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================
 ; Adding Trading OT Names
-;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;===========================	
 ;InGameTrade_TrainerString:
 ;	db "<TRAINER>@@@@@@@@@@"
 

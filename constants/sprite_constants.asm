@@ -50,19 +50,21 @@
 	const SPRITE_FISHER                  ; $2f
 	const SPRITE_KOGA                    ; $30
 	const SPRITE_GUARD                   ; $31
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;============================
 ; Adding ROCKET ♀ Trainer
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;============================
 	const SPRITE_ROCKET_F                ; $32
 ;	const SPRITE_UNUSED_GUARD            ; $32
+;============================
 	const SPRITE_MOM                     ; $33
 	const SPRITE_BALDING_GUY             ; $34
 	const SPRITE_LITTLE_BOY              ; $35
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;============================
 ; Adding Swimmer ♀ Trainer
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;============================
 	const SPRITE_SWIMMER_F               ; $36
 ;	const SPRITE_UNUSED_GAMEBOY_KID      ; $36
+;============================
 	const SPRITE_GAMEBOY_KID             ; $37
 	const SPRITE_FAIRY                   ; $38
 	const SPRITE_AGATHA                  ; $39

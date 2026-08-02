@@ -491,7 +491,6 @@ GastlyEvosMoves:
 ScytherEvosMoves:
 ; Evolutions
 	db EV_TRADE, 1, SCIZOR
-	db EV_ITEM, LINK_CABLE, 1, SCIZOR
 	db EV_MAP, ROCK_TUNNEL_B1F, KLEAVOR		; Map Evolution
 	db 0
 ; Learnset
@@ -545,7 +544,6 @@ PinsirEvosMoves:
 TangelaEvosMoves:
 ; Evolutions
 	db EV_TRADE, 1, TANGALINE
-	db EV_ITEM, LINK_CABLE, 1, TANGALINE
 	db 0
 ; Learnset
 	db 29, ABSORB
@@ -610,7 +608,6 @@ GrowlitheEvosMoves:
 OnixEvosMoves:
 ; Evolutions
 	db EV_TRADE, 1, STEELIX
-	db EV_ITEM, LINK_CABLE, 1, STEELIX
 	db 0
 ; Learnset
 	db 15, BIND
@@ -661,7 +658,6 @@ SlowpokeEvosMoves:
 KadabraEvosMoves:
 ; Evolutions
 	db EV_TRADE, 1, ALAKAZAM
-	db EV_ITEM, LINK_CABLE, 1, ALAKAZAM
 	db 0
 ; Learnset
 	db 16, CONFUSION
@@ -676,7 +672,6 @@ KadabraEvosMoves:
 GravelerEvosMoves:
 ; Evolutions
 	db EV_TRADE, 1, GOLEM
-	db EV_ITEM, LINK_CABLE, 1, GOLEM
 	db 0
 ; Learnset
 	db 11, DEFENSE_CURL
@@ -690,7 +685,6 @@ GravelerEvosMoves:
 ChanseyEvosMoves:
 ; Evolutions
 	db EV_TRADE, 1, KISSLEY
-	db EV_ITEM, LINK_CABLE, 1, KISSLEY
 	db 0
 ; Learnset
 	db 24, SING
@@ -704,7 +698,6 @@ ChanseyEvosMoves:
 MachokeEvosMoves:
 ; Evolutions
 	db EV_TRADE, 1, MACHAMP
-	db EV_ITEM, LINK_CABLE, 1, MACHAMP
 	db 0
 ; Learnset
 	db 20, LOW_KICK
@@ -1330,13 +1323,13 @@ SylveonEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 9, POUND
-	db 14, GLARE
-	db 19, AGILITY
-	db 24, DOUBLESLAP
-	db 29, MOONLIGHT 
-	db 34, BODY_SLAM
-	db 39, MOONBLAST
+	db 9, BABYDOLL_EYES	
+	db 13, QUICK_ATTACK
+	db 17, SWIFT
+	db 20, DRAININGKISS
+	db 29, LIGHT_SCREEN 
+	db 33, MOONLIGHT
+	db 41, MOONBLAST
 	db 0
 
 DratiniEvosMoves:
@@ -1399,7 +1392,6 @@ HorseaEvosMoves:
 SeadraEvosMoves:
 ; Evolutions
 	db EV_TRADE, 1, KINGDRA
-	db EV_ITEM, LINK_CABLE, 1,  KINGDRA
 	db 0
 ; Learnset
 	db 19, SMOKESCREEN
@@ -1496,7 +1488,11 @@ JigglypuffEvosMoves:
 	db EV_ITEM, MOON_STONE, 1, WIGGLYTUFF
 	db 0
 ; Learnset
-	db 1, METRONOME
+	db 1, DISARMING_VOICE
+	db 1, SING
+	db 1, DOUBLESLAP
+	db 1, DEFENSE_CURL
+	db 12, DRAININGKISS
 	db 16, SLAM
 	db 22, LOVELY_KISS 
 	db 32, DEFENSE_CURL
@@ -1509,6 +1505,12 @@ WigglytuffEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db 12, DRAININGKISS
+	db 16, CONFUSION
+	db 20, TAKE_DOWN
+	db 24, BODY_SLAM
+	db 44, DOUBLE_EDGE
+	db 53, MOONBLAST
 	db 0
 
 EeveeEvosMoves:
@@ -1517,13 +1519,11 @@ EeveeEvosMoves:
 	db EV_ITEM, THUNDER_STONE, 1, JOLTEON
 	db EV_ITEM, WATER_STONE, 1, VAPOREON
 	db EV_ITEM, LEAF_STONE, 1, LEAFEON
+	db EV_ITEM, MOON_STONE, 1, UMBREON
+	db EV_TRADE, 1, SYLVEON
 	db EV_MAP, ROUTE_16, ESPEON		; Map Evolution
 	db EV_MAP, ROUTE_18, ESPEON		; Map Evolution
-	db EV_ITEM, MOON_STONE, 1, UMBREON
-	db EV_MAP,SEAFOAM_ISLANDS_B4F, GLACEON		; Map Evolution
-	db EV_MAP, ROUTE_5, SYLVEON					; Map Evolution/Fairy MOVE_EVO
-	db EV_TRADE, 1, SYLVEON
-	db EV_ITEM, LINK_CABLE, 1, SYLVEON 
+	db EV_MAP, SEAFOAM_ISLANDS_B4F, GLACEON		; Map Evolution
 	db 0
 ; Learnset
 	db 27, QUICK_ATTACK

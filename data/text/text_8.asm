@@ -159,9 +159,9 @@ _DayCareMText3::
     cont "Day Care Man."
     done
 
-;==============================
-; Adding Trainer Rematch
-;==============================
+;==================================
+; Adding Trainer Rematch - Joenote
+;==================================
 _RematchTrainerText::
 	text "<PLAYER> is it time"
 	line "for a rematch?"

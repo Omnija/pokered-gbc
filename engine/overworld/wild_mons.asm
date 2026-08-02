@@ -18,6 +18,21 @@ LoadWildData::
 	ld de, wGrassMons ; otherwise, load grass data
 	ld bc, $14
 	call CopyData
+
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+; Check if it's day or night
+	call CheckDayNight
+	jr nc, .skipNight  ; if carry is clear, it's day
+	
+	; It's night - load night Pokemon
+	callfar HandleNightMons
+	
+.skipNight
+;=======================================
+	
 	pop hl
 	ld bc, $14
 	add hl, bc
@@ -29,5 +44,5 @@ LoadWildData::
 	ld de, wWaterMons  ; otherwise, load surfing data
 	ld bc, $14
 	jp CopyData
-
+	
 INCLUDE "data/wild/grass_water.asm"

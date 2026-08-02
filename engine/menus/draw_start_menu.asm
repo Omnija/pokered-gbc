@@ -53,12 +53,57 @@ DrawStartMenu::
 	call PrintStartMenuItem
 	ld de, StartMenuOptionText
 	call PrintStartMenuItem
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+	; Always display day/night - remove the problematic jr nz
+	call .printDayNightText
+	; Skip the old exit text
+	jr .afterDayNight
+;=======================================
+	
 	ld de, StartMenuExitText
 	call PlaceString
+	
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+.printDayNightText ;credit to base daynight goes to makers of maize and pokesparkyellow, I just fixed it so it wasn't bugged in viridian/caves.
+	; Remove this call - it was causing garbage
+	; call PlaceString
+	
+	; display night or day
+	coord hl, 1, 0 ; $c3aa
+	lb bc, 3, 7
+	call TextBoxBorder
+	coord hl, 3, 2
+	
+	; 30-MINUTE CYCLE CHECK
+	call CheckDayNight
+	jr c, .night
+	ld de, DayText
+	jr .gotText
+.night
+	ld de, NightText
+.gotText
+	call PlaceString
+	ret
+.afterDayNight
+;=======================================
+	
 	ld hl, wd730
 	res 6, [hl] ; turn pauses between printing letters back on
 	ret
 
+DayText:
+	db " Day@"
+
+NightText:
+	db "Night@"
+;=======================================
+	
 StartMenuPokedexText:
 	db "POKéDEX@"
 

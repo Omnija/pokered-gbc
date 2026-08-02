@@ -83,8 +83,7 @@ SetPal_Battle_Common:
 ; ==================================
     xor a
     ld [wShinyMonFlag], a
-    ld [wShinyMonFlagPlayer], a       ; <-- ADD THIS
-
+    ld [wShinyMonFlagPlayer], a 
 ; ====================================
 ; Check for Shiny - PLAYER
 ; ====================================
@@ -124,9 +123,7 @@ SetPal_Battle_Common:
 ; SAVE PLAYER FLAG (BEFORE ENEMY CHECK)
 ; =============================================
     ld a, [wShinyMonFlag]
-    ld [wShinyMonFlagPlayer], a       ; <-- ADD THIS
-; =============================================
-
+    ld [wShinyMonFlagPlayer], a   
 ; ====================================
 ; Check for Shiny - ENEMY
 ; ====================================
@@ -166,7 +163,7 @@ SetPal_Battle_Common:
 ; ======================================
 ; Player back sprite - use SAVED flag
 ; ======================================
-    ld a, [wShinyMonFlagPlayer]       ; <-- CHANGED from wShinyMonFlag
+    ld a, [wShinyMonFlagPlayer]
     and a
     jr z, .playerNormal
     farcall LoadSGBPalette_Shiny
@@ -174,7 +171,7 @@ SetPal_Battle_Common:
 .playerNormal
     farcall LoadSGBPalette
 .playerDone
-    ; ===================================
+; ======================================
 ;   farcall LoadSGBPalette
 
 	; Enemy palette
@@ -791,6 +788,66 @@ SetPal_Overworld:
 	call DelayFrames
 .doneDelay:
 
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+	; Check if it's night AND outdoors
+	call CheckDayNight
+	jr nc, .skipNightDarken
+	
+	; Check if we're outdoors (tileset 0, PLATEAU, or FOREST)
+	ld a, [wCurMapTileset]
+	cp $00
+	jr z, .isOutdoor
+	cp PLATEAU
+	jr z, .isOutdoor
+	cp $03
+	jr z, .isOutdoor  ; FOREST/VIRIDIAN_FOREST
+	cp $04
+	jr z, .isOutdoor  ; If there's another forest tileset
+	; Add more outdoor tilesets here
+	jr .skipNightDarken  ; Not outdoors - skip
+	
+.isOutdoor
+	; NIGHT + OUTDOORS - Force purplemon palettes for EVERYTHING
+	ld a, 2
+	ldh [rSVBK], a
+	
+	; 1. Purple backgrounds (all 8 palettes)
+	ld d, PAL_PURPLEMON
+	ld e, 0
+.bgLoop
+	push de
+	farcall LoadSGBPalette
+	pop de
+	inc e
+	ld a, e
+	cp 8
+	jr nz, .bgLoop
+	
+	; 2. Purple sprites (all 8 palettes)
+	ld d, PAL_PURPLEMON
+	ld e, 0
+.sprLoop
+	push de
+	farcall LoadSGBPalette_Sprite
+	pop de
+	inc e
+	ld a, e
+	cp 8
+	jr nz, .sprLoop
+	
+	; Refresh both
+	ld a, 1
+	ld [W2_ForceBGPUpdate], a
+	ld [W2_ForceOBPUpdate], a
+	xor a
+	ldh [rSVBK], a
+	
+.skipNightDarken
+; =======================================
+
 	ld a, 2
 	ldh [rSVBK], a
 
@@ -804,6 +861,22 @@ SetPal_Overworld:
 
 	ld a, SET_PAL_OVERWORLD
 	ld [wDefaultPaletteCommand], a
+	
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+	; Store current day/night state
+	call CheckDayNight
+	jr c, .storeNight
+	xor a
+	jr .storeState
+.storeNight
+	ld a, 1
+.storeState
+	ld [wDayNightState], a
+; =======================================
+	
 	ret
 
 ; Open pokemon menu
@@ -1110,6 +1183,15 @@ LoadTitleMonTilesAndPalettes:
 	farcall TitleScroll ; removed from caller to make space for hook
 	ret
 
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+ReloadPalettes::
+	; Reload everything using SetPal_Overworld
+	call SetPal_Overworld
+	ret
+; =======================================
 
 ; Everything else goes in bank $2C (unused by original game)
 SECTION "bank2C", ROMX

@@ -37,9 +37,9 @@ ReadTrainer:
 .inner
 	ld a, [hli]
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;============================================
 ; Adding Individual Trainer Level and Moves
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;		
+;============================================	
 	cp -1 ; have we reached the end of the trainer data?
 ;	and a
 
@@ -53,14 +53,14 @@ ReadTrainer:
 ; else the first byte is the level of every pokemon on the team
 .IterateTrainer
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding Individual Trainer Names
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 	call SetCustomName
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;============================================
 ; Adding Individual Trainer Level and Moves
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;============================================
 	ld a, [hli]
 	cp LEVELS ; does the trainer have a level for each pokemon?
 	jr z, .LevelsTrainer
@@ -77,9 +77,9 @@ ReadTrainer:
 .LoopTrainerData
 	ld a, [hli]
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;============================================
 ; Adding Individual Trainer Level and Moves
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;============================================	
 	cp -1 ; have we reached the end of the trainer data?
 	jp z, .FinishUp
 ;	and a ; have we reached the end of the trainer data?
@@ -94,9 +94,9 @@ ReadTrainer:
 	jr .LoopTrainerData
 
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;============================================
 ; Adding Individual Trainer Level and Moves
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;============================================	
 .LevelsTrainer
 ; if this code is being run, each pokemon has a specific level
 ; (as opposed to the whole team being of the same level)
@@ -248,9 +248,9 @@ ReadTrainer:
 	jr nz, .LastLoop ; repeat wCurEnemyLVL times
 	ret
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 ; Adding Individual Trainer DV's
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 GetTrainerMonDVs:: ; called from engine/battle/core.asm
 	ld a, [wTrainerClass]
 	dec a

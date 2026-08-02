@@ -2235,7 +2235,17 @@ PrintMonShiny:
 	pop hl
 	ld [hl], a
 	ret	
-	
+
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+;BattleDayText:
+;	db "|DAY|@"
+
+;BattleNightText:
+;	db "|NIGHT|@"
+; =======================================	
 
 DisplayBattleMenu::
 	call LoadScreenTilesFromBuffer1 ; restore saved screen
@@ -2246,6 +2256,30 @@ DisplayBattleMenu::
 	call PrintEmptyString
 	call SaveScreenTilesToBuffer1
 .nonstandardbattle
+
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+	; Draw day/night box using the same method as start menu
+;	coord hl, 13, -1
+;	lb bc, 1, 5
+;	call TextBoxBorder
+	
+;	coord hl, 3, 3
+;	call CheckDayNight
+;	jr c, .nightBattleText
+	
+;	ld de, BattleDayText
+;	jr .gotBattleTimeText
+	
+;.nightBattleText
+;	ld de, BattleNightText
+	
+;.gotBattleTimeText
+;	call PlaceString
+; =======================================
+
 	ld a, [wBattleType]
 	cp BATTLE_TYPE_SAFARI
 	ld a, BATTLE_MENU_TEMPLATE

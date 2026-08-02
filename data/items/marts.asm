@@ -34,8 +34,9 @@ CeladonMart2Clerk2Text::
 
 ; Celadon Dept. Store 4F
 CeladonMart4ClerkText::
-	script_mart POKE_DOLL, FIRE_STONE, THUNDER_STONE, WATER_STONE, LEAF_STONE, MOON_STONE, LINK_CABLE ; Adding moon stone/link cable to mart
-
+	; Adding moon stone/link cable to mart
+	script_mart POKE_DOLL, FIRE_STONE, THUNDER_STONE, WATER_STONE, LEAF_STONE, MOON_STONE 
+	
 ; Celadon Dept. Store 5F (1)
 CeladonMart5Clerk1Text::
 	script_mart X_ACCURACY, GUARD_SPEC, DIRE_HIT, X_ATTACK, X_DEFEND, X_SPEED, X_SPECIAL

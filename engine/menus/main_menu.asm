@@ -358,9 +358,9 @@ DisplayContinueGameInfo:
 ;	ld c, 14
 	call TextBoxBorder
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
 ; Adding Map legend in save infobox
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
 ; show map legend
 	ld a, [wCurMap]
 	ld e, a
@@ -406,23 +406,24 @@ PrintSaveScreenText:
 	xor a
 	ldh [hAutoBGTransferEnabled], a
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
 ; Adding Map legend in save infobox
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
 	hlcoord 2, 0 ;making space
 	ld b, 10
 	ld c, 16
 ;	hlcoord 4, 0
 ;	ld b, $8
 ;	ld c, $e
+;====================================
 
 	call TextBoxBorder
 	call LoadTextBoxTilePatterns
 	call UpdateSprites
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
 ; Adding Map legend in save infobox
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
 ; show map legend
 	ld a, [wCurMap]
 	ld e, a

@@ -139,15 +139,10 @@ LoadSAVIgnoreBadCheckSum:
 
 SaveSAV:
 	farcall PrintSaveScreenText
-	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Removing Artificial Save Delay	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;	ld hl, WouldYouLikeToSaveText
-;	call SaveSAVConfirm
-;	and a   ;|0 = Yes|1 = No|
-;	ret nz
-
+	ld hl, WouldYouLikeToSaveText
+	call SaveSAVConfirm
+	and a   ;|0 = Yes|1 = No|
+	ret nz
 	ld a, [wSaveFileStatus]
 	dec a
 	jr z, .save
@@ -158,23 +153,24 @@ SaveSAV:
 	and a
 	ret nz
 .save
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 ; Fix mid saving file corruption
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Move a few lines down
+;=================================
 ;	call SaveSAVtoSRAM
 
 	hlcoord 1, 13
 	lb bc, 4, 18
 	call ClearScreenArea
 	hlcoord 1, 14
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 ; Fix mid saving file corruption
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
  	call SaveSAVtoSRAM
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 ; Removing Artificial Save Delay	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 ;	ld de, NowSavingString
 ;	call PlaceString
 ;	ld c, 120
@@ -186,9 +182,9 @@ SaveSAV:
 	call PlaySoundWaitForCurrent
 	call WaitForSoundToFinish
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 ; Removing Artificial Save Delay	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 ;	ld c, 30
 	ld c, 10 ; Shorter time than before
 	jp DelayFrames
@@ -198,20 +194,17 @@ SaveSAV:
 
 SaveSAVConfirm:
 	call PrintText
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Removing Artificial Save Delay	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;	hlcoord 0, 7
-;	lb bc, 8, 1
-;	ld a, TWO_OPTION_MENU
-;	ld [wTextBoxID], a
-;	call DisplayTextBoxID ; yes/no menu
-;	ld a, [wCurrentMenuItem]
-;	ret
+	hlcoord 0, 7
+	lb bc, 8, 1
+	ld a, TWO_OPTION_MENU
+	ld [wTextBoxID], a
+	call DisplayTextBoxID ; yes/no menu
+	ld a, [wCurrentMenuItem]
+	ret
 
-;WouldYouLikeToSaveText:
-;	text_far _WouldYouLikeToSaveText
-;	text_end
+WouldYouLikeToSaveText:
+	text_far _WouldYouLikeToSaveText
+	text_end
 
 GameSavedText:
 	text_far _GameSavedText

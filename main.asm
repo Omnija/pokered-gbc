@@ -5,10 +5,8 @@ SECTION "bank1", ROMX
 
 INCLUDE "data/sprites/facings.asm"
 INCLUDE "engine/events/black_out.asm"
-
-;;;;;;;;;;;;;;;;;;;;;;;
-; Moved to base_stats
-;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
+; Moved to base_stats with the others
 ;INCLUDE "data/pokemon/mew.asm"
 
 INCLUDE "engine/battle/safari_zone.asm"
@@ -118,9 +116,8 @@ INCLUDE "color/status_screen.asm"
 IF GEN_2_GRAPHICS
 EXPBarGraphics:  INCBIN "gfx/gs/exp_bar.2bpp"
 
-;;;;;;;;;;;;;;;;
-; Adding Shiny
-;;;;;;;;;;;;;;;;
+;===========================================
+; Adding Pokemon Shiny Graphics "Sparkle"
 ShinySparkleGraphics:           INCBIN "gfx/battle/shiny_sparkle.2bpp"
 ;EXPBarShinySparkleGraphicsEnd:
 
@@ -178,9 +175,8 @@ INCLUDE "engine/pokemon/bills_pc.asm"
 SECTION "Battle Engine 3", ROMX
 
 INCLUDE "engine/battle/print_type.asm"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
 ; Remove Redundant TrainerNamePointers
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;INCLUDE "engine/battle/save_trainer_name.asm"
 INCLUDE "engine/battle/move_effects/focus_energy.asm"
 
@@ -357,10 +353,9 @@ SECTION "bank1C", ROMX
 INCLUDE "engine/movie/splash.asm"
 INCLUDE "engine/movie/hall_of_fame.asm"
 INCLUDE "engine/overworld/healing_machine.asm"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
 ; Relocated to "Player Overflowing"
 ; Shrunk player_animation to fishing
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "engine/overworld/player_fishing_animations.asm" ; player_animations.asm
 ;INCLUDE "engine/overworld/player_animations.asm"
 INCLUDE "engine/battle/ghost_marowak_anim.asm"
@@ -394,9 +389,8 @@ INCLUDE "engine/items/itemfinder.asm"
 SECTION "Vending Machine", ROMX
 
 INCLUDE "engine/events/vending_machine.asm"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
 ; Moved from home to engine/pkm CalcStats
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "engine/pokemon/calc_stats.asm"
 
 SECTION "Itemfinder 2", ROMX
@@ -410,9 +404,8 @@ SECTION "bank1E", ROMX
 INCLUDE "engine/battle/animations.asm"
 INCLUDE "engine/overworld/cut2.asm"
 INCLUDE "engine/overworld/dust_smoke.asm"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
 ; Relocated to "Player Overflowing"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;INCLUDE "gfx/fishing.asm"
 INCLUDE "data/moves/animations.asm"
 INCLUDE "data/battle_anims/subanimations.asm"
@@ -423,74 +416,68 @@ INCLUDE "engine/items/tm_prices.asm"
 
 INCLUDE "color/animations.asm"
 
-;;;;;;;;;;;;;;;;;;;;;;;
-; Moved Bank 32 to 37
-; Relocated to Pics
-;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
+; Moved Banks 32 to 37					   ;
+; Relocated to Pics						   ;
+;===========================================
 
 SECTION "Pokemon Features", ROMX
-;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Shiny/Gender
-;;;;;;;;;;;;;;;;;;;;;;;	
+;===========================================
+; Adding Pokemon Shiny & Genders
 INCLUDE "engine/pokemon/mon_gender.asm"
 INCLUDE "engine/pokemon/mon_shiny.asm"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
 ; Adding Physical/Special Split - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "engine/battle/physical_special_split.asm"
+;===========================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+INCLUDE "data/wild/handle_nightmons.asm"
 
 SECTION "Trainer Features", ROMX
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
 ; Adding Trainer Names/Levels/Moves
 ; Relocated from trainer_ai.asm
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "engine/battle/read_trainer_party.asm"
 INCLUDE "data/trainers/parties.asm"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
 ; Relocated from trainers.asm
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "data/trainers/encounter_types.asm"
 INCLUDE "engine/overworld/item_shortcuts.asm" ; quick item shortcut
 
 SECTION "NPC Features", ROMX
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
 ; Adding Relearner/Tutor/Deleter - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "engine/events/move_relearner.asm"
 INCLUDE "engine/events/move_tutor.asm"
 INCLUDE "engine/events/move_deleter.asm"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
 ; Adding Breeding System - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "engine/events/daycare_breeding.asm"
 
 SECTION "Item Features", ROMX
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
 ; Adding Item Descriptions (Info) - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "engine/menus/item_descriptions.asm"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
 ; Adding Automatic Repel System - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "engine/overworld/automatic_repel.asm"
 
 SECTION "Player Overflowing", ROMX
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
 ; Adding Female Player - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "gfx/fishing.asm" ; Bank1E
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
 ; Relocating from player animations
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "engine/overworld/player_flying_animations.asm" ; engine/overworld/player_animations.asm
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
 ; Relocating from "HOME" overworld
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "home/overflow.asm" ; home/overworld.asm
 
 SECTION "Moved Codes", ROMX
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================================
 ; Adding overworld anim to gfx engine
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "engine/gfx/load_animated_tiles.asm"
+;===========================================
+; Adding Quantity Menus: Add or Subtract 10
 INCLUDE "engine/menus/quantity_menu.asm"

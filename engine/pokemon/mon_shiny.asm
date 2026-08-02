@@ -26,25 +26,25 @@ IsMonShiny:
 	; Attack DV >= 10 (high nibble)
 	ld a, [hl]
 	and $f0
-	cp 6 << 4 ; Default 10
+	cp 10 << 4 ; Default 10
 	jr c, .notShiny
 	
 	; Defense DV >= 10 (low nibble)
 	ld a, [hli]
 	and $f
-	cp 6 ; Default 10
+	cp 10 ; Default 10
 	jr c, .notShiny
 	
 	; Speed DV >= 10 (high nibble)
 	ld a, [hl]
 	and $f0
-	cp 6 << 4 ; Default 10
+	cp 10 << 4 ; Default 10
 	jr c, .notShiny
 	
 	; Special DV >= 10 (low nibble)
 	ld a, [hl]
 	and $f
-	cp 6 ; Default 10
+	cp 10 ; Default 10
 	jr c, .notShiny
 	and a
 	ret

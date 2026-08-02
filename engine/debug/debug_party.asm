@@ -22,12 +22,13 @@ SetIshiharaTeam:
 
 IshiharaTeam:
 	db EXEGGUTOR, 90
-	db GRAVELER, 25
-	db POLIWHIRL, 21
-	db EEVEE, 24
-	db ABRA, 12
-;	db KLEAVOR, 5
-
+	db SCYTHER, 25
+	db JOLTEON, 56
+	db DUGTRIO, 56
+	db ARTICUNO, 57
+IF DEF(_DEBUG)
+	db PIKACHU, 5
+ENDC
 	db -1 ; end
 
 DebugStart:

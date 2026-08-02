@@ -73,9 +73,9 @@ ReadTrainerHeaderInfo::
 	cp $a
 	jr nz, .done
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=====================================
 ; Remove Trainers' end battle text 2
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=====================================
 ;	ld a, [hli]        ; read end battle text (2) but override the result afterwards (XXX why, bug?)
 ;	ld d, [hl]
 ;	ld e, a
@@ -108,6 +108,7 @@ TalkToTrainer::
 
 ; =============================================
 ; Adding Trainer REMATCH CHECK talking trigger
+; Modified version of Joenote's rematch
 ; =============================================
     call TrainerRematch
     jr nc, .noRematch       ; No carry = declined
@@ -218,9 +219,9 @@ EndTrainerBattle::
 	ld a, [wIsInBattle]
 	cp $ff
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding Trainers are not Pokemon
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;==================================		
 ;	jp z, ResetButtonPressedAndMapScript
 	jr z, EndTrainerBattleWhiteout
 	
@@ -230,9 +231,9 @@ EndTrainerBattle::
 	ld c, a
 	ld b, FLAG_SET
 	call TrainerFlagAction   ; flag trainer as fought
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding Trainers are not Pokemon
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================	
 ;	ld a, [wEnemyMonOrTrainerClass]
 ;	cp OPP_ID_OFFSET
 ;	jr nc, .skipRemoveSprite    ; test if trainer was fought (in that case skip removing the corresponding sprite)
@@ -252,9 +253,9 @@ EndTrainerBattle::
 	ld [wMissableObjectIndex], a               ; load corresponding missable object index and remove it
 	predef HideObject
 .skipRemoveSprite
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding Trainers are not Pokemon
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;==================================		
 	xor a
 	ld [wWasTrainerBattle], a
 	
@@ -263,16 +264,16 @@ EndTrainerBattle::
 	res 4, [hl]
 	ret nz
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding Trainers are not Pokemon
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;==================================		
 ;ResetButtonPressedAndMapScript::
 EndTrainerBattleWhiteout::
 
 	xor a
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding Trainers are not Pokemon
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;		
+;==================================			
 	ld [wIsTrainerBattle], a
 	ld [wWasTrainerBattle], a
 	
@@ -293,17 +294,17 @@ InitBattleEnemyParameters::
 	ld [wCurOpponent], a
 	ld [wEnemyMonOrTrainerClass], a
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding Trainers are not Pokemon
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;		
+;==================================		
 ;	cp OPP_ID_OFFSET
 	ld a, [wIsTrainerBattle]
 	and a
 
 	ld a, [wEngagedTrainerSet]
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding Trainers are not Pokemon
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;		
+;==================================	
 ;	jr c, .noTrainer
 	jr z, .noTrainer
 	
@@ -406,9 +407,9 @@ EngageMapTrainer::
 	ld [wEngagedTrainerClass], a
 	ld a, [hl]     ; load trainer mon set
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding Trainers are not Pokemon
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 	bit 7, a
 	jr nz, .pokemon
 	ld [wEngagedTrainerSet], a
@@ -420,9 +421,9 @@ EngageMapTrainer::
 	
 	ld [wEngagedTrainerSet], a
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding Trainers are not Pokemon
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 	xor a
 	ld [wIsTrainerBattle], a
 	
@@ -441,9 +442,9 @@ PrintEndBattleText::
 	ldh [hLoadedROMBank], a
 	ld [MBC1RomBank], a
 	push hl
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================
 ; Remove Redundant TrainerNamePointers
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================
 	call SaveTrainerName
 ;	farcall SaveTrainerName
 
@@ -456,9 +457,9 @@ PrintEndBattleText::
 	farcall FreezeEnemyTrainerSprite
 	jp WaitForSoundToFinish
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;======================================
 ; Remove Redundant TrainerNamePointers
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;======================================
 SaveTrainerName::
 	ld hl, wTrainerName
 	ld de, wcd6d
@@ -575,7 +576,7 @@ TrainerRematch:
     xor a                   ; Clear carry flag
     ret
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;========================
 ; Relocated to main.asm
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;========================
 ;INCLUDE "data/trainers/encounter_types.asm"

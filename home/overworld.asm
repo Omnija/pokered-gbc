@@ -47,6 +47,49 @@ OverworldLoop::
 ; Handle Running State (runs every frame)
 ; ========================================
     call HandleRunningState
+; =======================================
+; Adding Day and night cycle by Mayze
+; =======================================
+	; Check if minute changed
+	ld a, [wPlayTimeMinutes]
+	ld b, a
+	ld a, [wLastMinuteCheck]
+	cp b
+	jr z, .skipTimeCheck
+	
+	; Store new minute
+	ld a, b
+	ld [wLastMinuteCheck], a
+	
+	; Check if day/night state changed
+	call CheckDayNight
+	jr c, .isNight
+	
+	; DAY
+	ld a, [wDayNightState]
+	and a
+	jr z, .skipTimeCheck  ; Already day
+	
+	; Changed to day - store state and reload palettes
+	xor a
+	ld [wDayNightState], a
+	farcall ReloadPalettes
+	jr .skipTimeCheck
+	
+.isNight
+	; NIGHT
+	ld a, [wDayNightState]
+	and a
+	jr nz, .skipTimeCheck  ; Already night
+	
+	; Changed to night - store state and reload palettes
+	ld a, 1
+	ld [wDayNightState], a
+	farcall ReloadPalettes
+	
+.skipTimeCheck
+; =======================================
+	
 	
 OverworldLoopLessDelay::
 	call DelayFrame
@@ -361,6 +404,7 @@ OverworldLoopLessDelay::
 	
 ; =============================================
 ; Adding Trainer REMATCH CHECK walking trigger
+; Modified version of Joenote's rematch
 ; =============================================
 	ld hl, wMovementCounter
 ;   ld a, [hl]
@@ -373,10 +417,23 @@ OverworldLoopLessDelay::
     ld a, [hl]              ; High byte
     ; bit 0 is the 256-step mark
     bit 0, a                ; 256, 512, 768... (every 256 steps!)
-
     jr nz, .rematch_not_ready
     
-    ; Every 128 steps - rematch ready
+	; Block Elite 4 rematches UNTIL Champion is beaten
+    ld a, [wCurMap]
+    cp LORELEIS_ROOM
+    jr c, .allow_rematch
+    cp CHAMPIONS_ROOM + 1
+    jr nc, .allow_rematch
+    
+    ; In Elite 4 - check if Champion is beaten
+    CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+    jr z, .rematch_not_ready  ; Not beaten - block rematch
+    ; If beaten, fall through to allow rematch
+    
+.allow_rematch
+	
+    ; Every 256 steps - rematch ready
     ld hl, wExtraFlags
     set 2, [hl]              ; Bit 2 = rematch ready
     

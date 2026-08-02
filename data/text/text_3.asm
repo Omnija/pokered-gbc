@@ -3,13 +3,10 @@ _FileDataDestroyedText::
 	line "destroyed!"
 	prompt
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Removing Artificial Save Delay	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;_WouldYouLikeToSaveText::
-;	text "Would you like to"
-;	line "SAVE the game?"
-;	done
+_WouldYouLikeToSaveText::
+	text "Would you like to"
+	line "SAVE the game?"
+	done
 
 _GameSavedText::
 	text "<PLAYER> saved"

@@ -221,7 +221,7 @@ ENDR
 ;wSprite13StateData2::      spritestatedata2 wSprite13StateData2
 ;wSprite14StateData2::      spritestatedata2 wSprite14StateData2
 ;wSprite15StateData2::      spritestatedata2 wSprite15StateData2
-
+;=====================================
 wSpriteDataEnd::
 
 
@@ -267,13 +267,11 @@ ENDU
 ;=========================
 ; Adding Pokemon Genders
 wGenderTemp::
-;=================================
+;=====================================
 ; Adding Individual Trainer DV's
 wTempDVs::
-;=================================
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=====================================
 ; Adding Status Screen DVs - Joenote
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; bit 0 - Attack DVs
 ; bit 1 - Defense DVs
 ; bit 2 - Speed DVs
@@ -281,32 +279,32 @@ wTempDVs::
 wTempMonDVs:: 
 	ds 4
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=====================================
 ; Tutor/Physical/Special - Mateo Code
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=====================================
 wTempMoveID::
-
 ;============================
 ; Adding Shiny flag checks
 ;============================
 wShinyMonFlag::       db    ; Current battle shiny flag (cc97)
 wShinyMonFlagPlayer:: db    ; Saved player shiny flag
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=====================================
 ; Adding Breeding System - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=====================================
 wExtraFlags::
 ; bit 0 = set means clear or not set yet
 ; bit 1 = Set means you can rematch trainer
 ; bit 2 = Set means there is a baby at the Daycare
 	ds 1
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=====================================
 ; Adding Movement Counter - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=====================================
 wMovementCounter:: ; d13b
 ; counts down once every step
 	ds 1
+;=====================================
 
 wRedrawRowOrColumnSrcTiles::
 ; the tiles of the row or column to be redrawn by RedrawRowOrColumn
@@ -560,9 +558,9 @@ wSwitchPartyMonTempBuffer::
 ; temporary buffer when swapping party mon data
 	ds 49
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================
 ; Adding Relearner/Tutor/Deleter - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================
 wRelearnableMoves::
 ; List of move ids that can be re-learend (Move Relearner)
 ; First byte is the number of moves in this list.
@@ -618,15 +616,16 @@ wPlayerSubstituteHP::
 wEnemySubstituteHP::
 	ds 1
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================
 ; Removed hardcoded debug pounds
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================
 ;wTestBattlePlayerSelectedMove::
 ; The player's selected move during a test battle.
 ; InitBattleVariables sets it to the move Pound.
 ;	ds 1
 
 	ds 2
+
 
 wMoveMenuType::
 ; 0=regular, 1=mimic, 2=above message box (relearn, heal pp..)
@@ -1186,9 +1185,9 @@ wFlags_0xcd60::
 ; bit 0: is player engaged by trainer (to avoid being engaged by multiple trainers simultaneously)
 ; bit 1: boulder dust animation (from using Strength) pending
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================
 ; Adding item Sorting In Bag + PC
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================
 ; bit 2: Allow item sorting option
 ; bit 3: If 1, then in PC bag
 
@@ -1410,12 +1409,13 @@ wStatusScreenHPBarColor::
 
 	ds 7
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================
 ; Adding RNG from Prism/PC - Joenote
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================
 wRNGState:: ds 4
 wRNGCumulativeDividerPlus:: ds 2
 wRNGCumulativeDividerMinus:: ds 1
+;=========================================
 
 wCopyingSGBTileData::
 
@@ -2289,12 +2289,13 @@ wPseudoItemID::
 wUnusedD153::
 	ds 1
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================
 ; Adding Trainers are not Pokemon
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================
 ;	ds 2
 wIsTrainerBattle:: db
 wWasTrainerBattle:: db
+;=========================================
 
 wEvoStoneItemID::
 	ds 1
@@ -2312,9 +2313,10 @@ wPartyCount::   ds 1
 wPartySpecies:: ds PARTY_LENGTH
 wPartyEnd::     ds 1
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================================
 ; Adding Use Cut, Surf, and Strength From the Overworld
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; New Loop-Based PartyMons
+;=========================================================
 wPartyMons::
 ; wPartyMon1 - wPartyMon6
 FOR n, 1, PARTY_LENGTH + 1
@@ -2344,6 +2346,7 @@ wPartyMonNicksEnd::
 ;wPartyMonOT::    ds NAME_LENGTH * PARTY_LENGTH
 ;wPartyMonNicks:: ds NAME_LENGTH * PARTY_LENGTH
 ;wPartyMonNicksEnd::
+;=========================================================
 
 wPartyDataEnd::
 
@@ -2937,9 +2940,9 @@ wChannel7:: channel_struct wChannel7
 wChannel8:: channel_struct wChannel8
 ENDU
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; ===================================
 ; Adding Female Player - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; ===================================
 wPlayerGender::
 	; $00 = male
 	; $01 = female
@@ -2982,9 +2985,9 @@ wFossilMon::
 ; mon that will result from the item
 	ds 1
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; =======================================
 ; Adding Pokedex Remember Your Position
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; =======================================
 IF DEF(_DEBUG)
 wPokedexPlace1:: db
 wPokedexPlace2:: db
@@ -3034,14 +3037,25 @@ wWhichDungeonWarp::
 ; which dungeon warp within the source map was used
 	ds 1
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;========================================================
 ; Adding Use Cut, Surf, and Strength From the Overworld
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;========================================================
 wSearchedMove:: db
 ;wUnusedD71F::
 ;	ds 1
 
-	ds 8
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+wLastMinuteCheck::
+	ds 1  ; Last minute we checked
+wDayNightState::
+	ds 1  ; 0 = day, 1 = night
+; =======================================
+;	ds 8 ; original
+	ds 6
+; =======================================
 
 wd728::
 ; bit 0: using Strength outside of battle
