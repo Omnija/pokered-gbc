@@ -1,11 +1,6 @@
 ; items which bring up the party menu when used
 UsableItems_PartyMenu:
-	db MOON_STONE
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Link Cable Evolution Item
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-	db LINK_CABLE
-	
+	db MOON_STONE	
 	db ANTIDOTE
 	db BURN_HEAL
 	db ICE_HEAL

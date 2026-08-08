@@ -1,8 +1,8 @@
 # List of Features
-## QoL features
-[ General QoL ]
+## Quality of Life
+
 	- Fish again if you didn't get a bite
-	- Pokemon trade back NPC in Celedon Mart 1 (only allows trade evolution type ONLY)
+	- Pokemon trade back NPC in Celedon Mart 1 (Allows ONLY trade_ev pkmn)
 	- Running Shoes and faster Bike/Surf by Holding (B)
 	- Bicycle Shortcut (A + Select)
 	- Extra Stats Menu
@@ -13,7 +13,13 @@
 	- Location indicator on Save and Continue info boxes
 	- Trade back NPC to enable trade evolution
 	- RNG state on boot is initialized to a random number
-[ Debug Mode Features ]
+	- Bill's PC displays current PKMN box count
+	- PC Box selection displays current PKMN box count
+	- PC Change Box redesign + display current PKMN box count
+	- After PKMN capture, you will be notified at half and full box
+
+[Debug Mode Features]
+
 		- Push B in wild battle to move cursor to Run [Debug Mode]
 		- Shiny pokedex status screen [Debug Mode]
 			- Hold (Select + data)
@@ -27,13 +33,13 @@
 	- Improved Fishing Rod Encounters (rod data needs to be updated)
 	- Restored Gym leader names on trainer card
 	- Overworld Face the Trainers when seen
-	- Skipping move-learn on multi level-up
-	- Learn multiple moves on same level
+	- Skipping move-learned on multi level-up
+	- Learn multiple moves at the same level
 	- Improve the Catching System
 	- Independent Party Menu Icons
 	- Left Shore can spawn Pokémon - missingno fix
 	- Attack when woken up & sleep last max 6 turns
-	- Crystal Audio Engine & Songs
+	- Crystal Audio Engine & songs
 
 ## Features from different generations
 
@@ -42,7 +48,7 @@
 	- Infinite TM uses
 	- Trainer Rematches + Based Step Counter
 	- Deleter/Relearner/Tutor [Psychics house]
-	- Info Menu
+	- Info option in bag Menu
 	- Pokemon Genders
 	- Shiny Pokemon + Shiny Palettes
 	- Individual Trainer [DV's/ Names/ Levels/ Movesets]
@@ -56,11 +62,18 @@
 	- Start menu descriptions (gsc)
 	- Mew under the truck (gift) (might look into this alter)
 	- Move priority system
-	- Learn new moves when evolving
+	- Learn moves on evolution
 	- Overworld poison stops at 1HP then status removed (Gen IV)
 	- Day/Night system with night encounters
+	- Day/Night system evolution
+	- Move/Map system evolution
 
 ## Additional changes and features
+
+[In-game Changes]
+
+	- Added the whole eeveelution to bill's pc
+	- Corrected pkmn over leveling evolution freeze
 
 	- Struggle is now using [Unused Neutral] type [BIRD]
 		- Transform copying move now becomes Struggle
@@ -68,7 +81,8 @@
 	- Mart changes
 		- Moon stone [Celedon Mart f4]
 
-[ New Trainers ]
+[New Trainers]
+
 	- Swimmer ♀ Trainer 
 		- Trainer [UNUSED_JUGGLER]
 		- Overworld Sprite [UNUSED_GAMEBOY_KID]
@@ -76,7 +90,8 @@
 		- Trainer [NEW]
 		- Overworld Sprite [UNUSED_GUARD]
 
-[ New Evolutions ]
+[New Evolutions]
+
 		- Lickitung Evolution
 			- Lickilong [Lvl 32]
 		- Goldbat Evolution
@@ -116,11 +131,13 @@
 			- Scizor   		[Trade]
 			- Kleavor		[Rock Tunnel B1f]
 
-[ Pokemons Evolution Lines ]		
+[Pokemons Evolution Lines]	
+
 		- Manboo line [Group 1, 3 & 4] Super Rod
 
-[ New TYPE Moves ]
-	[ Steel ]
+[New TYPE Moves]
+
+	[Steel]
 		-Metal Claw
 		-Bullet Punch
 		-Flash Cannon
@@ -129,13 +146,13 @@
 		-Iron Defense
 		-Autotomize
 		
-	[ Dark ]
+	[Dark]
 		-Crunch
 		-Dark Pulse
 		-Feint Attack
 		-Night Slash
 		
-	[ Fairy ]
+	[Fairy]
 		-PlayRough
 		-Moonblast
 		-Draining Kiss
@@ -144,17 +161,18 @@
 		-Moonlight
 		-Baby Doll Eyes
 
-	[ Normal ]
+	[Normal]
 		-Extreme Speed
 	
-	[ Yellow Features ]
+	[Yellow Features]
 		- Bulbasaur, Charmander, and Squirtle: NPC gifts (like Yellow)
-		- Sprites [ Yellow & Crystal ]
+		- Sprites [Yellow & Crystal]
 			- Chansey in Pokecenters
 			- Officer Jenny
 
 ## Graphics and version features
-    [ Version Differences ]
+
+    [Version Differences]
 	    - Start/Swim as Red/Blue or Green
 	    - Starting locations
 		- Rival Text
@@ -162,7 +180,7 @@
 			- Red  - Lickitung &  Mr.Mime [Route 12/21 & 13]
 			- Blue - Farfetch'd & Jynx [Route 12/21 & 13]
 			
-	[ Graphic updates and changes ]
+	[Graphic updates and changes]
 		- Sprites
 		- Pokedex Menu
 		- Status Screen
@@ -174,21 +192,22 @@
 		- New Gym Leader Sprites
 
 ## Removed or disabled features
-	[ Removed ]
+
+	[Removed]
 		- Save Delay
 		- Poke Center Healing Delay
 		- Unused Codes/Triggers/GFX
 
-	[ Disabled ]
+	[Disabled]
 		- Soldier Trainer [Vermillion Gym]
 			- Trainer [New]
 			- Overworld [Replace any UNUSED]
 	
-###[ Authors ]
+### [ Authors ]
 	- Omnija
 	- Sotaeko
 
-###[ Credits ]
+### [ Credits ]
 	- Dannye + FroggestSpirit + Drenn
 	- Rangi42
 	- TheFakeMateo

@@ -853,7 +853,7 @@ _GlaceonDexEntry::
 	next "technique, it"
 	next "can completely"
 
-	page " freeze its fur"
+	page "freeze its fur"
 	next "to make its hairs"
 	next "stand like needles"
 	dex
@@ -865,7 +865,10 @@ _SylveonDexEntry::
 
 	page "kens hostility in"
 	next "its prey, causing"
-	next "them to drop guard"
+	next "them to drop"
+	
+	page "their guard"
+	next "Then it attacks"
 	dex
 
 _DratiniDexEntry::

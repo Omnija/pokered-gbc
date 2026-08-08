@@ -1,6 +1,6 @@
 	db DEX_KISSLEY ; pokedex id
 
-	db  255,  10,  135,  55,  75
+	db  255,  65,  135,  55,  10
 	;   hp  atk  def  spd  spc
 
 	db FAIRY, FAIRY ; type

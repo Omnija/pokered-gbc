@@ -623,8 +623,16 @@ wEnemySubstituteHP::
 ; The player's selected move during a test battle.
 ; InitBattleVariables sets it to the move Pound.
 ;	ds 1
-
-	ds 2
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+wLastMinuteCheck::
+	ds 1  ; Last minute we checked
+wDayNightState::
+	ds 1  ; 0 = day, 1 = night
+;=======================================
+;	ds 2
 
 
 wMoveMenuType::
@@ -3044,18 +3052,7 @@ wSearchedMove:: db
 ;wUnusedD71F::
 ;	ds 1
 
-;=======================================
-; Adding Day and night cycle
-; Modified version of Mayze's system
-;=======================================
-wLastMinuteCheck::
-	ds 1  ; Last minute we checked
-wDayNightState::
-	ds 1  ; 0 = day, 1 = night
-; =======================================
-;	ds 8 ; original
-	ds 6
-; =======================================
+	ds 8
 
 wd728::
 ; bit 0: using Strength outside of battle

@@ -14,7 +14,7 @@ EvolutionAfterBattle:
 	ldh a, [hTileAnimations]
 	push af
 	xor a
-	ld [wEvolutionOccurred], a
+	ld [wEvolutionOccurred], a	
 	dec a
 	ld [wWhichPokemon], a
 	push hl
@@ -90,6 +90,15 @@ Evolution_PartyMonLoop: ; loop over party mons
 	jp z, .checkMapEvo
 	cp EV_MOVE
 	jp z, .checkMoveEvo
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
+; Adding day/night evolutions
+;====================================
+	cp EV_NIGHT
+	jp z, .checkNightEvo     
+	cp EV_DAY
+	jp z, .checkDayEvo      
+;====================================
 	
 .checkTradeEvo
 	ld a, [wLinkState]
@@ -112,6 +121,7 @@ Evolution_PartyMonLoop: ; loop over party mons
 	cp b ; Are we on the right map?
 	jp nz, .nextEvoEntry2
 	ld a, [wLoadedMonLevel] ; This has to be in "a" for the evolution to work properly
+	ld b, a          ; FIX: b must hold a real level, not the map ID
 	jp .doEvolution; Do evolution
 	
 .checkMoveEvo
@@ -122,7 +132,31 @@ Evolution_PartyMonLoop: ; loop over party mons
 	pop hl ; Get our place back
 	jp nc, .nextEvoEntry2 ; If they didn't know the move, go to next evolution
 	ld a, [wLoadedMonLevel] ; This has to be in "a" for the evolution to work properly
+	ld b, a          ; FIX: b must hold a real level, not leftover garbage
 	jp .doEvolution; If they did know it, do the evolution
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
+; Adding day and night evolutions
+;====================================
+.checkNightEvo
+	call CheckDayNight
+	jp nc, .nextEvoEntry1    ; Not night - skip
+	jr .checkEvoLevel
+
+.checkDayEvo
+	call CheckDayNight
+	jp c, .nextEvoEntry1     ; Not day - skip
+
+.checkEvoLevel
+	ld a, [hli]              ; Level requirement
+	ld b, a
+	ld a, [wLoadedMonLevel]
+	cp b
+	jp c, .nextEvoEntry1     ; Level too low - skip
+	
+	; Evolution conditions met!
+	jp .doEvolution
+;====================================
 	
 .checkItemEvo
 	ld a, [hli]
@@ -136,21 +170,11 @@ Evolution_PartyMonLoop: ; loop over party mons
 	ld a, [wLoadedMonLevel]
 	cp b ; is the mon's level greater than the evolution requirement?
 	jp c, .nextEvoEntry2 ; if so, go the next evolution entry
+	
 .doEvolution
 	ld [wCurEnemyLVL], a
 	ld a, 1
 	ld [wEvolutionOccurred], a
-	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding multi lvl skip move evo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	ld a, [wTempCoins1]
-	cp b
-	jp nc, .evoLevelRequirementSatisfied
-	ld a, b
-	ld [wTempCoins1], a
-.evoLevelRequirementSatisfied	
-	
 	push hl
 	ld a, [hl]
 	ld [wEvoNewSpecies], a
@@ -249,11 +273,10 @@ Evolution_PartyMonLoop: ; loop over party mons
 	ld a, [wd0b5]
 	ld [wd11e], a
 	xor a
-	ld [wMonDataLocation], a
-	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	ld [wMonDataLocation], a	
+;=================================
 ; Adding multi lvl skip move evo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;=================================
 	ld a, [wIsInBattle]
 	and a
 	jr z, .notinbattle
@@ -279,14 +302,14 @@ Evolution_PartyMonLoop: ; loop over party mons
 	jr .skipfix_end
 .notinbattle
 	call LearnMoveFromLevelUp
-.skipfix_end	
+.skipfix_end
+;=================================
 ;	call LearnMoveFromLevelUp
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 ; Adding the Evolution Moves System
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 	call LearnEvolutionMoves
-	
+;=================================	
 	pop hl
 	predef SetPartyMonTypes
 	ld a, [wIsInBattle]
@@ -310,6 +333,16 @@ Evolution_PartyMonLoop: ; loop over party mons
 	push hl
 	ld l, e
 	ld h, d
+;===========================================
+; Adding fix for double evolution freezing
+;===========================================
+; Clear evolution flag so this Pokémon can't evolve again this battle
+	ld a, [wWhichPokemon]
+	ld c, a
+	ld b, FLAG_RESET
+	ld hl, wCanEvolveFlags
+	call Evolution_FlagAction
+;========================================
 	jr .nextEvoEntry2
 
 .nextEvoEntry1
@@ -396,9 +429,9 @@ Evolution_ReloadTilesetTilePatterns:
 	ret z
 	jp ReloadTilesetTilePatterns
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
 ; Adding the Evolution Moves System
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
 LearnEvolutionMoves:
 	ld a, [wCurEnemyLVL]
 	push af
@@ -407,8 +440,8 @@ LearnEvolutionMoves:
 	call LearnMoveFromLevelUp
 	pop af
 	ld [wCurEnemyLVL], a
-	ret
-
+	ret 
+;====================================
 
 LearnMoveFromLevelUp:
 	ld hl, EvosMovesPointerTable
@@ -438,10 +471,11 @@ LearnMoveFromLevelUp:
 	ld a, [hli] ; move ID
 	jr nz, .learnSetLoop
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
 ; Adding learn multi moves on lvl
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
 	push hl
+;====================================
 
 	ld d, a ; ID of move to learn
 	ld a, [wMonDataLocation]
@@ -461,11 +495,12 @@ LearnMoveFromLevelUp:
 	ld a, [hli]
 	cp d
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
 ; Adding learn multi moves on lvl
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
 	jr z, .hasMove ; if already known, jump
 ;	jr z, .done ; if already known, jump
+;====================================
 	
 	dec b
 	jr nz, .checkCurrentMovesLoop
@@ -476,12 +511,13 @@ LearnMoveFromLevelUp:
 	call CopyStringToCF4B
 	predef LearnMove
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
 ; Adding learn multi moves on lvl
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
 .hasMove
 	pop hl
 	jr .learnSetLoop	
+;====================================
 
 .done
 	ld a, [wcf91]
@@ -623,9 +659,9 @@ WriteMonMoves_ShiftMoveData:
 Evolution_FlagAction:
 	predef_jump FlagActionPredef
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Map/Move Evolutions - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 CheckForMove: ; New routine used by EV_MOVE
 	ld a, [wWhichPokemon]
 	ld hl, wPartyMon1Moves
@@ -645,10 +681,9 @@ CheckForMove: ; New routine used by EV_MOVE
 .known
 	scf
 	ret
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================
 ; Adding Relearner/Tutor/Deleter - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;=========================================
 PrepareRelearnableMoveList::
 ; Loads relearnable move list to wRelearnableMoves.
 ; Input: party mon index = [wWhichPokemon]
@@ -750,5 +785,6 @@ PrepareRelearnableMoveList::
 	ld hl, wRelearnableMoves
 	ld [hl], c
 	ret
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 INCLUDE "data/pokemon/evos_moves.asm"

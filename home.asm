@@ -228,31 +228,25 @@ DelayFrameHook:
 CheckDayNight::
 ; Returns carry set if it's night
 ; Alternates every 30 minutes of playtime
-; Pattern: 0-29 min = DAY, 30-59 min = NIGHT
-;          60-89 min = NIGHT, 90-119 min = DAY
-;          (alternates every 30 minutes)
 	
-	; Check if minutes are 30 or more
-	ld a, [wPlayTimeMinutes]  ; Get actual minutes
+	; Calculate total 30-minute chunks
+	; chunks = (hours * 60 + minutes) / 30
+	; If chunks is odd → NIGHT, even → DAY
+	
+	ld a, [wPlayTimeHours]
+	add a           ; hours * 2 (since 60/30 = 2)
+	ld b, a
+	ld a, [wPlayTimeMinutes]
 	cp 30
-	jr nc, .minutes30plus
-	
-	; Minutes < 30: check if hours is even or odd
-	ld a, [wPlayTimeHours]    ; Hours byte
-	and 1                     ; Check if odd
-	jr z, .day                ; Even hours + minutes < 30 = DAY
-	jr .night                 ; Odd hours + minutes < 30 = NIGHT
-	
-.minutes30plus
-	; Minutes >= 30: check if hours is even or odd
-	ld a, [wPlayTimeHours]    ; Hours byte
-	and 1                     ; Check if odd
-	jr z, .night              ; Even hours + minutes >= 30 = NIGHT
-	jr .day                   ; Odd hours + minutes >= 30 = DAY
-	
+	jr c, .noExtra
+	inc b           ; +1 if minutes >= 30
+.noExtra
+	ld a, b
+	and 1           ; odd = NIGHT, even = DAY
+	jr z, .day
+	scf
+	ret
 .day
-	and a                     ; Clear carry (daytime)
+	and a
 	ret
-.night
-	scf                       ; Set carry (nighttime)
-	ret
+;=======================================

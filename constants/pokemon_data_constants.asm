@@ -30,14 +30,23 @@ HOF_TEAM_CAPACITY EQU 50
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	const EV_MAP   ; 4
 	const EV_MOVE  ; 5
+;====================================
+; Adding day and night evolutions
+;====================================
+	const EV_NIGHT ; 6
+	const EV_DAY ; 7
+;====================================
 	
 ;====================================
 ; Adding the Evolution Moves System
 ;====================================
-; Gain move on evolution
-DEF EVOLUTION_MOVE EQU 254	
-
-MAX_EVOLUTIONS EQU 3
+EVOLUTION_MOVE EQU 254 
+;====================================
+; Adding more evolution per pkmn
+;====================================
+MAX_EVOLUTIONS EQU 8
+;MAX_EVOLUTIONS EQU 3
+;====================================
 EVOLUTION_SIZE EQU 4
 
 

@@ -146,27 +146,69 @@ BillsPCMenu:
 	ld [wPlayerMonNumber], a
 	ld hl, WhatText
 	call PrintText
-	hlcoord 9, 14
-	ld b, 2
-	ld c, 9
+	
+; =========================================
+; Adding PC Pokemon Count Display Box MENU
+; =========================================
+	; Box info box
+	hlcoord 11, 12
+	ld b, 4
+	ld c, 7
 	call TextBoxBorder
+	
+	; LINE 1: "BOX" at row 14
+	hlcoord 13, 14
+	ld de, BoxText
+	call PlaceString
+	
+	; LINE 2: "No." + Box Number
+	hlcoord 14, 15
+	ld de, NoText
+	call PlaceString
+	hlcoord 15, 15
 	ld a, [wCurrentBoxNum]
 	and $7f
-	cp 9
-	jr c, .singleDigitBoxNum
-; two digit box num
-	sub 9
-	hlcoord 17, 16
-	ld [hl], "1"
-	add "0"
-	jr .next
-.singleDigitBoxNum
-	add "1"
-.next
-	ldcoord_a 18, 16
-	hlcoord 10, 16
-	ld de, BoxNoPCText
+	inc a
+	ld [wBuffer], a
+	ld de, wBuffer
+	lb bc, 1, 2
+	call PrintNumber
+	
+	; LINE 3: Pokemon Count + "/20"
+	hlcoord 13, 16
+	ld a, [wNumInBox]
+	and $7f
+	ld [wBuffer], a
+	ld de, wBuffer
+	lb bc, 1, 2
+	call PrintNumber
+	hlcoord 15, 16
+	ld de, Slash20Text
 	call PlaceString
+	
+;	hlcoord 9, 14
+;	ld b, 2
+;	ld c, 9
+;	call TextBoxBorder
+;	ld a, [wCurrentBoxNum]
+;	and $7f
+;	cp 9
+;	jr c, .singleDigitBoxNum
+; two digit box num
+;	sub 9
+;	hlcoord 17, 16
+;	ld [hl], "1"
+;	add "0"
+;	jr .next
+;.singleDigitBoxNum
+;	add "1"
+;.next
+;	ldcoord_a 18, 16
+;	hlcoord 10, 16
+;	ld de, BoxNoPCText
+;	call PlaceString
+; =========================================
+
 	ld a, 1
 	ldh [hAutoBGTransferEnabled], a
 	call Delay3
@@ -352,8 +394,21 @@ BillsPCMenuText:
 	next "SEE YA!"
 	db "@"
 
-BoxNoPCText:
-	db "BOX No.@"
+; =======================================
+; Adding PC Pokemon Count Display 
+; =======================================
+BoxText:
+	db "<PKMN>BOX@"
+
+NoText:
+	db "№. @"
+
+Slash20Text:
+	db "/20@"
+	
+;BoxNoPCText:
+;	db "BOX No.@"
+; =======================================
 
 KnowsHMMove::
 ; returns whether mon with party index [wWhichPokemon] knows an HM move

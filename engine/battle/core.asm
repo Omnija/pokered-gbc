@@ -4098,10 +4098,9 @@ MonName1Text:
 .playerTurn
 	ld [hl], a
 	ld [wd11e], a
-	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==============================================
 ; Remove Some Japanese Text Grammar Functions
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==============================================
 ;	call DetermineExclamationPointTextNum
 ;	ld a, [wMonIsDisobedient]
 ;	and a
@@ -4112,9 +4111,13 @@ MonName1Text:
 ;	ld hl, Used2Text
 ;	ret c
 ;	ld hl, Used1Text
+;==============================================
 	ld hl, UsedText
 	ret
 
+;==============================================
+; Remove Some Japanese Text Grammar Functions
+;==============================================
 ;Used1Text:
 ;	text_far _Used1Text
 ;	text_asm
@@ -4124,7 +4127,7 @@ MonName1Text:
 ;	text_far _Used2Text
 ;	text_asm
 	; fall through
-
+;==============================================
 UsedText:
 	text_far _UsedText
 	text_asm
@@ -4151,9 +4154,9 @@ _PrintMoveName:
 	text_far _CF4BText
 	text_asm
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==============================================
 ; Remove Some Japanese Text Grammar Functions
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==============================================
 ;	ld hl, ExclamationPointPointerTable
 ;	ld a, [wd11e] ; exclamation point num
 ;	add a
@@ -4166,6 +4169,7 @@ _PrintMoveName:
 ;	ld h, [hl]
 ;	ld l, a
 ;	ret
+;==============================================
 	ld hl, ExclamationPointText
 	ret
 
@@ -4174,6 +4178,9 @@ ExclamationPointText:
 	text_end
 	ret
 
+;==============================================
+; Remove Some Japanese Text Grammar Functions
+;==============================================
 ;ExclamationPointPointerTable:
 ;	dw ExclamationPoint1Text
 ;	dw ExclamationPoint2Text
@@ -4231,6 +4238,7 @@ ExclamationPointText:
 ;	ret
 
 ;INCLUDE "data/moves/grammar.asm"
+;==============================================
 
 PrintMoveFailureText:
 	ld de, wPlayerMoveEffect
@@ -4247,10 +4255,11 @@ PrintMoveFailureText:
 	ld a, [wCriticalHitOrOHKO]
 	cp $ff
 	jr nz, .gotTextToPrint
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==============================================
 ; Remove Some Japanese Text Grammar Functions
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==============================================
 ;	ld hl, UnaffectedText
+;==============================================
 	ld hl, IsUnaffectedText
 
 .gotTextToPrint
@@ -4302,12 +4311,13 @@ KeptGoingAndCrashedText:
 	text_far _KeptGoingAndCrashedText
 	text_end
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==============================================
 ; Remove Some Japanese Text Grammar Functions
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==============================================
 ;UnaffectedText:
 ;	text_far _UnaffectedText
 ;	text_end
+;==============================================
 
 PrintDoesntAffectText:
 	ld hl, DoesntAffectMonText
@@ -4564,10 +4574,11 @@ GetDamageVarsForPlayerAttack:
 	ret z ; return if move power is zero
 	ld a, [hl] ; a = [wPlayerMoveType]
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================
 ; Adding Physical/Special Split - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;=========================================
 	call PhysicalSpecialSplit
+;=========================================
 	
 	cp SPECIAL ; types >= SPECIAL are all special
 	jr nc, .specialAttack
@@ -4683,10 +4694,11 @@ GetDamageVarsForEnemyAttack:
 	ret z ; return if move power is zero
 	ld a, [hl] ; a = [wEnemyMoveType]
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================
 ; Adding Physical/Special Split - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;		
+;=========================================
 	call PhysicalSpecialSplit
+;=========================================
 	
 	cp SPECIAL ; types >= SPECIAL are all special
 	jr nc, .specialAttack
@@ -7784,10 +7796,9 @@ BattleMonPartyAttr:
 	jp AddNTimes
 ENDC
 
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;========================================
 ; Adding Physical/Special Split - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;========================================
 ; Determine if a move is Physical, Special, or Status
 ; INPUT: Move ID in register a
 ; OUTPUT: Move Physical/Special/Status type in register a
@@ -7796,3 +7807,4 @@ PhysicalSpecialSplit:
 	callfar _PhysicalSpecialSplit
 	ld a, [wTempMoveID]
 	ret
+;========================================

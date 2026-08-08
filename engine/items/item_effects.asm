@@ -60,12 +60,7 @@ ItemUsePtrTable:
 	dw UnusableItem      ; DOME_FOSSIL
 	dw UnusableItem      ; HELIX_FOSSIL
 	dw UnusableItem      ; SECRET_KEY
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Link Cable Evolution Item
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-;	dw UnusableItem
-	dw ItemUseEvoStone   ; LINK CABLE
-	
+	dw UnusableItem
 	dw UnusableItem      ; BIKE_VOUCHER
 	dw ItemUseXAccuracy  ; X_ACCURACY
 	dw ItemUseEvoStone   ; LEAF_STONE
@@ -196,7 +191,6 @@ ItemUseBall:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Gen 3 Style Catching by ZetaPhoenix
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
  ;HP calc
 	xor a
 	ldh [hMultiplicand], a
@@ -667,7 +661,14 @@ ItemUseBall:
 	ld [wd11e], a
 	ld a, [wBattleType]
 	dec a ; is this the old man battle?
-	jr z, .oldManCaughtMon ; if so, don't give the player the caught Pokémon
+;=========================================
+; Adding pokemon box capture notification
+; this has nothing todo but 
+; stopped it reaching its destination
+;=========================================
+	jp z, .oldManCaughtMon ; if so, don't give the player the caught Pokémon
+;	jr z, .oldManCaughtMon ; if so, don't give the player the caught Pokémon
+;=========================================
 
 	ld hl, ItemUseBallText05
 	call PrintText
@@ -718,6 +719,25 @@ ItemUseBall:
 	ld hl, ItemUseBallText08
 .printTransferredToPCText
 	call PrintText
+;=========================================
+; Adding pokemon box capture notification
+; warning for half and full box
+;=========================================
+	ld a, [wNumInBox]
+	cp MONS_PER_BOX
+	jr z, .isFull
+	cp 10
+	jr nz, .skipboxtext
+	; warning at half full box (count == 10 exactly)
+	ld hl, BoxHalfFullText
+	jr .print
+.isFull
+	; warning at full box (count == 20 exactly)
+	ld hl, BoxNowFullText
+.print
+	call PrintText
+.skipboxtext
+;=========================================
 	jr .done
 
 .oldManCaughtMon
@@ -782,6 +802,19 @@ ItemUseBallText06:
 	sound_dex_page_added
 	text_promptbutton
 	text_end
+
+;=========================================
+; Adding pokemon box capture notification
+; warning for half and full box
+;=========================================
+BoxNowFullText:
+	text_far _BoxNowFullText
+	text_end
+	
+BoxHalfFullText:
+	text_far _BoxHalfFullText
+	text_end
+;=========================================
 
 ItemUseTownMap:
 	ld a, [wIsInBattle]

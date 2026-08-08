@@ -192,13 +192,6 @@ ENDC
 	farcall CalcLevelFromExperience
 	pop hl
 	ld a, [hl] ; current level
-	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Skipping move-learn on level-up - Joenote
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; wTempCoins1 was chosen because it's used only for slot machine and gets defaulted to 1 during the mini-game
-	ld [wTempCoins1], a ; joenote - fixing skip move-learn glitch: need to store the current level in wram
-	
 	cp d
 	jp z, .nextMon ; if level didn't change, go to next mon
 IF GEN_2_GRAPHICS

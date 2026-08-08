@@ -780,6 +780,22 @@ SetPal_Overworld:
 
 	CALL_INDIRECT LoadTilesetPalette
 
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+	; LoadOverworldSpritePalettes just set W2_ForceOBPUpdate as a side
+	; effect - clear it here so the DAY colors it just loaded don't get
+	; pushed to hardware before the night-time override below runs
+	ld a, 2
+	ldh [rSVBK], a
+	xor a
+	ld [W2_ForceBGPUpdate], a
+	ld [W2_ForceOBPUpdate], a
+	xor a
+	ldh [rSVBK], a
+;=======================================
+
 	; Wait 2 frames before updating palettes (if LCD is on)
 	ldh a, [rLCDC]
 	and rLCDC_ENABLE_MASK

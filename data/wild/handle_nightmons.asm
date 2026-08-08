@@ -3,10 +3,8 @@
 ; Modified version of Mayze's system
 ;=======================================
 HandleNightMons:
-	; replace the 1st, 2nd, and 3rd grassmon slots
 	ld hl, NightWildMonPointers
 	ld a, [wCurMap]
-	; get wild data for current map
 	ld c, a
 	ld b, 0
 	add hl, bc
@@ -14,23 +12,20 @@ HandleNightMons:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a       ; hl now points to wild data for current map
-	ld a, [hli]
+
+	ld de, wGrassMons
+	ld b, 10      ; wGrassMons holds 10 slots (confirmed: $14 bytes = 20 bytes = 10 pairs)
+.replaceLoop
+	ld a, [hli]   ; level
 	cp $ff
 	ret z
-	; Replace Pokemon 1 (Slot 0)
-	ld [wGrassMons], a      ; level
-	ld a, [hli]
-	ld [wGrassMons+1], a    ; species
-	; Replace Pokemon 2 (Slot 1)
-	ld a, [hli]             ; level
-	ld [wGrassMons+2], a    ; wGrassMons+2 = Slot 1 level
-	ld a, [hli]             ; species
-	ld [wGrassMons+3], a    ; wGrassMons+3 = Slot 1 species
-	; Replace Pokemon 3 (Slot 2)
-	ld a, [hli]             ; level
-	ld [wGrassMons+4], a    ; wGrassMons+4 = Slot 2 level
-	ld a, [hli]             ; species
-	ld [wGrassMons+5], a    ; wGrassMons+5 = Slot 2 species
+	ld [de], a
+	inc de
+	ld a, [hli]   ; species
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .replaceLoop
 	ret
 
 NightWildMonPointers:
@@ -286,16 +281,26 @@ NightWildMonPointers:
 
 NoNightMons:
 	db $ff
-	
+
+; possible to add 10 now edit later
 ForestNightMons:
 	db 4, ZUBAT
 	db 5, EKANS
 	db 5, VENONAT
+	db 4, ZUBAT
+	db 5, EKANS
+	db 5, VENONAT
+	db 4, ZUBAT
+	db 5, EKANS
+	db 5, VENONAT
+	db 20, KOFFING
+	db $ff
 
 DiglettNightMons:
 	db 20, ZUBAT
 	db 20, KOFFING
 	db 15, GOLBAT
+	db $ff
 
 MtMoonNightMons:
 	db 9, ZUBAT
@@ -306,109 +311,130 @@ Route1NightMons:
 	db 3, ZUBAT
 	db 3, ZUBAT
 	db 5, RATTATA
+	db $ff
 
 Route2NightMons:
 	db 3, RATTATA
 	db 4, ZUBAT
 	db 6, ZUBAT
+	db $ff
 
 Route3NightMons:
 	db 9, ZUBAT
 	db 10, PARAS
 	db 12, CLEFAIRY
+	db $ff
 
 Route4NightMons:
 	db 10, ZUBAT
 	db 12, ZUBAT
 	db 9, CLEFAIRY
+	db $ff
 
 Route5NightMons:
 	db 15, MEOWTH
 	db 14, EKANS
 	db 16, ZUBAT
+	db $ff
 
 Route6NightMons:
 	db 14, PSYDUCK
 	db 16, MEOWTH
 	db 18, GOLDUCK
+	db $ff
 
 Route7NightMons:
 	db 20, ZUBAT
 	db 15, ODDISH
 	db 19, ZUBAT
+	db $ff
 
 Route8NightMons:
 	db 15, GASTLY
 	db 18, MEOWTH
 	db 20, DROWZEE
+	db $ff
 
 Route9NightMons:
 	db 16, ZUBAT
 	db 18, ZUBAT
 	db 20, RATICATE
+	db $ff
 
 Route10NightMons:
 	db 16, ZUBAT
 	db 15, POLIWAG
 	db 20, RATICATE
+	db $ff
 
 Route11NightMons:
 	db 16, DROWZEE
 	db 15, RATTATA
 	db 18, DROWZEE
+	db $ff
 
 Route12NightMons:
 	db 25, GLOOM
 	db 28, WEEPINBELL
 	db 29, POLIWHIRL
+	db $ff
 
 Route13NightMons:
 	db 25, BELLSPROUT
 	db 28, ODDISH
 	db 29, GLOOM
+	db $ff
 
 Route14NightMons:
 	db 26, GLOOM
 	db 30, HAUNTER
 	db 30, VENOMOTH
+	db $ff
 
 Route15NightMons:
 	db 26, ZUBAT
 	db 32, VENOMOTH
 	db 30, GLOOM
+	db $ff
 
 Route16NightMons:
 	db 22, RATICATE
 	db 24, ARBOK
 	db 23, GOLBAT
+	db $ff
 
 Route17NightMons:
 	db 26, GOLBAT
 	db 28, POLIWHIRL
 	db 29, ARBOK
+	db $ff
 
 Route21NightMons:
 	db 15, ZUBAT
 	db 12, EKANS
 	db 20, RATICATE
+	db $ff
 
 Route22NightMons:
 	db 2, POLIWAG
 	db 4, GOLBAT
 	db 5, PSYDUCK
+	db $ff
 
 Route23NightMons:
 	db 40, VENOMOTH
 	db 41, POLIWHIRL
 	db 36, SLOWBRO
+	db $ff
 
 Route24NightMons:
 	db 12, POLIWAG
 	db 14, PSYDUCK
 	db 13, ODDISH
+	db $ff
 
 Route25NightMons:
 	db 12, ODDISH
 	db 14, VENONAT
 	db 13, ZUBAT
-	
+		db $ff

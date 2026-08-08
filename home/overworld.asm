@@ -41,55 +41,17 @@ EnterMap::
 
 OverworldLoop::
 	call DelayFrame
-
 ; ========================================
 ; Adding Player Running Animation 
 ; Handle Running State (runs every frame)
 ; ========================================
     call HandleRunningState
-; =======================================
-; Adding Day and night cycle by Mayze
-; =======================================
-	; Check if minute changed
-	ld a, [wPlayTimeMinutes]
-	ld b, a
-	ld a, [wLastMinuteCheck]
-	cp b
-	jr z, .skipTimeCheck
-	
-	; Store new minute
-	ld a, b
-	ld [wLastMinuteCheck], a
-	
-	; Check if day/night state changed
-	call CheckDayNight
-	jr c, .isNight
-	
-	; DAY
-	ld a, [wDayNightState]
-	and a
-	jr z, .skipTimeCheck  ; Already day
-	
-	; Changed to day - store state and reload palettes
-	xor a
-	ld [wDayNightState], a
-	farcall ReloadPalettes
-	jr .skipTimeCheck
-	
-.isNight
-	; NIGHT
-	ld a, [wDayNightState]
-	and a
-	jr nz, .skipTimeCheck  ; Already night
-	
-	; Changed to night - store state and reload palettes
-	ld a, 1
-	ld [wDayNightState], a
-	farcall ReloadPalettes
-	
-.skipTimeCheck
-; =======================================
-	
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+	call CheckDayNightTransition
+;=======================================
 	
 OverworldLoopLessDelay::
 	call DelayFrame
@@ -2563,3 +2525,49 @@ HandleRunningState::
     ld [wPlayerIsRunning], a
     jp LoadWalkingPlayerSpriteGraphics
 	
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+CheckDayNightTransition:
+	; Check if minute changed
+	ld a, [wPlayTimeMinutes]
+	ld b, a
+	ld a, [wLastMinuteCheck]
+	cp b
+	jr z, .skipTimeCheck
+	
+	; Store new minute
+	ld a, b
+	ld [wLastMinuteCheck], a
+	
+	; Check if day/night state changed
+	call CheckDayNight
+	jr c, .isNight
+	
+	; DAY
+	ld a, [wDayNightState]
+	and a
+	jr z, .skipTimeCheck  ; Already day
+	
+	; Changed to day - store state and reload palettes
+	xor a
+	ld [wDayNightState], a
+	farcall ReloadPalettes
+	jr .skipTimeCheck
+	
+.isNight
+	; NIGHT
+	ld a, [wDayNightState]
+	and a
+	jr nz, .skipTimeCheck  ; Already night
+	
+	; Changed to night - store state and reload palettes
+	ld a, 1
+	ld [wDayNightState], a
+	farcall ReloadPalettes
+	
+.skipTimeCheck
+	ret
+; =======================================
+

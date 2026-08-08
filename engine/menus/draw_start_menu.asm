@@ -53,34 +53,32 @@ DrawStartMenu::
 	call PrintStartMenuItem
 	ld de, StartMenuOptionText
 	call PrintStartMenuItem
-;=======================================
-; Adding Day and night cycle
-; Modified version of Mayze's system
-;=======================================
-	; Always display day/night - remove the problematic jr nz
-	call .printDayNightText
-	; Skip the old exit text
-	jr .afterDayNight
-;=======================================
-	
 	ld de, StartMenuExitText
 	call PlaceString
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+	; Always display day/night
+	call .printDayNightText
+;=======================================
+	
+	ld hl, wd730
+	res 6, [hl] ; turn pauses between printing each letter back on
+	ret
 	
 ;=======================================
 ; Adding Day and night cycle
 ; Modified version of Mayze's system
 ;=======================================
-.printDayNightText ;credit to base daynight goes to makers of maize and pokesparkyellow, I just fixed it so it wasn't bugged in viridian/caves.
-	; Remove this call - it was causing garbage
-	; call PlaceString
-	
-	; display night or day
-	coord hl, 1, 0 ; $c3aa
+.printDayNightText
+	; display boder
+	coord hl, 1, 0
 	lb bc, 3, 7
 	call TextBoxBorder
 	coord hl, 3, 2
 	
-	; 30-MINUTE CYCLE CHECK
+	; display night or day
 	call CheckDayNight
 	jr c, .night
 	ld de, DayText
@@ -90,19 +88,8 @@ DrawStartMenu::
 .gotText
 	call PlaceString
 	ret
-.afterDayNight
 ;=======================================
-	
-	ld hl, wd730
-	res 6, [hl] ; turn pauses between printing letters back on
-	ret
 
-DayText:
-	db " Day@"
-
-NightText:
-	db "Night@"
-;=======================================
 	
 StartMenuPokedexText:
 	db "POKéDEX@"
@@ -126,6 +113,17 @@ StartMenuExitText:
 StartMenuOptionText:
 	db "OPTION@"
 
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+DayText:
+	db " Day@"
+
+NightText:
+	db "Night@"
+;=======================================
+
 PrintStartMenuItem:
 	push hl
 	call PlaceString
@@ -134,10 +132,9 @@ PrintStartMenuItem:
 	add hl, de
 	ret
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding Start menu descriptions
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
+;==================================
 ; prints a short blurb about the
 ; current selection, just like in GSC
 DrawMenuDescription::
@@ -179,5 +176,6 @@ DrawMenuDescription::
 ; finally, display the string.
 	hlcoord 1, 12
 	jp PlaceString
+;==================================
 
 INCLUDE "data/start_menu_descriptions.asm"

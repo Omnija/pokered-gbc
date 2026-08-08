@@ -232,13 +232,14 @@ SaveSAVtoSRAM0:
 	ld de, sSpriteData
 	ld bc, wSpriteDataEnd - wSpriteDataStart
 	call CopyData
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;================================
 ; Fix mid saving file corruption
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;================================
  	ld hl, wPartyDataStart
  	ld de, sPartyData
  	ld bc, wPartyDataEnd - wPartyDataStart
  	call CopyData
+;================================
 
 	ld hl, wBoxDataStart
 	ld de, sCurBoxData
@@ -301,13 +302,14 @@ SaveSAVtoSRAM2:
 SaveSAVtoSRAM::
 	ld a, $2
 	ld [wSaveFileStatus], a
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;================================
 ; Fix mid saving file corruption
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;================================
 	jp SaveSAVtoSRAM0
 ;	call SaveSAVtoSRAM0
 ;	call SaveSAVtoSRAM1
 ;	jp SaveSAVtoSRAM2
+;================================
 
 SAVCheckSum:
 ;Check Sum (result[1 byte] is complemented)
@@ -454,11 +456,17 @@ DisplayChangeBoxMenu:
 	ldh [hAutoBGTransferEnabled], a
 	ld a, A_BUTTON | B_BUTTON
 	ld [wMenuWatchedKeys], a
+	
+; =======================================
+; Adding PC Pokemon Count Display 
+; MENU DIMENSIONS
+; 11 menu items (0-11), starting at row 1, col 12
+; =======================================
 	ld a, 11
 	ld [wMaxMenuItem], a
 	ld a, 1
 	ld [wTopMenuItemY], a
-	ld a, 12
+	ld a, 7 ; cursor location
 	ld [wTopMenuItemX], a
 	xor a
 	ld [wMenuWatchMovingOutOfBounds], a
@@ -466,41 +474,187 @@ DisplayChangeBoxMenu:
 	and $7f
 	ld [wCurrentMenuItem], a
 	ld [wLastMenuItem], a
+	
+; =======================================
+; Adding PC Pokemon Count Display 
+; TOP BOX - "Choose a POKEMON BOX."
+; Position: row 0, col 0, size 2x9
+; =======================================
 	hlcoord 0, 0
-	ld b, 2
-	ld c, 9
+	ld b, 3
+	ld c, 6
+;	ld b, 2
+;	ld c, 9
 	call TextBoxBorder
 	ld hl, ChooseABoxText
 	call PrintText
-	hlcoord 11, 0
+	
+; =======================================
+; Adding PC Pokemon Count Display 
+; RIGHT BOX - Box list
+; Position: row 0, col 11, size 12x7
+; =======================================	
+	hlcoord 6, 0
+;	hlcoord 11, 0
 	ld b, 12
-	ld c, 7
+	ld c, 12
+;	ld c, 7
 	call TextBoxBorder
+	
+; =======================================
+; Adding PC Pokemon Count Display 
+; Uses UILayoutFlags to draw without cursor interference
+; Box names start at row 1, col 13
+; =======================================
 	ld hl, hUILayoutFlags
 	set 2, [hl]
 	ld de, BoxNames
-	hlcoord 13, 1
+	hlcoord 8, 1
 	call PlaceString
 	ld hl, hUILayoutFlags
 	res 2, [hl]
+	
+; =======================================
+; Adding PC Pokemon Count Display 
+; DISPLAY CURRENT BOX NUMBER
+; Shows "BOX No. X" at row 2, col 1
+; Handles 1-12 (single or double digit)
+; =======================================
 	ld a, [wCurrentBoxNum]
 	and $7f
 	cp 9
 	jr c, .singleDigitBoxNum
 	sub 9
-	hlcoord 8, 2
+	hlcoord 3, 2 ; first digit
 	ld [hl], "1"
 	add "0"
 	jr .next
 .singleDigitBoxNum
 	add "1"
 .next
-	ldcoord_a 9, 2
-	hlcoord 1, 2
-	ld de, BoxNoText
+	ldcoord_a 4, 2 ; second digit
+	hlcoord 1, 2 ; text No
+	ld de, NoText2
 	call PlaceString
+	
+; =======================================
+; Adding PC Pokemon Count Display 
+; Adding BOX COUNT UNDER "No. X"
+; Shows "0/20" at row 3, col 1
+; =======================================
+	; Display the count number
+	hlcoord 1, 3
+	ld a, [wNumInBox]
+	and $7f
+; Display as two digits (0-20)
+	cp 10
+	jr c, .singleDigitBoxCount
+	cp 20
+	jr z, .twentyBoxCount
+	sub 10
+	ld [hl], "1"
+	inc hl
+	add "0"
+	ld [hl], a
+	jr .showSlashBoxCount
+.twentyBoxCount
+	ld [hl], "2"
+	inc hl
+	ld [hl], "0"
+	jr .showSlashBoxCount
+.singleDigitBoxCount
+	add "0"
+	ld [hl], a
+	inc hl
+;	ld [hl], " "
+	
+.showSlashBoxCount
+	inc hl
+	ld [hl], "/"
+	inc hl
+	ld [hl], "2"
+	inc hl
+	ld [hl], "0"
+
+; =======================================
+; Adding PC Pokemon Count Display 
+; Adding BOX ABOVE "No. X"
+; Shows BOX text
+; =======================================
+	hlcoord 1, 1
+	ld de, BoxText2
+	call PlaceString
+; =======================================
+
 	call GetMonCountsForAllBoxes
-	hlcoord 18, 1
+	
+; =======================================
+; Adding PC Pokemon Count Display 
+; DISPLAY COUNTS NEXT TO EACH BOX NUMBER
+; =======================================
+	hlcoord 14, 1
+	ld de, wBoxMonCounts
+	ld b, 12
+	
+.loopCounts
+	push hl
+	push de
+	
+	; Get count
+	ld a, [de]
+	and $7f
+	
+	; Display as two digits (0-20)
+	cp 10
+	jr c, .singleDigitCount
+	cp 20
+	jr z, .twentyCount
+	sub 10
+	ld [hl], "1"
+	inc hl
+	add "0"
+	ld [hl], a
+	jr .showSlashCount
+.twentyCount
+	ld [hl], "2"
+	inc hl
+	ld [hl], "0"
+	jr .showSlashCount
+.singleDigitCount
+	add "0"
+	ld [hl], a
+	inc hl
+;	ld [hl], " "
+	
+.showSlashCount
+	inc hl
+	ld [hl], "/"
+	inc hl
+	ld [hl], "2"
+	inc hl
+	ld [hl], "0"
+	
+	pop de
+	pop hl
+	
+	inc de
+	ld a, 20
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	
+	dec b
+	jr nz, .loopCounts
+	
+; =======================================
+; DISPLAY BOX COUNTS (Pokeball icons)
+; Position: row 1, col 18
+; Loops through all 12 boxes
+; Shows pokeball if box has Pokemon
+; =======================================
+	hlcoord 13, 1
 	ld de, wBoxMonCounts
 	ld bc, SCREEN_WIDTH
 	ld a, $c
@@ -509,6 +663,22 @@ DisplayChangeBoxMenu:
 	ld a, [de]
 	and a ; is the box empty?
 	jr z, .skipPlacingPokeball
+	
+; =======================================
+; Adding PC Pokemon Count Display 
+; Pokeball has X when full
+;=========================================
+	cp MONS_PER_BOX ; is box full?
+	jr nz, .notFull
+	
+	; Box is full - place X ball ($33)
+	ld a, $e7 	; change for icon image
+	ld [hl], a
+	jr .skipPlacingPokeball
+
+.notFull
+;=========================================
+
 	ld [hl], $78 ; place pokeball tile next to box name if box not empty
 .skipPlacingPokeball
 	add hl, bc
@@ -538,8 +708,18 @@ BoxNames:
 	next "BOX11"
 	next "BOX12@"
 
-BoxNoText:
-	db "BOX No.@"
+; =======================================
+; Adding PC Pokemon Count Display 
+; =======================================
+BoxText2:
+	db "<PKMN>BOX@"
+
+NoText2:
+	db "№.@"
+
+;BoxNoText:
+;	db "BOX No.@"
+; =======================================
 
 EmptyAllSRAMBoxes:
 ; marks all boxes in SRAM as empty (initialisation for the first time the

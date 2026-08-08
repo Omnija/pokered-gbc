@@ -65,7 +65,6 @@ IF DEF(_DEBUG)
 	ld a, 15
 	ld [hli], a
 	ld [hl], a
-	
 
 	; Jolteon gets Thunderbolt.
 	ld hl, wPartyMon3Moves + 3
@@ -142,7 +141,7 @@ DebugItemsList:
 	db MASTER_BALL, 99
 	db BICYCLE, 1
 	db FULL_RESTORE, 99
-	db FULL_HEAL, 99
+	db REVIVE, 99
 	db ESCAPE_ROPE, 99
 	db RARE_CANDY, 99
 	db TOWN_MAP, 1

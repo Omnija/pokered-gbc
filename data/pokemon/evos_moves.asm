@@ -684,7 +684,8 @@ GravelerEvosMoves:
 
 ChanseyEvosMoves:
 ; Evolutions
-	db EV_TRADE, 1, KISSLEY
+	db EV_LEVEL, 42, KISSLEY
+;	db EV_TRADE, 1, BLISSEY	
 	db 0
 ; Learnset
 	db 24, SING
@@ -1062,7 +1063,6 @@ MurmuderEvosMoves:
 	db 12, BIND
 	db 18, ROCK_THROW
 	db 24, BITE
-	db 30, SLAM
 	db 42, SLAM
 	db 54, IRON_DEFENSE
 	db 60, IRON_STRIKE
@@ -1492,7 +1492,7 @@ JigglypuffEvosMoves:
 	db 1, SING
 	db 1, DOUBLESLAP
 	db 1, DEFENSE_CURL
-	db 12, DRAININGKISS
+;	db 12, DRAININGKISS
 	db 16, SLAM
 	db 22, LOVELY_KISS 
 	db 32, DEFENSE_CURL
@@ -1515,15 +1515,14 @@ WigglytuffEvosMoves:
 
 EeveeEvosMoves:
 ; Evolutions
+	db EV_TRADE, 1, SYLVEON
 	db EV_ITEM, FIRE_STONE, 1, FLAREON
 	db EV_ITEM, THUNDER_STONE, 1, JOLTEON
 	db EV_ITEM, WATER_STONE, 1, VAPOREON
 	db EV_ITEM, LEAF_STONE, 1, LEAFEON
-	db EV_ITEM, MOON_STONE, 1, UMBREON
-	db EV_TRADE, 1, SYLVEON
-	db EV_MAP, ROUTE_16, ESPEON		; Map Evolution
-	db EV_MAP, ROUTE_18, ESPEON		; Map Evolution
-	db EV_MAP, SEAFOAM_ISLANDS_B4F, GLACEON		; Map Evolution
+	db EV_MAP, SEAFOAM_ISLANDS_B1F, GLACEON		; Map Evolution
+	db EV_NIGHT, 1, UMBREON 
+	db EV_DAY, 1, ESPEON 
 	db 0
 ; Learnset
 	db 27, QUICK_ATTACK
@@ -1625,7 +1624,6 @@ ParasEvosMoves:
 PoliwhirlEvosMoves:
 ; Evolutions
 	db EV_TRADE, 1, POLITOED
-	db EV_ITEM, LINK_CABLE, 1, POLITOED
 	db EV_ITEM, WATER_STONE, 1, POLIWRATH
 	db EV_ITEM, MOON_STONE, 1, POLIKING
 	db 0
@@ -1821,7 +1819,7 @@ ButterfreeEvosMoves:
 	db 21, SUPERSONIC
 	db 26, WHIRLWIND
 	db 32, PSYBEAM
-	db EVOLUTION_MOVE, GUST
+;	db EVOLUTION_MOVE, GUST
 	db 0
 
 MachampEvosMoves:
@@ -2095,7 +2093,6 @@ MissingNo92EvosMoves:
 HaunterEvosMoves:
 ; Evolutions
 	db EV_TRADE, 1, GENGAR
-	db EV_ITEM, LINK_CABLE, 1, GENGAR
 	db 0
 ; Learnset
 	db 29, HYPNOSIS

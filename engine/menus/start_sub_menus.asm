@@ -308,12 +308,13 @@ StartMenu_Item::
 	jr .exitMenu
 .notInCableClubRoom
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding item Sorting In Bag + PC
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 	ld hl,wFlags_0xcd60
 	set 2,[hl]
 	res 4,[hl]
+;==================================
 
 	ld bc, wNumBagItems
 	ld hl, wListPointer
@@ -328,23 +329,24 @@ StartMenu_Item::
 	ld [wCurrentMenuItem], a
 	call DisplayListMenuID
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding item Sorting In Bag
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 	jp nz, .sortItems
+;==================================
 	
 	ld a, [wCurrentMenuItem]
 	ld [wBagSavedMenuItem], a
 	jr nc, .choseItem
 .exitMenu
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding item Sorting In Bag + PC
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 	ld hl,wFlags_0xcd60
 	res 2,[hl]
 	res 4,[hl]
-
+;==================================
 
 	call LoadScreenTilesFromBuffer2 ; restore saved screen
 	call LoadTextBoxTilePatterns
@@ -376,12 +378,13 @@ StartMenu_Item::
 	ld [hli], a ; current menu item ID
 	inc hl
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;========================================
 ; Adding Item Descrption (Info) - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;========================================
 	ld a, 2 ; Merged inc a 2x [(USE/INFO/TOSS)]
 ;	inc a ; add 3rd option to (use/info/toss)
 ;	inc a ; a = 1
+;========================================
 
 	ld [hli], a ; max menu item ID
 	ld a, A_BUTTON | B_BUTTON
@@ -409,17 +412,19 @@ StartMenu_Item::
 	jp ItemMenuLoop
 .notBicycle2
 	ld a, [wCurrentMenuItem]
+	
+;========================================
 ;	and a
 ;	jr nz, .tossItem
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;========================================
 ; Adding Item Descriptions (Info) - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;========================================
 	cp a, 2
 	jr z, .tossItem
 	cp a, 1
 	jr z, .infoItem
 .useItem
+;========================================
 
 ; use item
 	ld [wPseudoItemID], a ; a must be 0 due to above conditional jump
@@ -478,22 +483,24 @@ StartMenu_Item::
 .tossZeroItems
 	jp ItemMenuLoop
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;========================================
 ; Adding Item Descriptions (Info) - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;========================================
 .infoItem
 	ld a,[wcf91]
 	ld hl, DisplayItemDescription
 	ld b, Bank(DisplayItemDescription)
 	call Bankswitch
 	jp ItemMenuLoop
+;========================================
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;========================================
 ; Adding item Sorting In Bag
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;========================================
 .sortItems
 	callfar SortItems
 	jp ItemMenuLoop
+;========================================
 
 CannotUseItemsHereText:
 	text_far _CannotUseItemsHereText
@@ -536,15 +543,16 @@ DrawTrainerInfo:
 	ld de, RedPicFront
 	lb bc, BANK(RedPicFront), $01
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;========================================
 ; Adding Female Player - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;========================================	
 	ld a, [wPlayerGender] ; Adding gender check
 	and a      ; Adding gender check
  	jr z, .AreBoy
    	ld de, GreenPicFront
     ld b, BANK(GreenPicFront)
 .AreBoy
+;========================================
 	
 	predef DisplayPicCenteredOrUpperRight
 	call DisableLCD
@@ -754,11 +762,12 @@ SwitchPartyMon::
 	ld a, [wCurrentMenuItem]
 	call SwitchPartyMon_ClearGfx
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;============================================
 ; Adding All Unique Party Menu Sprite Icons
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;============================================
 ;	jp RedrawPartyMenu_
 	jp RedrawPartyMenu_ReloadSprites
+;============================================
 
 SwitchPartyMon_ClearGfx:
 	push af

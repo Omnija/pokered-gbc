@@ -229,3 +229,25 @@ _BoxFullCannotThrowBallText::
 	line "is full! Can't"
 	cont "use that item!"
 	prompt
+
+;=========================================
+; Adding pokemon box capture notification
+; warning for half and full box
+;=========================================
+_BoxNowFullText::
+	text "The #MON BOX"
+	line "is now full!"
+
+	para "Change the BOX at"
+	line "a #MON CENTER!"
+	prompt
+	
+_BoxHalfFullText::
+	text "Your #MON BOX"
+	line "is half full!"
+
+	para "This #MON BOX"
+	line "currently has"
+	cont "10/20 remaining!"
+	prompt
+;=========================================

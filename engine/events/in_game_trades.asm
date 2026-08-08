@@ -547,8 +547,8 @@ IsInList:
     ret
 	
 ;=========================
-; Only these are valid
 ; Adding trade back NPC
+; Only these are valid
 ;=========================	
 TradeEvoAllowList:
     db KADABRA

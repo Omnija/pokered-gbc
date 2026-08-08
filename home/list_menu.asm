@@ -51,9 +51,9 @@ DisplayListMenuID::
 	ld a, 5
 	ld [wTopMenuItemX], a
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding item Sorting In Bag + PC
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 	ld a, [wFlags_0xcd60]
 	ld b, a
 	ld a, A_BUTTON | B_BUTTON | SELECT
@@ -64,6 +64,7 @@ DisplayListMenuID::
 
 ;	ld a, A_BUTTON | B_BUTTON | SELECT | START ; Adding item Sorting In Bag
 ;	ld a, A_BUTTON | B_BUTTON | SELECT
+;==================================
 
 	ld [wMenuWatchedKeys], a
 	ld c, 10
@@ -187,11 +188,12 @@ DisplayListMenuIDLoop::
 	bit 2, a ; was the select button pressed?
 	jp nz, HandleItemListSwapping ; if so, allow the player to swap menu entries
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding item Sorting In Bag
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 	bit 3, a ; was the start button pressed?
 	jp nz, .sortItems ; if so, allow the player to swap menu entries
+;==================================
 	
 	ld b, a
 	bit 7, b ; was Down pressed?
@@ -213,18 +215,19 @@ DisplayListMenuIDLoop::
 	dec [hl]
 	jp DisplayListMenuIDLoop
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding item Sorting In Bag
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 .sortItems
 	rra ; Sets the zero flag to 0 so the sorting function will happen
 	rla
 	jp BankswitchBack
+;==================================
 
 DisplayChooseQuantityMenu::
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================================
 ; Adding Quantity Menus: Add or Subtract 10
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================================
  	jpfar _DisplayChooseQuantityMenu
 	
 ; text box dimensions/coordinates for just quantity
@@ -384,9 +387,9 @@ DisplayChooseQuantityMenu::
 ;	ld [wMenuItemToSwap], a ; 0 means no item is currently being swapped
 ;	ld a, $ff
 ;	ret
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================================================
 ; All code above was moved to engine/menus/quantity_menu.asm
-
+;=============================================================
 
 InitialQuantityText::
 	db "×01@"

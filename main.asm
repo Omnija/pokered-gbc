@@ -421,7 +421,7 @@ INCLUDE "color/animations.asm"
 ; Relocated to Pics						   ;
 ;===========================================
 
-SECTION "Pokemon Features", ROMX
+SECTION "New Pokemon Features", ROMX
 ;===========================================
 ; Adding Pokemon Shiny & Genders
 INCLUDE "engine/pokemon/mon_gender.asm"
@@ -445,7 +445,7 @@ INCLUDE "data/trainers/parties.asm"
 INCLUDE "data/trainers/encounter_types.asm"
 INCLUDE "engine/overworld/item_shortcuts.asm" ; quick item shortcut
 
-SECTION "NPC Features", ROMX
+SECTION "New NPC Features", ROMX
 ;===========================================
 ; Adding Relearner/Tutor/Deleter - Mateo
 INCLUDE "engine/events/move_relearner.asm"
@@ -455,7 +455,7 @@ INCLUDE "engine/events/move_deleter.asm"
 ; Adding Breeding System - Mateo
 INCLUDE "engine/events/daycare_breeding.asm"
 
-SECTION "Item Features", ROMX
+SECTION "New Item Features", ROMX
 ;===========================================
 ; Adding Item Descriptions (Info) - Mateo
 INCLUDE "engine/menus/item_descriptions.asm"
