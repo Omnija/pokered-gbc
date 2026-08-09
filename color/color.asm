@@ -779,7 +779,12 @@ SetPal_Overworld:
 	ldh [rSVBK], a
 
 	CALL_INDIRECT LoadTilesetPalette
-
+	
+;=======================================
+; Adding Seafoam Islands icy palette
+; B1F / B2F / B3F / B4F
+;=======================================
+	call LoadSeafoamIslandPalette
 ;=======================================
 ; Adding Day and night cycle
 ; Modified version of Mayze's system
@@ -1208,6 +1213,57 @@ ReloadPalettes::
 	call SetPal_Overworld
 	ret
 ; =======================================
+
+;=======================================
+; Adding Seafoam Islands icy palette
+; B1F / B2F / B3F / B4F
+;=======================================
+LoadSeafoamIslandPalette::
+     ld a, [wCurMap]
+
+    cp SEAFOAM_ISLANDS_B1F
+    jr z, .seafoam
+
+    cp SEAFOAM_ISLANDS_B2F
+    jr z, .seafoam
+
+    cp SEAFOAM_ISLANDS_B3F
+    jr z, .seafoam
+
+    cp SEAFOAM_ISLANDS_B4F
+    jr nz, .done
+
+.seafoam
+    ; TEST ONLY
+    ; Make all 8 background palettes use PAL_REDMON.
+    ; This should be VERY obvious.
+
+    ld a, 2
+    ldh [rSVBK], a
+
+    ld d, PAL_SEAFOAM 
+    ld e, 0
+
+.bgLoop
+    push de
+    farcall LoadSGBPalette
+    pop de
+
+    inc e
+    ld a, e
+    cp 8
+    jr nz, .bgLoop
+
+    ; Force background palette refresh
+    ld a, 1
+    ld [W2_ForceBGPUpdate], a
+
+    xor a
+    ldh [rSVBK], a
+
+.done
+    ret
+;=======================================
 
 ; Everything else goes in bank $2C (unused by original game)
 SECTION "bank2C", ROMX

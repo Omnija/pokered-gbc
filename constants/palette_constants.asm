@@ -317,7 +317,11 @@ IF GEN_2_GRAPHICS
 ; Adding Female Player Palette - Mateo
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	const PAL_HEROF         ; $EC
-	
+;=======================================
+; Adding Seafoam Islands icy palette
+; B1F / B2F / B3F / B4F
+;=======================================
+	const PAL_SEAFOAM       ; $ED
 ; ======================================
 ; Adding SHINY palettes starting point
 ; ======================================

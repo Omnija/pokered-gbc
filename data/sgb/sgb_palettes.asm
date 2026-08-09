@@ -317,6 +317,11 @@ ELSE
 	RGB 31,31,31, 31,24,08, 08,14,25, 00,00,00 ; PAL_HERO
 ENDC
 	RGB 31,31,31, 31,24,08, 07,20,08, 00,00,00 ; PAL_HEROF
+;=======================================
+; Adding Seafoam Islands icy palette
+; B1F / B2F / B3F / B4F
+;=======================================
+	RGB 24,27,31, 10,17,25, 05,10,18, 00,00,00 ; PAL_SEAFOAM BASEMENT FLOORS
 
 SuperShinyPalettes:
 ; Shiny Pokemon begins

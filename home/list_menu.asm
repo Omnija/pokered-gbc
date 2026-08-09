@@ -604,3 +604,4 @@ PrintListMenuEntries::
 
 ListMenuCancelText::
 	db "CANCEL@"
+	

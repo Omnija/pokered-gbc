@@ -17,14 +17,14 @@
 	- PC Box selection displays current PKMN box count
 	- PC Change Box redesign + display current PKMN box count
 	- After PKMN capture, you will be notified at half and full box
+	- Allow renaming traded pokemon [Disabled 1OTID Check]
 
 [Debug Mode Features]
 
-		- Push B in wild battle to move cursor to Run [Debug Mode]
-		- Shiny pokedex status screen [Debug Mode]
-			- Hold (Select + data)
+	- Push B in wild battle to move cursor to Run [Debug Mode]
+	- Shiny pokedex status screen [Debug Mode]
+		- Hold (Select + data)
 	- Quantity Increments +10 or -10
-	- Allow renaming traded pokemon [Disabled 1OTID Check]
 	- Pokedex remembers your last position
 
 ## Upgrades to existing features
@@ -74,6 +74,7 @@
 
 	- Added the whole eeveelution to bill's pc
 	- Corrected pkmn over leveling evolution freeze
+	- Added Seaform Island basement floor icy palettes
 
 	- Struggle is now using [Unused Neutral] type [BIRD]
 		- Transform copying move now becomes Struggle

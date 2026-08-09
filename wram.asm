@@ -627,13 +627,11 @@ wEnemySubstituteHP::
 ; Adding Day and night cycle
 ; Modified version of Mayze's system
 ;=======================================
-wLastMinuteCheck::
-	ds 1  ; Last minute we checked
 wDayNightState::
 	ds 1  ; 0 = day, 1 = night
 ;=======================================
-;	ds 2
 
+	ds 1
 
 wMoveMenuType::
 ; 0=regular, 1=mimic, 2=above message box (relearn, heal pp..)

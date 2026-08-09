@@ -2529,45 +2529,28 @@ HandleRunningState::
 ; Adding Day and night cycle
 ; Modified version of Mayze's system
 ;=======================================
-CheckDayNightTransition:
-	; Check if minute changed
-	ld a, [wPlayTimeMinutes]
-	ld b, a
-	ld a, [wLastMinuteCheck]
-	cp b
-	jr z, .skipTimeCheck
-	
-	; Store new minute
-	ld a, b
-	ld [wLastMinuteCheck], a
-	
-	; Check if day/night state changed
-	call CheckDayNight
-	jr c, .isNight
-	
-	; DAY
-	ld a, [wDayNightState]
-	and a
-	jr z, .skipTimeCheck  ; Already day
-	
-	; Changed to day - store state and reload palettes
-	xor a
-	ld [wDayNightState], a
-	farcall ReloadPalettes
-	jr .skipTimeCheck
-	
-.isNight
-	; NIGHT
-	ld a, [wDayNightState]
-	and a
-	jr nz, .skipTimeCheck  ; Already night
-	
-	; Changed to night - store state and reload palettes
-	ld a, 1
-	ld [wDayNightState], a
-	farcall ReloadPalettes
-	
-.skipTimeCheck
-	ret
-; =======================================
+CheckDayNightTransition::
+    ; Get current day/night state
+    call CheckDayNight
+    jr c, .night
 
+.day
+    ld a, [wDayNightState]
+    and a
+    ret z                       ; Already day
+
+    ; Changed to day
+    xor a
+    ld [wDayNightState], a
+    ret
+
+.night
+    ld a, [wDayNightState]
+    and a
+    ret nz                      ; Already night
+
+    ; Changed to night
+    ld a, 1
+    ld [wDayNightState], a
+    ret
+; =======================================
