@@ -326,7 +326,7 @@ IF GEN_2_GRAPHICS
 ; Adding SHINY palettes starting point
 ; ======================================
 ; Change this when adding/removing trainers or pokemons
-NUM_MON_PALETTES EQU 199
+NUM_MON_PALETTES EQU 200
 ; ======================================
 	
 ENDC

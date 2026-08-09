@@ -2202,10 +2202,10 @@ CenterMonName:
 ; Adding Gender
 ;;;;;;;;;;;;;;;;;	
 PrintMonGender:
-	ld [wGenderTemp], a
+	ld [wTempGender], a
 	push hl
 	callfar GetMonGender
-	ld a, [wGenderTemp]
+	ld a, [wTempGender]
 	and a
 	jr z, .genderless
 	dec a

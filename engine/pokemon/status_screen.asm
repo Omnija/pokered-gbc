@@ -355,10 +355,10 @@ OKText:
 ;;;;;;;;;;;;;;;;;
 PrintMonGender_StatusScreen:
 	ld a, [wLoadedMonSpecies]
-	ld [wGenderTemp], a
+	ld [wTempGender], a
 	ld de, wLoadedMonDVs
 	callfar GetMonGender
-	ld a, [wGenderTemp]
+	ld a, [wTempGender]
 	and a
 	ret z
 	dec a

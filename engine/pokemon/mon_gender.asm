@@ -4,7 +4,7 @@
 
 GetMonGender::
 	ld hl, MonGenderRatios
-	ld a, [wGenderTemp]
+	ld a, [wTempGender]
 	dec a
 	ld c, a
 	ld b, 0
@@ -45,7 +45,7 @@ GetMonGender::
 .genderless
 	ld a, GENDERLESS
 .done
-	ld [wGenderTemp], a
+	ld [wTempGender], a
 	ret
 
 

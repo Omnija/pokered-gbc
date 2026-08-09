@@ -79,6 +79,7 @@ wCryPitch:: dw
 wCryLength:: dw
 
 wLastVolume:: db
+
 wUnusedMusicF9Flag:: db
 
 wSFXPriority::
@@ -255,6 +256,30 @@ ENDU
 	ds 80
 
 UNION
+
+; ===================================
+; Adding Storing pokemon level
+; ===================================
+wTempLevel::
+; ===================================
+; Adding Pokemon Genders
+; ===================================
+wTempGender::
+;=====================================
+; Adding Tutor/Physical/Special - Mateo
+;=====================================
+wTempMoveID::
+;=====================================	
+; Adding Individual Trainer DV's
+wTempDVs::
+;=====================================
+; Adding Status Screen DVs - Joenote
+wTempMonDVs::
+; bit 0 - Attack DVs
+; bit 1 - Defense DVs
+; bit 2 - Speed DVs
+; bit 3 - Special DVs
+;======================================
 wOverworldMap::
 	ds 1300
 wOverworldMapEnd::
@@ -263,48 +288,6 @@ NEXTU
 wTempPic::
 	ds 7 * 7 tiles
 ENDU
-
-;=========================
-; Adding Pokemon Genders
-wGenderTemp::
-;=====================================
-; Adding Individual Trainer DV's
-wTempDVs::
-;=====================================
-; Adding Status Screen DVs - Joenote
-; bit 0 - Attack DVs
-; bit 1 - Defense DVs
-; bit 2 - Speed DVs
-; bit 3 - Special DVs
-wTempMonDVs:: 
-	ds 4
-
-;=====================================
-; Tutor/Physical/Special - Mateo Code
-;=====================================
-wTempMoveID::
-;============================
-; Adding Shiny flag checks
-;============================
-wShinyMonFlag::       db    ; Current battle shiny flag (cc97)
-wShinyMonFlagPlayer:: db    ; Saved player shiny flag
-
-;=====================================
-; Adding Breeding System - Mateo
-;=====================================
-wExtraFlags::
-; bit 0 = set means clear or not set yet
-; bit 1 = Set means you can rematch trainer
-; bit 2 = Set means there is a baby at the Daycare
-	ds 1
-
-;=====================================
-; Adding Movement Counter - Mateo
-;=====================================
-wMovementCounter:: ; d13b
-; counts down once every step
-	ds 1
-;=====================================
 
 wRedrawRowOrColumnSrcTiles::
 ; the tiles of the row or column to be redrawn by RedrawRowOrColumn
@@ -558,8 +541,42 @@ wSwitchPartyMonTempBuffer::
 ; temporary buffer when swapping party mon data
 	ds 49
 
+NEXTU
+
+; ===================================
+; Adding Player Running Animation 
+; ===================================
+wPlayerIsRunning:: ds 1
+   ; $00 = walking
+   ; $01 = running
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+wDayNightState:: ds 1
+   ; $00 = day
+   ; $01 = night
+;=====================================
+; Adding Female Player - Mateo
+; ===================================
+wPlayerGender:: ds 1
+	; $00 = male
+	; $01 = female
+;=====================================
+; Adding Breeding/Rematch System
+; By mateo and joenote
+;=====================================
+wExtraFlags:: ds 1
+	; bit 0 = set means clear or not set yet
+	; bit 1 = Set means you can rematch trainer
+	; bit 2 = Set means there is a baby at the daycare
+; Adding Shiny flag checks
+;============================
+wShinyMonFlag::	db
+wShinyMonFlagPlayer:: db
 ;=========================================
-; Adding Relearner/Tutor/Deleter - Mateo
+; Adding Relearner/Tutor/Deleter
+; By Mateo
 ;=========================================
 wRelearnableMoves::
 ; List of move ids that can be re-learend (Move Relearner)
@@ -569,10 +586,9 @@ wDeletableMoves::
 ; List of move ids that can be deleted (Move Deleter)
 ; First byte is the number of moves in this list.
 ; List is terminated with $ff
-	ds 2
-
-NEXTU
-	ds 10
+;=========================================
+	ds 4
+;	ds 10
 
 wNumStepsToTake::
 ; used in Pallet Town scripted movement
@@ -616,22 +632,18 @@ wPlayerSubstituteHP::
 wEnemySubstituteHP::
 	ds 1
 
-;=========================================
-; Removed hardcoded debug pounds
-;=========================================
+
 ;wTestBattlePlayerSelectedMove::
 ; The player's selected move during a test battle.
 ; InitBattleVariables sets it to the move Pound.
 ;	ds 1
-;=======================================
-; Adding Day and night cycle
-; Modified version of Mayze's system
-;=======================================
-wDayNightState::
-	ds 1  ; 0 = day, 1 = night
-;=======================================
-
-	ds 1
+;=====================================
+; Adding Movement Counter - Mateo
+;=====================================
+wMovementCounter:: ds 2
+	; counts down once every step
+;=====================================
+;	ds 1
 
 wMoveMenuType::
 ; 0=regular, 1=mimic, 2=above message box (relearn, heal pp..)
@@ -703,7 +715,12 @@ wLowHealthAlarmDisabled::
 wPlayerMonMinimized::
 	ds 1
 
-	ds 13
+;==================================
+; Adding Individual Trainer Names
+;==================================
+wCurTrainerName:: ds 13
+
+;	ds 13
 
 wLuckySlotHiddenObjectIndex::
 
@@ -1082,7 +1099,6 @@ wSlotMachineWheel2MiddleTile::
 wTempCoins1::
 ; 2 bytes
 ; temporary variable used to add payout amount to the player's coins
-; also used for skipping move-learn on level-up
 
 wSlotMachineWheel2TopTile::
 	ds 1
@@ -1190,13 +1206,6 @@ wRightGBMonSpecies::
 wFlags_0xcd60::
 ; bit 0: is player engaged by trainer (to avoid being engaged by multiple trainers simultaneously)
 ; bit 1: boulder dust animation (from using Strength) pending
-
-;=========================================
-; Adding item Sorting In Bag + PC
-;=========================================
-; bit 2: Allow item sorting option
-; bit 3: If 1, then in PC bag
-
 ; bit 3: using generic PC
 ; bit 5: don't play sound when A or B is pressed in menu
 ; bit 6: tried pushing against boulder once (you need to push twice before it will move)
@@ -1413,8 +1422,6 @@ wPartyMenuHPBarColors::
 wStatusScreenHPBarColor::
 	ds 1
 
-	ds 7
-
 ;=========================================
 ; Adding RNG from Prism/PC - Joenote
 ;=========================================
@@ -1422,6 +1429,7 @@ wRNGState:: ds 4
 wRNGCumulativeDividerPlus:: ds 2
 wRNGCumulativeDividerMinus:: ds 1
 ;=========================================
+;	ds 7
 
 wCopyingSGBTileData::
 
@@ -1605,7 +1613,7 @@ wBattleMon:: battle_struct wBattleMon
 wTrainerClass::
 	ds 1
 
-	ds 1 ; unused?
+	ds 1
 
 wTrainerPicPointer::
 	ds 2
@@ -1631,12 +1639,6 @@ wTrainerName::
 ; 13 bytes for the letters of the opposing trainer
 ; the name is terminated with $50 with possible
 ; unused trailing letters
-	ds 13
-	
-;==================================
-; Adding Individual Trainer Names
-;==================================
-wCurTrainerName::
 	ds 13
 
 wIsInBattle::
@@ -1670,7 +1672,7 @@ wDamageMultipliers::
 ; bit 7: STAB
 	ds 1
 
-;wLoneAttackNo::	; Unused
+wLoneAttackNo::
 ; which entry in LoneAttacks to use
 wGymLeaderNo::
 ; it's actually the same thing as ^
@@ -2103,11 +2105,7 @@ wMoveNum::
 
 wMovesString::
 	ds 56
-	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;joenote - use this to backup which turn it is
-;out of battle for tracking speed of walking & bike
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
 wUnusedD119::
 	ds 1
 
@@ -2298,10 +2296,9 @@ wUnusedD153::
 ;=========================================
 ; Adding Trainers are not Pokemon
 ;=========================================
-;	ds 2
 wIsTrainerBattle:: db
-wWasTrainerBattle:: db
-;=========================================
+wWasTrainerBattle::	db
+;	ds 2
 
 wEvoStoneItemID::
 	ds 1
@@ -2936,7 +2933,6 @@ wRoute18Gate1FCurScript::
 	ds 1
 
 	ds 6
-
 wGameProgressFlagsEnd::
 
 UNION
@@ -2945,22 +2941,6 @@ NEXTU
 wChannel7:: channel_struct wChannel7
 wChannel8:: channel_struct wChannel8
 ENDU
-
-; ===================================
-; Adding Female Player - Mateo
-; ===================================
-wPlayerGender::
-	; $00 = male
-	; $01 = female
-	ds 1
-	
-; ===================================
-; Adding Player Running Animation 
-; ===================================
-wPlayerIsRunning::
-   ; $00 = walking
-   ; $01 = running
-   ds 1
 
 wObtainedHiddenItemsFlags::
 	ds 14
@@ -3288,9 +3268,8 @@ wNumSafariBalls::
 
 
 wDayCareInUse::
-; bit 0 - if no pokemon is in the daycare
-; bit 1 - if pokemon is in the daycare
-; bit 2 - Egg waiting at Day Care
+; 0 if no pokemon is in the daycare
+; 1 if pokemon is in the daycare
 	ds 1
 
 wDayCareMonName:: ds NAME_LENGTH
@@ -3323,7 +3302,6 @@ wEXPBarCurEXP::       ds 3
 wEXPBarNeededEXP::    ds 3
 wEXPBarKeepFullFlag:: ds 1
 ENDC
-
 
 SECTION "Stack", WRAM0
 

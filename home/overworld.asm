@@ -2530,27 +2530,31 @@ HandleRunningState::
 ; Modified version of Mayze's system
 ;=======================================
 CheckDayNightTransition::
-    ; Get current day/night state
-    call CheckDayNight
-    jr c, .night
+	; Get current day/night state
+	call CheckDayNight
+	jr c, .night
 
 .day
-    ld a, [wDayNightState]
-    and a
-    ret z                       ; Already day
+	; Already day?
+	ld a, [wDayNightState]
+	and a
+	ret z
 
-    ; Changed to day
-    xor a
-    ld [wDayNightState], a
-    ret
+	; Changed to day
+	xor a
+	ld [wDayNightState], a
+	farcall ReloadPalettes
+	ret
 
 .night
-    ld a, [wDayNightState]
-    and a
-    ret nz                      ; Already night
+	; Already night?
+	ld a, [wDayNightState]
+	and a
+	ret nz
 
-    ; Changed to night
-    ld a, 1
-    ld [wDayNightState], a
-    ret
+	; Changed to night
+	ld a, 1
+	ld [wDayNightState], a
+	farcall ReloadPalettes
+	ret
 ; =======================================

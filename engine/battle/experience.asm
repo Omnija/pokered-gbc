@@ -192,6 +192,13 @@ ENDC
 	farcall CalcLevelFromExperience
 	pop hl
 	ld a, [hl] ; current level
+	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Skipping move-learn on level-up - Mateo
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	ld [wTempLevel], a ; store current level
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	
 	cp d
 	jp z, .nextMon ; if level didn't change, go to next mon
 IF GEN_2_GRAPHICS
@@ -298,11 +305,11 @@ ENDC
 ;	predef LearnMoveFromLevelUp
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Skipping move-learn on level-up - Mateo
+; Adding Skipped move-learn on level-up - Mateo
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	ld a, [wCurEnemyLVL]
 	ld c, a
-	ld a, [wTempCoins1]
+	ld a, [wTempLevel]
 	ld b, a
 .level_loop
 	inc b

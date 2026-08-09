@@ -274,14 +274,10 @@ Evolution_PartyMonLoop: ; loop over party mons
 	ld [wd11e], a
 	xor a
 	ld [wMonDataLocation], a	
-;=================================
-; Adding multi lvl skip move evo
-;=================================
-	ld a, [wIsInBattle]
-	and a
-	jr z, .notinbattle
+;===========================================
+; Adding learn skipped multi level evo move
+;===========================================
 	push bc
-	
 	ld a, [wCurEnemyLVL]	; load the final level into a.
 	ld c, a	; load the final level to over to c
 	ld a, [wTempCoins1]	; load the evolution level into a
@@ -303,11 +299,11 @@ Evolution_PartyMonLoop: ; loop over party mons
 .notinbattle
 	call LearnMoveFromLevelUp
 .skipfix_end
-;=================================
+;====================================
 ;	call LearnMoveFromLevelUp
-;=================================
+;====================================
 ; Adding the Evolution Moves System
-;=================================
+;====================================
 	call LearnEvolutionMoves
 ;=================================	
 	pop hl
@@ -471,11 +467,15 @@ LearnMoveFromLevelUp:
 	ld a, [hli] ; move ID
 	jr nz, .learnSetLoop
 	
-;====================================
-; Adding learn multi moves on lvl
-;====================================
-	push hl
-;====================================
+;===========================================
+; Adding learn multi moves at the same lvl
+;===========================================
+	push hl ; save hl before the call because the function modifies it
+    call .tryToLearn
+    pop hl ; restore hl to continue the loop
+       jr .learnSetLoop
+.tryToLearn
+;===========================================
 
 	ld d, a ; ID of move to learn
 	ld a, [wMonDataLocation]
@@ -495,12 +495,12 @@ LearnMoveFromLevelUp:
 	ld a, [hli]
 	cp d
 
-;====================================
-; Adding learn multi moves on lvl
-;====================================
+;===========================================
+; Adding learn multi moves at the same lvl
+;===========================================
 	jr z, .hasMove ; if already known, jump
 ;	jr z, .done ; if already known, jump
-;====================================
+;===========================================
 	
 	dec b
 	jr nz, .checkCurrentMovesLoop
@@ -511,13 +511,12 @@ LearnMoveFromLevelUp:
 	call CopyStringToCF4B
 	predef LearnMove
 	
-;====================================
-; Adding learn multi moves on lvl
-;====================================
+;===========================================
+; Adding learn multi moves at the same lvl
+;===========================================
 .hasMove
-	pop hl
-	jr .learnSetLoop	
-;====================================
+	ret	
+;===========================================
 
 .done
 	ld a, [wcf91]
