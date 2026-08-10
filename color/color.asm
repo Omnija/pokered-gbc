@@ -495,7 +495,7 @@ SetPal_Pokedex:
 ;	farcall LoadSGBPalette
 
 ;=================================
-; Changing Pokedex Boder Colours
+; Changing Pokedex Border Colours
 ; ================================
 IF DEF(_RED)
 	ld d, PAL_REDMON

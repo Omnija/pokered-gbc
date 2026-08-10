@@ -2,79 +2,82 @@
 ## Quality of Life
 
 	- Fish again if you didn't get a bite
-	- Pokemon trade back NPC in Celedon Mart 1 (Allows ONLY trade_ev pkmn)
-	- Running Shoes and faster Bike/Surf by Holding (B)
 	- Bicycle Shortcut (A + Select)
 	- Extra Stats Menu
 		- Hold (Start + Stats)  = Pokemon DVs
 		- Hold (Select + Stats) = Move Exp
-	- Item Bag Sort (Start)
+	- Item Bag auto sort (Start)
 	- Automatic Repel [Pop up]
 	- Location indicator on Save and Continue info boxes
-	- Trade back NPC to enable trade evolution
-	- RNG state on boot is initialized to a random number
-	- Bill's PC displays current PKMN box count
-	- PC Box selection displays current PKMN box count
-	- PC Change Box redesign + display current PKMN box count
-	- After PKMN capture, you will be notified at half and full box
+	- Bill's PC displays current PKMN box count (main menu)
+	- PC box selection menu redesign
+		- display current PKMN box count
+		- ! mark when box is full
+	- PKMN captures will notified you at half and full box
 	- Allow renaming traded pokemon [Disabled 1OTID Check]
+	- Use Cut, Surf, and Strength from the Overworld
+	- Quantity item increments +10 or -10
 
 [Debug Mode Features]
 
 	- Push B in wild battle to move cursor to Run [Debug Mode]
 	- Shiny pokedex status screen [Debug Mode]
 		- Hold (Select + data)
-	- Quantity Increments +10 or -10
 	- Pokedex remembers your last position
 
 ## Upgrades to existing features
 
-	- Expand Dex Entries (for more details)
+	- Pokemon trade back NPC in Celedon Mart 1 (Allows ONLY ev_trade pkmn)
+	- RNG state on boot is initialized to a random number
+	- Expand Dex Entries (for more details + pages)
 	- Improved Fishing Rod Encounters (rod data needs to be updated)
-	- Restored Gym leader names on trainer card
 	- Overworld Face the Trainers when seen
 	- Skipping move-learned on multi level-up
 	- Learn multiple moves at the same level
 	- Improve the Catching System
 	- Independent Party Menu Icons
-	- Left Shore can spawn Pokémon - missingno fix
 	- Attack when woken up & sleep last max 6 turns
 	- Crystal Audio Engine & songs
 
 ## Features from different generations
 
+[Generation II - IV]
+
 	- Female playable character [FR/LF & Green JP]
-	- Skip if move accuracy is 100%	
-	- Infinite TM uses
-	- Trainer Rematches + Based Step Counter
+	- Running Shoes and faster Bike/Surf by Holding (B)
 	- Deleter/Relearner/Tutor [Psychics house]
-	- Info option in bag Menu
 	- Pokemon Genders
-	- Shiny Pokemon + Shiny Palettes
-	- Individual Trainer [DV's/ Names/ Levels/ Movesets]
-	- Daycare Breeding System + Step Counter
-	- Physical/Special Split
-	- Item Descriptions
-	- Use Cut, Surf, and Strength from the Overworld
-	- New Types - Fairy/Steel/Dark
+	- Shiny Pokemon + Shiny Palettes (Create better shiny palettes)
 	- Trainers have individual name [OT Labels]
+	- Trainer individual [DV's/ Names/ Levels/ Movesets]
+	- Trainer rematches + Step Counter
+	- Daycare Breeding System + Step Counter 
+	- Physical/Special Split
+	- New Types - Fairy/Steel/Dark
 	- Experience System & Exp. All Enhancements
 	- Start menu descriptions (gsc)
-	- Mew under the truck (gift) (might look into this alter)
+	- Infinite TM uses
+	- Info option in bag Menu
+	- Item Descriptions
 	- Move priority system
-	- Learn moves on evolution
 	- Overworld poison stops at 1HP then status removed (Gen IV)
-	- Day/Night system with night encounters
-	- Day/Night system evolution
-	- Move/Map system evolution
+	- Day/Night system with night encounters (data needs to be updated)
+	- Day/Night system evolutions
+	- Move/Map system evolutions
+	- Learn moves on evolution
 
 ## Additional changes and features
 
-[In-game Changes]
+[In-game changes or fixes]
 
+	- Mew under the truck (gift) (might make it battle later)
 	- Added the whole eeveelution to bill's pc
 	- Corrected pkmn over leveling evolution freeze
-	- Added Seaform Island basement floor icy palettes
+	- Added Seaform Island (B1-4F) icy palettes
+	- Skip if move accuracy is 100%	
+	- Left Shore can spawn Pokémon - missingno fix
+	- Restored Gym leader names on trainer card
+	- Thrown pokeballs now have individual colours
 
 	- Struggle is now using [Unused Neutral] type [BIRD]
 		- Transform copying move now becomes Struggle
@@ -104,17 +107,17 @@
 		- Seadra Evolution
 			- Kingdra   [Trade]
 		- Tangela Evolution
-			- Tangaline [Trade]
+			- Tangaline [Lvl 36]
 		- Shellder Evolution
 			- Murmuder  [Lvl 32]
 		- Chansey Evolution
 			- Kissley 	[Trade]
 		- Eevee Evolutions
 			- Leafeon	[Leaf Stone]
-			- Espeon	[Lvl Route 16/18]
-			- Umbreon	[Moon Stone]
-			- Glaceon	[Seafoam Island B4]
-			- Sylveon	[Trade/Lvl Route 5]
+			- Espeon	[Day Time]
+			- Umbreon	[Night Time]
+			- Glaceon	[Seafoam Island B1]
+			- Sylveon	[Trade]
 		- Hitmon Evolution
 			- Hitmonlee  [Move - MEGA KICK]
 			- Hitmonchan [Move - MEGA PUNCH]
@@ -132,7 +135,7 @@
 			- Scizor   		[Trade]
 			- Kleavor		[Rock Tunnel B1f]
 
-[Pokemons Evolution Lines]	
+[New Pokemons Lines]	
 
 		- Manboo line [Group 1, 3 & 4] Super Rod
 
@@ -174,6 +177,7 @@
 ## Graphics and version features
 
     [Version Differences]
+
 	    - Start/Swim as Red/Blue or Green
 	    - Starting locations
 		- Rival Text
@@ -182,10 +186,12 @@
 			- Blue - Farfetch'd & Jynx [Route 12/21 & 13]
 			
 	[Graphic updates and changes]
-		- Sprites
+
+		- Sprites + Overworld Sprite
 		- Pokedex Menu
 		- Status Screen
 		- Trainer Card
+		- Bill's PC
 		- Restored Japanese Town Map
 		- Restored Celadon Hotel invisible PC
 		- Redesigned Red/Green faceless design
@@ -195,11 +201,13 @@
 ## Removed or disabled features
 
 	[Removed]
+
 		- Save Delay
 		- Poke Center Healing Delay
 		- Unused Codes/Triggers/GFX
 
 	[Disabled]
+
 		- Soldier Trainer [Vermillion Gym]
 			- Trainer [New]
 			- Overworld [Replace any UNUSED]

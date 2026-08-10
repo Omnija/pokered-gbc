@@ -43,25 +43,25 @@ TrainerClassDVs:
 	dvs  9,  8,  8,  8 ; PROF_OAK
 	dvs 13,  9, 13, 13 ; CHIEF
 	dvs  9,  8,  8,  8 ; SCIENTIST
-	dvs 13, 12,  9, 13 ; GIOVANNI
+	dvs 13, 12,  9, 13 ; GIOVANNI ;gym
 	dvs 13,  8, 10,  8 ; ROCKET
 	dvs 13,  8, 12,  8 ; COOLTRAINER_M
 	dvs  7, 12, 12,  8 ; COOLTRAINER_F
-	dvs 13, 12, 13,  9 ; BRUNO
-	dvs  9, 10,  7,  7 ; BROCK
-	dvs  7,  8,  8,  8 ; MISTY
-	dvs 13,  8,  8,  8 ; LT_SURGE
-	dvs  7,  8,  8,  8 ; ERIKA
-	dvs  9, 12, 13, 13 ; KOGA
-	dvs 13, 12,  9, 13 ; BLAINE
-	dvs  7, 10, 10, 14 ; SABRINA
+	dvs 15, 15, 9,  15 ; BRUNO ;elite four
+	dvs  9, 10,  7,  7 ; BROCK ;gym
+	dvs  7,  8,  8,  8 ; MISTY ;gym
+	dvs 13,  8,  8,  8 ; LT_SURGE ;gym
+	dvs  7,  8,  8,  8 ; ERIKA ;gym
+	dvs  9, 12, 13, 13 ; KOGA ;gym
+	dvs 13, 12,  9, 13 ; BLAINE ;gym
+	dvs  7, 10, 10, 14 ; SABRINA ;gym
 	dvs  9,  8,  8,  8 ; GENTLEMAN
-	dvs 13,  9, 13, 13 ; RIVAL2
-	dvs 15,  9, 13, 14 ; RIVAL3 
-	dvs  7, 15, 13, 15 ; LORELEI
+	dvs 11,  9, 11, 11 ; RIVAL2
+	dvs 15,  9, 15, 15 ; RIVAL3 
+	dvs  9, 15, 15, 15 ; LORELEI ;elite four
 	dvs  7,  8,  8,  8 ; CHANNELER
-	dvs  7, 15, 13, 15 ; AGATHA
-	dvs 10, 12, 13, 13 ; LANCE
+	dvs  15, 9, 15, 15 ; AGATHA ;elite four
+	dvs 15, 15, 15, 9 ; LANCE ;elite four
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Rocket ♀ Trainer
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;

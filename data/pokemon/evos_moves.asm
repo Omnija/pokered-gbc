@@ -543,7 +543,7 @@ PinsirEvosMoves:
 
 TangelaEvosMoves:
 ; Evolutions
-	db EV_TRADE, 1, TANGALINE
+	db EV_LEVEL, 36, TANGALINE
 	db 0
 ; Learnset
 	db 29, ABSORB

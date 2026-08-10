@@ -258,6 +258,65 @@ LoadAnimationTilesetPalettes:
 
 	call LoadAttackSpritePalettes
 
+; =========================================
+; Adding Poké Ball battle animation colors
+; ==========================================
+	ld a, [wcf91]
+
+	; Great Ball = blue
+	cp GREAT_BALL
+	jr z, .greatBall
+
+	; Ultra Ball = yellow
+	cp ULTRA_BALL
+	jr z, .ultraBall
+
+	; Master Ball = purple
+	cp MASTER_BALL
+	jr z, .masterBall
+
+	; Safari Ball = green
+	cp SAFARI_BALL
+	jr z, .safariBall
+
+	; Regular Poké Ball = red
+	cp POKE_BALL
+	jr z, .pokeBall
+
+	jr .doneBallPalette
+
+	.greatBall
+	ld d, PAL_SEADRA ; pokeball colour
+	ld e, ATK_PAL_RED
+	call LoadSGBPalette_Sprite
+	jr .doneBallPalette
+
+	.ultraBall
+	ld d, PAL_RHYHORN; pokeball colour
+	ld e, ATK_PAL_RED
+	call LoadSGBPalette_Sprite
+	jr .doneBallPalette
+
+	.masterBall
+	ld d, PAL_MEWTWO ; pokeball colour
+	ld e, ATK_PAL_RED 
+	call LoadSGBPalette_Sprite
+	jr .doneBallPalette
+
+	.safariBall
+	ld d, PAL_EXEGGUTOR; pokeball colour
+	ld e, ATK_PAL_RED
+	call LoadSGBPalette_Sprite
+	jr .doneBallPalette
+
+	.pokeBall
+	ld d, PAL_VOLTORB ; pokeball colour
+	ld e, ATK_PAL_RED
+	call LoadSGBPalette_Sprite
+
+.doneBallPalette
+; ==========================================
+
 	; Indices 0 and 2 both refer to "AnimationTileset1", just different amounts of it.
 	; 0 is in-battle, 2 is during a trade.
 	; Index 1 refers to "AnimationTileset2".
