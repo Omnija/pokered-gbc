@@ -64,7 +64,10 @@ INCLUDE "engine/events/poison.asm"
 INCLUDE "engine/overworld/tilesets.asm"
 INCLUDE "engine/overworld/daycare_exp.asm"
 INCLUDE "data/maps/hide_show_data.asm"
-INCLUDE "engine/overworld/field_move_messages.asm"
+;=======================================
+; MOVED TO SECTION "Moved Codes", ROMX
+;=======================================
+;INCLUDE "engine/overworld/field_move_messages.asm"
 INCLUDE "engine/items/inventory.asm"
 INCLUDE "engine/overworld/wild_mons.asm"
 INCLUDE "engine/items/item_effects.asm"
@@ -481,3 +484,6 @@ INCLUDE "engine/gfx/load_animated_tiles.asm"
 ;===========================================
 ; Adding Quantity Menus: Add or Subtract 10
 INCLUDE "engine/menus/quantity_menu.asm"
+;===========================================
+; Moved from bank 3 to here
+INCLUDE "engine/overworld/field_move_messages.asm"

@@ -106,6 +106,12 @@ ItemUsePtrTable:
 	dw ItemUsePPRestore  ; MAX_ETHER
 	dw ItemUsePPRestore  ; ELIXER
 	dw ItemUsePPRestore  ; MAX_ELIXER
+;================================
+; Adding new pokeballs Net/Dusk
+;================================
+	dw ItemUseBall       ; NET_BALL
+	dw ItemUseBall       ; DUSK_BALL
+;================================
 
 ItemUseBall:
 ; Balls can't be used out of battle.
@@ -185,8 +191,8 @@ ItemUseBall:
 ; Poké Ball:         [0, 255]
 ; Great Ball:        [0, 200]
 ; Ultra/Safari Ball: [0, 150]
+; Net/Dusk Ball:	 [0, 85]
 ; Loop until an acceptable number is found.
-
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Gen 3 Style Catching by ZetaPhoenix
@@ -270,6 +276,7 @@ ItemUseBall:
 	jr z, .captured
 	ld b, a
 	ld hl, BallMultipliers
+	
 .checkLoop
 	ld a, [hli]
 	cp b
@@ -279,6 +286,7 @@ ItemUseBall:
 	inc hl
 	inc hl
 	jr .checkLoop
+	
 .ballFound
 	ld b, [hl]
 	inc hl
@@ -290,7 +298,7 @@ ItemUseBall:
 	ldh [hDivisor], a
 	ld b, 4 ; number of bytes in dividend
 	call Divide
-	
+
 ; read status
 	ld b, 1
 	ld c, 1
@@ -464,7 +472,8 @@ ItemUseBall:
 	; jr c, .failedToCapture
 
 .captured
-	jr .skipShakeCalculations
+	jp .skipShakeCalculations ; out of range
+;	jr .skipShakeCalculations
 
 .failedToCapture
 	ldh a, [hQuotient + 3]
@@ -484,6 +493,8 @@ ItemUseBall:
 ; Poké Ball:         BallFactor2 = 255
 ; Great Ball:        BallFactor2 = 200
 ; Ultra/Safari Ball: BallFactor2 = 150
+; Net Ball:          BallFactor2 = 85  if Water/Bug, otherwise 255
+; Dusk Ball:         BallFactor2 = 85  if night/cave, otherwise 255
 	ld a, [wcf91]
 	ld b, 255
 	cp POKE_BALL
@@ -494,6 +505,94 @@ ItemUseBall:
 	ld b, 150
 	cp ULTRA_BALL
 	jr z, .skip4
+;================================
+; Adding new pokeballs Net/Dusk
+; Net Ball
+;================================
+    cp NET_BALL
+    jr nz, .checkDuskBall
+
+    ; Default: normal Poké Ball effectiveness
+    ld b, 255
+
+    ; Check Pokémon's first type
+    ld a, [wEnemyMonType1]
+    cp WATER
+    jr z, .BallBoost
+    cp BUG
+    jr z, .BallBoost
+
+    ; Check Pokémon's second type
+    ld a, [wEnemyMonType2]
+    cp WATER
+    jr z, .BallBoost
+    cp BUG
+    jr z, .BallBoost
+
+    jr .skip4
+
+;================================
+; Adding new pokeballs Net/Dusk
+; Dusk Ball
+;================================
+.checkDuskBall
+	cp DUSK_BALL
+	jr nz, .skip4
+
+    ; Default: normal Poké Ball effectiveness
+	ld b, 255
+
+	; Check nighttime
+	call CheckDayNight
+	jr c, .BallBoost
+
+	; If daytime, continue checking caves
+	; Cave / dungeon map?
+	ld a, [wCurMap]
+
+	; Mt. Moon 1F-B2F
+	cp MT_MOON_1F
+	jr c, .checkRockTunnel
+	cp MT_MOON_B2F + 1
+	jr c, .BallBoost
+
+	; Rock Tunnel 1F-B1F
+.checkRockTunnel
+	cp ROCK_TUNNEL_1F
+	jr z, .BallBoost
+	cp ROCK_TUNNEL_B1F
+	jr z, .BallBoost
+
+	; Seafoam 1F-B4F
+	cp SEAFOAM_ISLANDS_1F
+	jr c, .checkVictoryRoad
+	cp SEAFOAM_ISLANDS_B4F + 1
+	jr c, .BallBoost
+
+	; Victory Road 1F-3F
+.checkVictoryRoad
+	cp VICTORY_ROAD_1F
+	jr z, .BallBoost
+	cp VICTORY_ROAD_2F
+	jr z, .BallBoost
+	cp VICTORY_ROAD_3F
+	jr z, .BallBoost
+
+	; Diglett's Cave
+	cp DIGLETTS_CAVE
+	jr z, .BallBoost
+
+	; Cerulean Cave 1F-2F
+	cp CERULEAN_CAVE_2F
+	jr c, .skip4
+	cp CERULEAN_CAVE_1F + 1
+	jr c, .BallBoost
+	
+	jr .skip4
+	; Ball Boost Multiplier
+	.BallBoost
+	ld b, 85
+;================================
 
 .skip4
 ; Let Y = (CatchRate * 100) / BallFactor2. Calculate Y.
@@ -3207,7 +3306,6 @@ ReadGoodRodData:
 INCLUDE "data/wild/good_rod.asm"
 
 
-
 ReadSuperRodData:
 ; return e = 2 if no fish on this map
 ; return e = 1 if a bite, bc = level,species
@@ -3319,20 +3417,12 @@ CheckMapForMon:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Gen 3 Style Catching by ZetaPhoenix
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; registers de and hl comparison by Vortiene
-; sets carry flag if DE is greater than HL. Sets zero flag if they're equal.
-CompareDEHL:
-    ld a, h
-    sub d
-    ret nz ; if carry, DE is greater, if no carry, HL is greater
-; 2nd byte comparison
-    ld a, l
-    sub e
-    ret ; if carry, DE is greater, if no carry, HL is greater, if z, they're equal
 BallMultipliers:
 ; 	db ITEM_ID, Numerator, Denominator
 	db POKE_BALL   , 1, 1	; x1
 	db GREAT_BALL  , 3, 2	; x1.5
 	db SAFARI_BALL , 3, 2   ; x1.5
 	db ULTRA_BALL  , 2, 1	; x2
+	db NET_BALL    , 1, 1	; x1 (bonus from BallFactor2)
+	db DUSK_BALL   , 1, 1	; x1 (bonus from BallFactor2)
 	db -1 ; end

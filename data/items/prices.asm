@@ -82,6 +82,12 @@ ItemPrices::
 	money 0     ; MAX_ETHER
 	money 0     ; ELIXER
 	money 0     ; MAX_ELIXER
+;================================
+; Adding new pokeballs Net/Dusk
+;================================
+	money 1500   ; NET_BALL
+	money 1500   ; DUSK_BALL
+;================================
 	money 0     ; FLOOR_B2F
 	money 0     ; FLOOR_B1F
 	money 0     ; FLOOR_1F

@@ -536,6 +536,22 @@ _MaxElixerDescription::
 	cont "one #mon."
 	prompt
 
+;================================
+; Adding new pokeballs Net/Dusk
+;================================
+_NetBallDescription::
+	text "Makes it easier"
+	line "to catch water"
+	cont "and bug #mon."
+	done
+	
+_DuskBallDescription::
+	text "Makes it easier to"
+	line "catch #mon in"
+	cont "caves or at night."
+	done
+;================================
+
 _FloorB2FDescription::
 	text "B2F"
 	prompt
@@ -1311,7 +1327,21 @@ _MaxElixerDescription_Mart::
 	text "Fully restores PP"
 	line "of all moves."
 	done
-
+;================================
+; Adding new pokeballs Net/Dusk
+;================================
+_NetBallDescription_Mart::
+	text "Makes it easier"
+	line "to catch water"
+	cont "and bug #mon."
+	done
+	
+_DuskBallDescription_Mart::
+	text "Makes it easier to"
+	line "catch #mon in"
+	cont "caves or at night."
+	done
+;================================
 _FloorB2FDescription_Mart::
 	text "B2F"
 	done

@@ -92,6 +92,12 @@ SAFARI_ROCK           EQU $16 ; overload
 	const MAX_ETHER     ; $51
 	const ELIXER        ; $52
 	const MAX_ELIXER    ; $53
+;================================
+; Adding new pokeballs Net/Dusk
+;================================
+	const NET_BALL      ; $04
+	const DUSK_BALL     ; $04
+;================================
 	const FLOOR_B2F     ; $54
 	const FLOOR_B1F     ; $55
 	const FLOOR_1F      ; $56
@@ -106,7 +112,6 @@ SAFARI_ROCK           EQU $16 ; overload
 	const FLOOR_10F     ; $5F
 	const FLOOR_11F     ; $60
 	const FLOOR_B4F     ; $61
-
 	const_next $C4
 
 ; HMs are defined before TMs, so the actual number of TM definitions

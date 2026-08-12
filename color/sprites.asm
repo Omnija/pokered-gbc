@@ -258,16 +258,27 @@ LoadAnimationTilesetPalettes:
 
 	call LoadAttackSpritePalettes
 
-; =========================================
+; ==========================================
 ; Adding Poké Ball battle animation colors
 ; ==========================================
 	ld a, [wcf91]
+;================================
+; Adding new pokeballs Net/Dusk
+;================================
+	; Net Ball = cyan/blue?
+	cp NET_BALL
+	jr z, .netBall
+
+	; Dusk Ball = Green
+	cp DUSK_BALL
+	jr z, .duskBall
+;================================
 
 	; Great Ball = blue
 	cp GREAT_BALL
 	jr z, .greatBall
 
-	; Ultra Ball = yellow
+	; Ultra Ball = black
 	cp ULTRA_BALL
 	jr z, .ultraBall
 
@@ -284,6 +295,21 @@ LoadAnimationTilesetPalettes:
 	jr z, .pokeBall
 
 	jr .doneBallPalette
+;================================
+; Adding new pokeballs Net/Dusk
+;================================
+	.netBall
+	ld d, PAL_BLUEMON ; pokeball colour
+	ld e, ATK_PAL_RED
+	call LoadSGBPalette_Sprite
+	jr .doneBallPalette
+
+	.duskBall
+	ld d, PAL_GREENMON ; pokeball colour
+	ld e, ATK_PAL_RED
+	call LoadSGBPalette_Sprite
+	jr .doneBallPalette
+;================================
 
 	.greatBall
 	ld d, PAL_SEADRA ; pokeball colour

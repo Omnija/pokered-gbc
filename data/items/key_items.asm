@@ -99,4 +99,7 @@ KeyItemBitfield:
 	FALSE, \ ; ETHER
 	FALSE, \ ; MAX_ETHER
 	FALSE, \ ; ELIXER
-	FALSE    ; MAX_ELIXER
+	FALSE, \ ; MAX_ELIXER
+	FALSE, \ ; NET_BALL
+	FALSE    ; DUSK_BALL
+	

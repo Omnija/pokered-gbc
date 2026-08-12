@@ -2613,6 +2613,14 @@ TossBallAnimation:
 	ld b, GREATTOSS_ANIM
 	jr z, .done
 	ld b, ULTRATOSS_ANIM
+	jr z, .done
+;================================
+; Adding new pokeballs Net/Dusk
+;================================
+	ld b, NETTOSS_ANIM
+	jr z, .done
+	ld b, DUSKTOSS_ANIM
+;================================
 .done
 	ld a, b
 .PlayNextAnimation

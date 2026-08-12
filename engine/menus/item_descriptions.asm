@@ -187,6 +187,14 @@ ItemDescriptionPointers:
 	text_end
 	text_far _MaxElixerDescription
 	text_end
+;================================
+; Adding new pokeballs Net/Dusk
+;================================
+	text_far _NetBallDescription
+	text_end
+	text_far _DuskBallDescription
+	text_end
+;================================
 	text_far _FloorB2FDescription
 	text_end
 	text_far _FloorB1FDescription
@@ -534,6 +542,15 @@ ItemDescriptionPointers_Mart:
 	text_end
 	text_far _MaxElixerDescription_Mart
 	text_end
+;================================
+; Adding new pokeballs Net/Dusk
+;================================	
+	text_far _NetBallDescription_Mart
+	text_end
+	text_far _DuskBallDescription_Mart
+	text_end
+;================================
+
 	text_far _FloorB2FDescription_Mart
 	text_end
 	text_far _FloorB1FDescription_Mart

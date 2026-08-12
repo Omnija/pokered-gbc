@@ -135,8 +135,8 @@ DebugSetPokedexEntries:
 	ret
 
 DebugItemsList:
-	db POKE_BALL, 10
-	db GREAT_BALL, 99
+	db NET_BALL, 10
+	db DUSK_BALL, 99
 	db ULTRA_BALL, 10
 	db MASTER_BALL, 99
 	db BICYCLE, 1

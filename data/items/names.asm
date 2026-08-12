@@ -87,6 +87,12 @@ ItemNames::
 	db "MAX ETHER@"
 	db "ELIXER@"
 	db "MAX ELIXER@"
+;================================
+; Adding new pokeballs Net/Dusk
+;================================
+	db "NET BALL@"
+	db "DUSK BALL@"
+;================================
 	db "B2F@"
 	db "B1F@"
 	db "1F@"

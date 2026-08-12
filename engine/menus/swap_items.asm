@@ -300,6 +300,8 @@ ItemSortList::
  	db POKE_BALL
  	db GREAT_BALL
  	db ULTRA_BALL
+ 	db NET_BALL	; custom ball
+ 	db DUSK_BALL ;custom ball
  	db SAFARI_BALL
  	db MASTER_BALL
  	; Common Items
