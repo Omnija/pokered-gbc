@@ -624,8 +624,8 @@ UmbreonPicFront::     INCBIN "gfx/pokemon/gsfront/umbreon.pic"
 UmbreonPicBack::      INCBIN "gfx/pokemon/gsback/umbreonb.pic"
 
 SECTION "Pics 13", ROMX ; Bank 38
-KissleyPicFront::     INCBIN "gfx/pokemon/gsfront/kissley.pic"
-KissleyPicBack::      INCBIN "gfx/pokemon/gsback/kissleyb.pic"
+BlisseyPicFront::     INCBIN "gfx/pokemon/gsfront/blissey.pic"
+BlisseyPicBack::      INCBIN "gfx/pokemon/gsback/blisseyb.pic"
 GlaceonPicFront::     INCBIN "gfx/pokemon/gsfront/glaceon.pic"
 GlaceonPicBack::      INCBIN "gfx/pokemon/gsback/glaceonb.pic"
 SylveonPicFront::     INCBIN "gfx/pokemon/gsfront/sylveon.pic"
@@ -965,8 +965,8 @@ UmbreonPicFront::     INCBIN "gfx/pokemon/front/umbreon.pic"
 UmbreonPicBack::      INCBIN "gfx/pokemon/back/umbreonb.pic"
 
 SECTION "Pics 13", ROMX ; Bank 38
-KissleyPicFront::     INCBIN "gfx/pokemon/front/kissley.pic"
-KissleyPicBack::      INCBIN "gfx/pokemon/back/kissleyb.pic"
+BlisseyPicFront::     INCBIN "gfx/pokemon/front/blissey.pic"
+BlisseyPicBack::      INCBIN "gfx/pokemon/back/blisseyb.pic"
 GlaceonPicFront::     INCBIN "gfx/pokemon/front/glaceon.pic"
 GlaceonPicBack::      INCBIN "gfx/pokemon/back/glaceonb.pic"
 SylveonPicFront::     INCBIN "gfx/pokemon/front/sylveon.pic"

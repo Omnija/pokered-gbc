@@ -239,12 +239,6 @@ NUM_ATTACKS EQU const_value - 1
 	const BLOCKBALL_ANIM ; trainer knocks away Poké Ball
 	const GREATTOSS_ANIM ; toss Great Ball
 	const ULTRATOSS_ANIM ; toss Ultra Ball or Master Ball
-;================================
-; Adding new pokeballs Net/Dusk
-;================================
-	const NETTOSS_ANIM ; toss Net Ball
-	const DUSKTOSS_ANIM ; toss Dusk Ball
-;================================
 	const ANIM_C7
 	const HIDEPIC_ANIM ; monster disappears
 	const ROCK_ANIM ; throw rock

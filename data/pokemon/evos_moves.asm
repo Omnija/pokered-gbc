@@ -70,7 +70,7 @@ EvosMovesPointerTable:: ; added : so it can be farcall
 	dw DragoniteEvosMoves
 	dw MurmuderEvosMoves	; dw MissingNo43EvosMoves
 	dw PolitoedEvosMoves	; dw MissingNo44EvosMoves
-	dw KissleyEvosMoves		; dw MissingNo45EvosMoves
+	dw BlisseyEvosMoves		; dw MissingNo45EvosMoves
 	dw DoduoEvosMoves
 	dw PoliwagEvosMoves
 	dw JynxEvosMoves
@@ -450,18 +450,15 @@ GyaradosEvosMoves:
 
 ShellderEvosMoves:
 ; Evolutions
-	db EV_LEVEL, 32, MURMUDER
+	db EV_MAP, ROUTE_12, MURMUDER		; Map Evolution
 	db EV_ITEM, WATER_STONE, 1, CLOYSTER
 	db 0
 ; Learnset
 	db 18, SUPERSONIC
 	db 23, CLAMP
 	db 30, AURORA_BEAM
-	db 36, WITHDRAW
-	db 42, FLASH_CANNON
-	DB 48, SLAM
+	db 39, LEER
 	db 50, ICE_BEAM
-	db 56, METEOR_MASH
 	db 0
 
 TentacoolEvosMoves:
@@ -543,7 +540,7 @@ PinsirEvosMoves:
 
 TangelaEvosMoves:
 ; Evolutions
-	db EV_LEVEL, 36, TANGALINE
+	db EV_MOVE, GROWTH, TANGALINE
 	db 0
 ; Learnset
 	db 29, ABSORB
@@ -564,12 +561,7 @@ LickilongEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 1, LICK
-	db 1, SUPERSONIC
-	db 24, DISABLE
-	db 36, STOMP
-	db 42, SCREECH
-	db 48, SLAM
+	db 36, VINE_WHIP
 	db 54, TAKE_DOWN
 	db 0
 
@@ -684,7 +676,7 @@ GravelerEvosMoves:
 
 ChanseyEvosMoves:
 ; Evolutions
-	db EV_LEVEL, 42, KISSLEY
+	db EV_MOVE, SOFTBOILED, BLISSEY
 ;	db EV_TRADE, 1, BLISSEY	
 	db 0
 ; Learnset
@@ -1093,18 +1085,18 @@ PolitoedEvosMoves:
 ; Learnset
 ;	db 0
 
-KissleyEvosMoves:
+BlisseyEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 9, POUND
-	db 14, DISABLE
-	db 19, DEFENSE_CURL
-	db 24, DOUBLESLAP
+	db 18, MINIMIZE
+	DB 23, SING
 	db 29, LOVELY_KISS
-	db 34, BODY_SLAM
-	db 39, DOUBLE_EDGE
-	db 42, DRAININGKISS
+	db 33, DEFENSE_CURL
+	db 38, DRAININGKISS
+	db 40, LIGHT_SCREEN
+	db 47, DOUBLE_EDGE
+
 	db 0
 
 DoduoEvosMoves:
@@ -1877,7 +1869,7 @@ HypnoEvosMoves:
 
 GolbatEvosMoves:
 ; Evolutions
-	db EV_LEVEL, 36, CROBAT
+	db EV_NIGHT, 1, CROBAT
 	db 0
 ; Learnset
 	db 10, SUPERSONIC

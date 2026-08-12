@@ -225,11 +225,6 @@ AttackAnimationPointers:
 	dw BallShakeAnim
 	dw BallPoofAnim
 	dw BallBlockAnim
-	
-; Net/Dusk Pokeballs
-	dw NetTossAnim
-	dw DuskTossAnim
-	
 	dw GreatTossAnim
 	dw UltraTossAnim
 	dw ShakeScreenAnim
@@ -1242,17 +1237,6 @@ SubstituteAnim:
 BallTossAnim:
 	battle_anim NO_MOVE, SUBANIM_06, 0, 3
 	db -1 ; end
-;================================
-; Adding new pokeballs Net/Dusk
-;================================
-NetTossAnim:
-    battle_anim NO_MOVE, SUBANIM_07, 0, 3
-    db -1
-
-DuskTossAnim:
-    battle_anim NO_MOVE, SUBANIM_07, 0, 3
-    db -1
-;================================
 	
 GreatTossAnim:
 	battle_anim NO_MOVE, SUBANIM_07, 0, 3

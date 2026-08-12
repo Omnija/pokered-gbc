@@ -322,8 +322,18 @@ ENDC
 ; B1F / B2F / B3F / B4F
 ;=======================================
 	RGB 24,27,31, 10,17,25, 05,10,18, 00,00,00 ; PAL_SEAFOAM BASEMENT FLOORS
-
-SuperShinyPalettes:
+;=======================================
+; Adding Custom Poké Ball Palettes
+;=======================================
+	;white -> black
+	RGB 31,31,31, 22,05,04, 22,05,04, 00,00,00	; Poké Ball
+	RGB 31,31,31, 22,05,04, 10,18,28, 00,00,00	; Great Ball
+	RGB 31,31,31, 31,26,04, 08,08,08, 00,00,00	; Ultra Ball
+	RGB 31,31,31, 28,18,31, 18,10,18, 00,00,00	; Master Ball
+	RGB 31,31,31, 08,20,08, 21,14,08, 00,00,00	; Safari Ball
+	RGB 31,31,31, 02,02,02, 04,18,20, 00,00,00	; Net Ball
+	RGB 31,31,31, 18,25,12, 08,16,06, 00,00,00	; Dusk Ball
+;=======================================
 ; Shiny Pokemon begins
 	RGB 31,31,31, 15,24,03, 05,10,01, 00,00,00 ; PAL_BULBASAUR_SHINY
 	RGB 31,31,31, 24,27,06, 31,26,10, 00,00,00 ; PAL_IVYSAUR_SHINY
@@ -501,5 +511,6 @@ SuperShinyPalettes:
 ;	RGB 31,31,31, 28,26,07, 05,11,24, 00,00,00 ; PAL_MANBOO_SHINY			; New pokemon
 ;	RGB 31,31,31, 14,19,31, 05,11,31, 00,00,00 ; PAL_SANKOR_SHINY			; New pokemon
 ;	RGB 31,31,31, 24,17,04, 11,10,17, 00,00,00 ; PAL_GROTESQUE_SHINY		; New pokemon
+
 
 ENDC

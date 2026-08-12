@@ -67,7 +67,7 @@ PokedexEntryPointers:
 	dw DragoniteDexEntry
 	dw MurmuderDexEntry 	; dw MissingNoDexEntry
 	dw PolitoedDexEntry 	; dw MissingNoDexEntry
-	dw KissleyDexEntry	 	; dw MissingNoDexEntry
+	dw BlisseyDexEntry	 	; dw MissingNoDexEntry
 	dw DoduoDexEntry
 	dw PoliwagDexEntry
 	dw JynxDexEntry
@@ -671,11 +671,11 @@ PolitoedDexEntry:
 	text_far _PolitoedDexEntry
 	text_end
 	
-KissleyDexEntry:
-	db "Euphoria@"
-	db 4,0
-	dw 890
-	text_far _KissleyDexEntry
+BlisseyDexEntry:
+	db "HAPPINESS@"
+	db 4,11
+	dw 1032
+	text_far _BlisseyDexEntry
 	text_end
 
 DoduoDexEntry:

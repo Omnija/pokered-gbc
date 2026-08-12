@@ -65,6 +65,7 @@
 	- Day/Night system evolutions
 	- Move/Map system evolutions
 	- Learn moves on evolution
+	- Additional Pokeballs (Net and Dusk)
 
 ## Additional changes and features
 
@@ -77,7 +78,11 @@
 	- Skip if move accuracy is 100%	
 	- Left Shore can spawn Pokémon - missingno fix
 	- Restored Gym leader names on trainer card
-	- Thrown pokeballs now have individual colours
+	- Thrown pokeballs have individual colours
+
+	- Fixed Type errors
+		- Ghost super effective Psychic 
+		- Poison not very effective Bug
 
 	- Struggle is now using [Unused Neutral] type [BIRD]
 		- Transform copying move now becomes Struggle
@@ -99,7 +104,7 @@
 		- Lickitung Evolution
 			- Lickilong [Lvl 32]
 		- Goldbat Evolution
-			- Crobat    [Lvl 36]
+			- Crobat    [Night Time]
 		- Farfetch'd Evolution
 			- Swandoe   [Lvl 32]
 		- Onix Evolution
@@ -107,11 +112,11 @@
 		- Seadra Evolution
 			- Kingdra   [Trade]
 		- Tangela Evolution
-			- Tangaline [Lvl 36]
+			- Tangaline [Move - Growth]
 		- Shellder Evolution
-			- Murmuder  [Lvl 32]
+			- Murmuder  [Route 12]
 		- Chansey Evolution
-			- Kissley 	[Trade]
+			- Blissey 	[Move - Softboiled]
 		- Eevee Evolutions
 			- Leafeon	[Leaf Stone]
 			- Espeon	[Day Time]

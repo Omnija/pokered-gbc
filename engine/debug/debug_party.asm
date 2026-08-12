@@ -135,13 +135,13 @@ DebugSetPokedexEntries:
 	ret
 
 DebugItemsList:
+	db POKE_BALL, 10
+	db GREAT_BALL, 10
 	db NET_BALL, 10
-	db DUSK_BALL, 99
+	db DUSK_BALL, 10
 	db ULTRA_BALL, 10
-	db MASTER_BALL, 99
+	db MASTER_BALL, 10
 	db BICYCLE, 1
-	db FULL_RESTORE, 99
-	db REVIVE, 99
 	db ESCAPE_ROPE, 99
 	db RARE_CANDY, 99
 	db TOWN_MAP, 1

@@ -505,6 +505,8 @@ ItemUseBall:
 	ld b, 150
 	cp ULTRA_BALL
 	jr z, .skip4
+	cp SAFARI_BALL
+	jr z, .skip4
 ;================================
 ; Adding new pokeballs Net/Dusk
 ; Net Ball
@@ -542,7 +544,7 @@ ItemUseBall:
     ; Default: normal Poké Ball effectiveness
 	ld b, 255
 
-	; Check nighttime
+	; Check night time
 	call CheckDayNight
 	jr c, .BallBoost
 
@@ -3421,7 +3423,7 @@ BallMultipliers:
 ; 	db ITEM_ID, Numerator, Denominator
 	db POKE_BALL   , 1, 1	; x1
 	db GREAT_BALL  , 3, 2	; x1.5
-	db SAFARI_BALL , 3, 2   ; x1.5
+	db SAFARI_BALL , 2, 1   ; x2
 	db ULTRA_BALL  , 2, 1	; x2
 	db NET_BALL    , 1, 1	; x1 (bonus from BallFactor2)
 	db DUSK_BALL   , 1, 1	; x1 (bonus from BallFactor2)

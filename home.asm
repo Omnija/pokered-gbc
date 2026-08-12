@@ -228,7 +228,7 @@ DelayFrameHook:
 CheckDayNight::
 ; Returns carry set if it's night
 ; Alternates every 30 minutes of playtime
-	
+	push bc
 	; Calculate total 30-minute chunks
 	; chunks = (hours * 60 + minutes) / 30
 	; If chunks is odd → NIGHT, even → DAY
@@ -236,17 +236,22 @@ CheckDayNight::
 	ld a, [wPlayTimeHours]
 	add a           ; hours * 2 (since 60/30 = 2)
 	ld b, a
+	
 	ld a, [wPlayTimeMinutes]
 	cp 30
 	jr c, .noExtra
 	inc b           ; +1 if minutes >= 30
+	
 .noExtra
 	ld a, b
 	and 1           ; odd = NIGHT, even = DAY
 	jr z, .day
+	
+	pop bc
 	scf
 	ret
 .day
+	pop bc
 	and a
 	ret
 ;=======================================

@@ -296,49 +296,51 @@ LoadAnimationTilesetPalettes:
 
 	jr .doneBallPalette
 ;================================
+; Adding Poké Ball colours
+;================================
+.pokeBall
+    ld d, PAL_POKEBALL
+    ld e, ATK_PAL_RED
+    call LoadSGBPalette_Sprite
+    jr .doneBallPalette
+
+.greatBall
+    ld d, PAL_GREATBALL
+    ld e, ATK_PAL_RED
+    call LoadSGBPalette_Sprite
+    jr .doneBallPalette
+
+.ultraBall
+    ld d, PAL_ULTRABALL
+    ld e, ATK_PAL_RED
+    call LoadSGBPalette_Sprite
+    jr .doneBallPalette
+
+.masterBall
+    ld d, PAL_MASTERBALL
+    ld e, ATK_PAL_RED
+    call LoadSGBPalette_Sprite
+    jr .doneBallPalette
+
+.safariBall
+    ld d, PAL_SAFARIBALL
+    ld e, ATK_PAL_RED
+    call LoadSGBPalette_Sprite
+    jr .doneBallPalette
+;================================
 ; Adding new pokeballs Net/Dusk
 ;================================
-	.netBall
-	ld d, PAL_BLUEMON ; pokeball colour
-	ld e, ATK_PAL_RED
-	call LoadSGBPalette_Sprite
-	jr .doneBallPalette
+.netBall
+    ld d, PAL_NETBALL
+    ld e, ATK_PAL_RED
+    call LoadSGBPalette_Sprite
+    jr .doneBallPalette
 
-	.duskBall
-	ld d, PAL_GREENMON ; pokeball colour
-	ld e, ATK_PAL_RED
-	call LoadSGBPalette_Sprite
-	jr .doneBallPalette
-;================================
-
-	.greatBall
-	ld d, PAL_SEADRA ; pokeball colour
-	ld e, ATK_PAL_RED
-	call LoadSGBPalette_Sprite
-	jr .doneBallPalette
-
-	.ultraBall
-	ld d, PAL_RHYHORN; pokeball colour
-	ld e, ATK_PAL_RED
-	call LoadSGBPalette_Sprite
-	jr .doneBallPalette
-
-	.masterBall
-	ld d, PAL_MEWTWO ; pokeball colour
-	ld e, ATK_PAL_RED 
-	call LoadSGBPalette_Sprite
-	jr .doneBallPalette
-
-	.safariBall
-	ld d, PAL_EXEGGUTOR; pokeball colour
-	ld e, ATK_PAL_RED
-	call LoadSGBPalette_Sprite
-	jr .doneBallPalette
-
-	.pokeBall
-	ld d, PAL_VOLTORB ; pokeball colour
-	ld e, ATK_PAL_RED
-	call LoadSGBPalette_Sprite
+.duskBall
+    ld d, PAL_DUSKBALL
+    ld e, ATK_PAL_RED
+    call LoadSGBPalette_Sprite
+    jr .doneBallPalette
 
 .doneBallPalette
 ; ==========================================

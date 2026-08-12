@@ -29,10 +29,4 @@ AnimationIdSpecialEffects:
 	anim_special_effect POOF_ANIM,             DoPoofSpecialEffects
 	anim_special_effect GREATTOSS_ANIM,        DoBallTossSpecialEffects
 	anim_special_effect ULTRATOSS_ANIM,        DoBallTossSpecialEffects
-;================================
-; Adding new pokeballs Net/Dusk
-;================================
-	anim_special_effect NETTOSS_ANIM,          DoBallTossSpecialEffects
-	anim_special_effect DUSKTOSS_ANIM,         DoBallTossSpecialEffects
-;================================
 	db -1 ; end

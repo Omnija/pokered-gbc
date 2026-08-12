@@ -131,7 +131,7 @@
 	const DEX_RHYHORN    ; 111
 	const DEX_RHYDON     ; 112
 	const DEX_CHANSEY    ; 113
-	const DEX_KISSLEY    ; 113	; New pokemon
+	const DEX_BLISSEY    ; 113	; New pokemon
 	const DEX_TANGELA    ; 114
 	const DEX_TANGALINE  ; 114	; New pokemon
 	const DEX_KANGASKHAN ; 115

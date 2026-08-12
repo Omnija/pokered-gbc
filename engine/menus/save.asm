@@ -563,10 +563,10 @@ DisplayChangeBoxMenu:
 	ld [hl], "0"
 	jr .showSlashBoxCount
 .singleDigitBoxCount
-	add "0"
-	ld [hl], a
+	ld [hl], " "      ; leading zero
 	inc hl
-;	ld [hl], " "
+	add "0"           ; actual count digit
+	ld [hl], a
 	
 .showSlashBoxCount
 	inc hl
@@ -621,10 +621,10 @@ DisplayChangeBoxMenu:
 	ld [hl], "0"
 	jr .showSlashCount
 .singleDigitCount
-	add "0"
-	ld [hl], a
+	ld [hl], " "      ; leading zero
 	inc hl
-;	ld [hl], " "
+	add "0"           ; actual count digit
+	ld [hl], a
 	
 .showSlashCount
 	inc hl
@@ -679,7 +679,7 @@ DisplayChangeBoxMenu:
 .notFull
 ;=========================================
 
-	ld [hl], $78 ; place pokeball tile next to box name if box not empty
+	ld [hl], $e9 ; place pokeball tile next to box name if box not empty
 .skipPlacingPokeball
 	add hl, bc
 	inc de

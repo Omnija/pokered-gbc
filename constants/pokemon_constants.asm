@@ -75,7 +75,7 @@
 	const DRAGONITE          ; $42
 	const MURMUDER           ; $43	; const_skip (missigno)
 	const POLITOED           ; $44	; const_skip (missigno)
-	const KISSLEY            ; $44	; const_skip (missigno)
+	const BLISSEY            ; $44	; const_skip (missigno)
 	const DODUO              ; $46
 	const POLIWAG            ; $47
 	const JYNX               ; $48

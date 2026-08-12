@@ -597,7 +597,7 @@ INCBIN "gfx/icons/pokemon/weezing.2bpp"     ; weezing
 INCBIN "gfx/icons/pokemon/rhyhorn.2bpp"     ; rhyhorn
 INCBIN "gfx/icons/pokemon/rhydon.2bpp"      ; rhydon
 INCBIN "gfx/icons/pokemon/chansey.2bpp"     ; chansey
-INCBIN "gfx/icons/pokemon/kissley.2bpp"     ; kissley
+INCBIN "gfx/icons/pokemon/blissey.2bpp"     ; blissey
 INCBIN "gfx/icons/pokemon/tangela.2bpp"     ; tangela
 
 SECTION "Party Mon Sprites Gfx 2", ROMX

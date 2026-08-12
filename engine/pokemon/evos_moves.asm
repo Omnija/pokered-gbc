@@ -473,7 +473,7 @@ LearnMoveFromLevelUp:
 	push hl ; save hl before the call because the function modifies it
     call .tryToLearn
     pop hl ; restore hl to continue the loop
-       jr .learnSetLoop
+    jr .learnSetLoop
 .tryToLearn
 ;===========================================
 

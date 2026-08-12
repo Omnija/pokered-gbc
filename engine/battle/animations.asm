@@ -2612,14 +2612,22 @@ TossBallAnimation:
 	cp GREAT_BALL
 	ld b, GREATTOSS_ANIM
 	jr z, .done
+	cp SAFARI_BALL
+	ld b, GREATTOSS_ANIM
+	jr z, .done
+	cp ULTRA_BALL ; added cp
 	ld b, ULTRATOSS_ANIM
 	jr z, .done
 ;================================
 ; Adding new pokeballs Net/Dusk
 ;================================
-	ld b, NETTOSS_ANIM
+	cp NET_BALL
+	ld b, GREATTOSS_ANIM
 	jr z, .done
-	ld b, DUSKTOSS_ANIM
+
+	cp DUSK_BALL
+	ld b, GREATTOSS_ANIM
+	jr z, .done
 ;================================
 .done
 	ld a, b

@@ -678,14 +678,14 @@ _PolitoedDexEntry::
 	next "like bellowing"
 	dex
 
-_KissleyDexEntry::
-	text "Carrying two eggs"
-	next "Kissley shares"
-	next "twice as much."
+_BlisseyDexEntry::
+	text "Biting into one"
+	next "of the delicious"
+	next "eggs that BLISSEY"
 
-	page "Sharing love with"
-	next "there seductive"
-	next "lips, and songs"
+	page "provides will make"
+	next "everyone around"
+	next "smile with joy."
 	dex
 
 _DoduoDexEntry::

@@ -199,7 +199,7 @@ IF GEN_2_GRAPHICS
 	const PAL_RHYHORN    ; $93
 	const PAL_RHYDON     ; $94
 	const PAL_CHANSEY    ; $95
-;	const PAL_KISSLEY    ; $95		; New pokemon
+;	const PAL_BLISSEY    ; $95		; New pokemon
 	const PAL_TANGELA    ; $96
 ;	const PAL_TANGALINE  ; $96		; New pokemon
 	const PAL_KANGASKHAN ; $97
@@ -322,11 +322,22 @@ IF GEN_2_GRAPHICS
 ; B1F / B2F / B3F / B4F
 ;=======================================
 	const PAL_SEAFOAM       ; $ED
+;=======================================
+; Adding Custom Poké Ball palettes
+;=======================================
+	const PAL_POKEBALL
+	const PAL_GREATBALL
+	const PAL_ULTRABALL
+	const PAL_MASTERBALL
+	const PAL_SAFARIBALL
+	const PAL_NETBALL
+	const PAL_DUSKBALL
+;=======================================	
 ; ======================================
 ; Adding SHINY palettes starting point
 ; ======================================
 ; Change this when adding/removing trainers or pokemons
-NUM_MON_PALETTES EQU 200
+NUM_MON_PALETTES EQU 207
 ; ======================================
-	
+
 ENDC

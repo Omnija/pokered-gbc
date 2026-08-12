@@ -127,7 +127,7 @@ INCLUDE "data/pokemon/base_stats/weezing.asm"
 INCLUDE "data/pokemon/base_stats/rhyhorn.asm"
 INCLUDE "data/pokemon/base_stats/rhydon.asm"
 INCLUDE "data/pokemon/base_stats/chansey.asm"
-INCLUDE "data/pokemon/base_stats/kissley.asm"		; New pokemon
+INCLUDE "data/pokemon/base_stats/blissey.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/tangela.asm"
 INCLUDE "data/pokemon/base_stats/tangaline.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/kangaskhan.asm"
