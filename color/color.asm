@@ -83,12 +83,12 @@ SetPal_Battle_Common:
 ; ==================================
     xor a
     ld [wShinyMonFlag], a
-    ld [wShinyMonFlagPlayer], a 
+ ;   ld [wShinyMonFlagPlayer], a 
 ; ====================================
 ; Check for Shiny - PLAYER
 ; ====================================
-    ld hl, wShinyMonFlag
-    res 0, [hl]
+;   ld hl, wShinyMonFlag
+;   res 0, [hl]
     ld a, [wBattleMonSpecies]
     and a
     jr z, .getPalID
@@ -122,14 +122,14 @@ SetPal_Battle_Common:
 ; =============================================
 ; SAVE PLAYER FLAG (BEFORE ENEMY CHECK)
 ; =============================================
-    ld a, [wShinyMonFlag]
-    ld [wShinyMonFlagPlayer], a   
+ ;   ld a, [wShinyMonFlag]
+ ;   ld [wShinyMonFlagPlayer], a   
 ; ====================================
 ; Check for Shiny - ENEMY
 ; ====================================
     push bc
-    ld hl, wShinyMonFlag
-    res 0, [hl]
+ ;   ld hl, wShinyMonFlag
+  ;  res 0, [hl]
     ld a, [wEnemyMonSpecies2]
     and a
     jr z, .getPalID2
@@ -137,7 +137,7 @@ SetPal_Battle_Common:
     callfar IsMonShiny
     jr z, .getPalID2
     ld hl, wShinyMonFlag
-    set 0, [hl]
+    set 1, [hl]
 .getPalID2
 ; ===================================
 
@@ -155,35 +155,42 @@ SetPal_Battle_Common:
 	ld a, b
 	ld [W2_BattleMonPalette], a
 
+; ======================================
+; Player palette
+; bit 0 = player shiny
+; ======================================
 	; Player palette
 	push bc
 	ld d, b
 	ld e, 0
 	
-; ======================================
-; Player back sprite - use SAVED flag
-; ======================================
-    ld a, [wShinyMonFlagPlayer]
-    and a
-    jr z, .playerNormal
-    farcall LoadSGBPalette_Shiny
-    jr .playerDone
+	ld a, [wShinyMonFlag]
+;	and a
+	bit 0, a
+	jr z, .playerNormal
+
+	farcall LoadSGBPalette_Shiny
+	jr .playerDone
+
 .playerNormal
-    farcall LoadSGBPalette
+	farcall LoadSGBPalette
+
 .playerDone
 ; ======================================
 ;   farcall LoadSGBPalette
 
+; =====================================
+; Enemy palette
+; bit 1 = enemy shiny
+; =====================================
 	; Enemy palette
 	pop bc
 	ld d, c
 	ld e, 1
-	
-; =====================================
-; Enemy front sprite - use CURRENT flag
-; =====================================
+
     ld a, [wShinyMonFlag]
-    and a
+	bit 1, a     ; Checks ONLY bit 1. Sets Z flag if it's 0.
+;   and a
     jr z, .enemyNormal
     
     farcall LoadSGBPalette_Shiny
@@ -197,7 +204,7 @@ SetPal_Battle_Common:
     ; Clear both flags after battle
     xor a
     ld [wShinyMonFlag], a
-    ld [wShinyMonFlagPlayer], a
+ ;   ld [wShinyMonFlagPlayer], a
 ; ====================================
 ;   farcall LoadSGBPalette
 

@@ -1,284 +1,246 @@
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Breeding System - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;wExtraflag was replaced with wExtraFlags
-
+;============================================
+; Adding Breeding System
+; Modified version of Mateo breeding system
+; wdaycareinuse
+; 0 if no pokemon is in the daycare
+; 1 if pokemon is in the daycare
+; 2 if egg is waiting in daycare
+;============================================
 DayCareManScript::
-; Handles breeding the DayCareMon with the Day Care Man's Ditto
-	ld a, [wDayCareInUse]
-	and a
-	jp z, .NoDayCareMon
-	ld hl, DayCareManText1 ; Your (daycare mon) has been hanging out with my Ditto
-	call PrintText
-	call IsABabymon ; Baby Pokemon cannot breed
-	jp c, .isBaby
-	call CanBreed ; Check if it is in the No Breed List (legendaries and Ditto)
-	jp c, .cannotBreed
-	ld hl, wExtraFlags ; Extra Flags
-	bit 2, [hl] ; Check to see if there is a baby
-	jp z, .noEggs
-	ld a, [wPartyCount]
-	cp $06
-	jp z, .partyFull
-	ld hl, DayCareManText2 ; It looks like they had an egg! Do you want the Pokemon that hatched from it?
-	call PrintText
-	call YesNoChoice
-	ld a, [wCurrentMenuItem]
-	and a
-	jp nz, .nevermind
-	call GetBabyID ; Reads the entry from the table, and stores it in register b for the mon ID
-	ld c, $5	   ; Babies are at lv 5, like Gen 2
-	call GivePokemon
-	call SetupBabymonStats
-	ld hl, wExtraFlags ; Extra flags
-	res 2, [hl] ; Mark there not being a babymon at Day Care
-	ret
-	
-.NoDayCareMon ; Runs if you don't have a Pokemon in the Day Care
-	ld hl, DayCareManText3 ; Come back and see me later
-	call PrintText
-	ret
+    ld a, [wDayCareInUse]
+    
+    ; Check if state is $02 (Egg is waiting)
+    cp $02
+    jp z, .eggReady
 
-.isBaby
-	ld hl, DayCareManText4 ; That Pokemon is just a baby
-	call PrintText
-	ret
+    ; Check if state is $01 (Pokémon is inside, counting steps)
+    cp $01
+    jp z, .gettingAlong
 
-.cannotBreed
-	ld hl, DayCareManText5 ; I don't think that will breed
-	call PrintText
-	ret
+    ; State is $00 (No Pokémon deposited yet)
+    ld hl, DayCareManNoMonText     ; "Come back and see me later."
+    call PrintText
+    ret
 
-.noEggs
-	ld hl, DayCareManText6 ; They seem to be getting along ok, come back later
-	call PrintText
-	ret
+.gettingAlong
+    ld hl, DayCareManGettingAlongText ; "They seem to be getting along ok..."
+    call PrintText
+    ret
+
+.eggReady
+    ; Check if party has room for the egg
+    ld a, [wPartyCount]
+    cp PARTY_LENGTH
+    jp z, .partyFull
+
+    ld hl, DayCareManEggReadyText  ; "It looks like they had an egg! Do you want it?"
+    call PrintText
+    call YesNoChoice
+    ld a, [wCurrentMenuItem]
+    and a
+    jp nz, .declinedEgg
+
+    ; Player accepted the egg!
+    call GetBabyID                 ; Reads entry from table, stores ID in register b
+    ld c, $5                       ; Level 5 baby
+    call GivePokemon
+    call SetupBabymonStats
+
+    ; Egg taken! Set state back to $01 so the parent stays and counts steps for the next egg
+    ld a, $01
+    ld [wDayCareInUse], a
+    
+    ld hl, DayCareManTookEggText   ; "Here's your egg!"
+    call PrintText
+    ret
+
+.declinedEgg
+    ; Player said No to taking the egg right now. Ask if they want to discard it or keep it.
+    ld hl, DayCareAskDiscardEggText  ; "Do you want to discard this egg?" (or similar)
+    call PrintText
+    call YesNoChoice
+    ld a, [wCurrentMenuItem]
+    and a
+    jr nz, .saveEggForLater         ; If they choose NO to discarding, they save it!
+
+    ; Player chose to DISCARD the egg. Reset state to $01 so they start counting steps for a new one.
+    ld a, $01
+    ld [wDayCareInUse], a
+    ld hl, DayCareEggDiscardedText   ; "Okay, I'll let them make a new one."
+    call PrintText
+    ret
+
+.saveEggForLater
+    ; Player chose to KEEP the egg waiting. Leave state as $02 so he keeps asking next time.
+    ld hl, DayCareEggSavedText       ; "Alright, I'll hold onto it for you."
+    call PrintText
+    ret
 
 .partyFull
-	ld hl, DayCareManText7 ; You have no room for it, though
-	call PrintText
-	ret
-
-.nevermind
-	ld hl, wExtraFlags ; Extra Flags
-	res 2, [hl] ; Mark there not being a babymon at Day Care
-	ld hl, DayCareManText8 ; Ok, I'll give this to someone else, then
-	call PrintText
-	ret
-
-IsABabymon: ; Checks if the Pokemon with the Day Care Lady is a baby
-	ld hl, BabyMonList
-	ld a, [wDayCareMonSpecies]
-	ld b, a
-.loop
-	ld a, [hli]
-	cp b
-	jr z, .baby
-	inc a
-	jr nz, .loop
-	xor a
-	ret
-.baby
-	scf
-	ret
-
-CanBreed: ; Checks if the Pokemon cannot breed (Legendaries and Ditto)
-	ld hl, NoBreedList
-	ld a, [wDayCareMonSpecies]
-	ld b, a
-.loop
-	ld a, [hli]
-	cp b
-	jr z, .cannot
-	inc a
-	jr nz, .loop
-	xor a
-	ret
-.cannot
-	scf
-	ret
+    ld hl, DayCareNoRoomForMonText ; Re-use vanilla text: "You have no room for any more Pokémon!"
+    call PrintText
+    ret
 
 GetBabyID: ; Read the table to determine which baby the Pokemon had
-	ld a, [wDayCareMonSpecies]
-	dec a
-	ld c, a
-	ld b, 0
-	ld hl, BreedingList
-	add hl,bc
-	ld a, [hl]
-	ld b, a
-	ret
+    ld a, [wDayCareMonSpecies]
+    dec a
+    ld c, a
+    ld b, 0
+    ld hl, BreedingList
+    add hl,bc
+    ld a, [hl]
+    ld b, a
+    ret
 
 SetupBabymonStats: ; Inherit stuff from the parents, currently just DVs for now
-	; Determine which 'mon this is (last in party)
-	ld a, [wPartyCount]
-	dec a
-	push af
-	ld bc, wPartyMon2 - wPartyMon1
-	push bc
-	ld hl, wPartyMon1DVs
-	call AddNTimes
-	
-	; determines which DVs come from which parents
-	call Random
-	bit 1, a
-	jr nz, .parents2
-	
-	ld de, wDayCareMonDVs
-	ld a, [de]
-	ld [hli], a
-	ld de, DayCareManDittoDVs + 1
-	ld a, [de]
-	ld [hld], a
-	jr .doneCopyingDVs
-	
-.parents2 ; same as above, but copies from opposite parents
-	ld de, DayCareManDittoDVs
-	ld a, [de]
-	ld [hli], a
-	ld de, wDayCareMonDVs + 1
-	ld a, [de]
-	ld [hld], a
-	
+;===================================
+; Generate fresh random Ditto DVs for this breeding
+;===================================
+    call Random
+    ld [wTempDittoDVs], a
+    call Random
+    ld [wTempDittoDVs + 1], a
+;===================================
+
+    ; Get base pointer to the baby (last Pokémon in party)
+    ld a, [wPartyCount]
+    dec a
+    ld bc, wPartyMon2 - wPartyMon1
+    ld hl, wPartyMon1
+    call AddNTimes
+
+    push hl ; Save base pointer to baby
+
+    ; Point HL to the baby's DVs
+    ld bc, wPartyMon1DVs - wPartyMon1
+    add hl, bc
+
+    ; Determine which DVs come from which parents
+    call Random
+    bit 1, a
+    jr nz, .parents2
+
+.parents1
+    ; First DV from Day Care Pokémon
+    ld a, [wDayCareMonDVs]
+    ld [hli], a
+
+    ; Second DV from randomly generated Ditto
+    ld a, [wTempDittoDVs + 1]
+    ld [hld], a
+
+    jr .doneCopyingDVs
+
+.parents2
+    ; First DV from randomly generated Ditto
+    ld a, [wTempDittoDVs]
+    ld [hli], a
+
+    ; Second DV from Day Care Pokémon
+    ld a, [wDayCareMonDVs + 1]
+    ld [hld], a
+
 .doneCopyingDVs
-	; determine if we will randomly overwrite two of the copied DVs with new ones
-	ld a, [hRandomAdd]
-	bit 3, a
-	jr nz, .skipNewDVs
-	
-	; determine which DVs to overwrite
-	bit 0, a
-	jr z, .firstDVbyte
-	inc hl
+    ; Determine if we will randomly overwrite one of the copied DV bytes
+    ld a, [hRandomAdd]
+    bit 3, a
+    jr nz, .skipNewDVs
+
+    ; Determine which DV byte to overwrite
+    ld a, [hRandomSub]
+    bit 0, a
+    jr z, .firstDVbyte
+    inc hl
+
 .firstDVbyte
-	ld a, [hRandomSub]
-	ld [hl], a
-	
+    ld a, [hRandomSub]
+    ld [hl], a
+
 .skipNewDVs
-	; recalculate stats with the new DVs
-	pop bc
-	pop af
-	ld hl, wPartyMon1Stats
-	call AddNTimes
-	ld d, h
-	ld e, l
-	ld bc, (wPartyMon1Exp + 2) - wPartyMon1Stats
-	add hl, bc
-	ld b, 0
-	call CalcStats
-	
-	; set their HP equal to their new Max HP
-	ld a, [wPartyCount]
-	dec a
-	ld bc, wPartyMon2 - wPartyMon1
-	ld hl, wPartyMon1HP
-	call AddNTimes
-	ld d, h
-	ld e, l
-	ld bc, wPartyMon1MaxHP - wPartyMon1HP
-	add hl, bc
-	ld a, [hli]
-	ld [de], a
-	inc de
-	ld a, [hl]
-	ld [de], a
-	
-	;@@@ Later, there will be code for passing down Egg Moves
-	ret
+    ; Recalculate stats with the new DVs
+    pop hl ; Restore baby's base pointer
+    push hl ; Save it for the HP step
 
-;;;;;;;;;;;;;;;;;;;;;;;
-; Applying Ditto DV's
-;;;;;;;;;;;;;;;;;;;;;;;
-DayCareManDittoDVs: ; placeholder until there is a second daycaremon
-	db ATKDEFDV_SHINY, SPDSPCDV_SHINY
+    ; DE = baby's Stats / Max HP
+    push hl
+    ld bc, wPartyMon1Stats - wPartyMon1
+    add hl, bc
+    ld d, h
+    ld e, l
+    pop hl
 
-INCLUDE "data/pokemon/breeding/breeding_list.asm" 
-INCLUDE "data/pokemon/breeding/no_breed_list.asm"
-INCLUDE "data/pokemon/breeding/babymon_list.asm" 
+    ; HL = baby's Exp + 2
+    ld bc, (wPartyMon1Exp + 2) - wPartyMon1
+    add hl, bc
 
-DayCareManText1:
-	text "Your @"
-	text_ram wDayCareMonName
-	db $0
-	line "has been playing"
-	cont "with my Ditto."
-	prompt
-	text_end
-	
-DayCareManText2:
-	text "It looks like they"
-	line "had an Egg!"
-	
-	para "Do you want the"
-	line "#mon that"
-	cont "hatched from it?@@"
-	
-DayCareManText3:
-	text_far _DayCareMText2
-	text_end
-	
-DayCareManText4:
-	text "It's just a baby,"
-	line "though."
-	
-	para "You'll have to"
-	line "wait until later"
-	cont "if you want to"
-	cont "breed it.@@"
-	
-DayCareManText5:
-	text "I don't think that"
-	line "#mon can breed"
-	cont "with my Ditto,"
-	cont "though.@@"
-	
-DayCareManText6:
-	text "They seem to be"
-	line "getting on pretty"
-	cont "well."
-	
-	para "You should come"
-	line "back and see me"
-	cont "later.@@"
-	
-DayCareManText7:
-	text "It looks like they"
-	line "had an Egg!"
-	
-	para "You don't seem to"
-	line "have any room for"
-	cont "this, though.@@"
-	
-DayCareManText8:
-	text "Ok, I'll give this"
-	line "to someone else,"
-	cont "then.@@"
+    ld b, 0
+    call CalcStats
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Movement Counter- Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-MovementReset::
-; Called to reset movement counter
-; Happens when the movement step counter hits 1024
-	ld a, [wMovementCounter + 1]
-	cp a, $4
-	ret nz
-	xor a
-	
-;	ld hl, wBerryTreeFlags
-;	; assumption: only 2 bytes used for flags
-;	ld [hli],a
-;	ld [hli],a
+    ; Set HP equal to the new Max HP
+    pop hl ; Restore baby's base pointer
 
-    ld hl, wMovementCounter    ; Reset movement counter (might need to double check this)
-	; assumption: Step Counter immediately follows Breeding Flags
- 	ld [hli],a               
-	ld [hl],a
-	; Adding part to mark there being a baby at the Day Care
-	ld a, [wDayCareInUse]
-	and a ; does the Day Care Lady have someone?
-	ret z
-	ld hl, wExtraFlags
-	set 2, [hl] ; Mark there being a babymon at Day Care
-	ret
-	
+    ; DE = baby's HP
+    push hl
+    ld bc, wPartyMon1HP - wPartyMon1
+    add hl, bc
+    ld d, h
+    ld e, l
+    pop hl
+
+    ; HL = baby's Max HP
+    ld bc, wPartyMon1MaxHP - wPartyMon1
+    add hl, bc
+
+    ; Copy Max HP to HP
+    ld a, [hli]
+    ld [de], a
+    inc de
+    ld a, [hl]
+    ld [de], a
+    ret
+
+INCLUDE "data/pokemon/breeding/breeding_list.asm"  
+
+DayCareManNoMonText:
+    text "Come back and see"
+    line "me later."
+    done
+
+DayCareManGettingAlongText:
+    text "They seem to be"
+    line "getting along ok."
+    done
+
+DayCareManEggReadyText:
+    text "It looks like they"
+    line "had an egg!"
+    cont "Do you want it?"
+    done
+
+DayCareManTookEggText:
+    text "Here's your egg!"
+    line "Take good care of it."
+    done
+
+DayCareManDeclinedText:
+    text "Oh, alright then."
+    done
+
+DayCareNoRoomForMonText:
+    text_far _DayCareNoRoomForMonText
+    text_end
+
+DayCareAskDiscardEggText:
+    text "Oh? Do you want to"
+    line "discard this egg?"
+    done
+
+DayCareEggDiscardedText:
+    text "Okay, I'll let them"
+    line "start over."
+    done
+
+DayCareEggSavedText:
+    text "Alright, I'll hold"
+    line "onto it for you."
+    done

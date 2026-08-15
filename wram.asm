@@ -353,8 +353,14 @@ wPlayerMonNumber::
 wMenuCursorLocation::
 ; the address of the menu cursor's current location within wTileMap
 	ds 2
-
+;================================
+; Adding Random DV's to daycare
+wTempDittoDVs::
+    ;byte 0 = Ditto Attack/Defense DV
+    ;byte 1 = Ditto Speed/Special DV
 	ds 2
+;	ds 2
+;================================
 
 wMenuJoypadPollCount::
 ; how many times should HandleMenuInput poll the joypad state before it returns?
@@ -543,12 +549,6 @@ wSwitchPartyMonTempBuffer::
 
 NEXTU
 
-; ===================================
-; Adding Player Running Animation 
-; ===================================
-wPlayerIsRunning:: ds 1
-   ; $00 = walking
-   ; $01 = running
 ;=======================================
 ; Adding Day and night cycle
 ; Modified version of Mayze's system
@@ -563,17 +563,18 @@ wPlayerGender:: ds 1
 	; $00 = male
 	; $01 = female
 ;=====================================
-; Adding Breeding/Rematch System
-; By mateo and joenote
+; Adding ExtraFlags Variable
+; Use this for w/e needs a check
 ;=====================================
 wExtraFlags:: ds 1
-	; bit 0 = set means clear or not set yet
-	; bit 1 = Set means you can rematch trainer
-	; bit 2 = Set means there is a baby at the daycare
+	; bit 0 = 
+	; bit 1 = Set trainer rematch available
+	; bit 2 = 
+	; bit 3 =
+;============================
 ; Adding Shiny flag checks
 ;============================
 wShinyMonFlag::	db
-wShinyMonFlagPlayer:: db
 ;=========================================
 ; Adding Relearner/Tutor/Deleter
 ; By Mateo
@@ -587,7 +588,7 @@ wDeletableMoves::
 ; First byte is the number of moves in this list.
 ; List is terminated with $ff
 ;=========================================
-	ds 4
+	ds 6
 ;	ds 10
 
 wNumStepsToTake::
@@ -641,7 +642,7 @@ wEnemySubstituteHP::
 ; Adding Movement Counter - Mateo
 ;=====================================
 wMovementCounter:: ds 2
-	; counts down once every step
+	; counts up once every step
 ;=====================================
 ;	ds 1
 
@@ -719,7 +720,7 @@ wPlayerMonMinimized::
 ; Adding Individual Trainer Names
 ;==================================
 wCurTrainerName:: ds 13
-
+;==================================
 ;	ds 13
 
 wLuckySlotHiddenObjectIndex::
@@ -2298,6 +2299,7 @@ wUnusedD153::
 ;=========================================
 wIsTrainerBattle:: db
 wWasTrainerBattle::	db
+;==================================
 ;	ds 2
 
 wEvoStoneItemID::
@@ -2952,6 +2954,8 @@ wWalkBikeSurfState::
 ; $00 = walking
 ; $01 = biking
 ; $02 = surfing
+; $03 = running [run animation]
+;=================================
 	ds 1
 
 	ds 10
@@ -3270,6 +3274,7 @@ wNumSafariBalls::
 wDayCareInUse::
 ; 0 if no pokemon is in the daycare
 ; 1 if pokemon is in the daycare
+; 2 if egg is waiting in daycare
 	ds 1
 
 wDayCareMonName:: ds NAME_LENGTH

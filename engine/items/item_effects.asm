@@ -584,11 +584,11 @@ ItemUseBall:
 	cp DIGLETTS_CAVE
 	jr z, .BallBoost
 
-	; Cerulean Cave 1F-2F
-	cp CERULEAN_CAVE_2F
-	jr c, .skip4
-	cp CERULEAN_CAVE_1F + 1
-	jr c, .BallBoost
+	; Cerulean Cave 2F, B1F, 1F (IDs $E2 through $E4)
+    cp CERULEAN_CAVE_2F
+    jr c, .skip4
+    cp CERULEAN_CAVE_1F + 1
+    jr c, .BallBoost
 	
 	jr .skip4
 	; Ball Boost Multiplier

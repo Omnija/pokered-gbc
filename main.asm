@@ -443,10 +443,10 @@ SECTION "Trainer Features", ROMX
 ; Relocated from trainer_ai.asm
 INCLUDE "engine/battle/read_trainer_party.asm"
 INCLUDE "data/trainers/parties.asm"
-;===========================================
-; Relocated from trainers.asm
-INCLUDE "data/trainers/encounter_types.asm"
-INCLUDE "engine/overworld/item_shortcuts.asm" ; quick item shortcut
+
+SECTION "Overworld Features", ROMX
+INCLUDE "engine/overworld/item_shortcuts.asm"
+INCLUDE "engine/overworld/step_counters.asm"
 
 SECTION "New NPC Features", ROMX
 ;===========================================
@@ -478,6 +478,9 @@ INCLUDE "engine/overworld/player_flying_animations.asm" ; engine/overworld/playe
 INCLUDE "home/overflow.asm" ; home/overworld.asm
 
 SECTION "Moved Codes", ROMX
+;===========================================
+; Relocated from trainers.asm
+INCLUDE "data/trainers/encounter_types.asm"
 ;===========================================
 ; Adding overworld anim to gfx engine
 INCLUDE "engine/gfx/load_animated_tiles.asm"

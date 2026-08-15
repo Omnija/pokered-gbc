@@ -4,9 +4,14 @@ Daycare_Script:
 Daycare_TextPointers:
 ;	dw DayCareMText1 ; Gentleman
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Breeding - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;============================================
+; Adding Breeding System
+; Modified version of Mateo breeding system
+; wdaycareinuse
+; 0 if no pokemon is in the daycare
+; 1 if pokemon is in the daycare
+; 2 if egg is waiting in daycare
+;============================================
 	dw DayCareMText1 ; Day Care Lady
 	dw DayCareMText2 ; Day Care Man
 	dw DayCareMText3 ; Ditto
@@ -43,13 +48,13 @@ DayCareMText1:
 	ld hl, DayCareAllRightThenText
 	jp c, .done
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Removed HM Deny
-;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================
+; Removed deny pokemon because of HM
+;=========================================
 ;	callfar KnowsHMMove
 ;	ld hl, DayCareCantAcceptMonWithHMText
 ;	jp c, .done
-
+;=========================================
 	xor a
 	ld [wPartyAndBillsPCSavedMenuItem], a
 	ld a, [wWhichPokemon]
@@ -57,8 +62,20 @@ DayCareMText1:
 	call GetPartyMonName
 	ld hl, DayCareWillLookAfterMonText
 	call PrintText
-	ld a, 1
-	ld [wDayCareInUse], a
+
+
+;============================================
+; Adding Breeding System
+; Modified version of Mateo breeding system
+;============================================
+; Successfully deposited! Set state to $01 (Pokémon inside, ready to count steps)
+    ld a, $01
+    ld [wDayCareInUse], a
+	
+;	ld a, 1
+;	ld [wDayCareInUse], a
+; ============================================
+
 	ld a, PARTY_TO_DAYCARE
 	ld [wMoveMonType], a
 	call MoveMon

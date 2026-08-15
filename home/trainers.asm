@@ -551,12 +551,15 @@ PlayTrainerMusic::
 ;	ld [wNewSoundID], a
 	jp PlayMusic
 
-; =============================================
-; Adding Trainer REMATCH CHECK flag script
-; =============================================
+;============================================
+; Adding Rematch Trainer System
+; Modified version of joes rematch system
+; wextraflag 
+; 1 is rematch available
+;============================================
 TrainerRematch:
     ld hl, wExtraFlags
-    bit 2, [hl]
+    bit 1, [hl]
     jr z, .no_rematch
     
     ld hl, RematchTrainerText
@@ -564,11 +567,12 @@ TrainerRematch:
     call YesNoChoice
     ld a, [wCurrentMenuItem]
 ;    dec a
+	and a
     jr nz, .no_rematch
     
     ; Rematch accepted - clear flag
     ld hl, wExtraFlags
-    res 2, [hl]
+    res 1, [hl]
     scf                     ; Set carry flag
     ret
 

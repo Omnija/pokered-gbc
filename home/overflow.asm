@@ -15,18 +15,20 @@ LoadWalkingPlayerSpriteGraphicsCall::
 
 ; ===================================
 ; Adding Player Running Animation 
+; $03 = isrunning
 ; ===================================
-    ld a, [wPlayerIsRunning]  ; Check if the player is running
-    and a
-    jr z, .IsNotRunning         ; If not, load the normal sprite
-	ld de, RedRunSprite
-	ld a, [wPlayerGender] ; Adding gender check
-	and a      ; Adding gender check
- 	jr z, .RunningBoy
-	ld de, GreenRunSprite
+	ld a, [wWalkBikeSurfState]
+    bit 3, a                    ; Check if running bit is set
+    jr z, .IsNotRunning         ; If not, skip to normal sprite handling
+    
+    ld de, RedRunSprite
+    ld a, [wPlayerGender]       ; Check player gender
+    and a                       
+    jr z, .RunningBoy
+    ld de, GreenRunSprite
 .RunningBoy
 .IsNotRunning
-
+; ===================================
 	ld hl, vNPCSprites
 	ret
 

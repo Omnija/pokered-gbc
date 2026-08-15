@@ -302,24 +302,34 @@ OverworldLoopLessDelay::
     ld a, [wWalkBikeSurfState]
     cp $00           ; Only walking state (0)
     jr nz, .continueMovement
-    
-; Check walking speed walking
-;	ld hl, wd732
-;	ld a, [wWalkCounter]
-;	cp $08
-;	jr nz, .continueMovement
 	
-    ; Update running flag from B button
+; Check if B button is held
     ld a, [hJoyHeld]
     and B_BUTTON
-    ld b, a
-    ld a, [wPlayerIsRunning]
-    cp b
-    jr z, .continueMovement
+	jr z, .bButtonNotHeld
+
+    ; --- B Button IS Held ---
+    ; Check if Bit 3 is already set
+    ld hl, wWalkBikeSurfState
+    bit 3, [hl]
+    jr nz, .continueMovement  ; If already running, do nothing
     
-    ; State changed - update flag and reload
-    ld a, b
-    ld [wPlayerIsRunning], a
+    ; Turn running ON (Set Bit 3)
+    set 3, [hl]
+    jr .updateGraphics
+
+.bButtonNotHeld
+    ; --- B Button IS NOT Held ---
+    ; Check if Bit 3 is already cleared
+    ld hl, wWalkBikeSurfState
+    bit 3, [hl]
+    jr z, .continueMovement  ; If already walking normally, do nothing
+    
+    ; Turn running OFF (Clear Bit 3)
+    res 3, [hl]
+
+.updateGraphics
+    ; State changed - reload sprite graphics
     call LoadWalkingPlayerSpriteGraphics
 
 .continueMovement
@@ -337,8 +347,6 @@ OverworldLoopLessDelay::
 	call DoBikeSpeedup
 	jr .speedloop
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Running Shoe Effect - Joenote
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 .normalPlayerSpriteAdvancement
 	call AdvancePlayerSprite
 	ld a, [wWalkCounter]
@@ -351,57 +359,12 @@ OverworldLoopLessDelay::
 ; step counting
 	ld hl, wStepCounter
 	dec [hl]
-	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Movement Counter - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	ld hl,wMovementCounter
-	inc [hl]
-	ld a,[hli]
-	and a
-	jp nz, .originalRoutine
-	inc [hl]
-	callfar MovementReset
-.originalRoutine
-	
 ; =============================================
-; Adding Trainer REMATCH CHECK walking trigger
-; Modified version of Joenote's rematch
+; Adding Step counter routines
+; step counter, rematch, breeding
 ; =============================================
-	ld hl, wMovementCounter
-;   ld a, [hl]
-;	bit 7, a ; set to trigger every 128 steps
-
-    ld a, [hli]             ; Low byte
-    and a
-    jr nz, .rematch_not_ready
-    
-    ld a, [hl]              ; High byte
-    ; bit 0 is the 256-step mark
-    bit 0, a                ; 256, 512, 768... (every 256 steps!)
-    jr nz, .rematch_not_ready
-    
-	; Block Elite 4 rematches UNTIL Champion is beaten
-    ld a, [wCurMap]
-    cp LORELEIS_ROOM
-    jr c, .allow_rematch
-    cp CHAMPIONS_ROOM + 1
-    jr nc, .allow_rematch
-    
-    ; In Elite 4 - check if Champion is beaten
-    CheckEvent EVENT_BEAT_CHAMPION_RIVAL
-    jr z, .rematch_not_ready  ; Not beaten - block rematch
-    ; If beaten, fall through to allow rematch
-    
-.allow_rematch
-	
-    ; Every 256 steps - rematch ready
-    ld hl, wExtraFlags
-    set 2, [hl]              ; Bit 2 = rematch ready
-    
-.rematch_not_ready
+	callfar CheckMovementStepTriggers
 ; =============================================
-	
 	ld a, [wd72c]
 	bit 0, a
 	jr z, .doneStepCounting
@@ -425,7 +388,7 @@ OverworldLoopLessDelay::
 ; =============================================
 ; Remove overworld poison damage increments	
 ; =============================================
-	; comment this line
+	; comment this if you want to disable out of battle poison
 	predef ApplyOutOfBattlePoisonDamage ; also increment daycare mon exp
 ; =============================================
 
@@ -2503,26 +2466,37 @@ LoadDestinationWarpPosition::
 	ret
 
 ; ========================================
-; Adding Player Running Animation 
+; Adding Player Running Animation (Bit 3)
 ; Handle Running State (runs every frame)
 ; ========================================
 HandleRunningState::
-    ; Check if we're in a valid state for running
+    ; Check if we're in a valid state for running (Walking state = 0, ignore bit 3)
     ld a, [wWalkBikeSurfState]
-    cp $00           ; Only walking state (0)
-    ret nz
+    and $07
+    ret nz                  ; Return if biking or surfing
     
-    ; Update running flag from B button
+    ; Check if B button is held
     ld a, [hJoyHeld]
     and B_BUTTON
-    ld b, a
-    ld a, [wPlayerIsRunning]
-    cp b
-    ret z
+    jr z, .bButtonNotHeld
     
-    ; State changed - update flag and reload
-    ld a, b
-    ld [wPlayerIsRunning], a
+    ; --- B Button IS Held ---
+    ld hl, wWalkBikeSurfState
+    bit 3, [hl]
+    ret nz                  ; If already running, do nothing
+    
+    ; Turn running ON (Set Bit 3)
+    set 3, [hl]
+    jp LoadWalkingPlayerSpriteGraphics
+
+.bButtonNotHeld:
+    ; --- B Button IS NOT Held ---
+    ld hl, wWalkBikeSurfState
+    bit 3, [hl]
+    ret z                   ; If already walking normally, do nothing
+    
+    ; Turn running OFF (Clear Bit 3)
+    res 3, [hl]
     jp LoadWalkingPlayerSpriteGraphics
 	
 ;=======================================

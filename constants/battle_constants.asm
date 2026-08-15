@@ -43,11 +43,6 @@ MAX_STAT_VALUE EQU 999
 ATKDEFDV_TRAINER EQU $98
 SPDSPCDV_TRAINER EQU $88
 
-; Shiny DVs
-ATKDEFDV_SHINY EQU $FB
-SPDSPCDV_SHINY EQU $DF
-ATKDEFDV_SHINY_FEMALE EQU $7B
-
 ; wPlayerBattleStatus1 or wEnemyBattleStatus1 bit flags
 	const_def
 	const STORING_ENERGY           ; 0 ; Bide
