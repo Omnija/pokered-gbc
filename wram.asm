@@ -257,6 +257,7 @@ ENDU
 
 UNION
 
+
 ; ===================================
 ; Adding Storing pokemon level
 ; ===================================
@@ -359,8 +360,8 @@ wTempDittoDVs::
     ;byte 0 = Ditto Attack/Defense DV
     ;byte 1 = Ditto Speed/Special DV
 	ds 2
-;	ds 2
 ;================================
+;	ds 2
 
 wMenuJoypadPollCount::
 ; how many times should HandleMenuInput poll the joypad state before it returns?

@@ -73,14 +73,28 @@ DrawHP_:
 	ld a, [hJoyHeld]
 	bit 2, a
 	jr z, .checkstart
-	ld de, wLoadedMonHPExp
-	lb bc, 2, 3 ; 2, 5
+		
+	; SELECT held - Show HP Experience
+	ld de, EVText
+	call PlaceString
+	
+	ld de, wLoadedMonHPExp + 1
+	lb bc, 1, 1 ; 2, 5
 	jr .printnum
 .checkstart	;print DVs if start is held
-;	bit 3, a
+	bit 3, a
 	jr z, .doregular
+	
+	; START held - Show HP DV
+	ld de, DVText
+	call PlaceString
+	
+	call DVParse          ; Parse DVs first
+	ld de, wTempMonDVs + 4 ; Point to HP DV (offset +4)
+	lb bc, 1, 1          ; 1 byte, 1 digit (DV is 0-15)
+	
 ;	ld de, wUnusedD726  
-	lb bc, 1, 2
+;	lb bc, 1, 2
 	jr .printnum
 .doregular
 	ld de, wLoadedMonHP
@@ -491,6 +505,8 @@ PrintStatsBox:
 	call PrintStat
 	ld de, wTempMonDVs + 3
 	jp PrintNumber
+	ld de, wTempMonDVs + 4
+	jp PrintNumber
 .doregular
 	ld de, wLoadedMonAttack
 	lb bc, 2, 3
@@ -713,6 +729,15 @@ StatusScreenExpText:
 	db   "EXP POINTS"
 	next "LEVEL UP@"
 
+;==================================
+; Adding status screen EV/EV HP
+;==================================
+EVText:
+	db "EVHP@"
+
+DVText:
+	db "DVHP@"
+;==================================
 StatusScreen_ClearName:
 	ld bc, 10
 	ld a, " "
@@ -779,7 +804,8 @@ DVParse:
 	or b
 	ld b, a
 
-	ld [hl], b	;load hp dv
+	; Store HP DV
+	ld [hl], b          ; HP DV at wTempMonDVs[4] (0-15)
 	
 	pop bc
 	pop hl

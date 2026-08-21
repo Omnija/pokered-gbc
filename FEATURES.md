@@ -1,11 +1,14 @@
 # List of Features
 ## Quality of Life
 
+[General Qol Features]
+
 	- Fish again if you didn't get a bite
 	- Bicycle Shortcut (A + Select)
 	- Extra Stats Menu
 		- Hold (Start + Stats)  = Pokemon DVs
-		- Hold (Select + Stats) = Move Exp
+		- Hold (Select + Stats) = Pokemon EVs
+		- Each page is labeled (EV or DV)
 	- Item Bag auto sort (Start)
 	- Automatic Repel [Pop up]
 	- Location indicator on Save and Continue info boxes
@@ -47,12 +50,12 @@
 	- Running Shoes and faster Bike/Surf by Holding (B)
 	- Deleter/Relearner/Tutor [Psychics house]
 	- Pokemon Genders
-	- Shiny Pokemon + Shiny Palettes (Create better shiny palettes)
+	- Shiny Pokemon + Shiny Palettes
 	- Trainers have individual name [OT Labels]
 	- Trainer individual [DV's/ Names/ Levels/ Movesets]
 	- Trainer rematches + Step Counter
 	- Daycare Breeding System + Step Counter 
-	- Physical/Special Split
+	- Physical/Special split moves
 	- New Types - Fairy/Steel/Dark
 	- Experience System & Exp. All Enhancements
 	- Start menu descriptions (gsc)
@@ -66,6 +69,10 @@
 	- Move/Map system evolutions
 	- Learn moves on evolution
 	- Additional Pokeballs (Net and Dusk)
+	- Converted gen 1 (Stat Exp) system to modernized (EV system)
+		- 252 per stat limit
+		- 504 total limit
+		- Stat increase only show after a level up
 
 ## Additional changes and features
 
@@ -78,11 +85,13 @@
 	- Skip if move accuracy is 100%	
 	- Left Shore can spawn Pokémon - missingno fix
 	- Restored Gym leader names on trainer card
-	- Thrown pokeballs have individual colours
+	- Thrown pokeballs have individual colours & redesigned
 
 	- Fixed Type errors
 		- Ghost super effective Psychic 
 		- Poison not very effective Bug
+		- Ghost is now special
+		- Dark is now physical
 
 	- Struggle is now using [Unused Neutral] type [BIRD]
 		- Transform copying move now becomes Struggle

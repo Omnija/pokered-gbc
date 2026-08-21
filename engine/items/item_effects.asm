@@ -1559,25 +1559,191 @@ ItemUseMedicine:
 	cp RARE_CANDY
 	jp z, .useRareCandy
 	push hl
-	sub HP_UP
-	add a
-	ld bc, wPartyMon1HPExp - wPartyMon1
+
+;==============================
+; Adding modernized EV system
+;==============================	
+	push hl
+
+	ld bc, (wPartyMon1HPExp + 1) - wPartyMon1
 	add hl, bc
-	add l
-	ld l, a
-	jr nc, .noCarry2
-	inc h
-.noCarry2
-	ld a, 10
+
+	ld d, h
+	ld e, l
+
+	pop hl
+
+	;----------------------------------------
+	; Find selected stat EV LOW byte
+	;
+	; HP_UP   = HP      +0
+	; PROTEIN = Attack  +2
+	; IRON    = Defense +4
+	; CARBOS  = Speed   +6
+	; CALCIUM = Special +8
+	;----------------------------------------
+	ld a, [wcf91]
+    sub HP_UP           ; HP_UP = 0, PROTEIN = 1, IRON = 2, CARBOS = 3, CALCIUM = 4
+    add a               ; Multiply by 2 (since each stat uses 2 bytes)
+    
+    ld bc, wPartyMon1HPExp - wPartyMon1
+    add hl, bc
+
+    add l
+    ld l, a
+    jr nc, .vitaminNoCarry2
+    inc h
+
+.vitaminNoCarry2
+    inc hl              ; HL = selected EV LOW byte
+
+	;----------------------------------------
+	; Individual vitamin limit = 100
+	;----------------------------------------
+	ld a, [hl]
+	cp 100
+	jr nc, .vitaminNoEffect
+
+	;----------------------------------------
+	; Save selected EV pointer
+	;----------------------------------------
+	push hl
+
+	;----------------------------------------
+	; Count current total EVs
+	;
+	; DE = HP EV LOW byte
+	;
+	; Only the LOW byte of each old
+	; two-byte Stat Exp entry is an EV.
+	;----------------------------------------
+	xor a
+	ld b, a			; total high byte
+	ld c, a			; total low byte
+
+	ld h, NUM_STATS		; loop counter
+
+.vitaminCountLoop
+	ld a, [de]
+	add c
+	ld c, a
+	jr nc, .vitaminNoCarryTotal
+
+	inc b
+
+.vitaminNoCarryTotal
+	inc de
+	inc de
+
+	dec h
+	jr nz, .vitaminCountLoop
+
+	;----------------------------------------
+	; Requested gain = 10
+	; BC = total + 10
+	; E  = current gain
+	;----------------------------------------
+	ld e, 10
+
+	ld a, c
+	add e
+	ld c, a
+
+	ld a, b
+	adc 0
 	ld b, a
-	ld a, [hl] ; a = MSB of stat experience of the appropriate stat
-	cp 100 ; is there already at least 25600 (256 * 100) stat experience?
-	jr nc, .vitaminNoEffect ; if so, vitamins can't add any more
-	add b ; add 2560 (256 * 10) stat experience
-	jr nc, .noCarry3 ; a carry should be impossible here, so this will always jump
-	ld a, 255
-.noCarry3
+
+	;----------------------------------------
+	; Reduce gain until total <= 504
+	;----------------------------------------
+.vitaminDecreaseGain
+	ld a, b
+	cp HIGH(MAX_TOTAL_EV)
+	jr c, .vitaminGainOK
+
+	jr nz, .vitaminTooHigh
+
+	ld a, c
+	cp LOW(MAX_TOTAL_EV)
+	jr nc, .vitaminTooHigh
+
+	jr .vitaminGainOK
+
+.vitaminTooHigh
+	;----------------------------------------
+	; If gain reached zero, no effect
+	;----------------------------------------
+	ld a, e
+	and a
+	jr z, .vitaminTotalNoEffect
+
+	dec e
+	dec bc
+	jr .vitaminDecreaseGain
+
+.vitaminGainOK
+	;----------------------------------------
+	; Gain zero?
+	;----------------------------------------
+	ld a, e
+	and a
+	jr z, .vitaminTotalNoEffect
+
+	;----------------------------------------
+	; Restore selected EV pointer
+	;----------------------------------------
+	pop hl
+
+	;----------------------------------------
+	; Apply individual vitamin cap = 100
+	;----------------------------------------
+	ld a, [hl]
+	ld c, a
+
+	ld a, 100
+	sub c			; remaining room to 100
+
+	cp e
+	jr nc, .vitaminStore
+
+	; Remaining room is smaller than gain
+	ld e, a
+
+.vitaminStore
+	;----------------------------------------
+	; Gain became zero?
+	;----------------------------------------
+	ld a, e
+	and a
+	jr z, .vitaminNoEffectRestored
+
+	;----------------------------------------
+	; Add final gain
+	;----------------------------------------
+	ld a, c
+	add e
 	ld [hl], a
+	
+	; sub HP_UP
+	; add a
+	; ld bc, wPartyMon1HPExp - wPartyMon1
+	; add hl, bc
+	; add l
+	; ld l, a
+	; jr nc, .noCarry2
+	; inc h
+; .noCarry2
+	; ld a, 10
+	; ld b, a
+	; ld a, [hl] ; a = MSB of stat experience of the appropriate stat
+	; cp 100 ; is there already at least 25600 (256 * 100) stat experience?
+	; jr nc, .vitaminNoEffect ; if so, vitamins can't add any more
+	; add b ; add 2560 (256 * 10) stat experience
+	; jr nc, .noCarry3 ; a carry should be impossible here, so this will always jump
+	; ld a, 255
+; .noCarry3
+	; ld [hl], a	
+;==============================
 	pop hl
 	call .recalculateStats
 	ld hl, VitaminText
@@ -1603,11 +1769,24 @@ ItemUseMedicine:
 	ld hl, VitaminStatRoseText
 	call PrintText
 	jp RemoveUsedItem
+;==============================
+; Adding modernized EV system
+;==============================
+.vitaminTotalNoEffect
+	pop hl			; discard selected EV pointer
+;==============================
 .vitaminNoEffect
 	pop hl
 	ld hl, VitaminNoEffectText
 	call PrintText
 	jp GBPalWhiteOut
+;==============================
+; Adding modernized EV system
+;==============================
+.vitaminNoEffectRestored
+	pop hl			; restore original Pokémon pointer
+	jr .vitaminNoEffect
+;==============================
 .recalculateStats
 	ld bc, wPartyMon1Stats - wPartyMon1
 	add hl, bc

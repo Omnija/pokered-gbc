@@ -59,3 +59,10 @@ EVOLUTION_SIZE EQU 4
 	const GROWTH_MEDIUM_SLOW
 	const GROWTH_FAST
 	const GROWTH_SLOW
+
+;==============================
+; Adding modernized EV system
+;==============================
+DEF MAX_EV EQU 252
+DEF MAX_TOTAL_EV EQU 504
+;==============================

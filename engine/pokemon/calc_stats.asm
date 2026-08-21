@@ -1,7 +1,7 @@
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==========================================
 ; Moved from home to engine/pkm CalcStats
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
+; saving home space
+;==========================================
 _CalcStats::
 	ld c, $0
 .statsLoop
@@ -28,6 +28,8 @@ _CalcStat::
 	push bc
 	ld a, b
 	ld d, a
+	
+	; Get base stat
 	push hl
 	ld hl, wMonHeader
 	ld b, $0
@@ -35,109 +37,169 @@ _CalcStat::
 	ld a, [hl]          ; read base value of stat
 	ld e, a
 	pop hl
+
+	; Convert stat index to byte offset
 	push hl
-	sla c
+	sla c	
+
+;==============================
+; Adding modernized EV system
+;==============================
+	xor a
+	ld b, a			; default EV bonus = 0
+
 	ld a, d
 	and a
-	jr z, .statExpDone  ; consider stat exp?
-	add hl, bc          ; skip to corresponding stat exp value
-.statExpLoop            ; calculates ceil(Sqrt(stat exp)) in b
-	xor a
-	ldh [hMultiplicand], a
-	ldh [hMultiplicand+1], a
-	inc b               ; increment current stat exp bonus
-	ld a, b
-	cp $ff
-	jr z, .statExpDone
-	ldh [hMultiplicand+2], a
-	ldh [hMultiplier], a
-	call Multiply
-	ld a, [hld]
-	ld d, a
-	ldh a, [hProduct + 3]
-	sub d
-	ld a, [hli]
-	ld d, a
-	ldh a, [hProduct + 2]
-	sbc d               ; test if (current stat exp bonus)^2 < stat exp
-	jr c, .statExpLoop
-.statExpDone
+	jr z, .noEV
+
+	; HL + stat*2 = selected EV LOW byte
+	add hl, bc
+
+	; EV / 4
+	ld a, [hl]
+	srl a
+	srl a
+
+	ld b, a			; B = EV / 4
+.noEV
+	;ld a, d
+	;and a
+	; jr z, .statExpDone  ; consider stat exp?
+	; add hl, bc          ; skip to corresponding stat exp value
+; .statExpLoop            ; calculates ceil(Sqrt(stat exp)) in b
+	; xor a
+	; ldh [hMultiplicand], a
+	; ldh [hMultiplicand+1], a
+	; inc b               ; increment current stat exp bonus
+	; ld a, b
+	; cp $ff
+	; jr z, .statExpDone
+	; ldh [hMultiplicand+2], a
+	; ldh [hMultiplier], a
+	; call Multiply
+	; ld a, [hld]
+	; ld d, a
+	; ldh a, [hProduct + 3]
+	; sub d
+	; ld a, [hli]
+	; ld d, a
+	; ldh a, [hProduct + 2]
+	; sbc d               ; test if (current stat exp bonus)^2 < stat exp
+	; jr c, .statExpLoop
+; .statExpDone
+;==============================	
+
 	srl c
 	pop hl
-	push bc
-	ld bc, wPartyMon1DVs - (wPartyMon1HPExp - 1) ; also wEnemyMonDVs - wEnemyMonHP
-	add hl, bc
-	pop bc
-	ld a, c
-	cp $2
-	jr z, .getAttackIV
-	cp $3
-	jr z, .getDefenseIV
-	cp $4
-	jr z, .getSpeedIV
-	cp $5
-	jr z, .getSpecialIV
-.getHpIV
-	push bc
-	ld a, [hl]  ; Atk IV
-	swap a
-	and $1
-	sla a
-	sla a
-	sla a
-	ld b, a
-	ld a, [hli] ; Def IV
-	and $1
-	sla a
-	sla a
-	add b
-	ld b, a
-	ld a, [hl] ; Spd IV
-	swap a
-	and $1
-	sla a
-	add b
-	ld b, a
-	ld a, [hl] ; Spc IV
-	and $1
-	add b      ; HP IV: LSB of the other 4 IVs
-	pop bc
-	jr .calcStatFromIV
-.getAttackIV
-	ld a, [hl]
-	swap a
-	and $f
-	jr .calcStatFromIV
-.getDefenseIV
-	ld a, [hl]
-	and $f
-	jr .calcStatFromIV
-.getSpeedIV
-	inc hl
-	ld a, [hl]
-	swap a
-	and $f
-	jr .calcStatFromIV
-.getSpecialIV
-	inc hl
-	ld a, [hl]
-	and $f
-.calcStatFromIV
-	ld d, $0
-	add e
+	
+;==============================
+; Adding modernized EV system
+; removed IV checks
+;==============================
+	; push bc
+	; ld bc, wPartyMon1DVs - (wPartyMon1HPExp - 1) ; also wEnemyMonDVs - wEnemyMonHP
+	; add hl, bc
+	; pop bc
+	; ld a, c
+	; cp $2
+	; jr z, .getAttackIV
+	; cp $3
+	; jr z, .getDefenseIV
+	; cp $4
+	; jr z, .getSpeedIV
+	; cp $5
+	; jr z, .getSpecialIV
+; .getHpIV
+	; push bc
+	; ld a, [hl]  ; Atk IV
+	; swap a
+	; and $1
+	; sla a
+	; sla a
+	; sla a
+	; ld b, a
+	; ld a, [hli] ; Def IV
+	; and $1
+	; sla a
+	; sla a
+	; add b
+	; ld b, a
+	; ld a, [hl] ; Spd IV
+	; swap a
+	; and $1
+	; sla a
+	; add b
+	; ld b, a
+	; ld a, [hl] ; Spc IV
+	; and $1
+	; add b      ; HP IV: LSB of the other 4 IVs
+	; pop bc
+	; jr .calcStatFromIV
+; .getAttackIV
+	; ld a, [hl]
+	; swap a
+	; and $f
+	; jr .calcStatFromIV
+; .getDefenseIV
+	; ld a, [hl]
+	; and $f
+	; jr .calcStatFromIV
+; .getSpeedIV
+	; inc hl
+	; ld a, [hl]
+	; swap a
+	; and $f
+	; jr .calcStatFromIV
+; .getSpecialIV
+	; inc hl
+	; ld a, [hl]
+	; and $f
+; .calcStatFromIV
+;==============================
+
+;==============================
+; Adding modernized EV system
+;==============================	
+.calcStat
+	; DE = 2 * Base
+	ld d, 0
+	ld a, e
+	add a
 	ld e, a
-	jr nc, .noCarry
-	inc d                     ; de = Base + IV
-.noCarry
-	sla e
-	rl d                      ; de = (Base + IV) * 2
-	srl b
-	srl b                     ; b = ceil(Sqrt(stat exp)) / 4
-	ld a, b
-	add e
-	jr nc, .noCarry2
-	inc d                     ; de = (Base + IV) * 2 + ceil(Sqrt(stat exp)) / 4
-.noCarry2
+	jr nc, .baseDone
+	inc d
+
+.baseDone
+	; + EV/4
+	ld a, e
+	add b
+	ld e, a
+	jr nc, .formulaDone
+	inc d
+
+.formulaDone
+	ld a, e
+	
+	; DE = 2 * Base + IV + EV/4
+	; DE now =
+	; 2 * Base + IV + EV/4
+	
+	; ld d, $0
+	; add e
+	; ld e, a
+	; jr nc, .noCarry
+	; inc d                     ; de = Base + IV
+; .noCarry
+	; sla e
+	; rl d                      ; de = (Base + IV) * 2
+	; srl b
+	; srl b                     ; b = ceil(Sqrt(stat exp)) / 4
+	; ld a, b
+	; add e
+	; jr nc, .noCarry2
+	; inc d                     ; de = (Base + IV) * 2 + ceil(Sqrt(stat exp)) / 4
+; .noCarry2
+;==============================	
 	ldh [hMultiplicand+2], a
 	ld a, d
 	ldh [hMultiplicand+1], a

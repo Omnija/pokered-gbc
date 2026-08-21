@@ -41,34 +41,43 @@ GainExperience:
 	ld d, h
 	ld e, l
 	ld hl, wEnemyMonBaseStats
-	ld c, NUM_STATS
-.gainStatExpLoop
-	ld a, [hli]
-	ld b, a ; enemy mon base stat
-	ld a, [de] ; stat exp
-	add b ; add enemy mon base state to stat exp
-	ld [de], a
-	jr nc, .nextBaseStat
-; if there was a carry, increment the upper byte
-	dec de
-	ld a, [de]
-	inc a
-	jr z, .maxStatExp ; jump if the value overflowed
-	ld [de], a
-	inc de
-	jr .nextBaseStat
-.maxStatExp ; if the upper byte also overflowed, then we have hit the max stat exp
-	ld a, $ff
-	ld [de], a
-	inc de
-	ld [de], a
-.nextBaseStat
-	dec c
-	jr z, .statExpDone
-	inc de
-	inc de
-	jr .gainStatExpLoop
-.statExpDone
+;==============================
+; Adding modernized EV system
+;==============================
+	; DE = current Pokémon's HP Stat Exp low byte
+	call GainEVFromHighestBaseStat
+	
+	; ld c, NUM_STATS
+; .gainStatExpLoop
+	; ld a, [hli]
+	; ld b, a ; enemy mon base stat
+	; ld a, [de] ; stat exp
+	; add b ; add enemy mon base state to stat exp
+	; ld [de], a
+	; jr nc, .nextBaseStat
+	;if there was a carry, increment the upper byte
+	; dec de
+	; ld a, [de]
+	; inc a
+	; jr z, .maxStatExp ; jump if the value overflowed
+	; ld [de], a
+	; inc de
+	; jr .nextBaseStat
+; .maxStatExp ; if the upper byte also overflowed, then we have hit the max stat exp
+	; ld a, $ff
+	; ld [de], a
+	; inc de
+	; ld [de], a
+; .nextBaseStat
+	; dec c
+	; jr z, .statExpDone
+	; inc de
+	; inc de
+	; jr .gainStatExpLoop
+; .statExpDone
+;==============================
+
+; Continue with normal EXP gain
 	xor a
 	ldh [hMultiplicand], a
 	ldh [hMultiplicand + 1], a
@@ -81,6 +90,23 @@ GainExperience:
 	ldh [hDivisor], a
 	ld b, 4
 	call Divide
+	
+	
+	;==============================================
+	; Divide EXP by number of party members if EXP All is active
+	;==============================================
+	ld a, [wBoostExpByExpAll]
+	and a
+	jr z, .expNotDivided
+	
+	; EXP All is active - divide the EXP
+	ld a, [wPartyCount]
+	ldh [hDivisor], a
+	ld b, 4
+	call Divide
+	
+.expNotDivided
+	
 	ld hl, wPartyMon1OTID - (wPartyMon1DVs - 1)
 	add hl, de
 	ld b, [hl] ; party mon OTID
@@ -442,3 +468,202 @@ GrewLevelText:
 	text_far _GrewLevelText
 	sound_level_up
 	text_end
+	
+;==============================
+; Adding modernized EV system
+;==============================
+GainEVFromHighestBaseStat::
+	;----------------------------------------
+	; Skip EXP All second pass
+	;----------------------------------------
+	ld a, [wBoostExpByExpAll]
+	and a
+	jr nz, .skipEVGain
+
+	push bc
+	push de
+
+	;----------------------------------------
+	; Find highest enemy base stat
+	;----------------------------------------
+	xor a
+	ld b, a
+	ld c, a
+	ld d, a
+
+.findHighest
+	ld a, [hli]
+	cp b
+	jr c, .nextStat
+	jr z, .nextStat
+
+	ld b, a
+	ld c, d
+
+.nextStat
+	inc d
+	ld a, d
+	cp NUM_STATS
+	jr nz, .findHighest
+
+	;----------------------------------------
+	; Determine EV yield
+	;
+	; Base stat < 50  -> 1 EV
+	; Base stat >= 50 -> 2 EVs
+	;----------------------------------------
+	ld a, b
+	cp 50
+	jr c, .oneEV
+
+	ld b, 2
+	jr .yieldReady
+
+.oneEV
+	ld b, 1
+
+.yieldReady
+	; B = requested EV gain
+	; C = selected stat
+
+	;----------------------------------------
+	; Restore original EV pointer
+	; DE = HP EV LOW byte
+	;----------------------------------------
+	pop de
+	push de
+
+	;----------------------------------------
+	; Count current total EVs
+	;----------------------------------------
+	push bc
+	push de			; SAVE EV POINTER
+
+	xor a
+	ld h, a
+	ld l, a			; HL = total
+	ld c, NUM_STATS
+
+.totalLoop
+	ld a, [de]
+	add l
+	ld l, a
+	jr nc, .totalNoCarry
+	inc h
+
+.totalNoCarry
+	inc de
+	inc de
+
+	dec c
+	jr nz, .totalLoop
+
+	pop de			; RESTORE EV POINTER
+	pop bc			; restore yield + stat
+
+	;----------------------------------------
+	; If total >= 504, no EV gain
+	;----------------------------------------
+	ld a, h
+	cp HIGH(MAX_TOTAL_EV)
+	jr c, .totalBelow504
+	jr nz, .noEVGain
+
+	ld a, l
+	cp LOW(MAX_TOTAL_EV)
+	jr nc, .noEVGain
+
+.totalBelow504
+	;----------------------------------------
+	; Calculate remaining total capacity
+	; HL = MAX_TOTAL_EV - current total
+	;----------------------------------------
+	ld a, LOW(MAX_TOTAL_EV)
+	sub l
+	ld l, a
+
+	ld a, HIGH(MAX_TOTAL_EV)
+	sbc h
+	ld h, a
+
+	;----------------------------------------
+	; If remaining total < requested gain,
+	; reduce gain to remaining amount.
+	;----------------------------------------
+	ld a, h
+	and a
+	jr nz, .totalGainOK
+
+	ld a, l
+	cp b
+	jr nc, .totalGainOK
+
+	ld b, a
+
+.totalGainOK
+	;----------------------------------------
+	; Find selected stat EV slot
+	; DE is restored original HP EV LOW
+	;----------------------------------------
+	ld h, d
+	ld l, e
+
+	push bc
+
+	ld a, c
+	add a
+	ld c, a
+	ld b, 0
+	add hl, bc
+
+	pop bc			; B = final EV gain
+
+	;----------------------------------------
+	; Individual stat cap = MAX_EV
+	;----------------------------------------
+	ld a, [hl]
+	cp MAX_EV
+	jr nc, .noEVGain
+
+	ld c, a			; current EV
+
+	; remaining stat capacity
+	ld a, MAX_EV
+	sub c
+
+	; clamp gain if necessary
+	cp b
+	jr nc, .storeEV
+
+	ld b, a
+
+.storeEV
+	ld a, c
+	add b
+	ld [hl], a
+
+.noEVGain
+	;----------------------------------------
+	; Restore DE = original + 8
+	;----------------------------------------
+	pop de
+
+	ld h, d
+	ld l, e
+	ld bc, 8
+	add hl, bc
+	ld d, h
+	ld e, l
+
+	pop bc
+	ret
+
+.skipEVGain
+	ld h, d
+	ld l, e
+	ld bc, 8
+	add hl, bc
+	ld d, h
+	ld e, l
+	ret
+	
