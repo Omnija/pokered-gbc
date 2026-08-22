@@ -83,8 +83,13 @@
 	charmap "′",         $60 ; gfx/pokedex/pokedex.png
 	charmap "″",         $61 ; gfx/pokedex/pokedex.png
 
+;===============================
+; Adding same pp as move select
+;===============================
 	; needed for StatusScreen (see engine/pokemon/status_screen.asm)
-	charmap "<BOLD_P>",  $72 ; gfx/font/P.1bpp
+;	charmap "<BOLD_P>",  $72 ; gfx/font/P.1bpp
+;===============================
+
 
 	; needed for LoadTownMap_Fly (see engine/items/town_map.asm)
 	charmap "▲",         $ed ; gfx/town_map/up_arrow.1bpp

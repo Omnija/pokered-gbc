@@ -161,10 +161,14 @@ StatusScreen:
 	ld hl, vChars2 tile $76
 	lb bc, BANK(BattleHudTiles3), 2
 	call CopyVideoDataDouble ; ─ ┘
-	ld de, PTile
-	ld hl, vChars2 tile $72
-	lb bc, BANK(PTile), 1
-	call CopyVideoDataDouble ; bold P (for PP)
+;===============================
+; Adding same pp as move select
+;===============================
+;	ld de, PTile
+;	ld hl, vChars2 tile $72
+;	lb bc, BANK(PTile), 1
+;	call CopyVideoDataDouble ; bold P (for PP)
+;===============================
 	ldh a, [hTileAnimations]
 	push af
 	xor a
@@ -413,8 +417,11 @@ DrawLineBox:
 	ld [hl], $6f ; ← (halfarrow ending)
 	ret
 
-PTile: INCBIN "gfx/font/P.1bpp"
-
+;===============================
+; Adding same pp as move select
+;===============================
+;PTile: INCBIN "gfx/font/P.1bpp"
+;===============================
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Changing Status Screen Design
@@ -581,7 +588,12 @@ StatusScreen2:
 	ld b, a ; Number of moves ?
 	hlcoord 11, 10
 	ld de, SCREEN_WIDTH * 2
-	ld a, "<BOLD_P>"
+;===============================
+; Adding same pp as move select
+;===============================
+	ld a, "P"
+;	ld a, "<BOLD_P>"
+;===============================
 	call StatusScreen_PrintPP ; Print "PP"
 	ld a, b
 	and a

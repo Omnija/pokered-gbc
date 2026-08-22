@@ -2804,6 +2804,12 @@ MoveSelectionMenu:
 	ldh a, [hUILayoutFlags]
 	res 2, a
 	ldh [hUILayoutFlags], a
+
+;==========================================
+; Adding Super/Not effective indicators
+;==========================================
+	call PrintMoveEffectivenessIcons
+;==========================================
 	ret
 
 .regularmenu
@@ -3154,9 +3160,16 @@ SwapMovesInMenu:
 PrintMenuItem:
 	xor a
 	ldh [hAutoBGTransferEnabled], a
-	hlcoord 0, 8
-	ld b, 3
+;===============================
+; Adding Pwr and Acc to details
+;===============================
+	hlcoord 0, 6
+	ld b, 5
 	ld c, 9
+;	hlcoord 0, 8
+;	ld b, 3
+;	ld c, 9
+;=====================================
 	call TextBoxBorder
 	ld a, [wPlayerDisabledMove]
 	and a
@@ -3214,17 +3227,20 @@ PrintMenuItem:
 	jp z, .SupportTextShow
 	cp a,$01
 	jp nz, .PhysicalTextShow
-	coord hl, 1, 9
+	coord hl, 1, 7
+;	coord hl, 1, 9
 	ld de,SpecialText
 	call PlaceString
 	jp .RestOfTheRoutineThing
 .PhysicalTextShow
-	coord hl, 1,9
+	coord hl, 1, 7
+;	coord hl, 1, 9
 	ld de,PhysicalText
 	call PlaceString
 	jr .RestOfTheRoutineThing
 .SupportTextShow
-	coord hl, 1,9
+	coord hl, 1, 7
+;	coord hl, 1, 9
 	ld de, SupportText
 	
 ; print TYPE/<type> and <curPP>/<maxPP>
@@ -3237,28 +3253,85 @@ PrintMenuItem:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;		
 .RestOfTheRoutineThing
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================
 ; Adding PP to Move Select
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===========================
 	hlcoord 1, 11
 	ld a, "P"
 	ld [hli], a
 	ld [hl], "P"	
-	
-	hlcoord 7, 11
+;===========================	
+	hlcoord 6, 11
 	ld [hl], "/"
 ;	hlcoord 5, 9
 ;	ld [hl], "/"
-	hlcoord 5, 11
+	hlcoord 4, 11
 	ld de, wcd6d
 	lb bc, 1, 2
 	call PrintNumber
-	hlcoord 8, 11
+	hlcoord 7, 11
 	ld de, wMaxPP
 	lb bc, 1, 2
 	call PrintNumber
 	call GetCurrentMove
-	hlcoord 2, 10
+	
+;===============================
+; Adding Pwr and Acc to details
+;===============================
+	; Power
+	hlcoord 1, 9
+	ld de, PowerText
+	call PlaceString
+
+	hlcoord 6, 9
+	ld de, wPlayerMovePower
+	lb bc, 1, 3
+	call PrintNumber
+
+	; Accuracy
+	hlcoord 1, 10
+	ld de, AccuracyText
+	call PlaceString
+
+	ld a, [wPlayerMoveAccuracy]
+	cp $FF
+	jr z, .accuracy100
+
+	; accuracy × 100
+	xor a
+	ldh [hMultiplicand], a
+	ldh [hMultiplicand + 1], a
+	ld a, [wPlayerMoveAccuracy]
+	ldh [hMultiplicand + 2], a
+
+	ld a, 100
+	ldh [hMultiplier], a
+	call Multiply
+
+	; divide by 255
+	ld a, 255
+	ldh [hDivisor], a
+	ld b, 4
+	call Divide
+
+	ldh a, [hQuotient + 3]
+	ld [wcd6d], a
+	jr .printAccuracy
+
+.accuracy100
+	ld a, 100
+	ld [wcd6d], a
+
+.printAccuracy
+	hlcoord 6, 10
+	ld de, wcd6d
+	lb bc, 1, 3
+	call PrintNumber
+	; Accuracy Ends
+;===============================
+
+	hlcoord 1, 8
+;	hlcoord 1, 10
 	predef PrintMoveType
 .moveDisabled
 	ld a, $1
@@ -3283,6 +3356,15 @@ SpecialText: ; Adding for PS Split
 ;TypeText:
 ;	db "TYPE@"
 
+;===============================
+; Adding Pwr and Acc to details
+;===============================
+PowerText:
+	db "PWR@"
+
+AccuracyText:
+	db "ACC@"
+;===============================
 SelectEnemyMove:
 	ld a, [wLinkState]
 	sub LINK_STATE_BATTLING
@@ -7807,4 +7889,227 @@ PhysicalSpecialSplit:
 	callfar _PhysicalSpecialSplit
 	ld a, [wTempMoveID]
 	ret
-;========================================
+;==========================================
+; Adding Super/Not effective indicators
+;==========================================
+; ▷ = not very effective
+; ▶ = super effective
+; blank = neutral / support / empty
+;==========================================
+PrintMoveEffectivenessIcons:
+	push af
+	push bc
+	push de
+	push hl
+
+	xor a
+	ld c, a				; C = move index 0-3
+
+.loop
+	;----------------------------------------
+	; Stop after the actual number of moves
+	;----------------------------------------
+	ld a, [wNumMovesMinusOne]
+	inc a
+	cp c
+	jr z, .iconsDone
+
+	;----------------------------------------
+	; Get move ID from wBattleMonMoves[C]
+	;----------------------------------------
+	ld a, c
+	ld hl, wBattleMonMoves
+	ld e, a
+	ld d, 0
+	add hl, de
+	ld a, [hl]
+	and a
+	jr z, .nextMove		; empty move slot
+
+	;----------------------------------------
+	; Save loop index because GetCurrentMove
+	; can modify registers.
+	;----------------------------------------
+	push bc
+
+	ld [wPlayerSelectedMove], a
+	xor a
+	ldh [hWhoseTurn], a
+	call GetCurrentMove
+
+	pop bc			; restore C = move index
+
+	;----------------------------------------
+	; Calculate icon screen position
+	;
+	; Move 1 = row 13
+	; Move 2 = row 14
+	; Move 3 = row 15
+	; Move 4 = row 16
+	;----------------------------------------
+	hlcoord 18, 13
+	ld a, c
+	and a
+	jr z, .gotCoord
+
+	ld de, SCREEN_WIDTH
+
+.coordLoop
+	add hl, de
+	dec a
+	jr nz, .coordLoop
+
+.gotCoord
+	;----------------------------------------
+	; Status / Support move?
+	;
+	; A zero-power move gets no effectiveness
+	; indicator.
+	;----------------------------------------
+	ld a, [wPlayerMovePower]
+	and a
+	jr z, .drawBlank
+
+	;----------------------------------------
+	; D = attacking move type
+	;----------------------------------------
+	ld a, [wPlayerMoveType]
+	ld d, a
+
+	;----------------------------------------
+	; Start at neutral = 10
+	;----------------------------------------
+	ld b, 10
+
+	;----------------------------------------
+	; Check defender type 1
+	;----------------------------------------
+	ld a, [wEnemyMonType1]
+	ld e, a
+	call .calcMatchup
+
+	;----------------------------------------
+	; Check defender type 2
+	;----------------------------------------
+	ld a, [wEnemyMonType2]
+	cp e
+	jr z, .evaluate
+
+	ld e, a
+	call .calcMatchup
+
+.evaluate
+	;----------------------------------------
+	; Evaluate final combined multiplier
+	;
+	; 0    = no effect
+	; <10  = not very effective
+	; 10   = neutral
+	; >10  = super effective
+	;----------------------------------------
+	ld a, b
+	cp 10
+	jr z, .drawBlank
+	jr c, .drawNotEffective
+
+.drawSuperEffective
+	ld a, "!"
+	ld [hl], a
+	jp .nextMove
+
+.drawNotEffective
+	ld a, "×"
+	ld [hl], a
+	jp .nextMove
+
+.drawBlank
+	ld a, " "
+	ld [hl], a
+
+.nextMove
+	inc c
+	jp .loop
+
+.iconsDone
+	pop hl
+	pop de
+	pop bc
+	pop af
+	ret
+
+.calcMatchup:
+	push hl
+
+	ld hl, TypeEffects
+
+.matchupLoop
+	ld a, [hli]
+	cp $FF
+	jr z, .matchupDone
+
+	;----------------------------------------
+	; Does attacker type match?
+	;----------------------------------------
+	cp d
+	jr nz, .skipPair
+
+	;----------------------------------------
+	; Does defender type match?
+	;----------------------------------------
+	ld a, [hli]
+	cp e
+	jr z, .matchingPair
+
+	; Wrong defender type
+	inc hl
+	jr .matchupLoop
+
+.skipPair
+	; Skip:
+	; defender type
+	; multiplier
+	inc hl
+	inc hl
+	jr .matchupLoop
+
+.matchingPair
+	; HL = multiplier byte
+	ld a, [hl]
+
+	;----------------------------------------
+	; No effect
+	;----------------------------------------
+	and a
+	jr z, .zeroEffect
+
+	;----------------------------------------
+	; Not very effective
+	;----------------------------------------
+	cp NOT_VERY_EFFECTIVE
+	jr z, .halve
+
+	;----------------------------------------
+	; Super effective
+	;----------------------------------------
+	cp SUPER_EFFECTIVE
+	jr z, .double
+
+	; Anything else = neutral
+	jr .matchupDone
+
+.halve
+	srl b
+	jr .matchupDone
+
+.double
+	sla b
+	jr .matchupDone
+
+.zeroEffect
+	xor a
+	ld b, a
+
+.matchupDone
+	pop hl
+	ret
+;==========================================
