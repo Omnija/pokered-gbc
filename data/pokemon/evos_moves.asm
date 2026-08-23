@@ -450,7 +450,9 @@ GyaradosEvosMoves:
 
 ShellderEvosMoves:
 ; Evolutions
-	db EV_MAP, ROUTE_12, MURMUDER		; Map Evolution
+	db EV_MAP, SEAFOAM_ISLANDS_1F, MURMUDER		; Map Evolution
+	db EV_MAP, CERULEAN_CAVE_1F, MURMUDER		; Map Evolution
+	db EV_MAP, CERULEAN_CAVE_B1F, MURMUDER		; Map Evolution
 	db EV_ITEM, WATER_STONE, 1, CLOYSTER
 	db 0
 ; Learnset

@@ -602,6 +602,9 @@ DrawTrainerInfo:
 	dec a
 	ld [hli], a
 	ld [hl], 1
+	
+	ld b, 7 ; added to allow manual border edits
+	
 	hlcoord 0, 0
 	call TrainerInfo_DrawTextBox
 	ld hl, wTrainerInfoTextBoxWidthPlus1
@@ -610,6 +613,8 @@ DrawTrainerInfo:
 	dec a
 	ld [hli], a
 	ld [hl], 3
+	ld b, 6 ; added to allow manual border edits
+	
 	hlcoord 1, 10
 	call TrainerInfo_DrawTextBox
 	hlcoord 0, 10
@@ -690,7 +695,11 @@ TrainerInfo_DrawTextBox:
 	ld a, [wTrainerInfoTextBoxWidthPlus1]
 	ld e, a
 	ld d, 0
-	ld c, 6 ; height of the text box
+;====================================
+	; added to allow manual border edits
+	ld c, b ; B = height of text box
+;	ld c, 6 ; height of the text box
+;====================================
 .loop
 	ld [hl], $7c ; left edge tile ID
 	add hl, de

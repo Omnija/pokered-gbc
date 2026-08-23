@@ -66,7 +66,9 @@
 	- Item Descriptions
 	- Move priority system
 	- Overworld poison stops at 1HP then status removed (Gen IV)
-	- Day/Night system with night encounters (data needs to be updated)
+	- Day/Night system with night encounters
+		- Beware!! night time can be dangerous
+		- Wild pokemon evolve differently then nurtured pokemon
 	- Day/Night system evolutions
 	- Move/Map system evolutions
 	- Learn moves on evolution
@@ -80,7 +82,7 @@
 
 [In-game changes or fixes]
 
-	- Mew under the truck (gift) (might make it battle later)
+	- Mew under the truck
 	- Added the whole eeveelution to bill's pc
 	- Corrected pkmn over leveling evolution freeze
 	- Added Seaform Island (B1-4F) icy palettes
@@ -125,7 +127,7 @@
 		- Tangela Evolution
 			- Tangaline [Move - Growth]
 		- Shellder Evolution
-			- Murmuder  [Route 12]
+			- Murmuder  [SEAFOAM_ISLANDS_(1F _B1F) & CERULEAN_CAVE_1F]
 		- Chansey Evolution
 			- Blissey 	[Move - Softboiled]
 		- Eevee Evolutions
