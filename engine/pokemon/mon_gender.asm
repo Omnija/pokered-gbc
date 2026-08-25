@@ -1,7 +1,6 @@
 ;;;;;;;;;;;;;;;;;
 ; Adding Gender
 ;;;;;;;;;;;;;;;;;
-
 GetMonGender::
 	ld hl, MonGenderRatios
 	ld a, [wTempGender]
@@ -47,6 +46,5 @@ GetMonGender::
 .done
 	ld [wTempGender], a
 	ret
-
 
 INCLUDE "data/pokemon/gender_ratios.asm"

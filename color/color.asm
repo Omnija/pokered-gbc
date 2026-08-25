@@ -823,7 +823,7 @@ SetPal_Overworld:
 	; Check if it's night AND outdoors
 	call CheckDayNight
 	jr nc, .skipNightDarken
-	
+
 	; Check for Vermilion Dock / Ship tileset explicitly if needed
     ld a, [wCurMap]
     cp VERMILION_DOCK

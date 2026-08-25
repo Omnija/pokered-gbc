@@ -90,7 +90,8 @@
 	- Left Shore can spawn Pokémon - missingno fix
 	- Restored Gym leader names on trainer card
 	- Thrown pokeballs have individual colours & redesigned
-
+	- Daycare exp = 1/2 your level per step
+	
 	- Fixed Type errors
 		- Ghost super effective Psychic 
 		- Poison not very effective Bug

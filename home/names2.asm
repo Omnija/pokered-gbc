@@ -18,11 +18,29 @@ GetName::
 	ld a, [wd0b5]
 	ld [wd11e], a
 
+;=====================================
+; Adding GetName proper TM/HM lookup
+;=====================================
+	; TM names are separate from item names.
+	; Only treat the index as a TM/HM when getting item names.
+	push bc
+	ld b, a
+	ld a, [wNameListType]
+	cp ITEM_NAME
+	ld a, b
+	pop bc
+	jr nz, .notMachine
+;=====================================
+
 	; TM names are separate from item names.
 	; BUG: This applies to all names instead of just items.
 	cp HM01
 	jp nc, GetMachineName
-
+;=====================================
+; Adding GetName proper TM/HM lookup
+;=====================================
+.notMachine
+;=====================================
 	ldh a, [hLoadedROMBank]
 	push af
 	push hl

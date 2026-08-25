@@ -549,50 +549,14 @@ ItemUseBall:
 	jr c, .BallBoost
 
 	; If daytime, continue checking caves
-	; Cave / dungeon map?
-	ld a, [wCurMap]
-
-	; Mt. Moon 1F-B2F
-	cp MT_MOON_1F
-	jr c, .checkRockTunnel
-	cp MT_MOON_B2F + 1
-	jr c, .BallBoost
-
-	; Rock Tunnel 1F-B1F
-.checkRockTunnel
-	cp ROCK_TUNNEL_1F
-	jr z, .BallBoost
-	cp ROCK_TUNNEL_B1F
-	jr z, .BallBoost
-
-	; Seafoam 1F-B4F
-	cp SEAFOAM_ISLANDS_1F
-	jr c, .checkVictoryRoad
-	cp SEAFOAM_ISLANDS_B4F + 1
-	jr c, .BallBoost
-
-	; Victory Road 1F-3F
-.checkVictoryRoad
-	cp VICTORY_ROAD_1F
-	jr z, .BallBoost
-	cp VICTORY_ROAD_2F
-	jr z, .BallBoost
-	cp VICTORY_ROAD_3F
-	jr z, .BallBoost
-
-	; Diglett's Cave
-	cp DIGLETTS_CAVE
-	jr z, .BallBoost
-
-	; Cerulean Cave 2F, B1F, 1F (IDs $E2 through $E4)
-    cp CERULEAN_CAVE_2F
-    jr c, .skip4
-    cp CERULEAN_CAVE_1F + 1
-    jr c, .BallBoost
-	
+	ld bc, 0
+	call GetBattleTransitionID_IsDungeonMap
+	bit 2, c
+	jr nz, .BallBoost
 	jr .skip4
+	
 	; Ball Boost Multiplier
-	.BallBoost
+.BallBoost
 	ld b, 85
 ;================================
 
@@ -723,8 +687,12 @@ ItemUseBall:
 	ld hl, wEnemyBattleStatus3
 	bit TRANSFORMED, [hl]
 	jr z, .notTransformed
-	ld a, DITTO
-	ld [wEnemyMonSpecies2], a
+;=============================================
+; Transformed Pokémon are assumed to be Ditto
+;=============================================
+;	ld a, DITTO
+;	ld [wEnemyMonSpecies2], a
+;=============================================
 	jr .skip6
 
 .notTransformed
@@ -1197,7 +1165,16 @@ ItemUseMedicine:
 	ld de, wBattleMonStats
 	ld bc, NUM_STATS * 2
 	call CopyData ; copy party stats to in-battle stat data
-	predef DoubleOrHalveSelectedStats
+;==================================================
+; Adding Status-curing items remove stat modifiers
+;==================================================
+	xor a
+	ld [wCalculateWhoseStats], a
+	callfar CalculateModifiedStats
+	callfar ApplyBadgeStatBoosts
+;	predef DoubleOrHalveSelectedStats
+;==================================================
+	
 	jp .doneHealing
 .healHP
 	inc hl ; hl = address of current HP
