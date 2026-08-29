@@ -490,3 +490,11 @@ INCLUDE "engine/menus/quantity_menu.asm"
 ;===========================================
 ; Moved from bank 3 to here
 INCLUDE "engine/overworld/field_move_messages.asm"
+;===========================================
+; Moved from engine/items/item_effects
+INCLUDE "engine/items/item_use.asm"
+;===========================================
+; Moved from engine/items/item_effects
+INCLUDE "engine/battle/fishing_encounters.asm"
+;===========================================
+

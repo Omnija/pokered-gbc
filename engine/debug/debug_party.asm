@@ -150,7 +150,7 @@ DebugItemsList:
 	db S_S_TICKET, 1
 	db LIFT_KEY, 1
 	db EXP_ALL, 1
-
+	db OLD_ROD, 1
 	db SUPER_ROD, 1
 	db -1 ; end
 

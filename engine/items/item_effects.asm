@@ -549,9 +549,12 @@ ItemUseBall:
 	jr c, .BallBoost
 
 	; If daytime, continue checking caves
-	ld bc, 0
-	call GetBattleTransitionID_IsDungeonMap
-	bit 2, c
+	push bc                ; Save b = 255 from being wiped by the map function
+    ld bc, 0               ; Clear bc as required by GetBattleTransitionID_IsDungeonMap
+    call GetBattleTransitionID_IsDungeonMap
+    ld a, c                ; Copy result flags from c to a
+    pop bc                 ; Restore b = 255
+    bit 2, a               ; Check if bit 2 (dungeon/cave bit) is set
 	jr nz, .BallBoost
 	jr .skip4
 	
@@ -2281,24 +2284,28 @@ CoinCaseNumCoinsText:
 ItemUseOldRod:
 	call FishingInit
 	jp c, ItemUseNotTime
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;=========================================
 ; Adding Improving Fishing Rod Encounters
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-	call ReadOldRodData
+; Code moved to engine/items/fishing.asm
+;=========================================
+;;	call ReadOldRodData
+	farcall ReadOldRodData
 	ld a, e
 ;	lb bc, 5, MAGIKARP
 ;	ld a, $1 ; set bite
-
+;==========================================
 	jr RodResponse
 
 ItemUseGoodRod:
 	call FishingInit
 	jp c, ItemUseNotTime
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;=========================================
 ; Adding Improving Fishing Rod Encounters
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-	call ReadGoodRodData
+; Code moved to engine/items/fishing.asm
+;=========================================	
+;	call ReadGoodRodData
+	farcall ReadGoodRodData
 	ld a, e
 ;.RandomLoop
 ;	call Random
@@ -2329,28 +2336,55 @@ ItemUseGoodRod:
 ItemUseSuperRod:
 	call FishingInit
 	jp c, ItemUseNotTime
-	call ReadSuperRodData
+;=========================================
+; Adding Improving Fishing Rod Encounters
+; Code moved to engine/items/fishing.asm
+;=========================================
+;	call ReadSuperRodData
+	farcall ReadSuperRodData
+;=========================================
 	ld a, e
 RodResponse:
 	ld [wRodResponse], a
+;=========================================
+; Adding Improving Fishing Rod Encounters
+; Code moved to engine/items/fishing.asm
+;=========================================
+	cp 1
+	jr nz, .noBiteSetup
 
-	dec a ; is there a bite?
-	jr nz, .next
-	; if yes, store level and species data
 	ld a, 1
 	ld [wMoveMissed], a
-	ld a, b ; level
-	ld [wCurEnemyLVL], a
-	ld a, c ; species
-	ld [wCurOpponent], a
+	jr .next
+
+.noBiteSetup
+	xor a
+	ld [wMoveMissed], a
 
 .next
+	; dec a ; is there a bite?
+	; jr nz, .next
+	
+	;if yes, store level and species data
+	; ld a, 1
+	; ld [wMoveMissed], a
+	
+	; ld a, b ; level
+	; ld [wCurEnemyLVL], a
+	
+	; ld a, c ; species
+	; ld [wCurOpponent], a
+
+; .next
+;==========================================	
 	ld hl, wWalkBikeSurfState
 	ld a, [hl] ; store the value in a
 	push af
 	push hl
+	
 	ld [hl], 0
 	farcall FishingAnim
+	
 	pop hl
 	pop af
 	ld [hl], a
@@ -2359,7 +2393,7 @@ RodResponse:
 ; Adding Fish Again - after no bites
 ; =============================================
     call FishAgain
-	
+; =============================================	
 	ret
 
 ; checks if fishing is possible and if so, runs initialization code common to all rods
@@ -3062,114 +3096,13 @@ GetSelectedMoveOffset2:
 	add hl, bc
 	ret
 
-; confirms the item toss and then tosses the item
-; INPUT:
-; hl = address of inventory (either wNumBagItems or wNumBoxItems)
-; [wcf91] = item ID
-; [wWhichPokemon] = index of item within inventory
-; [wItemQuantity] = quantity to toss
-; OUTPUT:
-; clears carry flag if the item is tossed, sets carry flag if not
-TossItem_::
-	push hl
-	ld a, [wcf91]
-	call IsItemHM
-	pop hl
-	jr c, .tooImportantToToss
-	push hl
-	call IsKeyItem_
-	ld a, [wIsKeyItem]
-	pop hl
-	and a
-	jr nz, .tooImportantToToss
-	push hl
-	ld a, [wcf91]
-	ld [wd11e], a
-	call GetItemName
-	call CopyStringToCF4B ; copy name to wcf4b
-	ld hl, IsItOKToTossItemText
-	call PrintText
-	hlcoord 14, 7
-	lb bc, 8, 15
-	ld a, TWO_OPTION_MENU
-	ld [wTextBoxID], a
-	call DisplayTextBoxID ; yes/no menu
-	ld a, [wMenuExitMethod]
-	cp CHOSE_SECOND_ITEM
-	pop hl
-	scf
-	ret z ; return if the player chose No
-; if the player chose Yes
-	push hl
-	ld a, [wWhichPokemon]
-	call RemoveItemFromInventory
-	ld a, [wcf91]
-	ld [wd11e], a
-	call GetItemName
-	call CopyStringToCF4B ; copy name to wcf4b
-	ld hl, ThrewAwayItemText
-	call PrintText
-	pop hl
-	and a
-	ret
-.tooImportantToToss
-	push hl
-	ld hl, TooImportantToTossText
-	call PrintText
-	pop hl
-	scf
-	ret
+;=======================================
+; Moved from engine/items/item_effects
+;=======================================
+;TossItem_::
 
-ThrewAwayItemText:
-	text_far _ThrewAwayItemText
-	text_end
-
-IsItOKToTossItemText:
-	text_far _IsItOKToTossItemText
-	text_end
-
-TooImportantToTossText:
-	text_far _TooImportantToTossText
-	text_end
-
-; checks if an item is a key item
-; INPUT:
-; [wcf91] = item ID
-; OUTPUT:
-; [wIsKeyItem] = result
-; 00: item is not key item
-; 01: item is key item
-IsKeyItem_::
-	ld a, $01
-	ld [wIsKeyItem], a
-	ld a, [wcf91]
-	cp HM01 ; is the item an HM or TM?
-	jr nc, .checkIfItemIsHM
-; if the item is not an HM or TM
-	push af
-	ld hl, KeyItemBitfield
-	ld de, wBuffer
-	ld bc, 15 ; only 11 bytes are actually used
-	call CopyData
-	pop af
-	dec a
-	ld c, a
-	ld hl, wBuffer
-	ld b, FLAG_TEST
-	predef FlagActionPredef
-	ld a, c
-	and a
-	ret nz
-.checkIfItemIsHM
-	ld a, [wcf91]
-	call IsItemHM
-	ret c
-	xor a
-	ld [wIsKeyItem], a
-	ret
-
-INCLUDE "data/items/key_items.asm"
-
+;IsKeyItem_::
+;=======================================
 SendNewMonToBox:
 	ld de, wNumInBox
 	ld a, [de]
@@ -3366,150 +3299,15 @@ IsNextTileShoreOrWater:
 INCLUDE "data/tilesets/water_tilesets.asm"
 
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-; Adding Improving Fishing Rod Encounters
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-ReadOldRodData:
-; return e = 2 if no fish on this map
-; return e = 1 if a bite, bc = level,species
-; return e = 0 if no bite
-	ld a, [wCurMap]
-	ld de, 3 ; each fishing group is three bytes wide
-	ld hl, OldRodData
-	call IsInArray
-	jr c, .ReadFishingGroup
-	ld e, $2 ; $2 if no fishing groups found
-	ret
+;===================================
+; Moved to engine/items/fishing
 
-.ReadFishingGroup
-; hl points to the fishing group entry in the index
-	inc hl ; skip map id
+;ReadOldRodData:
 
-	; read fishing group address
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
+;ReadGoodRodData:
 
-	ld b, [hl] ; how many mons in group
-	inc hl ; point to data
-	ld e, $0 ; no bite yet
-
-.RandomLoop
-	call Random
-	srl a
-	ret c ; 50% chance of no battle
-
-	and %11 ; 2-bit random number
-	cp b
-	jr nc, .RandomLoop ; if a is greater than the number of mons, regenerate
-
-	; get the mon
-	add a
-	ld c, a
-	ld b, $0
-	add hl, bc
-	ld b, [hl] ; level
-	inc hl
-	ld c, [hl] ; species
-	ld e, $1 ; $1 if there's a bite
-	ret
-
-INCLUDE "data/wild/old_rod.asm"
-
-ReadGoodRodData:
-; return e = 2 if no fish on this map
-; return e = 1 if a bite, bc = level,species
-; return e = 0 if no bite
-	ld a, [wCurMap]
-	ld de, 3 ; each fishing group is three bytes wide
-	ld hl, GoodRodData
-	call IsInArray
-	jr c, .ReadFishingGroup
-	ld e, $2 ; $2 if no fishing groups found
-	ret
-
-.ReadFishingGroup
-; hl points to the fishing group entry in the index
-	inc hl ; skip map id
-
-	; read fishing group address
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-
-	ld b, [hl] ; how many mons in group
-	inc hl ; point to data
-	ld e, $0 ; no bite yet
-
-.RandomLoop
-	call Random
-	srl a
-	ret c ; 50% chance of no battle
-
-	and %11 ; 2-bit random number
-	cp b
-	jr nc, .RandomLoop ; if a is greater than the number of mons, regenerate
-
-	; get the mon
-	add a
-	ld c, a
-	ld b, $0
-	add hl, bc
-	ld b, [hl] ; level
-	inc hl
-	ld c, [hl] ; species
-	ld e, $1 ; $1 if there's a bite
-	ret
-
-INCLUDE "data/wild/good_rod.asm"
-
-
-ReadSuperRodData:
-; return e = 2 if no fish on this map
-; return e = 1 if a bite, bc = level,species
-; return e = 0 if no bite
-	ld a, [wCurMap]
-	ld de, 3 ; each fishing group is three bytes wide
-	ld hl, SuperRodData
-	call IsInArray
-	jr c, .ReadFishingGroup
-	ld e, $2 ; $2 if no fishing groups found
-	ret
-
-.ReadFishingGroup
-; hl points to the fishing group entry in the index
-	inc hl ; skip map id
-
-	; read fishing group address
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-
-	ld b, [hl] ; how many mons in group
-	inc hl ; point to data
-	ld e, $0 ; no bite yet
-
-.RandomLoop
-	call Random
-	srl a
-	ret c ; 50% chance of no battle
-
-	and %11 ; 2-bit random number
-	cp b
-	jr nc, .RandomLoop ; if a is greater than the number of mons, regenerate
-
-	; get the mon
-	add a
-	ld c, a
-	ld b, $0
-	add hl, bc
-	ld b, [hl] ; level
-	inc hl
-	ld c, [hl] ; species
-	ld e, $1 ; $1 if there's a bite
-	ret
-
-INCLUDE "data/wild/super_rod.asm"
+;ReadSRodData:
+;===================================
 
 ; reloads map view and processes sprite data
 ; for items that cause the overworld to be displayed

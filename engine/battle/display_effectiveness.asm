@@ -1,6 +1,11 @@
 DisplayEffectiveness:
 	ld a, [wDamageMultipliers]
 	and $7F
+;==============================
+; Adding dual type text fix
+;==============================
+	ret z  ; immune / no effect
+;==============================
 	cp $0A
 	ret z
 	ld hl, SuperEffectiveText

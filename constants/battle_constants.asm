@@ -40,8 +40,8 @@ SLP EQU %111 ; sleep counter
 MAX_STAT_VALUE EQU 999
 
 ; Trainer DVs
-ATKDEFDV_TRAINER EQU $98
-SPDSPCDV_TRAINER EQU $88
+;ATKDEFDV_TRAINER EQU $98
+;SPDSPCDV_TRAINER EQU $88
 
 ; wPlayerBattleStatus1 or wEnemyBattleStatus1 bit flags
 	const_def

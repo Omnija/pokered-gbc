@@ -5800,12 +5800,22 @@ AdjustDamageForMoveType:
 	ld b, a
 	ld a, [hl] ; a = damage multiplier
 	ldh [hMultiplier], a
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===================================
 ; Fix Dual type move effectiveness
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	and a  ; cp NO_EFFECT
-	jr z, .gotMultiplier
+; Added new corrections
+;===================================
+	and a
+	jr nz, .checkNotVeryEffective
+
+	; Immunity: effectiveness = 0
+	xor a
+	jr .gotMultiplier
+
+.checkNotVeryEffective
 	cp NOT_VERY_EFFECTIVE
+;	and a  ; cp NO_EFFECT
+;	jr z, .gotMultiplier
+;	cp NOT_VERY_EFFECTIVE
 	jr nz, .nothalf
 	ld a, [wDamageMultipliers]
 	and $7f
@@ -5818,7 +5828,7 @@ AdjustDamageForMoveType:
 	and $7f
 	sla a
 .gotMultiplier
-
+;===================================
 	add b
 	ld [wDamageMultipliers], a
 	xor a

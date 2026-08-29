@@ -2,7 +2,7 @@
 ; Adding Improving Fishing Rod Encounters
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; old rod encounters
-OldRodData::
+OldRodData:
 	; map, fishing group
 	dbw PALLET_TOWN,         .Group1
 	dbw VIRIDIAN_CITY,       .Group1

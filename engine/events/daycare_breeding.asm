@@ -94,12 +94,12 @@ GetBabyID: ; Read the table to determine which baby the Pokemon had
 
 SetupBabymonStats: ; Inherit stuff from the parents, currently just DVs for now
 ;===================================
-; Generate fresh random Ditto DVs for this breeding
+; Generate fresh random Ditto DVs
 ;===================================
     call Random
-    ld [wTempDittoDVs], a
+    ld [wBuffer], a
     call Random
-    ld [wTempDittoDVs + 1], a
+    ld [wBuffer + 1], a
 ;===================================
 
     ; Get base pointer to the baby (last Pokémon in party)
@@ -126,14 +126,14 @@ SetupBabymonStats: ; Inherit stuff from the parents, currently just DVs for now
     ld [hli], a
 
     ; Second DV from randomly generated Ditto
-    ld a, [wTempDittoDVs + 1]
+    ld a, [wBuffer + 1]
     ld [hld], a
 
     jr .doneCopyingDVs
 
 .parents2
     ; First DV from randomly generated Ditto
-    ld a, [wTempDittoDVs]
+    ld a, [wBuffer]
     ld [hli], a
 
     ; Second DV from Day Care Pokémon
