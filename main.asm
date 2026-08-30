@@ -497,4 +497,3 @@ INCLUDE "engine/items/item_use.asm"
 ; Moved from engine/items/item_effects
 INCLUDE "engine/battle/fishing_encounters.asm"
 ;===========================================
-

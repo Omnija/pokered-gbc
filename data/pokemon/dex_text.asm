@@ -855,7 +855,9 @@ _GlaceonDexEntry::
 
 	page "freeze its fur"
 	next "to make its hairs"
-	next "stand like needles"
+	next "stand like"
+	
+	page "needles"
 	dex
 	
 _SylveonDexEntry::

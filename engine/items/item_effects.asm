@@ -2286,7 +2286,8 @@ ItemUseOldRod:
 	jp c, ItemUseNotTime
 ;=========================================
 ; Adding Improving Fishing Rod Encounters
-; Code moved to engine/items/fishing.asm
+; Code moved to 
+; engine/battle/fishing_encounters.asm
 ;=========================================
 ;;	call ReadOldRodData
 	farcall ReadOldRodData
@@ -2302,8 +2303,9 @@ ItemUseGoodRod:
 	
 ;=========================================
 ; Adding Improving Fishing Rod Encounters
-; Code moved to engine/items/fishing.asm
-;=========================================	
+; Code moved to 
+; engine/battle/fishing_encounters.asm
+;=========================================
 ;	call ReadGoodRodData
 	farcall ReadGoodRodData
 	ld a, e
@@ -2338,7 +2340,8 @@ ItemUseSuperRod:
 	jp c, ItemUseNotTime
 ;=========================================
 ; Adding Improving Fishing Rod Encounters
-; Code moved to engine/items/fishing.asm
+; Code moved to 
+; engine/battle/fishing_enctounres.asm
 ;=========================================
 ;	call ReadSuperRodData
 	farcall ReadSuperRodData
@@ -2348,7 +2351,7 @@ RodResponse:
 	ld [wRodResponse], a
 ;=========================================
 ; Adding Improving Fishing Rod Encounters
-; Code moved to engine/items/fishing.asm
+; fixed reading encounter reading
 ;=========================================
 	cp 1
 	jr nz, .noBiteSetup
@@ -3298,16 +3301,15 @@ IsNextTileShoreOrWater:
 
 INCLUDE "data/tilesets/water_tilesets.asm"
 
-
-;===================================
-; Moved to engine/items/fishing
-
+;================================================
+; Moved to engine/battle/fishing_encounters.asm
+;
 ;ReadOldRodData:
-
+;
 ;ReadGoodRodData:
-
+;
 ;ReadSRodData:
-;===================================
+;================================================
 
 ; reloads map view and processes sprite data
 ; for items that cause the overworld to be displayed
@@ -3356,9 +3358,9 @@ CheckMapForMon:
 	ld a, c
 	ld [de], a
 	inc de
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================;
 ; Fix Pokedex AREA functionality
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 	inc hl
 	ret
 	
@@ -3370,9 +3372,9 @@ CheckMapForMon:
 	dec hl
 	ret
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================================
 ; Adding Gen 3 Style Catching by ZetaPhoenix
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================================
 BallMultipliers:
 ; 	db ITEM_ID, Numerator, Denominator
 	db POKE_BALL   , 1, 1	; x1

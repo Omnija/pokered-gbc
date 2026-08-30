@@ -34,7 +34,7 @@ HOF_TEAM_CAPACITY EQU 50
 ; Adding day and night evolutions
 ;====================================
 	const EV_NIGHT ; 6
-	const EV_DAY ; 7
+	const EV_DAY   ; 7
 ;====================================
 	
 ;====================================
@@ -48,7 +48,6 @@ MAX_EVOLUTIONS EQU 8
 ;MAX_EVOLUTIONS EQU 3
 ;====================================
 EVOLUTION_SIZE EQU 4
-
 
 ; wMonHGrowthRate values
 ; GrowthRateTable indexes (see data/growth_rates.asm)

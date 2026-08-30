@@ -22,6 +22,7 @@
 	- Quantity item increments +10 or -10
 	- Super/Not effective in battle move indicators
 	- Power and Accuracy added to move details
+	- Base stats display in pokedex
 
 [Debug Mode Features]
 

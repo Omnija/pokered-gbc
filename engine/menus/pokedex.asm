@@ -737,24 +737,144 @@ ShowPokedexDataInternal:
 	pop af
 	ldh [hDexWeight], a ; restore original value of [hDexWeight]
 	pop hl
+
 	inc hl ; hl = address of pokedex description text
 	bccoord 1, 11
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Expand Dex Entries
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
+; Adding Expand Dex Entries 3rd page
+;====================================
 ;	ld a, %10
 	ld a, %11
-	
+;====================================
 	ldh [hClearLetterPrintingDelayFlags], a
 	call TextCommandProcessor ; print pokedex description text
 	xor a
 	ldh [hClearLetterPrintingDelayFlags], a
+
 .waitForButtonPress
 	call JoypadLowSensitivity
 	ldh a, [hJoy5]
 	and A_BUTTON | B_BUTTON
 	jr z, .waitForButtonPress
+
+;====================================
+; Adding Base Stats Pokedex Display
+;====================================	
+	; Clear inside the box
+	hlcoord 1, 11
+	lb bc, 6, 18
+	call ClearScreenArea
+	
+		; BASE STATS
+	hlcoord 1, 11
+	ld de, PokedexBaseStatsLabel
+	call PlaceString
+
+	; TYPE heading
+	hlcoord 13, 11
+	ld de, PokedexTypeLabel
+	call PlaceString
+
+	; Pokémon types
+	hlcoord 13, 12
+	predef PrintMonType
+
+	; HP
+	hlcoord 1, 12
+	ld de, PokedexHPLabel
+	call PlaceString
+	hlcoord 8, 12
+	ld de, wMonHBaseHP
+	lb bc, 1, 3
+	call PrintNumber
+
+	; ATTACK
+	hlcoord 1, 13
+	ld de, PokedexAttackLabel
+	call PlaceString
+	hlcoord 8, 13
+	ld de, wMonHBaseAttack
+	lb bc, 1, 3
+	call PrintNumber
+
+	; DEFENSE
+	hlcoord 1, 14
+	ld de, PokedexDefenseLabel
+	call PlaceString
+	hlcoord 8, 14
+	ld de, wMonHBaseDefense
+	lb bc, 1, 3
+	call PrintNumber
+
+	; SPEED
+	hlcoord 1, 15
+	ld de, PokedexSpeedLabel
+	call PlaceString
+	hlcoord 8, 15
+	ld de, wMonHBaseSpeed
+	lb bc, 1, 3
+	call PrintNumber
+
+	; SPECIAL
+	hlcoord 1, 16
+	ld de, PokedexSpecialLabel
+	call PlaceString
+	hlcoord 8, 16
+	ld de, wMonHBaseSpecial
+	lb bc, 1, 3
+	call PrintNumber
+
+	; TOTAL
+	hlcoord 13, 15
+	ld de, PokedexTotalLabel
+	call PlaceString
+
+	; Calculate base stat total
+	ld a, [wMonHBaseHP]
+	ld l, a
+	ld h, 0
+
+	ld a, [wMonHBaseAttack]
+	ld e, a
+	ld d, 0
+	add hl, de
+
+	ld a, [wMonHBaseDefense]
+	ld e, a
+	ld d, 0
+	add hl, de
+
+	ld a, [wMonHBaseSpeed]
+	ld e, a
+	ld d, 0
+	add hl, de
+
+	ld a, [wMonHBaseSpecial]
+	ld e, a
+	ld d, 0
+	add hl, de
+
+	; Store 16-bit total in big-endian order
+	ld a, h
+	ld [hDexWeight], a
+	ld a, l
+	ld [hDexWeight + 1], a
+
+	; Print total
+	hlcoord 13, 16
+	ld de, hDexWeight
+	lb bc, 2, 3
+	call PrintNumber
+;================================================
+; Wait on Base Stats screen
+;================================================
+.waitForStatsButton
+	call JoypadLowSensitivity
+	ldh a, [hJoy5]
+	and A_BUTTON | B_BUTTON
+	jr z, .waitForStatsButton	
+;================================================
 	pop af
 	ldh [hTileAnimations], a
 	call GBPalWhiteOut
@@ -773,10 +893,36 @@ HeightWeightText:
 	next "WT   ???lb@"
 
 ; XXX does anything point to this?
-PokeText:
-	db "#@"
+;PokeText:
+;	db "#@"
 
+;====================================
+; Adding Base Stats Pokedex Display
+;====================================
+PokedexBaseStatsLabel:
+	db "BASE STATS@"
+	
+PokedexTypeLabel:
+	db "TYPE@"
 
+PokedexHPLabel:
+	db "HP@"
+
+PokedexAttackLabel:
+	db "ATTACK@"
+
+PokedexDefenseLabel:
+	db "DEFENSE@"
+
+PokedexSpeedLabel:
+	db "SPEED@"
+
+PokedexSpecialLabel:
+	db "SPECIAL@"
+	
+PokedexTotalLabel:
+	db "TOTAL@"
+;====================================
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Changing Pokedex Layout
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
