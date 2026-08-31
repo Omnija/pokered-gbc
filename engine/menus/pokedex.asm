@@ -767,12 +767,12 @@ ShowPokedexDataInternal:
 	call ClearScreenArea
 	
 		; BASE STATS
-	hlcoord 1, 11
+	hlcoord 1, 10
 	ld de, PokedexBaseStatsLabel
 	call PlaceString
 
 	; TYPE heading
-	hlcoord 13, 11
+	hlcoord 13, 10
 	ld de, PokedexTypeLabel
 	call PlaceString
 

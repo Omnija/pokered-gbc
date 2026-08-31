@@ -42,7 +42,9 @@
 	- Learn multiple moves at the same level
 	- Improve the Catching System
 	- Independent Party Menu Icons
-	- Attack when woken up & sleep last max 6 turns
+	- SLP cannot last longer then 6 turns
+	- FRZ pokemon have a 20% chance of thawing
+	- When awakened or thawed can attack same turn
 	- Crystal Audio Engine & songs
 
 ## Features from different generations

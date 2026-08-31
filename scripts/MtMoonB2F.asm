@@ -9,13 +9,28 @@ MtMoonB2F_Script:
 	ret z
 	ld hl, CoordsData_49d37
 	call ArePlayerCoordsInArray
-	jr nc, .asm_49d31
+;======================================
+; Adding battle disabled socklock fix
+;=====================================
 	ld hl, wd72e
-	set 4, [hl]
+	jr nc, .enable_battles
+
+	ld a, [wd732]
+	bit 3, a ; escape rope / dig / teleport / fly / warp pad
+	jr nz, .enable_battles
+
+	set 4, [hl] ; disable battles
 	ret
-.asm_49d31
-	ld hl, wd72e
-	res 4, [hl]
+	
+.enable_battles
+;	jr nc, .asm_49d31
+;	ld hl, wd72e
+;	set 4, [hl]
+;	ret
+;.asm_49d31
+;	ld hl, wd72e
+;=====================================	
+	res 4, [hl]; enable battles
 	ret
 
 CoordsData_49d37:

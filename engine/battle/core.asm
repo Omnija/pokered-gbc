@@ -330,11 +330,12 @@ MainInBattleLoop:
 	ret nz ; return if pokedoll was used to escape from battle
 	ld a, [wBattleMonStatus]
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================
 ; Adding attack when waking from sleep
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================
     and (1 << FRZ)
 ;	and (1 << FRZ) | SLP ; is mon frozen or asleep?
+;=======================================
 	
 	jr nz, .selectEnemyMove ; if so, jump
 	ld a, [wPlayerBattleStatus1]
@@ -394,9 +395,9 @@ MainInBattleLoop:
 .specialMoveNotUsed
 	callfar SwitchEnemyMon
 .noLinkBattle
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==============================
 ; Adding move priority system
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==============================
 	call HandleMovePriority
 	; c = player priority, e = enemy priority
 	ld a, c
@@ -420,17 +421,17 @@ MainInBattleLoop:
 ;	cp COUNTER
 	jr z, .compareSpeed ; if both used Counter
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==============================
 ; Adding move priority system
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;==============================
 	jr c, .enemyMovesFirst
 	jr .playerMovesFirst
-	
 ;	jr .enemyMovesFirst ; if player used Counter and enemy didn't
 ;.playerDidNotUseCounter
 ;	ld a, [wEnemySelectedMove]
 ;	cp COUNTER
 ;	jr z, .playerMovesFirst ; if enemy used Counter and player didn't
+;==============================
 
 .compareSpeed
 	ld de, wBattleMonSpeed ; player speed value
@@ -510,9 +511,9 @@ MainInBattleLoop:
 	call CheckNumAttacksLeft
 	jp MainInBattleLoop
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==============================
 ; Adding move priority system
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==============================
 HandleMovePriority:
 ; This subroutine modifies registers a, hl, bc, and de
 ; The player's priority value will be stored in register c and 
@@ -556,7 +557,7 @@ HandleMovePriority:
         ret
 
 INCLUDE "data/battle/priority_moves.asm"
-
+;==============================
 
 HandlePoisonBurnLeechSeed:
 	ld hl, wBattleMonHP
@@ -3788,10 +3789,12 @@ CheckPlayerStatusConditions:
 .WakeUp
 	ld hl, WokeUpText
 	call PrintText
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================
 ; Adding attack when waking from sleep
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================
+	; Pokémon wakes up and may act this turn
     jr .FrozenCheck
+;=======================================
 	   
 .sleepDone
 	xor a
@@ -3802,13 +3805,31 @@ CheckPlayerStatusConditions:
 .FrozenCheck
 	bit FRZ, [hl] ; frozen?
 	jr z, .HeldInPlaceCheck
+	
+;=======================================
+; Adding frz status 20% thawing chance
+;=======================================
+	; 20% chance to thaw
+	call BattleRandom
+	cp 51
+	jr c, .Thaw
+;=======================================	
+	; Still frozen	
 	ld hl, IsFrozenText
 	call PrintText
 	xor a
 	ld [wPlayerUsedMove], a
 	ld hl, ExecutePlayerMoveDone ; player can't move this turn
 	jp .returnToHL
-
+;=======================================
+; Adding frz status 20% thawing chance
+;=======================================	
+.Thaw
+	res FRZ, [hl]
+	ld hl, ThawedOutText
+	call PrintText
+	jr .HeldInPlaceCheck	
+;=======================================	
 .HeldInPlaceCheck
 	ld a, [wEnemyBattleStatus1]
 	bit USING_TRAPPING_MOVE, a ; is enemy using a mult-turn move like wrap?
@@ -4049,6 +4070,10 @@ WokeUpText:
 
 IsFrozenText:
 	text_far _IsFrozenText
+	text_end
+
+ThawedOutText:
+	text_far _ThawedOutText
 	text_end
 
 FullyParalyzedText:
@@ -6386,11 +6411,12 @@ CheckEnemyStatusConditions:
 .wokeUp
 	ld hl, WokeUpText
 	call PrintText
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================
 ; Adding attack when waking from sleep
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================
+	; Pokémon wakes up and may act this turn
     jr .checkIfFrozen
-	
+;=======================================   
 .sleepDone
 	xor a
 	ld [wEnemyUsedMove], a
@@ -6399,12 +6425,30 @@ CheckEnemyStatusConditions:
 .checkIfFrozen
 	bit FRZ, [hl]
 	jr z, .checkIfTrapped
+;=======================================
+; Adding frz status 20% thawing chance
+;=======================================
+	; 20% chance to thaw
+	call BattleRandom
+	cp 51
+	jr c, .Thaw
+;=======================================	
+	; Still frozen	
 	ld hl, IsFrozenText
 	call PrintText
 	xor a
 	ld [wEnemyUsedMove], a
 	ld hl, ExecuteEnemyMoveDone ; enemy can't move this turn
 	jp .enemyReturnToHL
+;=======================================
+; Adding frz status 20% thawing chance
+;=======================================	
+.Thaw
+	res FRZ, [hl]
+	ld hl, ThawedOutText
+	call PrintText
+	jr .checkIfTrapped	
+;=======================================	
 .checkIfTrapped
 	ld a, [wPlayerBattleStatus1]
 	bit USING_TRAPPING_MOVE, a ; is the player using a multi-turn attack like warp

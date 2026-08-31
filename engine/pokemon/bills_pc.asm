@@ -124,6 +124,9 @@ BillsPCMenu:
 ;	call CopyVideoData
 ;	call LoadScreenTilesFromBuffer2DisableBGTransfer
 ;==========================================
+; Adding to fix lingering menu
+	call LoadScreenTilesFromBuffer2
+;==========================================
 	hlcoord 0, 0
 	ld b, 10
 	ld c, 12

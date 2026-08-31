@@ -553,12 +553,6 @@ wDayNightState:: ds 1
    ; $00 = day
    ; $01 = night
 ;=====================================
-; Adding Female Player - Mateo
-; ===================================
-wPlayerGender:: ds 1
-	; $00 = male
-	; $01 = female
-;=====================================
 ; Adding ExtraFlags Variable
 ; Use this for w/e needs a check
 ;=====================================
@@ -570,7 +564,7 @@ wExtraFlags:: ds 1
 ;============================
 ; Adding Shiny flag checks
 ;============================
-wShinyMonFlag::	db
+wShinyMonFlag::	ds 1
 ;=========================================
 ; Adding Relearner/Tutor/Deleter
 ; By Mateo
@@ -584,7 +578,7 @@ wDeletableMoves::
 ; First byte is the number of moves in this list.
 ; List is terminated with $ff
 ;=========================================
-	ds 6
+	ds 7
 ;	ds 10
 
 wNumStepsToTake::
@@ -2439,8 +2433,16 @@ wXBlockCoord::
 wLastMap::
 	ds 1
 
-wUnusedD366::
-	ds 1
+;=====================================
+; Adding Female Player - Mateo
+; ====================================
+wPlayerGender:: ds 1
+	; $00 = male
+	; $01 = female
+	
+;wUnusedD366::
+;	ds 1
+;=====================================
 
 wCurMapTileset::
 	ds 1

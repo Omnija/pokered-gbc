@@ -2341,7 +2341,7 @@ ItemUseSuperRod:
 ;=========================================
 ; Adding Improving Fishing Rod Encounters
 ; Code moved to 
-; engine/battle/fishing_enctounres.asm
+; engine/battle/fishing_encounters.asm
 ;=========================================
 ;	call ReadSuperRodData
 	farcall ReadSuperRodData

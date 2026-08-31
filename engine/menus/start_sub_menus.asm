@@ -751,7 +751,12 @@ StartMenu_SaveReset::
 	jp nz, SoftReset
 	predef SaveSAV ; save the game
 	call LoadScreenTilesFromBuffer2 ; restore saved screen
-	jp HoldTextDisplayOpen
+;=========================================
+; Adding multi-dialog held on screen fix
+;=========================================
+	jp CloseStartMenu
+;	jp HoldTextDisplayOpen
+;=========================================
 
 StartMenu_Option::
 	xor a
