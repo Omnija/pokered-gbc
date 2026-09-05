@@ -9,7 +9,6 @@ MainMenu:
 	jr nc, .mainMenuLoop
 
 	predef LoadSAV
-
 .mainMenuLoop
 	ld c, 20
 	call DelayFrames
@@ -48,7 +47,7 @@ MainMenu:
 	call TextBoxBorder
 	hlcoord 2, 2
 	ld de, NewGameText
-	call PlaceString
+	call PlaceString	
 .next2
 	ld hl, wd730
 	res 6, [hl]
@@ -629,32 +628,73 @@ DisplayOptionMenu:
 	jp .eraseOldMenuCursor
 .pressedLeftInTextSpeed
 	ld a, [wOptionsTextSpeedCursorX] ; text speed cursor X coordinate
+;=============================
+; Adding instant text options
+;=============================
 	cp 1
-	jr z, .updateTextSpeedXCoord
-	cp 7
-	jr nz, .fromSlowToMedium
-	sub 6
+	jr z, .fromInstantToSlowLeft
+	cp 5
+	jr nz, .fromMediumToFastLeft
+	sub 4
 	jr .updateTextSpeedXCoord
-.fromSlowToMedium
-	sub 7
+
+.fromMediumToFastLeft
+	sub 5
+	jr .updateTextSpeedXCoord
+
+.fromInstantToSlowLeft
+	ld a, 14
+;	cp 1
+;	jr z, .updateTextSpeedXCoord
+;	cp 7
+;	jr nz, .fromSlowToMedium
+;	sub 6
+;	jr .updateTextSpeedXCoord
+;.fromSlowToMedium
+;	sub 7
+;=============================
 	jr .updateTextSpeedXCoord
 .pressedRightInTextSpeed
 	ld a, [wOptionsTextSpeedCursorX] ; text speed cursor X coordinate
+;=============================
+; Adding instant text options
+;=============================
 	cp 14
-	jr z, .updateTextSpeedXCoord
-	cp 7
-	jr nz, .fromFastToMedium
-	add 7
+	jr z, .fromSlowToInstantRight
+	cp 10
+	jr nz, .fromFastToMediumRight
+	add 4
 	jr .updateTextSpeedXCoord
-.fromFastToMedium
-	add 6
+
+.fromFastToMediumRight
+	cp 5
+	jr nz, .fromInstantToFastRight
+	add 5
+	jr .updateTextSpeedXCoord
+
+.fromSlowToInstantRight
+	ld a, 1
+	jr .updateTextSpeedXCoord
+
+.fromInstantToFastRight
+	ld a, 5
+;	cp 14
+;	jr z, .updateTextSpeedXCoord
+;	cp 7
+;	jr nz, .fromFastToMedium
+;	add 7
+;	jr .updateTextSpeedXCoord
+;.fromFastToMedium
+;	add 6
+;=============================
 .updateTextSpeedXCoord
 	ld [wOptionsTextSpeedCursorX], a ; text speed cursor X coordinate
 	jp .eraseOldMenuCursor
 
 TextSpeedOptionText:
 	db   "TEXT SPEED"
-	next " FAST  MEDIUM SLOW@"
+	next " INS FAST MED SLOW@"
+;	next " FAST  MEDIUM SLOW@"
 
 BattleAnimationOptionText:
 	db   "BATTLE ANIMATION"
@@ -749,10 +789,20 @@ SetCursorPositionsFromOptions:
 ; 00: X coordinate of menu cursor
 ; 01: delay after printing a letter (in frames)
 TextSpeedOptionData:
+
+;=============================
+; Adding instant text options
+;=============================
 	db 14, 5 ; Slow
-	db  7, 3 ; Medium
-	db  1, 1 ; Fast
-	db 7 ; default X coordinate (Medium)
+	db 10, 3 ; Medium
+	db  5, 1 ; Fast
+	db  1, 0 ; Instant
+	db 10 ; default X coordinate (Medium)
+;	db 14, 5 ; Slow
+;	db  7, 3 ; Medium
+;	db  1, 1 ; Fast ; 
+;	db 7 ; default X coordinate (Medium)
+;=============================
 	db -1 ; end
 
 CheckForPlayerNameInSRAM:

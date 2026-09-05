@@ -56,12 +56,9 @@ VBlank::
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding RNG from Prism/PC - Joenote
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-IF DEF(_DEBUG)
-	call Random
-ELSE
 	callfar Random_
 	callfar AdvanceRNGState
-ENDC
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 	ldh a, [hVBlankOccurred]
 	and a

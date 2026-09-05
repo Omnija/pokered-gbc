@@ -8,7 +8,7 @@ VermilionGym_Object:
 	def_signs
 
 	def_objects
-	object SPRITE_ROCKER, 5, 1, STAY, DOWN, 1, OPP_LT_SURGE, 1
+	object SPRITE_SURGE, 5, 1, STAY, DOWN, 1, OPP_LT_SURGE, 1
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Soldier Trainer
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;

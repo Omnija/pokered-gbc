@@ -84,7 +84,8 @@
 	const SPRITE_BROCK           		 ; $3c
 	const SPRITE_MISTY           		 ; $3c
 	const SPRITE_SABRINA           		 ; $3c
-	
+	const SPRITE_BLAINE         		 ; $3c
+	const SPRITE_SURGE         			 ; $3c
 ; overworld still sprites	
 FIRST_STILL_SPRITE EQU const_value
 	const SPRITE_POKE_BALL               ; $3d

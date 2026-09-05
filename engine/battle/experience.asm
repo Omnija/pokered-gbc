@@ -222,7 +222,7 @@ ENDC
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Skipping move-learn on level-up - Mateo
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	ld [wTempLevel], a ; store current level
+;	ld [wTempLevel], a ; store current level
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	
 	cp d
@@ -333,20 +333,20 @@ ENDC
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Skipped move-learn on level-up - Mateo
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	ld a, [wCurEnemyLVL]
-	ld c, a
-	ld a, [wTempLevel]
-	ld b, a
-.level_loop
-	inc b
-	ld a, b
-	ld [wCurEnemyLVL], a
-	push bc
-	predef LearnMoveFromLevelUp
-	pop bc
-	ld a, b
-	cp c
-	jr nz, .level_loop
+;	ld a, [wCurEnemyLVL]
+;	ld c, a
+;	ld a, [wTempLevel]
+;	ld b, a
+;.level_loop
+;	inc b
+;	ld a, b
+;	ld [wCurEnemyLVL], a
+;	push bc
+;	predef LearnMoveFromLevelUp
+;	pop bc
+;	ld a, b
+;	cp c
+;	jr nz, .level_loop
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	
 	ld hl, wCanEvolveFlags

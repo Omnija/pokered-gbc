@@ -1,19 +1,19 @@
 Random_::
 
-IF DEF(_DEBUG)
+;IF DEF(_DEBUG)
 ; Generate a random 16-bit value.
-	ldh a, [rDIV]
-	ld b, a
-	ldh a, [hRandomAdd]
-	adc b
-	ldh [hRandomAdd], a
-	ldh a, [rDIV]
-	ld b, a
-	ldh a, [hRandomSub]
-	sbc b
-	ldh [hRandomSub], a
-	ret
-ELSE
+;	ldh a, [rDIV]
+;	ld b, a
+;	ldh a, [hRandomAdd]
+;	adc b
+;	ldh [hRandomAdd], a
+;	ldh a, [rDIV]
+;	ld b, a
+;	ldh a, [hRandomSub]
+;	sbc b
+;	ldh [hRandomSub], a
+;	ret
+;ELSE
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding RNG from Prism/PC - Joenote
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -158,20 +158,25 @@ AdvanceRNGState::
 	ld [hl], e
 	ret
 
-ENDC
+;ENDC
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding RNG from Prism/PC - Joenote
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 Random2Zero::
 	;Initialize the RNG state. It can be initialized to anything
 	;but zero this is just a simple way of doing it.
+	ldh a, [rDIV]
+	ld b, a
 	ld hl, wRNGState
-	ld a, $de
+
+	xor $de
 	ld [hli], a
-	ld a, $ad
+	ld a, b
+	xor $ad
 	ld [hli], a
-	ld a, $be
+	ld a, b
+	xor $be
 	ld [hli], a
-	ld [hl], $ef
+	ld a, b
+	xor $ef
+	ld [hl], a
 	ret
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

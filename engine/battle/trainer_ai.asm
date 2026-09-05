@@ -201,6 +201,27 @@ AIMoveChoiceModification3:
 	ret z ; no more moves in move set
 	inc de
 	call ReadMove
+	
+;======================================
+; Adding Lorelei's Dewgong glitch fix
+;======================================
+	ld a, [wEnemyMovePower]
+	and a
+	jr z, .nextMove
+;======================================
+;===========================================
+; Adding Blaine / Cooltrainer effective fix
+; Spamming status moves instead of attacks
+;===========================================
+	; Don't use type effectiveness for status moves
+	ld a, [wEnemyMoveNum]
+	ld [wTempMoveID], a
+	farcall _PhysicalSpecialSplit
+
+	ld a, [wTempMoveID]
+	cp STATUS
+	jr z, .nextMove
+;===========================================	
 	push hl
 	push bc
 	push de
@@ -208,14 +229,6 @@ AIMoveChoiceModification3:
 	pop de
 	pop bc
 	pop hl
-	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Lorelei's Dewgong glitch fix
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	ld a, [wEnemyMovePower]
-	and a
-	jr z, .nextMove
-	
 	ld a, [wTypeEffectiveness]
 	cp $10
 	jr z, .nextMove
@@ -229,12 +242,12 @@ AIMoveChoiceModification3:
 	ld a, [wEnemyMoveType]
 	ld d, a
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;======================================
 ; Adding Sabrina's Alakazam glitch fix
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;======================================
 	ld a, [wEnemyMoveNum]
 	ld e, a
-	
+;======================================
 	ld hl, wEnemyMonMoves  ; enemy moves
 	ld b, NUM_MOVES + 1
 	ld c, $0
@@ -246,13 +259,13 @@ AIMoveChoiceModification3:
 	jr z, .done
 	call ReadMove
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;======================================
 ; Adding Sabrina's Alakazam glitch fix
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;======================================
 	ld a, [wEnemyMoveNum]
 	cp e
 	jr z, .loopMoves
-	
+;======================================	
 	ld a, [wEnemyMoveEffect]
 	cp SUPER_FANG_EFFECT
 	jr z, .betterMoveFound ; Super Fang is considered to be a better move
@@ -275,9 +288,11 @@ AIMoveChoiceModification3:
 	pop de
 	pop hl
 	and a
-	jr z, .nextMove
+;	jr z, .nextMove ; originally had to change because of code above
+	jp z, .nextMove
 	inc [hl] ; slightly discourage this move
-	jr .nextMove
+;	jr .nextMove ; originally had to change because of code above
+	jp .nextMove
 AIMoveChoiceModification4:
 	ret
 

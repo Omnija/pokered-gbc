@@ -932,7 +932,10 @@ SetPal_PartyMenu:
 	ld e, 3
 	farcall LoadSGBPalette
 
-	ld b, 9 ; there are only 6 pokemon but iterate 9 times to fill the whole screen
+	; residual artifcating fix
+	ld b, 6 
+;	ld b, 9 ; there are only 6 pokemon but iterate 9 times to fill the whole screen
+	
 	ld hl, wPartyMenuHPBarColors
 	ld de, W2_TilesetPaletteMap
 .loop

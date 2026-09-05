@@ -257,13 +257,18 @@ ENDU
 
 UNION
 
-
+;=================================
+; Adding Pokemon Shiny flag check
+;=================================
+wShinyMonFlag::
+	; bit 0 = Player
+	; bit 1 = Enemey
 ; ===================================
 ; Adding Storing pokemon level
 ; ===================================
-wTempLevel::
+;wTempLevel::
 ; ===================================
-; Adding Pokemon Genders
+; Adding Pokemon male/female gender
 ; ===================================
 wTempGender::
 ;=====================================
@@ -272,14 +277,15 @@ wTempGender::
 wTempMoveID::
 ;=====================================	
 ; Adding Individual Trainer DV's
+;=====================================	
 wTempDVs::
 ;=====================================
 ; Adding Status Screen DVs - Joenote
 wTempMonDVs::
-; bit 0 - Attack DVs
-; bit 1 - Defense DVs
-; bit 2 - Speed DVs
-; bit 3 - Special DVs
+	; bit 0 - Attack DVs
+	; bit 1 - Defense DVs
+	; bit 2 - Speed DVs
+	; bit 3 - Special DVs
 ;======================================
 wOverworldMap::
 	ds 1300
@@ -545,41 +551,7 @@ wSwitchPartyMonTempBuffer::
 
 NEXTU
 
-;=======================================
-; Adding Day and night cycle
-; Modified version of Mayze's system
-;=======================================
-wDayNightState:: ds 1
-   ; $00 = day
-   ; $01 = night
-;=====================================
-; Adding ExtraFlags Variable
-; Use this for w/e needs a check
-;=====================================
-wExtraFlags:: ds 1
-	; bit 0 = 
-	; bit 1 = Set trainer rematch available
-	; bit 2 = 
-	; bit 3 =
-;============================
-; Adding Shiny flag checks
-;============================
-wShinyMonFlag::	ds 1
-;=========================================
-; Adding Relearner/Tutor/Deleter
-; By Mateo
-;=========================================
-wRelearnableMoves::
-; List of move ids that can be re-learend (Move Relearner)
-; First byte is the number of moves in this list.
-; List is terminated with $ff
-wDeletableMoves::
-; List of move ids that can be deleted (Move Deleter)
-; First byte is the number of moves in this list.
-; List is terminated with $ff
-;=========================================
-	ds 7
-;	ds 10
+	ds 10
 
 wNumStepsToTake::
 ; used in Pallet Town scripted movement
@@ -2432,17 +2404,9 @@ wXBlockCoord::
 
 wLastMap::
 	ds 1
-
-;=====================================
-; Adding Female Player - Mateo
-; ====================================
-wPlayerGender:: ds 1
-	; $00 = male
-	; $01 = female
 	
-;wUnusedD366::
-;	ds 1
-;=====================================
+wUnusedD366::
+	ds 1
 
 wCurMapTileset::
 	ds 1
@@ -2952,11 +2916,46 @@ wWalkBikeSurfState::
 ; $00 = walking
 ; $01 = biking
 ; $02 = surfing
-; $03 = running [run animation]
-;=================================
+; $03 = running [adding run animation]
 	ds 1
 
-	ds 10
+;=====================================
+; Adding Female Player - Mateo
+; ====================================
+wPlayerGender:: ds 1
+	; $00 = male
+	; $01 = female
+;=======================================
+; Adding Day and night cycle
+; Modified version of Mayze's system
+;=======================================
+wDayNightState:: ds 1
+   ; $00 = day
+   ; $01 = night
+;=====================================
+; Adding ExtraFlags Variable
+; Use this for w/e needs a check
+;=====================================
+wExtraFlags:: ds 1
+	; bit 0 = 
+	; bit 1 = Set trainer rematch available
+	; bit 2 = 
+	; bit 3 =
+;=========================================
+; Adding Relearner/Tutor/Deleter
+; By Mateo
+;=========================================
+wRelearnableMoves::
+; List of move ids that can be re-learend (Move Relearner)
+; First byte is the number of moves in this list.
+; List is terminated with $ff
+wDeletableMoves::
+; List of move ids that can be deleted (Move Deleter)
+; First byte is the number of moves in this list.
+; List is terminated with $ff
+;=========================================
+	ds 7
+;	ds 10
 
 wTownVisitedFlag::
 	flag_array NUM_CITY_MAPS

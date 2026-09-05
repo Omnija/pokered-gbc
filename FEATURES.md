@@ -1,7 +1,32 @@
 # List of Features
-## Quality of Life
 
-[General Qol Features]
+## Graphics and version features
+
+[Version Differences]
+
+	- Start/Swim as Red/Blue or Green
+	- Starting locations
+	- Rival Text
+	- Added trade only pokemon to the wild
+		- Red  - Lickitung &  Mr.Mime [Route 12/21 & 13]
+		- Blue - Farfetch'd & Jynx [Route 12/21 & 13]
+		
+[Graphic updates and changes]
+
+	- Sprites + Overworld Sprite
+	- Pokedex Menu
+	- Status Screen
+	- Trainer Card
+	- Bill's PC
+	- Restored Japanese Town Map
+	- Restored Celadon Hotel invisible PC
+	- Redesigned Red/Green faceless design
+	- Running Animation Sprites
+	- New Gym Leader Sprites
+
+## Quality of Life Features
+
+[New Qol Features]
 
 	- Fish again if you didn't get a bite
 	- Bicycle Shortcut (A + Select)
@@ -23,7 +48,7 @@
 	- Super/Not effective in battle move indicators
 	- Power and Accuracy added to move details
 	- Base stats display in pokedex
-
+	
 [Debug Mode Features]
 
 	- Push B in wild battle to move cursor to Run [Debug Mode]
@@ -31,7 +56,7 @@
 		- Hold (Select + data)
 	- Pokedex remembers your last position
 
-## Upgrades to existing features
+## Upgrades to new & existing features
 
 	- Pokemon trade back NPC in Celedon Mart 1 (Allows ONLY ev_trade pkmn)
 	- RNG state on boot is initialized to a random number
@@ -46,7 +71,7 @@
 	- FRZ pokemon have a 20% chance of thawing
 	- When awakened or thawed can attack same turn
 	- Crystal Audio Engine & songs
-
+	- Instant Text options
 ## Features from different generations
 
 [Generation II - IV]
@@ -94,8 +119,13 @@
 	- Restored Gym leader names on trainer card
 	- Thrown pokeballs have individual colours & redesigned
 	- Daycare exp = 1/2 your level per step
+	- Ai leaders/trainer bug fixes
+	- Plenty of under the hood generic bugs fixes
 	
-	- Fixed Type errors
+	- Animation changes
+		- Agility
+
+	- Fixed Typing
 		- Ghost super effective Psychic 
 		- Poison not very effective Bug
 		- Ghost is now special
@@ -195,30 +225,6 @@
 		- Sprites [Yellow & Crystal]
 			- Chansey in Pokecenters
 			- Officer Jenny
-
-## Graphics and version features
-
-    [Version Differences]
-
-	    - Start/Swim as Red/Blue or Green
-	    - Starting locations
-		- Rival Text
-		- Added trade only pokemon to the wild
-			- Red  - Lickitung &  Mr.Mime [Route 12/21 & 13]
-			- Blue - Farfetch'd & Jynx [Route 12/21 & 13]
-			
-	[Graphic updates and changes]
-
-		- Sprites + Overworld Sprite
-		- Pokedex Menu
-		- Status Screen
-		- Trainer Card
-		- Bill's PC
-		- Restored Japanese Town Map
-		- Restored Celadon Hotel invisible PC
-		- Redesigned Red/Green faceless design
-		- Running Animation Sprites
-		- New Gym Leader Sprites
 
 ## Removed or disabled features
 

@@ -552,6 +552,13 @@ IsPokemonBitSet:
 
 ; function to display pokedex data from outside the pokedex
 ShowPokedexData:
+;====================================
+; Adding Base Stats Pokedex Display
+; Unowned skip desciption fix
+;====================================	
+	ld a, 1
+	ld [wUnusedCD37], a
+;====================================	
 	call GBPalWhiteOutWithDelay3
 	call ClearScreen
 	call UpdateSprites
@@ -686,6 +693,17 @@ ShowPokedexDataInternal:
 	ld a, c
 	and a
 	jp z, .waitForButtonPress ; if the pokemon has not been owned, don't print the height, weight, or description
+
+;====================================
+; Adding Base Stats Pokedex Display
+; Unowned skip desciption fix
+;====================================
+	; Skip description for external Pokedex display.
+	ld a, [wUnusedCD37]
+	and a
+	jr nz, .waitForButtonPress
+;====================================
+
 	inc de ; de = address of feet (height)
 	ld a, [de] ; reads feet, but a is overwritten without being used
 	hlcoord 12, 6
@@ -758,6 +776,13 @@ ShowPokedexDataInternal:
 	and A_BUTTON | B_BUTTON
 	jr z, .waitForButtonPress
 
+;====================================
+; Adding Base Stats Pokedex Display
+; Unowned skip desciption fix
+;====================================	
+	xor a
+	ld [wUnusedCD37], a
+;====================================	
 ;====================================
 ; Adding Base Stats Pokedex Display
 ;====================================	

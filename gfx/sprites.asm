@@ -143,6 +143,8 @@ Officer_JennySprite::    INCBIN "gfx/sprites/officer_jenny.2bpp"
 BrockSprite::    		 INCBIN "gfx/sprites/brock.2bpp"
 MistySprite::    		 INCBIN "gfx/sprites/misty.2bpp"
 SabrinaSprite::    		 INCBIN "gfx/sprites/sabrina.2bpp"
+BlaineSprite::    		 INCBIN "gfx/sprites/blaine.2bpp"
+SurgeSprite::    		 INCBIN "gfx/sprites/surge.2bpp"
 
 ; NEW! still sprites added
 ;===============================

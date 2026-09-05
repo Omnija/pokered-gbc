@@ -88,7 +88,8 @@ SpriteSheetPointerTable:
 	overworld_sprite BrockSprite, 12    		; SPRITE_BROCK
 	overworld_sprite MistySprite, 12    		; SPRITE_MISTY
 	overworld_sprite SabrinaSprite, 12    		; SPRITE_SABRINA
-
+	overworld_sprite BlaineSprite, 12    		; SPRITE_BLAINE
+	overworld_sprite SurgeSprite, 12    		; SPRITE_SURGE
 ; Still sprites begins	
 	overworld_sprite PokeBallSprite, 4          ; SPRITE_POKE_BALL
 	overworld_sprite FossilSprite, 4            ; SPRITE_FOSSIL

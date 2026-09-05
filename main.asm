@@ -8,12 +8,15 @@ INCLUDE "engine/events/black_out.asm"
 ;===========================================
 ; Moved to base_stats with the others
 ;INCLUDE "data/pokemon/mew.asm"
-
+;===========================================
 INCLUDE "engine/battle/safari_zone.asm"
 INCLUDE "engine/movie/title.asm"
 INCLUDE "engine/pokemon/load_mon_data.asm"
-INCLUDE "data/items/prices.asm"
-INCLUDE "data/items/names.asm"
+;===========================================
+; Moved to prices/names to new bank
+;INCLUDE "data/items/prices.asm"
+;INCLUDE "data/items/names.asm"
+;==========================================
 INCLUDE "data/text/unused_names.asm"
 INCLUDE "engine/gfx/sprite_oam.asm"
 INCLUDE "engine/gfx/oam_dma.asm"
@@ -496,4 +499,8 @@ INCLUDE "engine/items/item_use.asm"
 ;===========================================
 ; Moved from engine/items/item_effects
 INCLUDE "engine/battle/fishing_encounters.asm"
+;===========================================
+; Moved from bank 1 to here
+INCLUDE "data/items/prices.asm"
+INCLUDE "data/items/names.asm"
 ;===========================================
