@@ -107,16 +107,30 @@ HandlePokedexSideMenu:
 	jr z, .exitSideMenu
 	call PokedexToIndex
 	ld hl, wTopMenuItemY
-	ld a, 10
+	
+;===============================
+; Adding Pokedex extra dex page
+;===============================
+	ld a, 8
 	ld [hli], a ; top menu item Y
-	ld a, 14 ; was 15
+	ld a, 13 ; was 15
+;	ld a, 10
+;	ld [hli], a ; top menu item Y
+;	ld a, 14 ; was 15
+;===============================
 	ld [hli], a ; top menu item X
 	xor a
 	ld [hli], a ; current menu item ID
 	inc hl
-	ld a, 3
+;===============================
+; Adding Pokedex extra dex page
+;===============================
+	ld a, 4
+;	ld a, 3
+;===============================
+
 	ld [hli], a ; max menu item ID
-	;ld a, A_BUTTON | B_BUTTON
+	ld a, A_BUTTON | B_BUTTON
 	ld [hli], a ; menu watched keys (A button and B button)
 	xor a
 	ld [hli], a ; old menu item ID
@@ -130,6 +144,12 @@ HandlePokedexSideMenu:
 	and a
 	jr z, .choseData
 	dec a
+;===============================
+; Adding Pokedex extra dex page
+;===============================
+	jr z, .choseExtra
+	dec a
+;===============================
 	jr z, .choseCry
 	dec a
 	jr z, .choseArea
@@ -160,8 +180,13 @@ HandlePokedexSideMenu:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Changing Pokedex Layout
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-	hlcoord 14, 10 ; was 15
-	
+;===============================
+; Adding Pokedex extra dex page
+;===============================
+	hlcoord 14, 8 ; was 15
+;	hlcoord 14, 10 ; was 15
+;===============================
+
 	ld de, 20
 	lb bc, " ", 7
 	call DrawTileLine ; cover up the menu cursor in the side menu
@@ -172,6 +197,17 @@ HandlePokedexSideMenu:
 	call ShowPokedexDataInternal
 	ld b, 0
 	jr .exitSideMenu
+
+;===============================
+; Adding Pokedex extra dex page
+;===============================
+; extra page
+.choseExtra
+	; your new Extra/expanded Pokédex page
+	call ShowPokedexExtra
+	ld b, 0
+	jr .exitSideMenu
+;===============================
 
 ; play pokemon cry
 .choseCry
@@ -200,14 +236,30 @@ HandlePokedexListMenu:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Changing Pokedex Layout
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	; Pokedex border list
 	coord hl, 0, 0
 	lb bc, 18 - 2, 13 - 2
 	call DrawPokedexBox
-	coord hl, 13, 0
-	lb bc, 9 - 2, 7 - 2
+	; Seen / Own border box
+
+;===============================
+; Adding Pokedex extra dex page
+;===============================
+	coord hl, 12, 0
+	lb bc, 7 - 2, 8 - 2
+;	coord hl, 13, 0
+;	lb bc, 7 - 2, 7 - 2
+;===============================
 	call DrawPokedexBox
-	coord hl, 13, 9
-	lb bc, 9 - 2, 7 - 2
+	; Menu border box
+;===============================
+; Adding Pokedex extra dex page
+;===============================
+	coord hl, 12, 7
+	lb bc, 11 - 2, 8 - 2
+;	coord hl, 13, 9
+;	lb bc, 9 - 2, 7 - 2
+;===============================
 	call DrawPokedexBox
 
 ;	hlcoord 15, 8
@@ -234,8 +286,13 @@ HandlePokedexListMenu:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Changing Pokedex Layout
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	hlcoord 15, 3 ; was 16
-	
+;===============================
+; Adding Pokedex extra dex page
+;===============================
+	; Seen number
+	hlcoord 14, 2 ; was 16
+;	hlcoord 15, 3 ; was 16
+;===============================
 	lb bc, 1, 3
 	call PrintNumber ; print number of seen pokemon
 	ld hl, wPokedexOwned
@@ -246,19 +303,37 @@ HandlePokedexListMenu:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Changing Pokedex Layout
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	hlcoord 15, 6  ; was 16	
+;===============================
+; Adding Pokedex extra dex page
+;===============================
+	; Owned number
+	hlcoord 14, 5  ; was 16	
+;	hlcoord 15, 6  ; was 16	
+;===============================
 	lb bc, 1, 3
 	call PrintNumber ; print number of owned pokemon	
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Changing Pokedex Layout
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	hlcoord 15, 2  ; was 16
+;===============================
+; Adding Pokedex extra dex page
+;===============================
+	; SEEN
+	hlcoord 14, 1  ; was 16
+;	hlcoord 15, 2  ; was 16
+;===============================
 	ld de, PokedexSeenText
 	call PlaceString
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Changing Pokedex Layout
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	hlcoord 15, 5  ; was 16
+;===============================
+; Adding Pokedex extra dex page
+;===============================
+	; OWN
+	hlcoord 14, 4  ; was 16
+;	hlcoord 15, 5  ; was 16
+;===============================
 	ld de, PokedexOwnText
 	
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -272,7 +347,14 @@ HandlePokedexListMenu:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Changing Pokedex Layout
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	hlcoord 15, 10  ; was 16
+;===============================
+; Adding Pokedex extra dex page
+;===============================
+	; Menu text list
+	hlcoord 14, 8  ; was 16
+;	hlcoord 15, 10  ; was 16
+;===============================
+
 	ld de, PokedexMenuItemsText
 	call PlaceString
 ; find the highest pokedex number among the pokemon the player has seen
@@ -532,6 +614,11 @@ PokedexOwnText:
 
 PokedexMenuItemsText:
 	db   "DATA"
+;===============================
+; Adding Pokedex extra dex page
+;===============================
+	next "EXTRA"
+;===============================
 	next "CRY"
 	next "AREA"
 	next "QUIT@"
@@ -552,13 +639,6 @@ IsPokemonBitSet:
 
 ; function to display pokedex data from outside the pokedex
 ShowPokedexData:
-;====================================
-; Adding Base Stats Pokedex Display
-; Unowned skip desciption fix
-;====================================	
-	ld a, 1
-	ld [wUnusedCD37], a
-;====================================	
 	call GBPalWhiteOutWithDelay3
 	call ClearScreen
 	call UpdateSprites
@@ -693,17 +773,16 @@ ShowPokedexDataInternal:
 	ld a, c
 	and a
 	jp z, .waitForButtonPress ; if the pokemon has not been owned, don't print the height, weight, or description
-
+	
 ;====================================
-; Adding Base Stats Pokedex Display
-; Unowned skip desciption fix
-;====================================
+; Adding Unowned skip desciption fix
+;====================================	
 	; Skip description for external Pokedex display.
 	ld a, [wUnusedCD37]
 	and a
 	jr nz, .waitForButtonPress
 ;====================================
-
+	
 	inc de ; de = address of feet (height)
 	ld a, [de] ; reads feet, but a is overwritten without being used
 	hlcoord 12, 6
@@ -776,86 +855,133 @@ ShowPokedexDataInternal:
 	and A_BUTTON | B_BUTTON
 	jr z, .waitForButtonPress
 
-;====================================
-; Adding Base Stats Pokedex Display
-; Unowned skip desciption fix
-;====================================	
+	pop af
+	ldh [hTileAnimations], a
+	call GBPalWhiteOut
+	call ClearScreen
+	call RunDefaultPaletteCommand
+	call LoadTextBoxTilePatterns
+	call GBPalNormal
+	ld hl, wd72c
+	res 1, [hl]
+	ld a, $77 ; max volume
+	ldh [rNR50], a
+	ret
+
+;========================================
+; Adding Pokedex EXTRA 
+; Page 0 = Base Stats
+; Page 1 = Evolutions
+; Page 2 = Level-Up Moves
+;========================================
+ShowPokedexExtra:
+	call GBPalWhiteOut
+	call ClearScreen
+	call UpdateSprites
+	callfar LoadPokedexTilePatterns
+
+	coord hl, 0, 0
+	lb bc, SCREEN_HEIGHT - 2, SCREEN_WIDTH - 2
+	call DrawPokedexBox
+
 	xor a
-	ld [wUnusedCD37], a
-;====================================	
-;====================================
-; Adding Base Stats Pokedex Display
-;====================================	
-	; Clear inside the box
-	hlcoord 1, 11
-	lb bc, 6, 18
-	call ClearScreenArea
-	
-		; BASE STATS
-	hlcoord 1, 10
+	push af
+
+;========================================
+; PAGE DISPATCH
+;========================================
+.drawPage:
+	pop af
+	push af
+	cp 1
+	jp z, .evolutionPage
+	cp 2
+	jp z, .movesPage
+	jr .baseStatsPage
+
+;========================================
+; BASE STATS PAGE
+;========================================
+.baseStatsPage:
+	; Get current Pokémon's base stats
+	ld a, [wd11e]
+	ld [wd0b5], a
+	call GetMonHeader
+
+	;--------------------------------
+	; BASE STATS title
+	;--------------------------------
+	hlcoord 5, 2
 	ld de, PokedexBaseStatsLabel
 	call PlaceString
 
-	; TYPE heading
-	hlcoord 13, 10
-	ld de, PokedexTypeLabel
-	call PlaceString
-
-	; Pokémon types
-	hlcoord 13, 12
-	predef PrintMonType
-
+	;--------------------------------
 	; HP
-	hlcoord 1, 12
+	;--------------------------------
+	hlcoord 2, 4
 	ld de, PokedexHPLabel
 	call PlaceString
-	hlcoord 8, 12
+
+	hlcoord 10, 4
 	ld de, wMonHBaseHP
 	lb bc, 1, 3
 	call PrintNumber
 
+	;--------------------------------
 	; ATTACK
-	hlcoord 1, 13
+	;--------------------------------
+	hlcoord 2, 5
 	ld de, PokedexAttackLabel
 	call PlaceString
-	hlcoord 8, 13
+
+	hlcoord 10, 5
 	ld de, wMonHBaseAttack
 	lb bc, 1, 3
 	call PrintNumber
 
+	;--------------------------------
 	; DEFENSE
-	hlcoord 1, 14
+	;--------------------------------
+	hlcoord 2, 6
 	ld de, PokedexDefenseLabel
 	call PlaceString
-	hlcoord 8, 14
+
+	hlcoord 10, 6
 	ld de, wMonHBaseDefense
 	lb bc, 1, 3
 	call PrintNumber
 
+	;--------------------------------
 	; SPEED
-	hlcoord 1, 15
+	;--------------------------------
+	hlcoord 2, 7
 	ld de, PokedexSpeedLabel
 	call PlaceString
-	hlcoord 8, 15
+
+	hlcoord 10, 7
 	ld de, wMonHBaseSpeed
 	lb bc, 1, 3
 	call PrintNumber
 
+	;--------------------------------
 	; SPECIAL
-	hlcoord 1, 16
+	;--------------------------------
+	hlcoord 2, 8
 	ld de, PokedexSpecialLabel
 	call PlaceString
-	hlcoord 8, 16
+
+	hlcoord 10, 8
 	ld de, wMonHBaseSpecial
 	lb bc, 1, 3
 	call PrintNumber
 
+	;--------------------------------
 	; TOTAL
-	hlcoord 13, 15
+	;--------------------------------
+	hlcoord 2, 11
 	ld de, PokedexTotalLabel
 	call PlaceString
 
-	; Calculate base stat total
 	ld a, [wMonHBaseHP]
 	ld l, a
 	ld h, 0
@@ -880,38 +1006,1123 @@ ShowPokedexDataInternal:
 	ld d, 0
 	add hl, de
 
-	; Store 16-bit total in big-endian order
 	ld a, h
 	ld [hDexWeight], a
 	ld a, l
 	ld [hDexWeight + 1], a
 
-	; Print total
-	hlcoord 13, 16
+	hlcoord 10, 11
 	ld de, hDexWeight
 	lb bc, 2, 3
 	call PrintNumber
-;================================================
-; Wait on Base Stats screen
-;================================================
-.waitForStatsButton
-	call JoypadLowSensitivity
-	ldh a, [hJoy5]
-	and A_BUTTON | B_BUTTON
-	jr z, .waitForStatsButton	
-;================================================
+
+	;--------------------------------
+	; TYPE
+	;--------------------------------
+	hlcoord 2, 13
+	ld de, PokedexTypeLabel
+	call PlaceString
+
+	hlcoord 8, 13
+	predef PrintMonType
+
+	;--------------------------------
+	; Navigation
+	;--------------------------------
+	hlcoord 2, 16
+	ld de, PokedexExtraNavigationText
+	call PlaceString
+
+	jp .wait
+
+;========================================
+; EVOLUTION PAGE
+;========================================
+.evolutionPage:
+	;--------------------------------
+	; Preserve current Pokemon ID
+	;--------------------------------
+	ld a, [wd11e]
+	push af
+
+	;--------------------------------
+	; Preserve wMoveNum
+	;--------------------------------
+	ld a, [wMoveNum]
+	push af
+
+	; First evolution row = 4
+	ld a, 4
+	ld [wMoveNum], a
+
+	;--------------------------------
+	; Get evolution data pointer
+	; wd11e = INTERNAL species ID
+	;--------------------------------
+	ld a, [wd11e]
+	dec a
+	ld b, 0
+	ld hl, EvosMovesPointerTable
+	add a
+	rl b
+	ld c, a
+	add hl, bc
+
+	;--------------------------------
+	; Copy pointer into wMovesString
+	; IMPORTANT:
+	; wEvosMoves overlaps wcd6d,
+	; which GetName uses.
+	;--------------------------------
+	ld de, wMovesString
+	ld a, BANK(EvosMovesPointerTable)
+	ld bc, 2
+	call FarCopyData
+
+	;--------------------------------
+	; Read actual data pointer
+	;--------------------------------
+	ld hl, wMovesString
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+
+	;--------------------------------
+	; Copy evolution/move data
+	;--------------------------------
+	ld de, wMovesString
+	ld a, BANK(EvosMovesPointerTable)
+	ld bc, wEvosMoves.end - wEvosMoves
+	call FarCopyData
+
+	;--------------------------------
+	; Draw title
+	;--------------------------------
+	hlcoord 5, 2
+	ld de, PokedexEvolutionLabel
+	call PlaceString
+
+	;--------------------------------
+	; Start reading evolution data
+	;--------------------------------
+	ld hl, wMovesString
+
+;========================================
+; EVOLUTION LOOP
+;========================================
+.nextEvolution:
+	ld a, [hli]
+
+	; 0 = end of evolution list
+	and a
+	jp z, .checkNoEvolutions
+
+	cp EV_LEVEL
+	jp z, .levelEvolution
+
+	cp EV_ITEM
+	jp z, .itemEvolution
+
+	cp EV_TRADE
+	jp z, .tradeEvolution
+
+	cp EV_MAP
+	jp z, .mapEvolution
+
+	cp EV_MOVE
+	jp z, .moveEvolution
+
+	cp EV_NIGHT
+	jp z, .nightEvolution
+
+	cp EV_DAY
+	jp z, .dayEvolution
+
+	; Unknown/unhandled evolution type
+	jp .evolutionDone
+
+
+;========================================
+; NO EVOLUTIONS
+;========================================
+.checkNoEvolutions:
+	ld a, [wMoveNum]
+	cp 4
+	jp nz, .evolutionDone
+
+	hlcoord 2, 4
+	ld de, PokedexNoneText
+	call PlaceString
+	jp .evolutionDone
+
+
+;========================================
+; LEVEL EVOLUTION
+;========================================
+.levelEvolution:
+	ld a, [hli]
+	ld [hDexWeight + 1], a
+
+	xor a
+	ld [hDexWeight], a
+
+	; Save pointer to target species
+	ld a, [hl]
+	ld [wd0b5], a
+	push hl
+
+	;--------------------------------
+	; Print "LV"
+	;--------------------------------
+	call .getTileOffset
+	ld de, PokedexLevelLabel
+	call PlaceString
+
+	;--------------------------------
+	; Print level
+	;--------------------------------
+	call .getTileOffset
+	ld bc, 2
+	add hl, bc
+	ld de, hDexWeight
+	lb bc, 2, 2
+	call PrintNumber
+
+	jp .printSpeciesAndAdvance
+
+
+;========================================
+; ITEM EVOLUTION
+;========================================
+.itemEvolution:
+	; Skip item
+	ld a, [hli]
+	ld [wd0b5], a
+
+	; Skip level
+	inc hl
+
+	; HL = evolved species
+	ld a, [hl]
+	ld [wd0b5], a
+
+	; Save evolution-data pointer
+	push hl
+
+	;--------------------------------
+	; Get evolved Pokemon name
+	;--------------------------------
+	ld a, [wd11e]
+	push af
+
+	ld a, 1
+	ld [wNameListType], a
+	call GetName
+
 	pop af
-	ldh [hTileAnimations], a
+	ld [wd11e], a
+
+	;--------------------------------
+	; Print "STONE"
+	;--------------------------------
+	call .getTileOffset
+	ld de, PokedexStoneText
+	call PlaceString
+
+	;--------------------------------
+	; Print arrow
+	;--------------------------------
+	call .getTileOffset
+	ld bc, 6
+	add hl, bc
+	ld de, PokedexEvolutionArrowText
+	call PlaceString
+
+	;--------------------------------
+	; Print evolved Pokemon
+	;--------------------------------
+	call .getTileOffset
+	ld bc, 8
+	add hl, bc
+	ld de, wcd6d
+	call PlaceString
+
+	;--------------------------------
+	; Restore evolution-data pointer
+	;--------------------------------
+	pop hl
+
+	; Move past target species
+	inc hl
+
+	;--------------------------------
+	; Next row
+	;--------------------------------
+	ld a, [wMoveNum]
+	inc a
+	ld [wMoveNum], a
+
+	cp 15
+	jp nc, .evolutionDone
+
+	jp .nextEvolution
+
+
+;========================================
+; TRADE EVOLUTION
+;========================================
+.tradeEvolution:
+	; Skip level
+	inc hl
+
+	; HL = evolved species
+	ld a, [hl]
+	ld [wd0b5], a
+
+	; Save evolution-data pointer
+	push hl
+
+	;--------------------------------
+	; Get evolved Pokemon name
+	;--------------------------------
+	ld a, [wd11e]
+	push af
+
+	ld a, 1
+	ld [wNameListType], a
+	call GetName
+
+	pop af
+	ld [wd11e], a
+
+	;--------------------------------
+	; Print "TRADE"
+	;--------------------------------
+	call .getTileOffset
+	ld de, PokedexTradeText
+	call PlaceString
+
+	;--------------------------------
+	; Print arrow
+	;--------------------------------
+	call .getTileOffset
+	ld bc, 6
+	add hl, bc
+	ld de, PokedexEvolutionArrowText
+	call PlaceString
+
+	;--------------------------------
+	; Print evolved Pokemon
+	;--------------------------------
+	call .getTileOffset
+	ld bc, 8
+	add hl, bc
+	ld de, wcd6d
+	call PlaceString
+
+	;--------------------------------
+	; Restore evolution-data pointer
+	;--------------------------------
+	pop hl
+
+	; Move past target species
+	inc hl
+
+	;--------------------------------
+	; Next row
+	;--------------------------------
+	ld a, [wMoveNum]
+	inc a
+	ld [wMoveNum], a
+
+	cp 15
+	jp nc, .evolutionDone
+
+	jp .nextEvolution
+
+;========================================
+; MAP EVOLUTION
+;========================================
+.mapEvolution:
+	; Skip map parameter
+	inc hl
+
+	; HL = evolved species
+	ld a, [hl]
+	ld [wd0b5], a
+
+	; Save evolution-data pointer
+	push hl
+
+	; Get evolved Pokemon name
+	ld a, [wd11e]
+	push af
+
+	ld a, 1
+	ld [wNameListType], a
+	call GetName
+
+	pop af
+	ld [wd11e], a
+
+	; Print MAP
+	call .getTileOffset
+	ld de, PokedexMapText
+	call PlaceString
+
+	; Print arrow
+	call .getTileOffset
+	ld bc, 6
+	add hl, bc
+	ld de, PokedexEvolutionArrowText
+	call PlaceString
+
+	; Print evolved Pokemon
+	call .getTileOffset
+	ld bc, 8
+	add hl, bc
+	ld de, wcd6d
+	call PlaceString
+
+	pop hl
+	inc hl
+
+	; Next row
+	ld a, [wMoveNum]
+	inc a
+	ld [wMoveNum], a
+
+	cp 15
+	jp nc, .evolutionDone
+
+	jp .nextEvolution
+
+
+;========================================
+; MOVE EVOLUTION
+;========================================
+.moveEvolution:
+	; Skip move parameter
+	inc hl
+
+	; HL = evolved species
+	ld a, [hl]
+	ld [wd0b5], a
+
+	; Save evolution-data pointer
+	push hl
+
+	; Get evolved Pokemon name
+	ld a, [wd11e]
+	push af
+
+	ld a, 1
+	ld [wNameListType], a
+	call GetName
+
+	pop af
+	ld [wd11e], a
+
+	; Print MOVE
+	call .getTileOffset
+	ld de, PokedexMoveText
+	call PlaceString
+
+	; Print arrow
+	call .getTileOffset
+	ld bc, 6
+	add hl, bc
+	ld de, PokedexEvolutionArrowText
+	call PlaceString
+
+	; Print evolved Pokemon
+	call .getTileOffset
+	ld bc, 8
+	add hl, bc
+	ld de, wcd6d
+	call PlaceString
+
+	pop hl
+	inc hl
+
+	; Next row
+	ld a, [wMoveNum]
+	inc a
+	ld [wMoveNum], a
+
+	cp 15
+	jp nc, .evolutionDone
+
+	jp .nextEvolution
+
+
+;========================================
+; NIGHT EVOLUTION
+;========================================
+.nightEvolution:
+	; Skip level parameter
+	inc hl
+
+	; HL = evolved species
+	ld a, [hl]
+	ld [wd0b5], a
+
+	; Save evolution-data pointer
+	push hl
+
+	; Get evolved Pokemon name
+	ld a, [wd11e]
+	push af
+
+	ld a, 1
+	ld [wNameListType], a
+	call GetName
+
+	pop af
+	ld [wd11e], a
+
+	; Print NIGHT
+	call .getTileOffset
+	ld de, PokedexNightText
+	call PlaceString
+
+	; Print arrow
+	call .getTileOffset
+	ld bc, 6
+	add hl, bc
+	ld de, PokedexEvolutionArrowText
+	call PlaceString
+
+	; Print evolved Pokemon
+	call .getTileOffset
+	ld bc, 8
+	add hl, bc
+	ld de, wcd6d
+	call PlaceString
+
+	pop hl
+	inc hl
+
+	; Next row
+	ld a, [wMoveNum]
+	inc a
+	ld [wMoveNum], a
+
+	cp 15
+	jp nc, .evolutionDone
+
+	jp .nextEvolution
+
+
+;========================================
+; DAY EVOLUTION
+;========================================
+.dayEvolution:
+	; Skip level parameter
+	inc hl
+
+	; HL = evolved species
+	ld a, [hl]
+	ld [wd0b5], a
+
+	; Save evolution-data pointer
+	push hl
+
+	; Get evolved Pokemon name
+	ld a, [wd11e]
+	push af
+
+	ld a, 1
+	ld [wNameListType], a
+	call GetName
+
+	pop af
+	ld [wd11e], a
+
+	; Print DAY
+	call .getTileOffset
+	ld de, PokedexDayText
+	call PlaceString
+
+	; Print arrow
+	call .getTileOffset
+	ld bc, 6
+	add hl, bc
+	ld de, PokedexEvolutionArrowText
+	call PlaceString
+
+	; Print evolved Pokemon
+	call .getTileOffset
+	ld bc, 8
+	add hl, bc
+	ld de, wcd6d
+	call PlaceString
+
+	pop hl
+	inc hl
+
+	; Next row
+	ld a, [wMoveNum]
+	inc a
+	ld [wMoveNum], a
+
+	cp 15
+	jp nc, .evolutionDone
+
+	jp .nextEvolution
+
+;========================================
+; SHARED LEVEL EVOLUTION PRINT
+;========================================
+.printSpeciesAndAdvance:
+	;--------------------------------
+	; Get evolved Pokemon name
+	;--------------------------------
+	ld a, [wd0b5]
+	ld [wd11e], a
+
+	ld a, 1
+	ld [wNameListType], a
+	call GetName
+
+	;--------------------------------
+	; Print arrow
+	;--------------------------------
+	call .getTileOffset
+	ld bc, 6
+	add hl, bc
+	ld de, PokedexEvolutionArrowText
+	call PlaceString
+
+	;--------------------------------
+	; Print evolved Pokemon
+	;--------------------------------
+	call .getTileOffset
+	ld bc, 8
+	add hl, bc
+	ld de, wcd6d
+	call PlaceString
+
+	;--------------------------------
+	; Restore evolution-data pointer
+	;--------------------------------
+	pop hl
+
+	; Move past target species
+	inc hl
+
+	;--------------------------------
+	; Next row
+	;--------------------------------
+	ld a, [wMoveNum]
+	inc a
+	ld [wMoveNum], a
+
+	cp 15
+	jp nc, .evolutionDone
+
+	jp .nextEvolution
+
+;========================================
+; GET ROW POSITION
+;========================================
+.getTileOffset:
+	ld a, [wMoveNum]
+	sub 4
+	ld bc, SCREEN_WIDTH
+	hlcoord 1, 4
+	jp AddNTimes
+
+;========================================
+; EVOLUTION DONE
+;========================================
+.evolutionDone:
+	pop af
+	ld [wMoveNum], a
+
+	pop af
+	ld [wd11e], a
+
+	hlcoord 2, 16
+	ld de, PokedexEvolutionNavigationText
+	call PlaceString
+
+	jp .wait
+
+;========================================
+; LEVEL-UP MOVES PAGE
+;========================================
+.movesPage: 
+	;--------------------------------
+	; Preserve current Pokemon ID
+	;--------------------------------
+	ld a, [wd11e]
+	push af
+
+	;--------------------------------
+	; Get evolution/move data pointer
+	; wd11e = INTERNAL species ID
+	;--------------------------------
+	ld a, [wd11e]
+	dec a
+	ld b, 0
+	ld hl, EvosMovesPointerTable
+	add a
+	rl b
+	ld c, a
+	add hl, bc
+
+	;--------------------------------
+	; Copy pointer into wMovesString
+	;--------------------------------
+	ld de, wMovesString
+	ld a, BANK(EvosMovesPointerTable)
+	ld bc, 2
+	call FarCopyData
+
+	;--------------------------------
+	; Read actual data pointer
+	;--------------------------------
+	ld hl, wMovesString
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+
+	;--------------------------------
+	; Copy evolution/move data
+	;--------------------------------
+	ld de, wMovesString
+	ld a, BANK(EvosMovesPointerTable)
+	ld bc, 56
+	call FarCopyData
+
+	;--------------------------------
+	; LEVEL-UP MOVES title
+	;--------------------------------
+	hlcoord 3, 2
+	ld de, PokedexLevelMovesLabel
+	call PlaceString
+
+	;--------------------------------
+	; Start of copied data
+	;--------------------------------
+	ld hl, wMovesString
+
+;========================================
+; SKIP EVOLUTION DATA
+;========================================
+.skipEvolutions:
+	ld a, [hli]
+	and a
+	jr z, .gotMoves
+
+	;--------------------------------
+	; EV_LEVEL, level, species
+	;--------------------------------
+	cp EV_LEVEL
+	jr z, .skipLevel
+
+	;--------------------------------
+	; EV_ITEM, item, parameter, species
+	;--------------------------------
+	cp EV_ITEM
+	jr z, .skipItem
+
+	;--------------------------------
+	; EV_TRADE, parameter, species
+	;--------------------------------
+	cp EV_TRADE
+	jr z, .skipTwo
+
+	;--------------------------------
+	; EV_MAP, parameter, species
+	;--------------------------------
+	cp EV_MAP
+	jr z, .skipTwo
+
+	;--------------------------------
+	; EV_MOVE, parameter, species
+	;--------------------------------
+	cp EV_MOVE
+	jr z, .skipTwo
+
+	;--------------------------------
+	; EV_NIGHT, parameter, species
+	;--------------------------------
+	cp EV_NIGHT
+	jr z, .skipTwo
+
+	;--------------------------------
+	; EV_DAY, parameter, species
+	;--------------------------------
+	cp EV_DAY
+	jr z, .skipTwo
+
+	;--------------------------------
+	; EVOLUTION_MOVE, move
+	;--------------------------------
+	cp EVOLUTION_MOVE
+	jr z, .skipEvolutionMoveData
+
+	;--------------------------------
+	; Unknown value
+	; Assume this is the first
+	; level-up move.
+	;--------------------------------
+	jr .gotMoves
+
+.skipLevel:
+	inc hl
+	inc hl
+	jr .skipEvolutions
+
+.skipItem:
+	inc hl
+	inc hl
+	inc hl
+	jr .skipEvolutions
+
+.skipTwo:
+	inc hl
+	inc hl
+	jr .skipEvolutions
+
+.skipEvolutionMoveData:
+	inc hl
+	jr .skipEvolutions
+
+;========================================
+; FIRST MOVE
+;========================================
+.gotMoves:
+	ld a, [hl]
+	and a
+	jr z, .noMoves
+
+	;--------------------------------
+	; Reset row counter
+	;--------------------------------
+	xor a
+	ld [wMoveNum], a
+
+;========================================
+; MOVE LOOP
+;========================================
+.printMove:
+	;--------------------------------
+	; Read level
+	;--------------------------------
+	ld a, [hli]
+	and a
+	jr z, .movesDone
+
+	;--------------------------------
+	; Skip EVOLUTION_MOVE entries
+	; These have no level.
+	;--------------------------------
+	cp EVOLUTION_MOVE
+	jr z, .skipEvolutionMove
+
+	;--------------------------------
+	; Store level as 00xx
+	;--------------------------------
+	ld [hDexWeight + 1], a
+	xor a
+	ld [hDexWeight], a
+
+	;--------------------------------
+	; Read move ID
+	; HL = next move level
+	;--------------------------------
+	ld a, [hli]
+	ld [wd0b5], a
+
+	;--------------------------------
+	; Preserve next move pointer
+	;--------------------------------
+	push hl
+
+	;--------------------------------
+	; Preserve Pokemon ID
+	; GetName changes wd11e
+	;--------------------------------
+	ld a, [wd11e]
+	push af
+
+	;--------------------------------
+	; Get move name
+	;--------------------------------
+	ld a, BANK(MoveNames)
+	ld [wPredefBank], a
+	ld a, MOVE_NAME
+	ld [wNameListType], a
+	call GetName
+
+	;--------------------------------
+	; Restore Pokemon ID
+	;--------------------------------
+	pop af
+	ld [wd11e], a
+
+	;--------------------------------
+	; Print LV
+	;--------------------------------
+	call .getMoveRow
+	ld de, PokedexLevelLabel
+	call PlaceString
+
+	;--------------------------------
+	; Print level
+	;--------------------------------
+	call .getMoveRow
+	ld de, 2
+	add hl, de
+	ld de, hDexWeight
+	lb bc, 2, 2
+	call PrintNumber
+
+	;--------------------------------
+	; Print move name
+	;--------------------------------
+	call .getMoveRow
+	ld de, 5
+	add hl, de
+	ld de, wcd6d
+	call PlaceString
+
+	;--------------------------------
+	; Restore next move pointer
+	;--------------------------------
+	pop hl
+
+	;--------------------------------
+	; Advance row
+	;--------------------------------
+	ld a, [wMoveNum]
+	inc a
+	ld [wMoveNum], a
+
+	; Maximum 12 rows
+	cp 12
+	jr nc, .movesDone
+
+	jr .printMove
+
+;========================================
+; SKIP EVOLUTION MOVE
+;========================================
+.skipEvolutionMove:
+	; HL = move ID
+	inc hl
+	jr .printMove
+
+;========================================
+; GET MOVE ROW
+;
+; wMoveNum = 0 -> row 4
+; wMoveNum = 1 -> row 5
+; etc.
+;========================================
+.getMoveRow:
+	push bc
+	ld a, [wMoveNum]
+	ld bc, SCREEN_WIDTH
+	hlcoord 1, 4
+	call AddNTimes
+	pop bc
+	ret
+
+;========================================
+; NO MOVES
+;========================================
+.noMoves:
+	hlcoord 2, 4
+	ld de, PokedexNoneText
+	call PlaceString
+
+;========================================
+; MOVE LIST DONE
+;========================================
+.movesDone:
+	;--------------------------------
+	; Restore Pokemon ID
+	;--------------------------------
+	pop af
+	ld [wd11e], a
+
+	;--------------------------------
+	; Navigation
+	;--------------------------------
+	hlcoord 2, 16
+	ld de, PokedexMovesNavigationText
+	call PlaceString
+
+	jp .wait
+
+;========================================
+; INPUT
+;========================================
+.wait:
+	call GBPalNormal
+
+.extraWait:
+	call JoypadLowSensitivity
+	call PokedexExtraHandler
+	jr c, .exit
+
+	and a
+	jr z, .extraWait
+
+	cp 1
+	jr z, .left
+
+	;--------------------------------
+	; RIGHT
+	;--------------------------------
+	pop af
+	inc a
+	cp 3
+	jr c, .rightStore
+	xor a
+
+.rightStore:
+	push af
+	jp .clearAndDraw
+
+;----------------------------------------
+; LEFT
+;----------------------------------------
+.left:
+	pop af
+	and a
+	jr nz, .leftNormal
+	ld a, 2
+	jr .leftStore
+
+.leftNormal:
+	dec a
+
+.leftStore:
+	push af
+
+;========================================
+; CLEAR AND REDRAW
+;========================================
+.clearAndDraw:
+	call ClearPokedexExtraInterior
+	jp .drawPage
+
+;========================================
+; EXIT
+;========================================
+.exit:
+	pop af
 	call GBPalWhiteOut
 	call ClearScreen
 	call RunDefaultPaletteCommand
 	call LoadTextBoxTilePatterns
 	call GBPalNormal
-	ld hl, wd72c
-	res 1, [hl]
-	ld a, $77 ; max volume
-	ldh [rNR50], a
 	ret
+;========================================
+; CLEAR POKÉDEX EXTRA INTERIOR
+;========================================
+ClearPokedexExtraInterior:
+	hlcoord 1, 1
+	ld b, SCREEN_HEIGHT - 4
+
+.clearRow:
+	ld c, SCREEN_WIDTH - 2
+	ld a, " "
+
+.clearColumn:
+	ld [hli], a
+	dec c
+	jr nz, .clearColumn
+
+	ld de, 2
+	add hl, de
+	dec b
+	jr nz, .clearRow
+	ret
+
+;========================================
+; POKÉDEX EXTRA INPUT HANDLER
+;========================================
+PokedexExtraHandler:
+	ldh a, [hJoy5]
+
+	bit BIT_B_BUTTON, a
+	jr nz, .exit
+
+	bit BIT_A_BUTTON, a
+	jr nz, .exit
+
+	bit BIT_D_LEFT, a
+	jr nz, .left
+
+	bit BIT_D_RIGHT, a
+	jr nz, .right
+
+	xor a
+	ret
+
+.left:
+	ld a, 1
+	ret
+
+.right:
+	ld a, 2
+	ret
+
+.exit:
+	scf
+	ret
+
+;========================================
+; POKÉDEX EXTRA TEXT
+;========================================
+PokedexEvolutionLabel:
+	db "EVOLUTIONS@"
+
+PokedexLevelMovesLabel:
+	db "LEVEL-UP MOVES@"
+	
+PokedexLevelLabel: 
+	db "LV@"
+
+PokedexTradeText:
+	db "TRADE@"
+
+PokedexStoneText:
+	db "STONE@"
+	
+PokedexMapText:
+	db "MAP@"
+
+PokedexMoveText:
+	db "MOVE@"
+	
+PokedexDayText:
+	db "DAY@"
+
+PokedexNightText:
+	db "NIGHT@"	
+
+PokedexNoneText:
+	db "NONE@"
+
+PokedexEvolutionArrowText:
+	db "▷@"
+
+PokedexExtraNavigationText:
+	db "◀ MOVES     EVO ▶@"
+
+PokedexEvolutionNavigationText:
+	db "◀ BASE    MOVES ▶@"
+
+PokedexMovesNavigationText:
+	db "◀ EVO      BASE ▶@"
+;========================================
 
 HeightWeightText:
 	db   "HT  ?′??″"
@@ -921,9 +2132,9 @@ HeightWeightText:
 ;PokeText:
 ;	db "#@"
 
-;====================================
-; Adding Base Stats Pokedex Display
-;====================================
+;========================================
+; Adding Pokedex EXTRA - Print Text
+;========================================
 PokedexBaseStatsLabel:
 	db "BASE STATS@"
 	
@@ -947,7 +2158,7 @@ PokedexSpecialLabel:
 	
 PokedexTotalLabel:
 	db "TOTAL@"
-;====================================
+;========================================
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Changing Pokedex Layout
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;

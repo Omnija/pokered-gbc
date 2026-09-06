@@ -166,11 +166,16 @@
 	charmap "'s",        $bd
 	charmap "'t",        $be
 	charmap "'v",        $bf
-
+;==============================
+; Adding new arrows to fonts
+;==============================
+	charmap "◁", 		$DC ; hollow left
+	charmap "◀", 		$DD ; full left
+	charmap "▲", 		$DE ; arrow up
 ;;;;;;;;;;;;;;;;
 ; Adding Shiny
 ;;;;;;;;;;;;;;;;
-	charmap "<SHINY>",	 $DF
+	charmap "<SHINY>",	 $DF ; sparkly
 	
 	charmap "'",         $e0
 	charmap "<PK>",      $e1
@@ -189,8 +194,8 @@
 	charmap "ゥ",         $ea ; katakana small u, unused
 	charmap "ェ",         $eb ; katakana small e, unused
 
-	charmap "▷",         $ec
-	charmap "▶",         $ed
+	charmap "▷",         $ec ; hollow right
+	charmap "▶",         $ed ; full right
 	charmap "▼",         $ee
 	charmap "♂",         $ef
 	charmap "¥",         $f0

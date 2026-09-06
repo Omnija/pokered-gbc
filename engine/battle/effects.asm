@@ -22,7 +22,7 @@ _JumpMoveEffect:
 ;	ld hl, MoveEffectPointerTable
 ;	ld b, 0
 ;	ld c, a
-
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	add hl, bc
 	ld a, [hli]
 	ld h, [hl]

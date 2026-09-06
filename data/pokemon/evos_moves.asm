@@ -1,7 +1,7 @@
 ; See constants/pokemon_data_constants.asm
 ; The max number of evolutions per monster is MAX_EVOLUTIONS
 
-EvosMovesPointerTable:: ; added : so it can be farcall
+EvosMovesPointerTable:: ; added so it can be farcall
 	dw RhydonEvosMoves
 	dw KangaskhanEvosMoves
 	dw NidoranMEvosMoves
@@ -1482,11 +1482,6 @@ JigglypuffEvosMoves:
 	db EV_ITEM, MOON_STONE, 1, WIGGLYTUFF
 	db 0
 ; Learnset
-	db 1, DISARMING_VOICE
-	db 1, SING
-	db 1, DOUBLESLAP
-	db 1, DEFENSE_CURL
-;	db 12, DRAININGKISS
 	db 16, SLAM
 	db 22, LOVELY_KISS 
 	db 32, DEFENSE_CURL
@@ -1509,20 +1504,21 @@ WigglytuffEvosMoves:
 
 EeveeEvosMoves:
 ; Evolutions
-	db EV_TRADE, 1, SYLVEON
 	db EV_ITEM, FIRE_STONE, 1, FLAREON
 	db EV_ITEM, THUNDER_STONE, 1, JOLTEON
 	db EV_ITEM, WATER_STONE, 1, VAPOREON
 	db EV_ITEM, LEAF_STONE, 1, LEAFEON
+	db EV_TRADE, 1, SYLVEON
 	db EV_MAP, SEAFOAM_ISLANDS_B1F, GLACEON		; Map Evolution
 	db EV_NIGHT, 1, UMBREON 
 	db EV_DAY, 1, ESPEON 
 	db 0
 ; Learnset
-	db 27, QUICK_ATTACK
-	db 31, TAIL_WHIP
-	db 37, BITE
-	db 45, TAKE_DOWN
+	db 16, GROWL
+	db 23, QUICK_ATTACK
+	db 30, BITE
+	db 36, FOCUS_ENERGY
+	db 42, TAKE_DOWN
 	db 0
 
 FlareonEvosMoves:
@@ -2033,7 +2029,6 @@ ClefableEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-;	db 1, METRONOME
 	db 16, SLAM
 	db 22, LOVELY_KISS 
 	db 32, DEFENSE_CURL
