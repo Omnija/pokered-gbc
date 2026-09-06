@@ -295,9 +295,10 @@ Evolution_PartyMonLoop: ; loop over party mons
 	jr nz, .inc_level	;loop back again if final level has not been reached
 	
 	pop bc
+	
 	jr .skipfix_end
-.notinbattle
 	call LearnMoveFromLevelUp
+	
 .skipfix_end
 ;====================================
 ;	call LearnMoveFromLevelUp

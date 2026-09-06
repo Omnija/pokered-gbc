@@ -633,17 +633,28 @@ DisplayOptionMenu:
 ;=============================
 	cp 1
 	jr z, .fromInstantToSlowLeft
-	cp 5
-	jr nz, .fromMediumToFastLeft
-	sub 4
-	jr .updateTextSpeedXCoord
 
-.fromMediumToFastLeft
-	sub 5
+	cp 14
+	jr z, .fromSlowToMediumLeft
+
+	cp 10
+	jr z, .fromMediumToFastLeft
+
+	; FAST (5) -> INSTANT (1)
+	ld a, 1
 	jr .updateTextSpeedXCoord
 
 .fromInstantToSlowLeft
 	ld a, 14
+	jr .updateTextSpeedXCoord
+
+.fromSlowToMediumLeft
+	ld a, 10
+	jr .updateTextSpeedXCoord
+
+.fromMediumToFastLeft
+	ld a, 5
+	jr .updateTextSpeedXCoord
 ;	cp 1
 ;	jr z, .updateTextSpeedXCoord
 ;	cp 7
@@ -661,23 +672,28 @@ DisplayOptionMenu:
 ;=============================
 	cp 14
 	jr z, .fromSlowToInstantRight
-	cp 10
-	jr nz, .fromFastToMediumRight
-	add 4
-	jr .updateTextSpeedXCoord
 
-.fromFastToMediumRight
+	cp 10
+	jr z, .fromMediumToSlowRight
+
 	cp 5
-	jr nz, .fromInstantToFastRight
-	add 5
+	jr z, .fromFastToMediumRight
+
+	; INSTANT (1) -> FAST (5)
+	ld a, 5
 	jr .updateTextSpeedXCoord
 
 .fromSlowToInstantRight
 	ld a, 1
 	jr .updateTextSpeedXCoord
 
-.fromInstantToFastRight
-	ld a, 5
+.fromMediumToSlowRight
+	ld a, 14
+	jr .updateTextSpeedXCoord
+
+.fromFastToMediumRight
+	ld a, 10
+	jr .updateTextSpeedXCoord
 ;	cp 14
 ;	jr z, .updateTextSpeedXCoord
 ;	cp 7

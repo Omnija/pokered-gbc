@@ -75,6 +75,7 @@
 	- When awakened or thawed can attack same turn
 	- Crystal Audio Engine & songs
 	- Instant Text options
+	
 ## Features from different generations
 
 [Generation II - IV]
