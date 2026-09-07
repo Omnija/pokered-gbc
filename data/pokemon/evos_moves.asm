@@ -450,10 +450,9 @@ GyaradosEvosMoves:
 
 ShellderEvosMoves:
 ; Evolutions
-	db EV_MAP, SEAFOAM_ISLANDS_1F, MURMUDER		; Map Evolution
-	db EV_MAP, CERULEAN_CAVE_1F, MURMUDER		; Map Evolution
-	db EV_MAP, CERULEAN_CAVE_B1F, MURMUDER		; Map Evolution
 	db EV_ITEM, WATER_STONE, 1, CLOYSTER
+	db EV_MAP, SEAFOAM_ISLANDS_1F, SEAFOAM_ISLANDS_1F, MURMUDER		; Map Evolution
+	db EV_MAP, CERULEAN_CAVE_1F, CERULEAN_CAVE_B1F, MURMUDER		; Map Evolution
 	db 0
 ; Learnset
 	db 18, SUPERSONIC
@@ -490,7 +489,8 @@ GastlyEvosMoves:
 ScytherEvosMoves:
 ; Evolutions
 	db EV_TRADE, 1, SCIZOR
-	db EV_MAP, ROCK_TUNNEL_B1F, KLEAVOR		; Map Evolution
+	; Rock tunnel 1F/B1F
+	db EV_MAP, ROCK_TUNNEL_1F, ROCK_TUNNEL_B1F, KLEAVOR		; Map Evolution
 	db 0
 ; Learnset
 	db 17, LEER
@@ -1509,9 +1509,10 @@ EeveeEvosMoves:
 	db EV_ITEM, WATER_STONE, 1, VAPOREON
 	db EV_ITEM, LEAF_STONE, 1, LEAFEON
 	db EV_TRADE, 1, SYLVEON
-	db EV_MAP, SEAFOAM_ISLANDS_B1F, GLACEON		; Map Evolution
-	db EV_NIGHT, 1, UMBREON 
-	db EV_DAY, 1, ESPEON 
+	; Seafoam Islands B1F-B4F
+	db EV_MAP, SEAFOAM_ISLANDS_B1F, SEAFOAM_ISLANDS_B4F, GLACEON ; Map Evolution
+	db EV_NIGHT, 1, UMBREON
+	db EV_DAY, 1, ESPEON  
 	db 0
 ; Learnset
 	db 16, GROWL

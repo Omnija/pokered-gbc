@@ -933,7 +933,7 @@ SetPal_PartyMenu:
 	farcall LoadSGBPalette
 
 	; residual artifcating fix
-	ld b, 6 
+	ld b, 6 ; HP BAR
 ;	ld b, 9 ; there are only 6 pokemon but iterate 9 times to fill the whole screen
 	
 	ld hl, wPartyMenuHPBarColors
@@ -943,7 +943,7 @@ SetPal_PartyMenu:
 	and 3
 	inc a
 
-	ld c, 40
+	ld c, 40 ; something is wrong here
 .loop2
 	ld [de], a
 	inc de
@@ -1234,29 +1234,15 @@ ReloadPalettes::
 ; B1F / B2F / B3F / B4F
 ;=======================================
 LoadSeafoamIslandPalette::
-     ld a, [wCurMap]
+    ld a, [wCurMap]
 
     cp SEAFOAM_ISLANDS_B1F
-    jr z, .seafoam
+    jr c, .done
 
-    cp SEAFOAM_ISLANDS_B2F
-    jr z, .seafoam
+    cp SEAFOAM_ISLANDS_B4F + 1
+    jr nc, .done
 
-    cp SEAFOAM_ISLANDS_B3F
-    jr z, .seafoam
-
-    cp SEAFOAM_ISLANDS_B4F
-    jr nz, .done
-
-.seafoam
-    ; TEST ONLY
-    ; Make all 8 background palettes use PAL_REDMON.
-    ; This should be VERY obvious.
-
-    ld a, 2
-    ldh [rSVBK], a
-
-    ld d, PAL_SEAFOAM 
+    ld d, PAL_SEAFOAM
     ld e, 0
 
 .bgLoop
@@ -1266,15 +1252,12 @@ LoadSeafoamIslandPalette::
 
     inc e
     ld a, e
-    cp 8
+;   cp 8 ; changed the start menu too
+    cp 6
     jr nz, .bgLoop
 
-    ; Force background palette refresh
     ld a, 1
     ld [W2_ForceBGPUpdate], a
-
-    xor a
-    ldh [rSVBK], a
 
 .done
     ret

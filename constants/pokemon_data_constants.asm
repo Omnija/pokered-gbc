@@ -25,9 +25,9 @@ HOF_TEAM_CAPACITY EQU 50
 	const EV_LEVEL ; 1
 	const EV_ITEM  ; 2
 	const EV_TRADE ; 3	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Map/Move Evolutions - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
+; Adding Map/Move Evolutions 
+;====================================
 	const EV_MAP   ; 4
 	const EV_MOVE  ; 5
 ;====================================

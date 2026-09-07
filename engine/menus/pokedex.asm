@@ -911,7 +911,7 @@ ShowPokedexExtra:
 	;--------------------------------
 	; BASE STATS title
 	;--------------------------------
-	hlcoord 5, 2
+	hlcoord 5, 1
 	ld de, PokedexBaseStatsLabel
 	call PlaceString
 
@@ -1098,7 +1098,7 @@ ShowPokedexExtra:
 	;--------------------------------
 	; Draw title
 	;--------------------------------
-	hlcoord 5, 2
+	hlcoord 5, 1
 	ld de, PokedexEvolutionLabel
 	call PlaceString
 
@@ -1182,7 +1182,7 @@ ShowPokedexExtra:
 	; Print level
 	;--------------------------------
 	call .getTileOffset
-	ld bc, 2
+	ld bc, 3
 	add hl, bc
 	ld de, hDexWeight
 	lb bc, 2, 2
@@ -1346,7 +1346,8 @@ ShowPokedexExtra:
 .mapEvolution:
 	; Skip map parameter
 	inc hl
-
+	inc hl
+	
 	; HL = evolved species
 	ld a, [hl]
 	ld [wd0b5], a
@@ -1396,7 +1397,6 @@ ShowPokedexExtra:
 	jp nc, .evolutionDone
 
 	jp .nextEvolution
-
 
 ;========================================
 ; MOVE EVOLUTION
@@ -1699,8 +1699,15 @@ ShowPokedexExtra:
 	;--------------------------------
 	; LEVEL-UP MOVES title
 	;--------------------------------
-	hlcoord 3, 2
+	hlcoord 3, 1
 	ld de, PokedexLevelMovesLabel
+	call PlaceString
+
+	;--------------------------------
+	; Move table headers
+	;--------------------------------
+	hlcoord 1, 3
+	ld de, PokedexMovesHeaderText
 	call PlaceString
 
 	;--------------------------------
@@ -1720,13 +1727,13 @@ ShowPokedexExtra:
 	; EV_LEVEL, level, species
 	;--------------------------------
 	cp EV_LEVEL
-	jr z, .skipLevel
+	jr z, .skipTwo
 
 	;--------------------------------
 	; EV_ITEM, item, parameter, species
 	;--------------------------------
 	cp EV_ITEM
-	jr z, .skipItem
+	jr z, .skipThree
 
 	;--------------------------------
 	; EV_TRADE, parameter, species
@@ -1738,7 +1745,7 @@ ShowPokedexExtra:
 	; EV_MAP, parameter, species
 	;--------------------------------
 	cp EV_MAP
-	jr z, .skipTwo
+	jr z, .skipThree
 
 	;--------------------------------
 	; EV_MOVE, parameter, species
@@ -1762,7 +1769,7 @@ ShowPokedexExtra:
 	; EVOLUTION_MOVE, move
 	;--------------------------------
 	cp EVOLUTION_MOVE
-	jr z, .skipEvolutionMoveData
+	jr z, .skipOne
 
 	;--------------------------------
 	; Unknown value
@@ -1771,14 +1778,7 @@ ShowPokedexExtra:
 	;--------------------------------
 	jr .gotMoves
 
-.skipLevel:
-	inc hl
-	inc hl
-	jr .skipEvolutions
-
-.skipItem:
-	inc hl
-	inc hl
+.skipOne:
 	inc hl
 	jr .skipEvolutions
 
@@ -1787,7 +1787,9 @@ ShowPokedexExtra:
 	inc hl
 	jr .skipEvolutions
 
-.skipEvolutionMoveData:
+.skipThree:
+	inc hl
+	inc hl
 	inc hl
 	jr .skipEvolutions
 
@@ -1797,7 +1799,7 @@ ShowPokedexExtra:
 .gotMoves:
 	ld a, [hl]
 	and a
-	jr z, .noMoves
+	jp z, .noMoves
 
 	;--------------------------------
 	; Reset row counter
@@ -1814,14 +1816,15 @@ ShowPokedexExtra:
 	;--------------------------------
 	ld a, [hli]
 	and a
-	jr z, .movesDone
+	jp z, .movesDone
 
 	;--------------------------------
-	; Skip EVOLUTION_MOVE entries
+	; EVOLUTION_MOVE entries
 	; These have no level.
 	;--------------------------------
 	cp EVOLUTION_MOVE
-	jr z, .skipEvolutionMove
+;	jr z, .skipEvolutionMove
+	jr z, .printEvolutionMove
 
 	;--------------------------------
 	; Store level as 00xx
@@ -1867,15 +1870,15 @@ ShowPokedexExtra:
 	;--------------------------------
 	; Print LV
 	;--------------------------------
-	call .getMoveRow
-	ld de, PokedexLevelLabel
-	call PlaceString
+;	call .getMoveRow
+;	ld de, PokedexLevelLabel
+;	call PlaceString
 
 	;--------------------------------
-	; Print level
+	; Print level number
 	;--------------------------------
 	call .getMoveRow
-	ld de, 2
+	ld de, 0
 	add hl, de
 	ld de, hDexWeight
 	lb bc, 2, 2
@@ -1885,7 +1888,7 @@ ShowPokedexExtra:
 	; Print move name
 	;--------------------------------
 	call .getMoveRow
-	ld de, 5
+	ld de, 4
 	add hl, de
 	ld de, wcd6d
 	call PlaceString
@@ -1908,13 +1911,59 @@ ShowPokedexExtra:
 
 	jr .printMove
 
+;====================================
+; EVOLUTION_MOVE entries
+;====================================
+.printEvolutionMove:
+	; HL = move ID
+	ld a, [hli]
+	ld [wd0b5], a
+
+	push hl
+
+	; Preserve Pokemon ID
+	ld a, [wd11e]
+	push af
+
+	ld a, BANK(MoveNames)
+	ld [wPredefBank], a
+	ld a, MOVE_NAME
+	ld [wNameListType], a
+	call GetName
+
+	pop af
+	ld [wd11e], a
+
+	; Print --
+	call .getMoveRow
+	ld de, PokedexNoLevelText
+	call PlaceString
+
+	; Print move name
+	call .getMoveRow
+	ld de, 4
+	add hl, de
+	ld de, wcd6d
+	call PlaceString
+
+	pop hl
+
+	ld a, [wMoveNum]
+	inc a
+	ld [wMoveNum], a
+
+	cp 12
+	jr nc, .movesDone
+
+	jp .printMove
+
 ;========================================
 ; SKIP EVOLUTION MOVE
 ;========================================
 .skipEvolutionMove:
 	; HL = move ID
 	inc hl
-	jr .printMove
+	jp .printMove
 
 ;========================================
 ; GET MOVE ROW
@@ -2086,6 +2135,12 @@ PokedexEvolutionLabel:
 
 PokedexLevelMovesLabel:
 	db "LEVEL-UP MOVES@"
+
+PokedexMovesHeaderText:
+	db "LV  MOVE LIST@"
+	
+PokedexNoLevelText:
+	db "--@"
 	
 PokedexLevelLabel: 
 	db "LV@"
@@ -2115,13 +2170,13 @@ PokedexEvolutionArrowText:
 	db "▷@"
 
 PokedexExtraNavigationText:
-	db "◀ MOVES     EVO ▶@"
+	db "◀ MOVES    EVO ▶@"
 
 PokedexEvolutionNavigationText:
-	db "◀ BASE    MOVES ▶@"
+	db "◀ STATS  MOVES ▶@"
 
 PokedexMovesNavigationText:
-	db "◀ EVO      BASE ▶@"
+	db "◀ EVO    STATS ▶@"
 ;========================================
 
 HeightWeightText:
@@ -2133,7 +2188,7 @@ HeightWeightText:
 ;	db "#@"
 
 ;========================================
-; Adding Pokedex EXTRA - Print Text
+; Adding Pokedex EXTRA - STAT LABELS
 ;========================================
 PokedexBaseStatsLabel:
 	db "BASE STATS@"

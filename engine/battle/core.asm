@@ -2824,10 +2824,13 @@ MoveSelectionMenu:
 	di ; out of pure coincidence, it is possible for vblank to occur between the di and ei
 	   ; so it is necessary to put the di ei block to not cause tearing
 	call TextBoxBorder
-	hlcoord 4, 12
-	ld [hl], $7a
-	hlcoord 10, 12
-	ld [hl], $7e
+;===================================	
+; Removed caused resize artifacting
+;	hlcoord 4, 12
+;	ld [hl], $7a
+;	hlcoord 10, 12
+;	ld [hl], $7e
+;===================================	
 	ei
 	hlcoord 6, 13
 	call .writemoves
@@ -3173,12 +3176,12 @@ PrintMenuItem:
 ;===============================
 	hlcoord 0, 6
 	ld b, 5
-	ld c, 9
+	ld c, 8	
 ;	hlcoord 0, 8
 ;	ld b, 3
 ;	ld c, 9
 ;=====================================
-	call TextBoxBorder
+	call TextBoxBorder	
 	ld a, [wPlayerDisabledMove]
 	and a
 	jr z, .notDisabled
@@ -3191,13 +3194,12 @@ PrintMenuItem:
 	hlcoord 1, 10
 	ld de, DisabledText
 	call PlaceString
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Physical/Special Split - Mateo
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 	jp .moveDisabled
 ;	jr .moveDisabled
-
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 .notDisabled
 	ld hl, wCurrentMenuItem
 	dec [hl]
@@ -3260,15 +3262,16 @@ PrintMenuItem:
 ; Adding Physical/Special Split - Mateo
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;		
 .RestOfTheRoutineThing
-	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;===========================
 ; Adding PP to Move Select
 ;===========================
+	; PP
 	hlcoord 1, 11
-	ld a, "P"
-	ld [hli], a
-	ld [hl], "P"	
+	ld de,PPText
+	call PlaceString
 ;===========================	
+	; /
 	hlcoord 6, 11
 	ld [hl], "/"
 ;	hlcoord 5, 9
@@ -3367,6 +3370,9 @@ SpecialText: ; Adding for PS Split
 ;===============================
 ; Adding Pwr and Acc to details
 ;===============================
+PPText:
+	db "PP@"
+	
 PowerText:
 	db "PWR@"
 

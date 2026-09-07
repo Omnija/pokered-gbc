@@ -75,22 +75,20 @@ Evolution_PartyMonLoop: ; loop over party mons
 	jr z, Evolution_PartyMonLoop ; if trading, go the next mon
 	ld a, b
 	cp EV_ITEM
-	jr z, .checkItemEvo
+	jp z, .checkItemEvo
 	ld a, [wForceEvolution]
 	and a
 	jr nz, Evolution_PartyMonLoop
 	ld a, b
 	cp EV_LEVEL
-	jr z, .checkLevel
-	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Map/Move Evolutions - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	jp z, .checkLevel
+;====================================
+; Adding Map/Move Evolutions
+;====================================
 	cp EV_MAP
 	jp z, .checkMapEvo
 	cp EV_MOVE
 	jp z, .checkMoveEvo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;====================================
 ; Adding day/night evolutions
 ;====================================
@@ -111,42 +109,60 @@ Evolution_PartyMonLoop: ; loop over party mons
 	jp c, Evolution_PartyMonLoop ; if so, go the next mon
 	jr .doEvolution
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Map/Move Evolutions - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
+; Adding Map/Move Evolutions
+;====================================
+	;EV_MAP (ranged)
 .checkMapEvo
-	ld a, [hli]
-	ld b, a ; Map to evolve on
+	ld a, [hli]                  ; Start map
+	ld b, a
 	ld a, [wCurMap]
-	cp b ; Are we on the right map?
-	jp nz, .nextEvoEntry2
-	ld a, [wLoadedMonLevel] ; This has to be in "a" for the evolution to work properly
-	ld b, a          ; FIX: b must hold a real level, not the map ID
-	jp .doEvolution; Do evolution
+	cp b
+	jr c, .mapEvoFailed
+
+	ld a, [hli]                  ; End map
+	ld b, a
+	ld a, [wCurMap]
+	cp b
+	jr c, .mapEvo
+	jr z, .mapEvo
+
+.mapEvoFailed
+	jp .nextEvoEntry2
+
+.mapEvo
+	ld a, [wLoadedMonLevel]
+	ld b, a
+	jp .doEvolution
 	
+	; EV_MOVE
 .checkMoveEvo
-	ld a, [hli] ; get the move number
-	ld [wMoveNum],a ; store it here to hang onto it
-	push hl ; We don't want to lose our place
-	call CheckForMove ; New routine based on the one used by TMs
-	pop hl ; Get our place back
-	jp nc, .nextEvoEntry2 ; If they didn't know the move, go to next evolution
-	ld a, [wLoadedMonLevel] ; This has to be in "a" for the evolution to work properly
-	ld b, a          ; FIX: b must hold a real level, not leftover garbage
-	jp .doEvolution; If they did know it, do the evolution
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	ld a, [hli]              ; Move requirement
+	ld [wMoveNum], a
+	push hl                  ; Preserve evolution-data pointer
+	call CheckForMove
+	pop hl
+
+	jp nc, .nextEvoEntry2    ; Doesn't know the move
+
+	ld a, [wLoadedMonLevel]
+	ld b, a
+	jp .doEvolution
 ;====================================
 ; Adding day and night evolutions
 ;====================================
 .checkNightEvo
+	; check night
 	call CheckDayNight
 	jp nc, .nextEvoEntry1    ; Not night - skip
 	jr .checkEvoLevel
-
+	
+	; check day
 .checkDayEvo
 	call CheckDayNight
 	jp c, .nextEvoEntry1     ; Not day - skip
-
+	
+	;check level
 .checkEvoLevel
 	ld a, [hli]              ; Level requirement
 	ld b, a

@@ -165,14 +165,14 @@
 		- Tangela Evolution
 			- Tangaline [Move - Growth]
 		- Shellder Evolution
-			- Murmuder  [SEAFOAM_ISLANDS_(1F _B1F) & CERULEAN_CAVE_1F]
+			- Murmuder  [SEAFOAM_ISLANDS_(1F) & CERULEAN_CAVE_1F/B1F]
 		- Chansey Evolution
 			- Blissey 	[Move - Softboiled]
 		- Eevee Evolutions
 			- Leafeon	[Leaf Stone]
 			- Espeon	[Day Time]
 			- Umbreon	[Night Time]
-			- Glaceon	[Seafoam Island B1]
+			- Glaceon	[Seafoam Island B1F/B4F]
 			- Sylveon	[Trade]
 		- Hitmon Evolution
 			- Hitmonlee  [Move - MEGA KICK]
@@ -189,7 +189,7 @@
 			- Poliking	 	[Moon Stone]
 		- Scyther Evolution	
 			- Scizor   		[Trade]
-			- Kleavor		[Rock Tunnel B1f]
+			- Kleavor		[Rock Tunnel 1F/B1F]
 
 [New Pokemons Lines]	
 
