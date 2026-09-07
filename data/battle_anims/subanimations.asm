@@ -545,7 +545,12 @@ Subanimation22:
 	db FRAMEBLOCK_47, BASECOORD_B0, FRAMEBLOCKMODE_00
 
 Subanimation2d:
-	subanim SUBANIMTYPE_COORDFLIP, 6
+;=======================================
+; Adding DoubleEdge opponent fix
+;=======================================
+	subanim SUBANIMTYPE_HVFLIP, 6
+;	subanim SUBANIMTYPE_COORDFLIP, 6
+;=======================================
 	db FRAMEBLOCK_44, BASECOORD_64, FRAMEBLOCKMODE_00
 	db FRAMEBLOCK_45, BASECOORD_65, FRAMEBLOCKMODE_00
 	db FRAMEBLOCK_46, BASECOORD_66, FRAMEBLOCKMODE_00

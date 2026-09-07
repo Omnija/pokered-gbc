@@ -25,6 +25,14 @@ VBlank::
 	call RedrawRowOrColumn
 	call VBlankCopy
 	call VBlankCopyDouble
+	
+;===========================================
+; OAM updates can be interrupted by V-Blank
+;===========================================
+	ld a, [hClearLetterPrintingDelayFlags]
+	bit 7, a
+	jr nz, .skipOAM
+;===========================================
 	;call UpdateMovingBgTiles
 	call hDMARoutine
 	rst $10 ; HAX: VBlank hook (loads palettes)
@@ -52,7 +60,11 @@ VBlank::
 ;	nop
 
 	; VBlank-sensitive operations end.
-
+;===========================================
+; OAM updates can be interrupted by V-Blank
+;===========================================
+.skipOAM
+;===========================================
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding RNG from Prism/PC - Joenote
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

@@ -3281,25 +3281,66 @@ IsNextTileShoreOrWater:
 	ld de, 1
 	call IsInArray
 	jr nc, .notShoreOrWater
+;================================================
+; Adding Disable fishing and surfing in statues
+;================================================
+      ld hl, WaterTile
+;================================================	
 	ld a, [wCurMapTileset]
 	cp SHIP_PORT ; Vermilion Dock tileset
-	ld a, [wTileInFrontOfPlayer] ; tile in front of player
+	
+;================================================
+; Adding Disable fishing and surfing in statues
+;================================================
 	jr z, .skipShoreTiles ; if it's the Vermilion Dock tileset
-	cp $48 ; eastern shore tile in Safari Zone
-	jr z, .shoreOrWater
-	cp $32 ; usual eastern shore tile
-	jr z, .shoreOrWater
+      cp GYM ; eastern shore tile in Safari Zone
+      jr z, .skipShoreTiles
+      cp DOJO ; usual eastern shore tile
+;	ld a, [wTileInFrontOfPlayer] ; tile in front of player
+;================================================	
+	jr z, .skipShoreTiles ; if it's the Vermilion Dock tileset
+;================================================
+; Adding Disable fishing and surfing in statues
+;================================================
+	ld hl, ShoreTiles
+;	cp $48 ; eastern shore tile in Safari Zone
+;	jr z, .shoreOrWater
+;	cp $32 ; usual eastern shore tile
+;	jr z, .shoreOrWater
+;================================================
 .skipShoreTiles
-	cp $14 ; water tile
-	jr z, .shoreOrWater
+;================================================
+; Adding Disable fishing and surfing in statues
+;================================================
+ ld a, [wTileInFrontOfPlayer]
+    ld de, $1
+    call IsInArray
+    jr c, .shoreOrWater
+;	cp $14 ; water tile
+;	jr z, .shoreOrWater
+;================================================
 .notShoreOrWater
 	scf
 	ret
 .shoreOrWater
 	and a
 	ret
+;================================================
+; Adding Disable fishing and surfing in statues
+;================================================
+; shore tiles
+ShoreTiles:
+       db $48, $32
+WaterTile:
+       db $14
+       db $ff ; terminator
 
-INCLUDE "data/tilesets/water_tilesets.asm"
+; tilesets with water
+WaterTilesets:
+        db OVERWORLD, FOREST, DOJO, GYM, SHIP, SHIP_PORT, CAVERN, FACILITY, PLATEAU
+        db $ff ; terminator
+;INCLUDE "data/tilesets/water_tilesets.asm"
+;================================================
 
 ;================================================
 ; Moved to engine/battle/fishing_encounters.asm

@@ -139,7 +139,7 @@ PrintStartMenuItem:
 ; current selection, just like in GSC
 DrawMenuDescription::
 ; prepare the background
-	hlcoord 0, 11
+	hlcoord 0, 13
 	lb bc, 5, 10
 	call ClearScreenArea
 	
@@ -174,7 +174,7 @@ DrawMenuDescription::
 	ld d, [hl]
 
 ; finally, display the string.
-	hlcoord 1, 12
+	hlcoord 1, 14
 	jp PlaceString
 ;==================================
 

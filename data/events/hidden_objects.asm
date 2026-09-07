@@ -84,6 +84,11 @@ HiddenObjectMaps:
 	db VERMILION_CITY
 	db CERULEAN_CITY
 	db ROUTE_4
+;===================================
+; Adding bill's pc to the daycare
+;===================================
+	db DAYCARE
+;===================================
 	db -1 ; end
 
 HiddenObjectPointers:
@@ -173,7 +178,12 @@ HiddenObjectPointers:
 	dw VermilionCityHiddenObjects
 	dw CeruleanCityHiddenObjects
 	dw Route4HiddenObjects
-
+;===================================
+; Adding bill's pc to the daycare
+;===================================
+	dw DaycareHiddenObjects
+;===================================
+	
 hidden_object: MACRO
 	db \2 ; y coord
 	db \1 ; x coord
@@ -666,3 +676,11 @@ CeruleanCityHiddenObjects:
 Route4HiddenObjects:
 	hidden_object 40,  3, GREAT_BALL, HiddenItems
 	db -1 ; end
+
+;===================================
+; Adding bill's pc to the daycare
+;===================================
+DaycareHiddenObjects:
+	hidden_object 0, 1, SPRITE_FACING_UP, OpenPokemonCenterPC
+	db -1 ; end
+;===================================

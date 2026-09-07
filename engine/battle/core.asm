@@ -2694,6 +2694,13 @@ PartyMenuOrRockOrRun:
 	predef StatusScreen
 	predef StatusScreen2
 ; now we need to reload the enemy mon pic
+
+;===================================================
+; Minimize and Substitute can cause sprite glitches
+;===================================================
+	ld a, 1
+	ldh [hWhoseTurn], a
+;===================================================
 	ld a, [wEnemyBattleStatus2]
 	bit HAS_SUBSTITUTE_UP, a ; does the enemy mon have a substitute?
 	ld hl, AnimationSubstitute

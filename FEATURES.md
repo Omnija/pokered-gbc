@@ -51,7 +51,8 @@
 		- Base stats
 		- Level up moves
 		- Evolutions list
-	
+	- Added Bill's PC to daycare
+
 [Debug Mode Features]
 
 	- Push B in wild battle to move cursor to Run [Debug Mode]
@@ -125,9 +126,10 @@
 	- Daycare exp = 1/2 your level per step
 	- Ai leaders/trainer bug fixes
 	- Plenty of under the hood generic bugs fixes
-	
+
 	- Animation changes
 		- Agility
+		- Double Edge enemy fix
 
 	- Fixed Typing
 		- Ghost super effective Psychic 
