@@ -41,13 +41,20 @@ _CeladonDinerText_491a7::
 	cont "more!"
 	prompt
 
+;=================================
+; Adding Key items to start menu
+;=================================	
 _ReceivedCoinCaseText::
 	text "<PLAYER> received"
-	line "a @"
-	text_ram wcf4b
-	text "!@"
+	line "a COIN CASE!@"
 	text_end
-
+;_ReceivedCoinCaseText::
+;	text "<PLAYER> received"
+;	line "a @"
+;	text_ram wcf4b
+;	text "!@"
+;	text_end
+;=================================
 _CoinCaseNoRoomText::
 	text "Make room for"
 	line "this!"

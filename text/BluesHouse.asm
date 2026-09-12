@@ -11,13 +11,20 @@ _DaisyOfferMapText::
 	cont "help you!"
 	prompt
 
+;=================================
+; Adding Key items to start menu
+;=================================	
 _GotMapText::
-	text "<PLAYER> got a"
-	line "@"
-	text_ram wcf4b
-	text "!@"
+	text "<PLAYER> received"
+	line "a TOWN MAP!@"
 	text_end
-
+;_GotMapText::
+;	text "<PLAYER> got a"
+;	line "@"
+;	text_ram wcf4b
+;	text "!@"
+;	text_end
+;=================================	
 _DaisyBagFullText::
 	text "You have too much"
 	line "stuff with you."

@@ -53,12 +53,20 @@ _BillThankYouText::
 	cont "maybe this'll do."
 	prompt
 
+;=================================
+; Adding Key items to start menu
+;=================================
 _SSTicketReceivedText::
 	text "<PLAYER> received"
-	line "an @"
-	text_ram wcf4b
-	text "!@"
+	line "S.S Ticket!@"
 	text_end
+;_SSTicketReceivedText::
+;	text "<PLAYER> received"
+;	line "an @"
+;	text_ram wcf4b
+;	text "!@"
+;	text_end
+;=================================
 
 _SSTicketNoRoomText::
 	text "You've got too"

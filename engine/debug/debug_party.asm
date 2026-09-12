@@ -45,6 +45,10 @@ IF DEF(_DEBUG)
 	ld a, $ff ^ (1 << BIT_EARTHBADGE)
 	ld [wObtainedBadges], a
 
+;	SetEvent EVENT_GOT_BICYCLE
+;	SetEvent EVENT_GOT_TOWN_MAP
+	SetEvent EVENT_GOT_HM01
+	
 	call SetIshiharaTeam
 
 	; Exeggutor gets four HM moves.
@@ -141,15 +145,15 @@ DebugItemsList:
 	db IRON, 50
 	db PROTEIN, 50
 	db CALCIUM, 50
-	db BICYCLE, 1
+;	db BICYCLE, 1
+;	db TOWN_MAP, 1
+;	db S_S_TICKET, 1
 	db ESCAPE_ROPE, 99
 	db RARE_CANDY, 99
-	db TOWN_MAP, 1
-	db SECRET_KEY, 1
-	db CARD_KEY, 1
-	db S_S_TICKET, 1
-	db LIFT_KEY, 1
-	db EXP_ALL, 1
+;	db SECRET_KEY, 1
+;	db CARD_KEY, 1
+;	db LIFT_KEY, 1
+;	db EXP_ALL, 1
 	db OLD_ROD, 1
 	db SUPER_ROD, 1
 	db -1 ; end

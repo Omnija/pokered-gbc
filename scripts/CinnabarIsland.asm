@@ -13,8 +13,13 @@ CinnabarIsland_ScriptPointers:
 	dw CinnabarIslandScript1
 
 CinnabarIslandScript0:
-	ld b, SECRET_KEY
-	call IsItemInBag
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+    CheckEvent EVENT_GOT_SECRET_KEY
+;	ld b, SECRET_KEY
+;	call IsItemInBag
+;=======================================
 	ret nz
 	ld a, [wYCoord]
 	cp 4

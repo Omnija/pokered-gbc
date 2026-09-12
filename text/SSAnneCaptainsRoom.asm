@@ -31,12 +31,20 @@ _ReceivingHM01Text::
 	cont "any time!"
 	prompt
 
+;=================================
+; Adding Key items to start menu
+;=================================	
 _ReceivedHM01Text::
-	text "<PLAYER> got"
-	line "@"
-	text_ram wcf4b
-	text "!@"
+	text "<PLAYER> received"
+	line "HM01 - CUT!@"
 	text_end
+;_ReceivedHM01Text::
+;	text "<PLAYER> got"
+;	line "@"
+;	text_ram wcf4b
+;	text "!@"
+;	text_end
+;=================================
 
 _SSAnne7Text_61932::
 	text "CAPTAIN: Whew!"

@@ -1,11 +1,16 @@
 AbleToPlaySlotsCheck:
 	ld a, [wSpritePlayerStateData1ImageIndex]
 	and $8
-	jr z, .done ; not able
-	ld b, COIN_CASE
-	predef GetQuantityOfItemInBag
-	ld a, b
-	and a
+	jr z, .done ; not able	
+;=================================	
+; Adding Key items to start menu
+;=================================
+	CheckEvent EVENT_GOT_COIN_CASE
+;	ld b, COIN_CASE
+;	predef GetQuantityOfItemInBag
+;	ld a, b
+;	and a
+;=================================	
 	ld b, (GameCornerCoinCaseText_id - TextPredefs) / 2 + 1
 	jr z, .printCoinCaseRequired
 	ld hl, wPlayerCoins

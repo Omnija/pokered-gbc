@@ -22,6 +22,20 @@ _Mansion4EndBattleText2::
 	line "was that for?"
 	prompt
 
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+_Mansion5GotSecretKeyText::
+	text "You better take"
+    line "the SECRET KEY!"
+
+    para "<PLAYER> found"
+    line "the SECRET KEY!"
+ ;   sound_get_key_item
+	prompt
+    done
+;=======================================
+
 _Mansion4AfterBattleText2::
 	text "I like it here!"
 	line "It's conducive to"

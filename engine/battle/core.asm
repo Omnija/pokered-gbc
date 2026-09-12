@@ -935,8 +935,14 @@ FaintEnemyPokemon:
 	call SaveScreenTilesToBuffer1
 	xor a
 	ld [wBattleResult], a
-	ld b, EXP_ALL
-	call IsItemInBag
+;=================================
+; Adding Key items to start menu
+;=================================
+	CheckEvent EVENT_EXP_ALL_ENABLED ; adding more functions
+;	CheckEvent EVENT_GOT_EXP_ALL ; turned item to event
+;	ld b, EXP_ALL
+;	call IsItemInBag
+;=================================
 	push af
 	jr z, .giveExpToMonsThatFought ; if no exp all, then jump
 
@@ -3771,8 +3777,13 @@ IsGhostBattle:
 	jr c, .next
 	cp MR_FUJIS_HOUSE
 	jr nc, .next
-	ld b, SILPH_SCOPE
-	call IsItemInBag
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+	CheckEvent EVENT_GOT_SILPH_SCOPE
+;	ld b, SILPH_SCOPE
+;	call IsItemInBag
+;=======================================
 	ret z
 .next
 	ld a, 1

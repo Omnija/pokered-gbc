@@ -24,6 +24,12 @@ _RocketHideout4Text_45584::
 
 	para "I hope we meet"
 	line "again..."
+;=======================================
+; Adding Access keys instead of badges
+;=======================================	
+	para "<PLAYER> received"
+	line "SILPH SCOPE!"
+;=======================================	
 	done
 
 _RocketHideout4BattleText2::
@@ -72,3 +78,16 @@ _RocketHideout4Text_455ec::
 	text "Oh no! I dropped"
 	line "the LIFT KEY!"
 	done
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+_LiftKeyReceivedText::
+	text "<PLAYER> received"
+	line "LIFT KEY!@"
+	text_end
+	
+;_SilphScopeReceivedText::
+;	text "<PLAYER> received"
+;	line "SILPH SCOPE!@"
+;	text_end
+;=======================================

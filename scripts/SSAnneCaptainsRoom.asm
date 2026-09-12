@@ -22,19 +22,23 @@ SSAnne7Text1:
 	call PrintText
 	ld hl, ReceivingHM01Text
 	call PrintText
-	lb bc, HM_CUT, 1
-	call GiveItem
-	jr nc, .bag_full
+;=================================
+; Adding Key items to start menu
+;=================================	
+;	lb bc, HM_CUT, 1
+;	call GiveItem
+;	jr nc, .bag_full
 	ld hl, ReceivedHM01Text
 	call PrintText
 	SetEvent EVENT_GOT_HM01
 	jr .done
-.bag_full
-	ld hl, HM01NoRoomText
-	call PrintText
-	ld hl, wd72d
-	set 5, [hl]
-	jr .done
+;.bag_full
+;	ld hl, HM01NoRoomText
+;	call PrintText
+;	ld hl, wd72d
+;	set 5, [hl]
+;	jr .done
+;=================================
 .got_item
 	ld hl, SSAnne7Text_61932
 	call PrintText

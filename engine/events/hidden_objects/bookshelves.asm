@@ -1,9 +1,8 @@
 ; prints text for bookshelves in buildings without sign events
 PrintBookshelfText::
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Use Cut, Surf, and Strength From the Overworld
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================	
+; Adding Use HM's action by interation
+;=======================================
 	lda_coord 8, 9
 	ld [wTilePlayerStandingOn], a			; so the game knows EXACTLY where we are and what we're standing on
 	predef GetTileAndCoordsInFrontOfPlayer	; so the game knows EXACTLY what's in front of us
@@ -42,7 +41,7 @@ PrintBookshelfText::
 	cp GYM
 	jr z, .loadBookshelfTileIDs
 .checkIfBookshelf ; if we're not facing water and we're not on an OVERWORLD or GYM map, then we check for standard bookshelf stuff
-
+;=======================================
 	ld a, [wSpritePlayerStateData1FacingDirection]
 	cp SPRITE_FACING_UP
 	jr nz, .noMatch
@@ -52,11 +51,11 @@ PrintBookshelfText::
 	lda_coord 8, 7
 	ld c, a
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Use Cut, Surf, and Strength From the Overworld
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================	
+; Adding Use HM's action by interation
+;=======================================
 .loadBookshelfTileIDs	
-
+;=======================================
 	ld hl, BookshelfTileIDs
 .loop
 	ld a, [hli]
@@ -73,11 +72,11 @@ PrintBookshelfText::
 	pop af
 	call PrintPredefTextID
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Use Cut, Surf, and Strength From the Overworld
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================	
+; Adding Use HM's action by interation
+;=======================================
 .end
-	
+;=======================================	
 	xor a
 	ldh [hFFDB], a
 	ret

@@ -42,14 +42,20 @@ _WardenThankYouText::
 	cont "something for"
 	cont "your trouble."
 	prompt
-
+;=================================
+; Adding Key items to start menu
+;=================================
 _ReceivedHM04Text::
 	text "<PLAYER> received"
-	line "@"
-	text_ram wcf4b
-	text "!@"
+	line "HM04 - STRENGTH!@"
 	text_end
-
+;_ReceivedHM04Text::
+;	text "<PLAYER> received"
+;	line "@"
+;	text_ram wcf4b
+;	text "!@"
+;	text_end
+;=================================
 _HM04ExplanationText::
 	text "WARDEN: HM04"
 	line "teaches STRENGTH!"

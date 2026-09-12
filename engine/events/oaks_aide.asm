@@ -19,19 +19,50 @@ OaksAideScript:
 	ld hl, OaksAideHereYouGoText
 	call PrintText
 	ldh a, [hOaksAideRewardItem]
-	ld b, a
-	ld c, 1
-	call GiveItem
-	jr nc, .bagFull
+;=================================
+; Adding Key items to start menu
+;=================================	
+	cp ITEMFINDER
+	jr z, .setItemfinder
+
+	cp HM_FLASH
+	jr z, .setHM05
+
+	cp EXP_ALL
+	jr z, .setExpAll
+
+	jr .done
+
+.setItemfinder
+	SetEvent EVENT_GOT_ITEMFINDER
+	jr .gotEventItem
+
+.setHM05
+	SetEvent EVENT_GOT_HM05
+	jr .gotEventItem
+
+.setExpAll
+	SetEvent EVENT_GOT_EXP_ALL
+
+.gotEventItem
 	ld hl, OaksAideGotItemText
 	call PrintText
 	ld a, OAKS_AIDE_GOT_ITEM
 	jr .done
-.bagFull
-	ld hl, OaksAideNoRoomText
-	call PrintText
-	xor a ; OAKS_AIDE_BAG_FULL
-	jr .done
+;	ld b, a
+;	ld c, 1
+;	call GiveItem
+;	jr nc, .bagFull
+;	ld hl, OaksAideGotItemText
+;	call PrintText
+;	ld a, OAKS_AIDE_GOT_ITEM
+;	jr .done
+;.bagFull
+;	ld hl, OaksAideNoRoomText
+;	call PrintText
+;	xor a ; OAKS_AIDE_BAG_FULL
+;	jr .done
+;=================================	
 .notEnoughOwnedMons
 	ld hl, OaksAideUhOhText
 	call PrintText

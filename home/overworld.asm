@@ -110,13 +110,14 @@ OverworldLoopLessDelay::
 	call IsPlayerCharacterBeingControlledByGame
 	jr nz, .checkForOpponent
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Use Cut, Surf, and Strength From the Overworld
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================	
+; Adding Use HM's action by interation
+;=======================================
 	ld a, [wWalkBikeSurfState] 		; prevent triggering water text while surfing
 	ld [wWalkBikeSurfStateCopy], a
 	cp 2							; value used while surfing
 	jr z, .checkNextTileForSprite	; if we're surfing, skip to check if we're looking at a sign/sprite
+;=======================================
 	
 ;==========================================================
 ; Item Shortcuts - Select + A = Bike, Select + B = ????
@@ -136,11 +137,11 @@ OverworldLoopLessDelay::
 	ldh a, [hItemAlreadyFound]
 	and a
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Use Cut, Surf, and Strength From the Overworld
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================	
+; Adding Use HM's action by interation
+;=======================================
 .checkNextTileForSprite
-
+;=======================================
 	jp z, OverworldLoop ; jump if a hidden object or bookshelf was found, but not if a card key door was found
 	call IsSpriteOrSignInFrontOfPlayer
 	ldh a, [hSpriteIndexOrTextID]

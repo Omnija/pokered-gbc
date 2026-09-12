@@ -52,10 +52,15 @@ VermilionCityScript0:
 	call DisplayTextID
 	CheckEvent EVENT_SS_ANNE_LEFT
 	jr nz, .shipHasDeparted
-	ld b, S_S_TICKET
-	predef GetQuantityOfItemInBag
-	ld a, b
-	and a
+;=================================
+; Adding Key items to start menu
+;=================================
+	CheckEvent EVENT_GOT_SS_TICKET
+;	ld b, S_S_TICKET
+;	predef GetQuantityOfItemInBag
+;	ld a, b
+;	and a
+;=================================
 	ret nz
 .shipHasDeparted
 	ld a, D_UP
@@ -174,10 +179,16 @@ VermilionCityText3:
 .greetPlayerAndCheckTicket
 	ld hl, SSAnneWelcomeText9
 	call PrintText
-	ld b, S_S_TICKET
-	predef GetQuantityOfItemInBag
-	ld a, b
-	and a
+	
+;=================================
+; Adding Key items to start menu
+;=================================
+	CheckEvent EVENT_GOT_SS_TICKET
+;	ld b, S_S_TICKET
+;	predef GetQuantityOfItemInBag
+;	ld a, b
+;	and a
+;=================================
 	jr nz, .playerHasTicket
 	ld hl, SSAnneNoTicketText
 	call PrintText

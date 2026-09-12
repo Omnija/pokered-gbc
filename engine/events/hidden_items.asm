@@ -50,10 +50,15 @@ HiddenItemBagFullText::
 	text_end
 
 HiddenCoins:
-	ld b, COIN_CASE
-	predef GetQuantityOfItemInBag
-	ld a, b
-	and a
+;=================================	
+; Adding Key items to start menu
+;=================================	
+	CheckEvent EVENT_GOT_COIN_CASE
+;	ld b, COIN_CASE
+;	predef GetQuantityOfItemInBag
+;	ld a, b
+;	and a
+;=================================	
 	ret z
 	ld hl, HiddenCoinCoords
 	call FindHiddenItemOrCoinsIndex

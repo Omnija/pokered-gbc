@@ -22,8 +22,13 @@ PrintCardKeyText:
 	cp $5e
 	ret nz
 .cardKeyDoorInFrontOfPlayer
-	ld b, CARD_KEY
-	call IsItemInBag
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+	CheckEvent EVENT_GOT_CARD_KEY
+;	ld b, CARD_KEY
+;	call IsItemInBag
+;=======================================
 	jr z, .noCardKey
 	call GetCoordsInFrontOfPlayer
 	push de

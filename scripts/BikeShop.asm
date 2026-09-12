@@ -19,20 +19,33 @@ BikeShopText1:
 	jr z, .asm_41190
 	ld hl, BikeShopText_1d81f
 	call PrintText
-	lb bc, BICYCLE, 1
-	call GiveItem
-	jr nc, .BagFull
+	
+;=================================
+; Adding Key items to start menu
+;=================================	
+	; remove Bike Voucher from Bag
 	ld a, BIKE_VOUCHER
 	ldh [hItemToRemoveID], a
 	farcall RemoveItemByID
+	
+	; Remove bicycle item
+;	lb bc, BICYCLE, 1
+;	call GiveItem
+;	jr nc, .BagFull
+;	ld a, BIKE_VOUCHER
+;	ldh [hItemToRemoveID], a
+;	farcall RemoveItemByID
+
+	; Bicycle is now event-only
 	SetEvent EVENT_GOT_BICYCLE
 	ld hl, BikeShopText_1d824
 	call PrintText
 	jr .Done
-.BagFull
-	ld hl, BikeShopText_1d834
-	call PrintText
-	jr .Done
+;.BagFull
+;	ld hl, BikeShopText_1d834
+;	call PrintText
+;	jr .Done
+;=================================	
 .asm_41190
 	ld hl, BikeShopText_1d810
 	call PrintText

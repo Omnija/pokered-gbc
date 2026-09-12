@@ -46,14 +46,20 @@ _LavenderHouse1Text_1d94c::
 	para "I think this may"
 	line "help your quest."
 	prompt
-
+;=================================
+; Adding Key items to start menu
+;=================================	
 _ReceivedFluteText::
 	text "<PLAYER> received"
-	line "a @"
-	text_ram wcf4b
-	text "!@"
+	line "a POKE FLUTE!@"
 	text_end
-
+;_ReceivedFluteText::
+;	text "<PLAYER> received"
+;	line "a @"
+;	text_ram wcf4b
+;	text "!@"
+;	text_end
+;=================================	
 _FluteExplanationText::
 	text_start
 

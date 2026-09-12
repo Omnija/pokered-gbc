@@ -65,8 +65,13 @@ RocketHideoutElevator_TextPointers:
 
 RocketHideoutElevatorText1:
 	text_asm
-	ld b, LIFT_KEY
-	call IsItemInBag
+;=======================================
+; Adding Access keys instead of badges
+;=======================================	
+	CheckEvent EVENT_GOT_LIFT_KEY
+;	ld b, LIFT_KEY
+;	call IsItemInBag
+;=======================================	
 	jr z, .asm_45782
 	call RocketHideoutElevatorScript_45741
 	ld hl, RocketHideoutElevatorWarpMaps

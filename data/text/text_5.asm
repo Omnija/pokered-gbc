@@ -8,10 +8,9 @@ _CableClubNPCMakingPreparationsText::
 	cont "Please wait."
 	done
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-; Adding Use Cut, Surf, and Strength From the Overworld
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
+;=======================================	
+; Adding Use HM's action by interation
+;=======================================
 _RequiresStrengthText::
 	text "This requires"
 	line "STRENGTH to move!"
@@ -21,7 +20,7 @@ _LikeToUseStrengthText::
 	text "Would you like to"
 	line "use STRENGTH?"
 	done
-
+;=======================================
 
 _UsedStrengthText::
 	text_ram wcd6d
@@ -35,9 +34,9 @@ _CanMoveBouldersText::
 	line "move boulders."
 	prompt
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-; Adding Use Cut, Surf, and Strength From the Overworld
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================	
+; Adding Use HM's action by interation
+;=======================================
 _BouldersCanBeMovedText::
 	text "Boulders can now"
 	line "be moved."
@@ -61,6 +60,7 @@ _LikeToUseSurfText::
 	text "Would you like to"
 	line "use SURF?"
  done
+;=======================================	
 
 _CurrentTooFastText::
 	text "The current is"

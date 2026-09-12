@@ -72,17 +72,21 @@ LavenderHouse1Text5:
 	jr nz, .got_item
 	ld hl, LavenderHouse1Text_1d94c
 	call PrintText
-	lb bc, POKE_FLUTE, 1
-	call GiveItem
-	jr nc, .bag_full
+;=================================
+; Adding Key items to start menu
+;=================================	
+;	lb bc, POKE_FLUTE, 1
+;	call GiveItem
+;	jr nc, .bag_full
 	ld hl, ReceivedFluteText
 	call PrintText
 	SetEvent EVENT_GOT_POKE_FLUTE
 	jr .done
-.bag_full
-	ld hl, FluteNoRoomText
-	call PrintText
-	jr .done
+;.bag_full
+;	ld hl, FluteNoRoomText
+;	call PrintText
+;	jr .done
+;=================================	
 .got_item
 	ld hl, MrFujiAfterFluteText
 	call PrintText

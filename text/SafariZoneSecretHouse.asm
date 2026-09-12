@@ -13,13 +13,19 @@ _SecretHouseText_4a350::
 	para "Congratulations!"
 	line "You have won!"
 	prompt
-
+;=================================
+; Adding Key items to start menu
+;=================================	
 _ReceivedHM03Text::
 	text "<PLAYER> received"
-	line "@"
-	text_ram wcf4b
-	text "!@"
+	line "HM03 - SURF!@"
 	text_end
+;_ReceivedHM03Text::
+;	text "<PLAYER> received"
+;	line "@"
+;	text_ram wcf4b
+;	text "!@"
+;	text_end
 
 _HM03ExplanationText::
 	text "HM03 is SURF!"

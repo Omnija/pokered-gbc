@@ -18,9 +18,9 @@ CanMoveBouldersText:
 	text_far _CanMoveBouldersText
 	text_end
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Use Cut, Surf, and Strength From the Overworld
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================	
+; Adding Use HM's action by interation
+;=======================================
 ; checks all PartyMon movesets for move stored in 'a'
 ; sets carry flag if move is not found
 CheckPartyForMove::
@@ -79,7 +79,8 @@ CheckPartyForMove::
 .done
 	pop de							; retrieves value originally in 'de' to avoid game crash
 	ret		
-	
+;=======================================	
+
 
 IsSurfingAllowed::
 ; Returns whether surfing is allowed in bit 1 of wd728.

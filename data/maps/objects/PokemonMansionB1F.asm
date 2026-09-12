@@ -14,6 +14,11 @@ PokemonMansionB1F_Object:
 	object SPRITE_POKE_BALL, 19, 25, STAY, NONE, 5, TM_BLIZZARD
 	object SPRITE_POKE_BALL, 5, 4, STAY, NONE, 6, TM_SOLARBEAM
 	object SPRITE_POKEDEX, 16, 20, STAY, NONE, 7 ; person
-	object SPRITE_POKE_BALL, 5, 13, STAY, NONE, 8, SECRET_KEY
-
+;=======================================
+; Adding Access keys instead of badges
+; Rocket trainer gives you the card key
+;=======================================
+;	object SPRITE_POKE_BALL, 5, 13, STAY, NONE, 8, SECRET_KEY
+	object SPRITE_POKE_BALL, 5, 13, STAY, NONE, 8, RARE_CANDY
+	
 	def_warps_to POKEMON_MANSION_B1F

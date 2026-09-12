@@ -52,6 +52,13 @@
 		- Level up moves
 		- Evolutions list
 	- Added Bill's PC to daycare
+	- Key items are not items
+		- Key Items and HM's do not use bag space
+		- EXP.ALL is now toggleable
+		- Key dedicated section on the start menu
+	- Access/Progression KEY Items located in the player info 
+		- Shows how many have been acquired
+		- Press A to show which ones have been obtained
 
 [Debug Mode Features]
 

@@ -12,14 +12,18 @@ Route16HouseText1:
 	jr nz, .got_item
 	ld hl, Route16HouseText3
 	call PrintText
-	lb bc, HM_FLY, 1
-	call GiveItem
-	jr nc, .bag_full
+;=================================
+; Adding Key items to start menu
+;=================================	
+;	lb bc, HM_FLY, 1
+;	call GiveItem
+;	jr nc, .bag_full
 	SetEvent EVENT_GOT_HM02
 	ld hl, ReceivedHM02Text
 	jr .got_item
-.bag_full
-	ld hl, HM02NoRoomText
+;.bag_full
+;	ld hl, HM02NoRoomText
+
 .got_item
 	call PrintText
 	jp TextScriptEnd

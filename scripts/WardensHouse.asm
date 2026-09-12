@@ -38,9 +38,12 @@ FuchsiaHouse2Text1:
 .gave_gold_teeth
 	ld hl, WardenThankYouText
 	call PrintText
-	lb bc, HM_STRENGTH, 1
-	call GiveItem
-	jr nc, .bag_full
+;=================================
+; Adding Key items to startmenu
+;=================================
+;	lb bc, HM_STRENGTH, 1
+;	call GiveItem
+;	jr nc, .bag_full
 	ld hl, ReceivedHM04Text
 	call PrintText
 	SetEvent EVENT_GOT_HM04
@@ -49,9 +52,10 @@ FuchsiaHouse2Text1:
 	ld hl, HM04ExplanationText
 	call PrintText
 	jr .done
-.bag_full
-	ld hl, HM04NoRoomText
-	call PrintText
+;.bag_full
+;	ld hl, HM04NoRoomText
+;	call PrintText
+;=================================
 .done
 	jp TextScriptEnd
 

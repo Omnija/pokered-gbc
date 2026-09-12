@@ -163,9 +163,13 @@ BillsHouseText2:
 	jr nz, .asm_1e8a9
 	ld hl, BillThankYouText
 	call PrintText
-	lb bc, S_S_TICKET, 1
-	call GiveItem
-	jr nc, .BagFull
+	
+;=================================
+; Adding Key items to start menu
+;=================================	
+;	lb bc, S_S_TICKET, 1
+;	call GiveItem
+;	jr nc, .BagFull
 	ld hl, SSTicketReceivedText
 	call PrintText
 	SetEvent EVENT_GOT_SS_TICKET
@@ -179,9 +183,10 @@ BillsHouseText2:
 	ld hl, BillsHouseText_1e8cb
 	call PrintText
 	jr .asm_1e8b7
-.BagFull
-	ld hl, SSTicketNoRoomText
-	call PrintText
+;.BagFull
+;	ld hl, SSTicketNoRoomText
+;	call PrintText
+;=================================	
 .asm_1e8b7
 	jp TextScriptEnd
 

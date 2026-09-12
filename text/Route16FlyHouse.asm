@@ -10,7 +10,7 @@ _Route16HouseText3::
 
 _ReceivedHM02Text::
 	text "<PLAYER> received"
-	line "HM02!@"
+	line "HM02 - FLY!@"
 	text_end
 
 _HM02ExplanationText::

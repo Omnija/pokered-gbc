@@ -115,7 +115,8 @@ INCLUDE "engine/battle/move_effects/recoil.asm"
 INCLUDE "engine/battle/move_effects/conversion.asm"
 INCLUDE "engine/battle/move_effects/haze.asm"
 INCLUDE "engine/battle/get_trainer_name.asm"
-INCLUDE "engine/math/random.asm"
+; Moved to Battle Engine 2
+;INCLUDE "engine/math/random.asm"
 
 INCLUDE "color/status_screen.asm"
 
@@ -133,6 +134,8 @@ ENDC
 
 
 SECTION "Battle Engine 2", ROMX
+
+INCLUDE "engine/math/random.asm"	; moved from battle engine 1
 
 INCLUDE "engine/gfx/load_pokedex_tiles.asm"
 INCLUDE "engine/overworld/map_sprites.asm"

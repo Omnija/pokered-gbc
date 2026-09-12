@@ -3,12 +3,22 @@ DrawStartMenu::
 	CheckEvent EVENT_GOT_POKEDEX
 ; menu with pokedex
 	hlcoord 10, 0
-	ld b, $0e
+;=================================
+; Addding Key items to startmenu
+;=================================
+	ld b, $10            ; 16 rows: room for 8 entries
+;	ld b, $0e
+;=================================
 	ld c, $08
 	jr nz, .drawTextBoxBorder
 ; shorter menu if the player doesn't have the pokedex
 	hlcoord 10, 0
-	ld b, $0c
+;=================================
+; Addding Key items to startmenu
+;=================================
+	ld b, $0e
+;	ld b, $0c
+;=================================
 	ld c, $08
 .drawTextBoxBorder
 	call TextBoxBorder
@@ -28,18 +38,35 @@ DrawStartMenu::
 	hlcoord 12, 2
 	CheckEvent EVENT_GOT_POKEDEX
 ; case for not having pokedex
-	ld a, $06
+;=================================
+; Addding Key items to startmenu
+;=================================
+	ld a, $07
+;	ld a, $06
+;=================================
 	jr z, .storeMenuItemCount
 ; case for having pokedex
 	ld de, StartMenuPokedexText
 	call PrintStartMenuItem
-	ld a, $07
+;=================================
+; Addding Key items to startmenu
+;=================================
+	ld a, $08
+;	ld a, $07
+;=================================
 .storeMenuItemCount
 	ld [wMaxMenuItem], a ; number of menu items
 	ld de, StartMenuPokemonText
 	call PrintStartMenuItem
 	ld de, StartMenuItemText
 	call PrintStartMenuItem
+;=================================
+; Addding Key items to startmenu
+;=================================	
+	; KEYS is always displayed
+	ld de, StartMenuKeysText
+	call PrintStartMenuItem
+;=================================
 	ld de, wPlayerName ; player's name
 	call PrintStartMenuItem
 	ld a, [wd72e]
@@ -100,6 +127,12 @@ StartMenuPokemonText:
 StartMenuItemText:
 	db "BAG@"
 ;	db "ITEM@"
+
+;=================================
+; Addding Key items to startmenu
+;=================================
+StartMenuKeysText:
+	db "KEY@"
 
 StartMenuSaveText:
 	db "SAVE@"

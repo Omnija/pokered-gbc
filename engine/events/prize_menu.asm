@@ -1,6 +1,11 @@
 CeladonPrizeMenu::
-	ld b, COIN_CASE
-	call IsItemInBag
+;=================================
+; Adding Key items to start menu
+;=================================	
+	CheckEvent EVENT_GOT_COIN_CASE
+;	ld b, COIN_CASE
+;	call IsItemInBag
+;=================================	
 	jr nz, .havingCoinCase
 	ld hl, RequireCoinCaseTextPtr
 	jp PrintText

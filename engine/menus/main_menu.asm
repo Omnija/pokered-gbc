@@ -26,6 +26,19 @@ MainMenu:
 	call RunDefaultPaletteCommand
 	call LoadTextBoxTilePatterns
 	call LoadFontTilePatterns
+	
+;=================================
+; Adding Custom Version Label
+;=================================
+	hlcoord 0, 14
+	ld b, 2
+	ld c, 13
+	call TextBoxBorder
+    hlcoord 2, 16              ; Adjust X (4) and Y (10) as needed
+    ld de, CustomTitleText     ; Load pointer to string
+    call PlaceString           ; Print string to tilemap
+;=================================
+	
 	ld hl, wd730
 	set 6, [hl]
 	ld a, [wSaveFileStatus]
@@ -850,3 +863,9 @@ CheckForPlayerNameInSRAM:
 	ld [MBC1SRamBankingMode], a
 	scf
 	ret
+
+;=================================
+; Adding Version Label
+;=================================
+CustomTitleText:
+    db "ALPHA v1.0@"

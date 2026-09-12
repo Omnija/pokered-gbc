@@ -104,6 +104,30 @@ Mansion4BattleText2:
 	text_end
 
 Mansion4EndBattleText2:
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+	text_asm
+    CheckEvent EVENT_GOT_SECRET_KEY
+    jr nz, .alreadyGotKey
+
+    ; First talk after battle
+    SetEvent EVENT_GOT_SECRET_KEY
+    ld hl, .receivedSecretKeyText
+    call PrintText
+    jp TextScriptEnd
+
+.alreadyGotKey
+    ld hl, .standardAfterBattleText
+    call PrintText
+    jp TextScriptEnd
+
+.receivedSecretKeyText
+    text_far _Mansion5GotSecretKeyText
+    text_end
+
+.standardAfterBattleText
+;=======================================
 	text_far _Mansion4EndBattleText2
 	text_end
 

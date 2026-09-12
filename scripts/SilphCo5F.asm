@@ -119,6 +119,30 @@ SilphCo5BattleText2:
 	text_end
 
 SilphCo5EndBattleText2:
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+	text_asm
+    CheckEvent EVENT_GOT_CARD_KEY
+    jr nz, .alreadyGotKey
+
+    ; First talk after battle
+    SetEvent EVENT_GOT_CARD_KEY
+    ld hl, .receivedCardKeyText
+    call PrintText
+    jp TextScriptEnd
+
+.alreadyGotKey
+    ld hl, .standardAfterBattleText
+    call PrintText
+    jp TextScriptEnd
+
+.receivedCardKeyText
+    text_far _SilphCo5GotCardKeyText
+    text_end
+
+.standardAfterBattleText
+;=======================================
 	text_far _SilphCo5EndBattleText2
 	text_end
 

@@ -50,7 +50,13 @@ RocketHideout4Script3:
 	call UpdateSprites
 	ld a, $f0
 	ld [wJoyIgnore], a
-	SetEvent EVENT_BEAT_ROCKET_HIDEOUT_GIOVANNI
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+	SetEvent EVENT_GOT_SILPH_SCOPE
+;=======================================
+;	SetEvent EVENT_BEAT_ROCKET_HIDEOUT_GIOVANNI
+;=======================================
 	ld a, $a
 	ldh [hSpriteIndexOrTextID], a
 	call DisplayTextID
@@ -58,9 +64,13 @@ RocketHideout4Script3:
 	ld a, HS_ROCKET_HIDEOUT_B4F_GIOVANNI
 	ld [wMissableObjectIndex], a
 	predef HideObject
-	ld a, HS_ROCKET_HIDEOUT_B4F_ITEM_4
-	ld [wMissableObjectIndex], a
-	predef ShowObject
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+;	ld a, HS_ROCKET_HIDEOUT_B4F_ITEM_4
+;	ld [wMissableObjectIndex], a
+;	predef ShowObject
+;=======================================
 	call UpdateSprites
 	call GBFadeInFromBlack
 	xor a
@@ -94,7 +104,12 @@ RocketHideout4TrainerHeader2:
 
 RocketHideout4Text1:
 	text_asm
-	CheckEvent EVENT_BEAT_ROCKET_HIDEOUT_GIOVANNI
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+	CheckEvent EVENT_GOT_SILPH_SCOPE
+;	CheckEvent EVENT_BEAT_ROCKET_HIDEOUT_GIOVANNI
+;=======================================
 	jp nz, .asm_545571
 	ld hl, RocketHideout4Text_4557a
 	call PrintText
@@ -106,13 +121,13 @@ RocketHideout4Text1:
 	call SaveEndBattleTextPointers
 	ldh a, [hSpriteIndex]
 	ld [wSpriteIndex], a
-	call EngageMapTrainer
+	call EngageMapTrainer	
 	call InitBattleEnemyParameters
 	xor a
 	ldh [hJoyHeld], a
 	ld a, $3
 	ld [wRocketHideoutB4FCurScript], a
-	ld [wCurMapScript], a
+	ld [wCurMapScript], a	
 	jr .asm_209f0
 .asm_545571
 	ld hl, RocketHideout4Text10
@@ -185,12 +200,19 @@ RocketHideout4EndBattleText4:
 ;===================================
 	text_promptbutton
 	text_asm
-	SetEvent EVENT_ROCKET_DROPPED_LIFT_KEY
-	ld a, HS_ROCKET_HIDEOUT_B4F_ITEM_5
-	ld [wMissableObjectIndex], a
-	predef ShowObject
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+	ld hl, LiftKeyReceivedText
+	call PrintText
+	SetEvent EVENT_GOT_LIFT_KEY
+;=======================================
+;	SetEvent EVENT_ROCKET_DROPPED_LIFT_KEY
+;	ld a, HS_ROCKET_HIDEOUT_B4F_ITEM_5
+;	ld [wMissableObjectIndex], a
+;	predef ShowObject
 	jp TextScriptEnd
-;	text_end
+	text_end
 ;===================================
 
 RocketHideout4AfterBattleText4:
@@ -212,3 +234,18 @@ RocketHideout4AfterBattleText4:
 RocketHideout4Text_455ec:
 	text_far _RocketHideout4Text_455ec
 	text_end
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+LiftKeyReceivedText:
+	text_far _LiftKeyReceivedText
+	sound_get_key_item
+	text_promptbutton
+	text_end
+	
+;SilphScopeReceivedText:
+;	text_far _SilphScopeReceivedText
+;	sound_get_key_item
+;	text_promptbutton
+;	text_end
+;=======================================

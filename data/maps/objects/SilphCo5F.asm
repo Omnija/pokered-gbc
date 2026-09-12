@@ -20,7 +20,13 @@ SilphCo5F_Object:
 	object SPRITE_ROCKET_F, 28, 4, STAY, UP, 5, OPP_ROCKET_F, 29 ; OPP_ROCKET
 	object SPRITE_POKE_BALL, 2, 13, STAY, NONE, 6, TM_TAKE_DOWN
 	object SPRITE_POKE_BALL, 4, 6, STAY, NONE, 7, PROTEIN
-	object SPRITE_POKE_BALL, 21, 16, STAY, NONE, 8, CARD_KEY
+;=======================================
+; Adding Access keys instead of badges
+; Rocket trainer gives you the card key
+;=======================================
+	object SPRITE_POKE_BALL, 21, 16, STAY, NONE, 8, RARE_CANDY
+;	object SPRITE_POKE_BALL, 21, 16, STAY, NONE, 8, CARD_KEY
+;=======================================
 	object SPRITE_CLIPBOARD, 22, 12, STAY, NONE, 9 ; person
 	object SPRITE_CLIPBOARD, 25, 10, STAY, NONE, 10 ; person
 	object SPRITE_CLIPBOARD, 24, 6, STAY, NONE, 11 ; person

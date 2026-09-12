@@ -101,6 +101,7 @@ DisplayTitleScreen:
 	hlcoord 2, 17
 	ld de, .tileScreenCopyrightTiles
 	ld b, $10
+	
 .tileScreenCopyrightTilesLoop
 	ld a, [de]
 	ld [hli], a
@@ -397,6 +398,7 @@ PrintGameVersionOnTitleScreen:
 	ld de, VersionOnTitleScreenText
 	jp PlaceString
 
+
 ; these point to special tiles specifically loaded for that purpose and are not usual text
 VersionOnTitleScreenText:
 IF DEF(_RED)
@@ -408,3 +410,5 @@ ENDC
 
 NintenText: db "NINTEN@"
 SonyText:   db "SONY@"
+
+

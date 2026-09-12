@@ -22,9 +22,9 @@ BookshelfTileIDs:
 	bookshelf_tile LOBBY,        $50, PokemonStuffText
 	bookshelf_tile LOBBY,        $52, PokemonStuffText
 	bookshelf_tile SHIP,         $36, BookOrSculptureText
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Use Cut, Surf, and Strength From the Overworld
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================	
+; Adding Use HM's action by interation
+;=======================================
 	bookshelf_tile OVERWORLD,    $14, CalmWaterText			; begin list of water tiles
 	bookshelf_tile OVERWORLD,    $32, CalmWaterText
 	bookshelf_tile FOREST,       $14, CalmWaterText
@@ -38,4 +38,5 @@ BookshelfTileIDs:
 	bookshelf_tile PLATEAU,      $32, CalmWaterText
 	bookshelf_tile OVERWORLD,    $3D, CutTreeText			; begin list of Cut tree tiles
 	bookshelf_tile GYM,          $50, CutTreeText
+;=======================================
 	db -1 ; end

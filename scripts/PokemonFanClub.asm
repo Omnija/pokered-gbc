@@ -2,14 +2,23 @@ PokemonFanClub_Script:
 	jp EnableAutoTextBoxDrawing
 
 FanClubBikeInBag:
-; check if any bike paraphernalia in bag
+;=================================
+; Adding Key items to start menu
+;=================================
+	CheckEvent EVENT_GOT_BICYCLE
+	ret nz
+
 	CheckEvent EVENT_GOT_BIKE_VOUCHER
-	ret nz
-	ld b, BICYCLE
-	call IsItemInBag
-	ret nz
-	ld b, BIKE_VOUCHER
-	jp IsItemInBag
+	ret
+;=================================
+; check if any bike paraphernalia in bag
+;	CheckEvent EVENT_GOT_BIKE_VOUCHER
+;	ret nz
+;	ld b, BICYCLE
+;	call IsItemInBag
+;	ret nz
+;	ld b, BIKE_VOUCHER
+;	jp IsItemInBag
 
 PokemonFanClub_TextPointers:
 	dw FanClubText1

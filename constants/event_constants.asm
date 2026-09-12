@@ -402,7 +402,14 @@
 	const_skip
 	const EVENT_FIGHT_ROUTE16_SNORLAX
 	const EVENT_BEAT_ROUTE16_SNORLAX
-	const_skip 4
+;=================================
+; Adding Key items to start menu
+; Exp All toggle
+;=================================
+	const_skip 3
+	const EVENT_EXP_ALL_ENABLED
+;	const_skip 4
+;=================================
 	const EVENT_GOT_HM02
 	const EVENT_RESCUED_MR_FUJI
 
@@ -631,8 +638,14 @@
 	const EVENT_BEAT_ROCKET_HIDEOUT_4_TRAINER_1
 	const EVENT_BEAT_ROCKET_HIDEOUT_4_TRAINER_2
 	const EVENT_ROCKET_HIDEOUT_4_DOOR_UNLOCKED
-	const EVENT_ROCKET_DROPPED_LIFT_KEY
-	const EVENT_BEAT_ROCKET_HIDEOUT_GIOVANNI
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+	const EVENT_GOT_LIFT_KEY
+;	const EVENT_ROCKET_DROPPED_LIFT_KEY
+	const EVENT_GOT_SILPH_SCOPE
+;	const EVENT_BEAT_ROCKET_HIDEOUT_GIOVANNI
+;=======================================
 
 ; Silph Co. events
 	const_next $6F0
@@ -658,7 +671,13 @@
 	const_skip 3
 	const EVENT_SILPH_CO_4_UNLOCKED_DOOR1
 	const EVENT_SILPH_CO_4_UNLOCKED_DOOR2
-	const_skip 8
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+;	const_skip 8
+	const_skip 7
+	const EVENT_GOT_CARD_KEY
+;=======================================
 	const EVENT_BEAT_SILPH_CO_5F_TRAINER_0
 	const EVENT_BEAT_SILPH_CO_5F_TRAINER_1
 	const EVENT_BEAT_SILPH_CO_5F_TRAINER_2
@@ -720,7 +739,13 @@
 	const_skip 15
 	const EVENT_BEAT_MANSION_3_TRAINER_0
 	const EVENT_BEAT_MANSION_3_TRAINER_1
-	const_skip 14
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+;	const_skip 14
+	const_skip 13
+	const EVENT_GOT_SECRET_KEY
+;=======================================
 	const EVENT_BEAT_MANSION_4_TRAINER_0
 	const EVENT_BEAT_MANSION_4_TRAINER_1
 

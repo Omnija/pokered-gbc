@@ -41,8 +41,13 @@ PrintBeginningBattleText:
 	call PrintText
 	jr .done
 .pokemonTower
-	ld b, SILPH_SCOPE
-	call IsItemInBag
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+	CheckEvent EVENT_GOT_SILPH_SCOPE
+;	ld b, SILPH_SCOPE
+;	call IsItemInBag
+;=======================================
 	ld a, [wEnemyMonSpecies2]
 	ld [wcf91], a
 	cp RESTLESS_SOUL
