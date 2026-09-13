@@ -13,6 +13,7 @@
 		
 [Graphic updates and changes]
 
+	- Version title
 	- Sprites + Overworld Sprite
 	- Pokedex Menu
 	- Status Screen

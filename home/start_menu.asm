@@ -35,7 +35,7 @@ RedisplayStartMenu::
 ;=================================
 	ld a, 7
 	jr nz, .wrapMenuItemId
-	ld a, 5
+	ld a, 6
 ;	ld a, 6 ; there are 7 menu items with the pokedex, so the max index is 6
 ;	jr nz, .wrapMenuItemId
 ;	dec a ; there are only 6 menu items without the pokedex
@@ -56,7 +56,7 @@ RedisplayStartMenu::
 ;=================================
 	ld c, 8 ; there are 7 menu items with the pokedex
 	jr nz, .checkIfPastBottom
-	ld c, 6
+	ld c, 7
 ;	ld c, 7 ; there are 7 menu items with the pokedex
 ;	jr nz, .checkIfPastBottom
 ;	dec c ; there are only 6 menu items without the pokedex

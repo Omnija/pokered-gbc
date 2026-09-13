@@ -651,6 +651,22 @@ ENDC
 	ld a, 2
 	call FillMemory
 
+;===================================
+; Adding custom version AURA title
+;===================================
+	; Top row
+	ld hl, W2_TilesetPaletteMap + (7 * 20) + 7
+	ld bc, 7
+	ld a, 0
+	call FillMemory
+
+	; Bottom row
+	ld hl, W2_TilesetPaletteMap + (8 * 20) + 7
+	ld bc, 7
+	ld a, 0
+	call FillMemory
+;===================================
+
 	; Set the text at the bottom to grey
 	ld hl, W2_TilesetPaletteMap + 17 * 20
 	ld bc, 20

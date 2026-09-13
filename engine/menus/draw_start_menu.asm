@@ -4,7 +4,7 @@ DrawStartMenu::
 ; menu with pokedex
 	hlcoord 10, 0
 ;=================================
-; Addding Key items to startmenu
+; Adding Key items to start menu
 ;=================================
 	ld b, $10            ; 16 rows: room for 8 entries
 ;	ld b, $0e
@@ -14,7 +14,7 @@ DrawStartMenu::
 ; shorter menu if the player doesn't have the pokedex
 	hlcoord 10, 0
 ;=================================
-; Addding Key items to startmenu
+; Adding Key items to start menu
 ;=================================
 	ld b, $0e
 ;	ld b, $0c
@@ -39,7 +39,7 @@ DrawStartMenu::
 	CheckEvent EVENT_GOT_POKEDEX
 ; case for not having pokedex
 ;=================================
-; Addding Key items to startmenu
+; Adding Key items to start menu
 ;=================================
 	ld a, $07
 ;	ld a, $06
@@ -49,7 +49,7 @@ DrawStartMenu::
 	ld de, StartMenuPokedexText
 	call PrintStartMenuItem
 ;=================================
-; Addding Key items to startmenu
+; Adding Key items to start menu
 ;=================================
 	ld a, $08
 ;	ld a, $07
@@ -73,10 +73,10 @@ DrawStartMenu::
 	bit 6, a ; is the player using the link feature?
 ; case for not using link feature
 	ld de, StartMenuSaveText
-	jr z, .printSaveOrResetText
+;	jr z, .printSaveOrResetText
 ; case for using link feature
-	ld de, StartMenuResetText
-.printSaveOrResetText
+;	ld de, StartMenuResetText
+;.printSaveOrResetText
 	call PrintStartMenuItem
 	ld de, StartMenuOptionText
 	call PrintStartMenuItem
@@ -100,10 +100,10 @@ DrawStartMenu::
 ;=======================================
 .printDayNightText
 	; display boder
-	coord hl, 1, 0
-	lb bc, 3, 7
+	coord hl, 0, 0
+	lb bc, 3, 8
 	call TextBoxBorder
-	coord hl, 3, 2
+	coord hl, 2, 2
 	
 	; display night or day
 	call CheckDayNight
@@ -133,12 +133,12 @@ StartMenuItemText:
 ;=================================
 StartMenuKeysText:
 	db "KEY@"
-
+;=================================
 StartMenuSaveText:
 	db "SAVE@"
 
-StartMenuResetText:
-	db "RESET@"
+;StartMenuResetText:
+;	db "RESET@"
 
 StartMenuExitText:
 	db "EXIT@"
@@ -168,45 +168,39 @@ PrintStartMenuItem:
 ;==================================
 ; Adding Start menu descriptions
 ;==================================
+DrawMenuDescription::
 ; prints a short blurb about the
 ; current selection, just like in GSC
-DrawMenuDescription::
-; prepare the background
-	hlcoord 0, 13
-	lb bc, 5, 10
+	; display border
+	coord hl, 0, 12
+	lb bc, 4, 8
+	call TextBoxBorder
+
+	; prepare the background
+	hlcoord 1, 13
+	lb bc, 1, 7
 	call ClearScreenArea
-	
-	call UpdateSprites ; stops sprites from appearing on description
 
-; determine which table to use
-	ld hl, wd72e
-	res 6, [hl]
-; use the table replacing "SAVE" with "RESET"
-	ld de, StartMenuDescriptionTable.LinkTable
-	jr nz, .check_pokedex
-; use regular table if we're not in link mode
-	ld de, StartMenuDescriptionTable
+	call UpdateSprites
 
-.check_pokedex
+	; determine menu entry
 	CheckEvent EVENT_GOT_POKEDEX
 	ld a, [wCurrentMenuItem]
 	jr nz, .got_table
-; shift one index forwards to reflect the fact that
-; we haven't gotten a dex yet
 	inc a
 
 .got_table
-; select the correct pointer to the entry, and then load
-; the entry into the DE register for use as a parameter for PlaceString
 	add a
 	ld l, a
 	ld h, 0
+	ld de, StartMenuDescriptionTable
 	add hl, de
+
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
 
-; finally, display the string.
+.place
 	hlcoord 1, 14
 	jp PlaceString
 ;==================================

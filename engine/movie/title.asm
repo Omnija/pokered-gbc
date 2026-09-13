@@ -55,11 +55,22 @@ DisplayTitleScreen:
 	ld bc, $10 tiles
 	ld a, BANK(PokemonLogoGraphics)
 	call FarCopyData2          ; second chunk
-	ld hl, Version_GFX
-	ld de, vChars2 tile $60 + (10 tiles - (Version_GFXEnd - Version_GFX) * 2) / 2
-	ld bc, Version_GFXEnd - Version_GFX
-	ld a, BANK(Version_GFX)
-	call FarCopyDataDouble
+	
+;===================================
+; Adding custom version AURA title
+;===================================
+	; Load aura into vChars2 tile $60 (Tile IDs $60-$6D)
+    ld hl, Version_GFX
+    ld de, vChars2 tile $60
+    ld bc, Version_GFXEnd - Version_GFX
+    ld a, BANK(Version_GFX)
+    call FarCopyData2
+;	ld hl, Version_GFX
+;	ld de, vChars2 tile $60 + (10 tiles - (Version_GFXEnd - Version_GFX) * 2) / 2
+;	ld bc, Version_GFXEnd - Version_GFX
+;	ld a, BANK(Version_GFX)
+;	call FarCopyDataDouble
+;===================================
 	call ClearBothBGMaps
 
 ; place tiles for pokemon logo (except for the last row)
@@ -120,10 +131,12 @@ DisplayTitleScreen:
 	call EnableLCD
 
 IF DEF(_RED)
-	ld a, STARTER1 ; which Pokemon to show first on the title screen
+	ld a, CHARILISK
+;	ld a, STARTER1 ; which Pokemon to show first on the title screen
 ENDC
 IF DEF(_BLUE)
-	ld a, STARTER2 ; which Pokemon to show first on the title screen
+	ld a, SPIRITOISE
+;	ld a, STARTER2 ; which Pokemon to show first on the title screen
 ENDC
 	ld [wTitleMonSpecies], a
 	call LoadTitleMonSprite
@@ -187,30 +200,47 @@ ENDC
 	ld c, 36
 	call DelayFrames
 	ld a, SFX_INTRO_WHOOSH
-	call PlaySound
+	call PlaySound	
+;===================================
+; Adding custom version AURA title
+;===================================
+	; Use the normal title BG map.
+	ld a, HIGH(vBGMap0)
+	ldh [hAutoBGTransferDest + 1], a
 
-; scroll game version in from the right
-	call PrintGameVersionOnTitleScreen
+	; Window completely off-screen.
+	; This is the important part.
 	ld a, SCREEN_HEIGHT_PX
 	ldh [hWY], a
-	ld d, 144
-.scrollTitleScreenGameVersionLoop
-	ld h, d
-	ld l, 64
-	call ScrollTitleScreenGameVersion
-	ld h, 0
-	ld l, 80
-	call ScrollTitleScreenGameVersion
-	ld a, d
-	add 4
-	ld d, a
-	and a
-	jr nz, .scrollTitleScreenGameVersionLoop
 
-	ld a, HIGH(vBGMap1)
-	call TitleScreenCopyTileMapToVRAM
-	call LoadScreenTilesFromBuffer2
-	call PrintGameVersionOnTitleScreen
+	; Animate the 56x16 version graphic.
+	call AnimateVersionAura
+
+	; Animate only the version graphic.
+;	call AnimateVersionAura
+	
+; scroll game version in from the right
+;	call PrintGameVersionOnTitleScreen
+;	ld a, SCREEN_HEIGHT_PX
+;	ldh [hWY], a
+;	ld d, 144
+;.scrollTitleScreenGameVersionLoop
+;	ld h, d
+;	ld l, 64
+;	call ScrollTitleScreenGameVersion
+;	ld h, 0
+;	ld l, 80
+;	call ScrollTitleScreenGameVersion
+;	ld a, d
+;	add 4
+;	ld d, a
+;	and a
+;	jr nz, .scrollTitleScreenGameVersionLoop
+;	ld a, HIGH(vBGMap1)
+;	call TitleScreenCopyTileMapToVRAM
+;	call LoadScreenTilesFromBuffer2
+;	call PrintGameVersionOnTitleScreen
+;===================================
 	call Delay3
 	call WaitForSoundToFinish
 	ld a, MUSIC_TITLE_SCREEN
@@ -219,19 +249,22 @@ ENDC
 	xor a
 	ld [wUnusedCC5B], a
 
+;===================================
+; Adding custom version AURA title
+;===================================
 ; Keep scrolling in new mons indefinitely until the user performs input.
 .awaitUserInterruptionLoop
 	ld c, 200
 	call CheckForUserInterruption
 	jr c, .finishedWaiting
-	call TitleScreenScrollInMon
-	ld c, 1
-	call CheckForUserInterruption
-	jr c, .finishedWaiting
-	farcall TitleScreenAnimateBallIfStarterOut
-	call TitleScreenPickNewMon
+;	call TitleScreenScrollInMon
+;	ld c, 1
+;	call CheckForUserInterruption
+;	jr c, .finishedWaiting
+;	farcall TitleScreenAnimateBallIfStarterOut
+;	call TitleScreenPickNewMon
 	jr .awaitUserInterruptionLoop
-
+;===================================
 .finishedWaiting
 	ld a, [wTitleMonSpecies]
 	call PlayCry
@@ -264,56 +297,61 @@ ENDC
 .doClearSaveDialogue
 	farjp DoClearSaveDialogue
 
-TitleScreenPickNewMon:
-	ld a, HIGH(vBGMap0)
-	call TitleScreenCopyTileMapToVRAM
+;===================================
+; Adding custom version AURA title
+; Disabled
+;===================================
+;TitleScreenPickNewMon:
+;	ld a, HIGH(vBGMap0)
+;	call TitleScreenCopyTileMapToVRAM
 
-.loop
+;.loop
 ; Keep looping until a mon different from the current one is picked.
-	call Random
-	and $f
-	ld c, a
-	ld b, 0
-	ld hl, TitleMons
-	add hl, bc
-	ld a, [hl]
-	ld hl, wTitleMonSpecies
+;	call Random
+;	and $f
+;	ld c, a
+;	ld b, 0
+;	ld hl, TitleMons
+;	add hl, bc
+;	ld a, [hl]
+;	ld hl, wTitleMonSpecies
 
 ; Can't be the same as before.
-	cp [hl]
-	jr z, .loop
+;	cp [hl]
+;	jr z, .loop
 
-	ld [hl], a
-	call LoadTitleMonSprite
+;	ld [hl], a
+;	call LoadTitleMonSprite
 
-	ld a, $90
-	ldh [hWY], a
-	ld d, 1 ; scroll out
+;	ld a, $90
+;	ldh [hWY], a
+;	ld d, 1 ; scroll out
 	; HAX; palette must be refreshed
-	farcall LoadTitleMonTilesAndPalettes
-	ret
+;	farcall LoadTitleMonTilesAndPalettes
+;	ret
 
-TitleScreenScrollInMon:
-	ld d, 0 ; scroll in
-	farcall TitleScroll
-	xor a
-	ldh [hWY], a
-	ret
+;TitleScreenScrollInMon:
+;	ld d, 0 ; scroll in
+;	farcall TitleScroll
+;	xor a
+;	ldh [hWY], a
+;	ret
 
-ScrollTitleScreenGameVersion:
-.wait
-	ldh a, [rLY]
-	cp l
-	jr nz, .wait
+;ScrollTitleScreenGameVersion:
+;.wait
+;	ldh a, [rLY]
+;	cp l
+;	jr nz, .wait
 
-	ld a, h
-	ldh [rSCX], a
+;	ld a, h
+;	ldh [rSCX], a
 
-.wait2
-	ldh a, [rLY]
-	cp h
-	jr z, .wait2
-	ret
+;.wait2
+;	ldh a, [rLY]
+;	cp h
+;	jr z, .wait2
+;	ret
+;===================================
 
 DrawPlayerCharacter:
 	ld hl, PlayerCharacterTitleGraphics
@@ -391,24 +429,160 @@ CopyrightTextString:
 	db   "@"
 
 INCLUDE "data/pokemon/title_mons.asm"
-
-; prints version text (red, blue)
+;===================================
+; Adding custom version AURA title
+;===================================
 PrintGameVersionOnTitleScreen:
-	hlcoord 7, 8
-	ld de, VersionOnTitleScreenText
-	jp PlaceString
+    hlcoord 7, 7
+    ld a, $60
+    ld b, 7
+.top
+    ld [hli], a
+    inc a
+    dec b
+    jr nz, .top
 
+    hlcoord 7, 8
+    ld a, $67
+    ld b, 7
+.bottom
+    ld [hli], a
+    inc a
+    dec b
+    jr nz, .bottom
+    ret
+; prints version text (red, blue)
+;PrintGameVersionOnTitleScreen:
+;	hlcoord 7, 8
+;	ld de, VersionOnTitleScreenText
+;	jp PlaceString
 
 ; these point to special tiles specifically loaded for that purpose and are not usual text
-VersionOnTitleScreenText:
-IF DEF(_RED)
-	db $60,$61,$7F,$65,$66,$67,$68,$69,"@" ; "Red Version"
-ENDC
-IF DEF(_BLUE)
-	db $61,$62,$63,$64,$65,$66,$67,$68,"@" ; "Blue Version"
-ENDC
-
+;VersionOnTitleScreenText:
+;IF DEF(_RED)
+;	db $60,$61,$7F,$65,$66,$67,$68,$69,"@" ; "Red Version"
+;ENDC
+;IF DEF(_BLUE)
+;	db $61,$62,$63,$64,$65,$66,$67,$68,"@" ; "Blue Version"
+;ENDC
+;===================================
 NintenText: db "NINTEN@"
 SonyText:   db "SONY@"
 
+;===================================
+; Adding custom version AURA title
+;===================================
+Version_GFX:
+IF DEF(_RED)
+	INCBIN "gfx/title/aura_red.2bpp"
+ENDC
+IF DEF(_BLUE)
+	INCBIN "gfx/title/aura_blue.2bpp"
+ENDC
+Version_GFXEnd:
+;===================================
+; Adding custom version AURA title
+;===================================
+AnimateVersionAura:
+	;----------------------------------------
+	; Blank ONLY the 7x2 version area.
+	;----------------------------------------
+	hlcoord 7, 7
+	ld a, $7F
+	ld b, 7
 
+.clearTop
+	ld [hli], a
+	dec b
+	jr nz, .clearTop
+
+	hlcoord 7, 8
+	ld b, 7
+
+.clearBottom
+	ld [hli], a
+	dec b
+	jr nz, .clearBottom
+
+	; Show blank version area.
+	ld a, HIGH(vBGMap0)
+	call TitleScreenCopyTileMapToVRAM
+	call Delay3
+
+	;----------------------------------------
+	; Column 0
+	;----------------------------------------
+	ld c, 0
+	call ShowVersionColumn
+	ld a, HIGH(vBGMap0)
+	call TitleScreenCopyTileMapToVRAM
+	call Delay3
+
+	; Column 1
+	ld c, 1
+	call ShowVersionColumn
+	ld a, HIGH(vBGMap0)
+	call TitleScreenCopyTileMapToVRAM
+	call Delay3
+
+	; Column 2
+	ld c, 2
+	call ShowVersionColumn
+	ld a, HIGH(vBGMap0)
+	call TitleScreenCopyTileMapToVRAM
+	call Delay3
+
+	; Column 3
+	ld c, 3
+	call ShowVersionColumn
+	ld a, HIGH(vBGMap0)
+	call TitleScreenCopyTileMapToVRAM
+	call Delay3
+
+	; Column 4
+	ld c, 4
+	call ShowVersionColumn
+	ld a, HIGH(vBGMap0)
+	call TitleScreenCopyTileMapToVRAM
+	call Delay3
+
+	; Column 5
+	ld c, 5
+	call ShowVersionColumn
+	ld a, HIGH(vBGMap0)
+	call TitleScreenCopyTileMapToVRAM
+	call Delay3
+
+	; Column 6
+	ld c, 6
+	call ShowVersionColumn
+	ld a, HIGH(vBGMap0)
+	call TitleScreenCopyTileMapToVRAM
+
+	ret
+;========================================================
+; Show one version column
+; C = 0..6
+;========================================================
+ShowVersionColumn:
+	push bc
+
+	; Top row
+	hlcoord 7, 7
+	ld b, 0
+	add hl, bc
+	ld a, c
+	add $60
+	ld [hl], a
+
+	; Bottom row
+	ld de, SCREEN_WIDTH
+	add hl, de
+	ld a, c
+	add $67
+	ld [hl], a
+
+	pop bc
+	ret
+;===================================
+	
