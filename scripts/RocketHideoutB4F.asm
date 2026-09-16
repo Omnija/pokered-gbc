@@ -141,6 +141,20 @@ RocketHideout4Text_4557a:
 
 RocketHideout4Text_4557f:
 	text_far _RocketHideout4Text_4557f
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+	text_promptbutton
+	text_asm
+	CheckEvent EVENT_GOT_SILPH_SCOPE
+	jp nz, TextScriptEnd
+
+	ld hl, SilphScopeReceivedText
+	call PrintText
+	SetEvent EVENT_GOT_SILPH_SCOPE
+
+    jp TextScriptEnd
+;=======================================
 	text_end
 
 RocketHideout4Text10:
@@ -203,6 +217,9 @@ RocketHideout4EndBattleText4:
 ;=======================================
 ; Adding Access keys instead of badges
 ;=======================================
+	CheckEvent EVENT_GOT_LIFT_KEY
+	jp nz, TextScriptEnd
+
 	ld hl, LiftKeyReceivedText
 	call PrintText
 	SetEvent EVENT_GOT_LIFT_KEY
@@ -211,9 +228,10 @@ RocketHideout4EndBattleText4:
 ;	ld a, HS_ROCKET_HIDEOUT_B4F_ITEM_5
 ;	ld [wMissableObjectIndex], a
 ;	predef ShowObject
+;===================================
 	jp TextScriptEnd
 	text_end
-;===================================
+
 
 RocketHideout4AfterBattleText4:
 	text_asm
@@ -234,18 +252,16 @@ RocketHideout4AfterBattleText4:
 RocketHideout4Text_455ec:
 	text_far _RocketHideout4Text_455ec
 	text_end
+
+
 ;=======================================
 ; Adding Access keys instead of badges
 ;=======================================
 LiftKeyReceivedText:
 	text_far _LiftKeyReceivedText
-	sound_get_key_item
-	text_promptbutton
 	text_end
-	
-;SilphScopeReceivedText:
-;	text_far _SilphScopeReceivedText
-;	sound_get_key_item
-;	text_promptbutton
-;	text_end
+
+SilphScopeReceivedText:
+	text_far _SilphScopeReceivedText
+	text_end
 ;=======================================

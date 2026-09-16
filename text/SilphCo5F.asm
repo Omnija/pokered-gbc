@@ -18,20 +18,19 @@ _SilphCo5BattleText2::
 
 _SilphCo5EndBattleText2::
 	text "Boom!"
-	prompt
+	done
+	
 ;=======================================
 ; Adding Access keys instead of badges
 ;=======================================
-_SilphCo5GotCardKeyText::
-	text "You better take"
-    line "this KEY CARD!"
-
-    para "<PLAYER> found"
+_CardKeyReceivedText::
+    text "<PLAYER> received"
     line "the CARD KEY!"
  ;   sound_get_key_item
-	prompt
-    done
+ 	prompt
+	text_end
 ;=======================================
+
 _SilphCo5AfterBattleText2::
 	text "It's not smart"
 	line "to pick a fight"

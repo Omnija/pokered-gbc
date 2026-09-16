@@ -18,9 +18,14 @@ _FuchsiaHouse3Text_561c2::
 	line "fish, young one!"
 
 	para "<PLAYER> received"
-	line "a @"
-	text_ram wcf4b
-	text "!@"
+;=================================
+; Adding Key items to start menu
+;=================================
+	line "a GOOD ROD!@"
+;	line "a @"
+;	text_ram wcf4b
+;	text "!@"
+;=================================
 	text_end
 
 _FuchsiaHouse3Text_56212::
@@ -36,9 +41,22 @@ _FuchsiaHouse3Text_56217::
 	line "biting?"
 	done
 
-_FuchsiaHouse3Text_5621c::
-	text "Oh no!"
+;=================================
+; Adding Key items to start menu
+;=================================
+;_FuchsiaHouse3Text_5621c::
+;	text "Oh no!"
 
-	para "You have no room"
-	line "for my gift!"
+;	para "You have no room"
+;	line "for my gift!"
+;	done
+;=================================
+; Adding Upgradable fishing rods
+;=================================
+_FuchsiaHouse3Text_5621e::
+	text "You should get"
+	line "a fishing rod"
+	cont "first!"
 	done
+;=================================
+	

@@ -128,6 +128,7 @@ Evolution_PartyMonLoop: ; loop over party mons
 	jr z, .mapEvo
 
 .mapEvoFailed
+	inc hl                       ; skip GLACEON
 	jp .nextEvoEntry2
 
 .mapEvo

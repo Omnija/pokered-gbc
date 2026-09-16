@@ -8,6 +8,17 @@ _RocketHideout4Text_4557f::
 	text "WHAT!"
 	line "This cannot be!"
 	prompt
+	
+;=======================================
+; Adding Access keys instead of badges
+;=======================================
+_SilphScopeReceivedText::
+    text "<PLAYER> received"
+	line "a SILPH SCOPE!"
+;   sound_get_key_item
+ 	prompt
+	text_end
+;=======================================
 
 _RocketHideout4Text_45584::
 	text "I see that you"
@@ -23,13 +34,7 @@ _RocketHideout4Text_45584::
 	line "aside this time!"
 
 	para "I hope we meet"
-	line "again..."
-;=======================================
-; Adding Access keys instead of badges
-;=======================================	
-	para "<PLAYER> received"
-	line "SILPH SCOPE!"
-;=======================================	
+	line "again..."	
 	done
 
 _RocketHideout4BattleText2::
@@ -83,11 +88,8 @@ _RocketHideout4Text_455ec::
 ;=======================================
 _LiftKeyReceivedText::
 	text "<PLAYER> received"
-	line "LIFT KEY!@"
+	line "the LIFT KEY!"
+ ;   sound_get_key_item
+	prompt
 	text_end
-	
-;_SilphScopeReceivedText::
-;	text "<PLAYER> received"
-;	line "SILPH SCOPE!@"
-;	text_end
 ;=======================================

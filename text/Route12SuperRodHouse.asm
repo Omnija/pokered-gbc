@@ -17,9 +17,14 @@ _Route12HouseText_564c5::
 	line "fish, young one!"
 
 	para "<PLAYER> received"
-	line "a @"
-	text_ram wcf4b
-	text "!@"
+;=================================
+; Adding Key items to start menu
+;=================================
+	line "a SUPER ROD!@"
+;	line "a @"
+;	text_ram wcf4b
+;	text "!@"
+;=================================
 	text_end
 
 _Route12HouseText_564ca::
@@ -52,11 +57,21 @@ _Route12HouseText_564d4::
 	para "Try fishing"
 	line "wherever you can!"
 	done
+;=================================
+; Adding Key items to start menu
+;=================================
+;_Route12HouseText_564d9::
+;	text "Oh no!"
 
-_Route12HouseText_564d9::
-	text "Oh no!"
-
-	para "I had a gift for"
-	line "you, but you have"
-	cont "no room for it!"
+;	para "I had a gift for"
+;	line "you, but you have"
+;	cont "no room for it!"
+;	done
+;=================================
+; Adding Upgradable fishing rods
+;=================================
+_Route12HouseText_564e0::
+	text "You should get"
+	line "a GOOD ROD first!"
 	done
+;=================================

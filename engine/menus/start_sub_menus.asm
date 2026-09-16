@@ -539,6 +539,38 @@ StartMenu_Keys::
 	inc b
 .skipBicycle
 
+	; Check bit for rods
+	ld a, [wd728]
+
+	; Old Rod
+	bit 3, a
+	jr z, .skipOldRod
+	ld a, OLD_ROD
+	ld [hli], a
+	inc b
+
+	.skipOldRod
+	ld a, [wd728]
+
+	; Good Rod
+	bit 4, a
+	jr z, .skipGoodRod
+	ld a, GOOD_ROD
+	ld [hli], a
+	inc b
+
+	.skipGoodRod
+	ld a, [wd728]
+
+	; Super Rod
+	bit 5, a
+	jr z, .skipSuperRod
+	ld a, SUPER_ROD
+	ld [hli], a
+	inc b
+
+.skipSuperRod
+
 	; POKé FLUTE
 	CheckEvent EVENT_GOT_POKE_FLUTE
 	jr z, .skipPokeFlute

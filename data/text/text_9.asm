@@ -543,13 +543,13 @@ _NetBallDescription::
 	text "Makes it easier"
 	line "to catch water"
 	cont "and bug #mon."
-	done
+	prompt
 	
 _DuskBallDescription::
 	text "Makes it easier to"
 	line "catch #mon in"
 	cont "caves or at night."
-	done
+	prompt	
 ;================================
 
 _FloorB2FDescription::

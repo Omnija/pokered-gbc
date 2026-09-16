@@ -17,9 +17,14 @@ _VermilionHouse2Text_560b6::
 	line "fish, young one!"
 
 	para "<PLAYER> received"
-	line "an @"
-	text_ram wcf4b
-	text "!@"
+;=================================
+; Adding Key items to start menu
+;=================================
+	line "an OLD ROD!@"
+;	line "an @"
+;	text_ram wcf4b
+;	text "!@"
+;=================================
 	text_end
 
 _VermilionHouse2Text_560bb::
@@ -46,10 +51,13 @@ _VermilionHouse2Text_560c5::
 	para "How are the fish"
 	line "biting?"
 	done
+;=================================
+; Adding Key items to start menu
+;=================================
+;_VermilionHouse2Text_560ca::
+;	text "Oh no!"
 
-_VermilionHouse2Text_560ca::
-	text "Oh no!"
-
-	para "You have no room"
-	line "for my gift!"
-	done
+;	para "You have no room"
+;	line "for my gift!"
+;	done
+;=================================

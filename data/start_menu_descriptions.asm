@@ -1,7 +1,6 @@
 ;================================
 ; Adding Start menu descriptions
 ;================================
-
 StartMenuDescriptionTable:
 	dw .Pokedex
 	dw .Pokemon

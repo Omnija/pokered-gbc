@@ -7,24 +7,44 @@ VermilionOldRodHouse_TextPointers:
 VermilionHouse2Text1:
 	text_asm
 	ld a, [wd728]
-	bit 3, a ; got old rod?
+	
+;=================================	
+; Upgradable fishing rods
+;=================================
+	; Already have Good Rod?
+	bit 4, a
 	jr nz, .got_item
+
+	; Already have Super Rod?
+	bit 5, a
+	jr nz, .got_item
+;=================================
+	
+	; Already have Old Rod?
+	bit 3, a
+	jr nz, .got_item
+	; No rod yet - offer Old Rod
 	ld hl, VermilionHouse2Text_560b1
 	call PrintText
 	call YesNoChoice
 	ld a, [wCurrentMenuItem]
 	and a
-	jr nz, .refused
-	lb bc, OLD_ROD, 1
-	call GiveItem
-	jr nc, .bag_full
+	jr nz, .refused	
+;=================================
+; Adding Key items to start menu
+;=================================
+;	lb bc, OLD_ROD, 1
+;	call GiveItem
+;	jr nc, .bag_full
+	; Give Old Rod
 	ld hl, wd728
 	set 3, [hl] ; got old rod
 	ld hl, VermilionHouse2Text_560b6
 	jr .done
-.bag_full
-	ld hl, VermilionHouse2Text_560ca
-	jr .done
+;.bag_full
+;	ld hl, VermilionHouse2Text_560ca
+;	jr .done
+;=================================	
 .refused
 	ld hl, VermilionHouse2Text_560c0
 	jr .done
@@ -51,7 +71,9 @@ VermilionHouse2Text_560c0:
 VermilionHouse2Text_560c5:
 	text_far _VermilionHouse2Text_560c5
 	text_end
-
-VermilionHouse2Text_560ca:
-	text_far _VermilionHouse2Text_560ca
-	text_end
+;=================================
+; Adding Key items to start menu
+;=================================
+;VermilionHouse2Text_560ca:
+;	text_far _VermilionHouse2Text_560ca
+;	text_end

@@ -557,7 +557,6 @@ TradeEvoAllowList:
     db HAUNTER
 	db ONIX
 	db SCYTHER
-	db CHANSEY
 	db SEADRA
 	db EEVEE
 	db POLIWHIRL

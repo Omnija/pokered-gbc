@@ -52,7 +52,7 @@ RedisplayStartMenu::
 	ld a, [wCurrentMenuItem]
 	
 ;=================================
-; Addding Key items to start menu
+; Adding Key items to start menu
 ;=================================
 	ld c, 8 ; there are 7 menu items with the pokedex
 	jr nz, .checkIfPastBottom

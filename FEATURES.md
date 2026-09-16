@@ -57,6 +57,8 @@
 		- Key Items and HM's do not use bag space
 		- EXP.ALL is now toggleable
 		- Key dedicated section on the start menu
+		- Temp key items are still items
+			- Oak's Parcel, Bike Voucher, Fossils
 	- Access/Progression KEY Items located in the player info 
 		- Shows how many have been acquired
 		- Press A to show which ones have been obtained
@@ -84,7 +86,8 @@
 	- When awakened or thawed can attack same turn
 	- Crystal Audio Engine & songs
 	- Instant Text options
-	
+	- Fishing rods are now upgradable
+
 ## Features from different generations
 
 [Generation II - IV]
@@ -134,6 +137,12 @@
 	- Daycare exp = 1/2 your level per step
 	- Ai leaders/trainer bug fixes
 	- Plenty of under the hood generic bugs fixes
+
+	- Key item changes (end battle aquired and not pick ups)
+		- Secret Key dropped by the scientist
+		- Card Key dropped by the rocket grunt
+		- Lift Key dropped by rocket grunt
+		- Silph Scope is now dropped by Giovanni
 
 	- Animation changes
 		- Agility

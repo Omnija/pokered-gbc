@@ -25,15 +25,12 @@ _Mansion4EndBattleText2::
 ;=======================================
 ; Adding Access keys instead of badges
 ;=======================================
-_Mansion5GotSecretKeyText::
-	text "You better take"
-    line "the SECRET KEY!"
-
-    para "<PLAYER> found"
+_SecretKeyReceivedText::
+    text "<PLAYER> received"
     line "the SECRET KEY!"
  ;   sound_get_key_item
-	prompt
-    done
+ 	prompt
+	text_end
 ;=======================================
 
 _Mansion4AfterBattleText2::
