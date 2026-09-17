@@ -1511,8 +1511,8 @@ EeveeEvosMoves:
 	db EV_TRADE, 1, SYLVEON
 	; Seafoam Islands B1F-B4F
 	db EV_MAP, SEAFOAM_ISLANDS_B1F, SEAFOAM_ISLANDS_B4F, GLACEON ; Map Evolution
-	db EV_NIGHT, 1, UMBREON
-	db EV_DAY, 1, ESPEON  
+	db EV_NIGHT, 25, UMBREON
+	db EV_DAY, 25, ESPEON  
 	db 0
 ; Learnset
 	db 16, GROWL

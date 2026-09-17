@@ -5198,7 +5198,12 @@ CriticalHitTest:
 	ld b, $ff                    ; cap at 255/256
 	jr .noFocusEnergyUsed
 .focusEnergyUsed
-	srl b
+;===================================
+; Adding focus energy/dire hit fix
+;===================================
+    sla b
+;	srl b
+;===================================
 .noFocusEnergyUsed
 	ld hl, HighCriticalMoves     ; table of high critical hit moves
 .Loop

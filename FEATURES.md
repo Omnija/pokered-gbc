@@ -137,6 +137,11 @@
 	- Daycare exp = 1/2 your level per step
 	- Ai leaders/trainer bug fixes
 	- Plenty of under the hood generic bugs fixes
+		- Status fixes
+		- Battle fixes
+		- AI fixes
+		- Move fixes
+		- Item fixes
 
 	- Key item changes (end battle aquired and not pick ups)
 		- Secret Key dropped by the scientist

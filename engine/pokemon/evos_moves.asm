@@ -72,7 +72,33 @@ Evolution_PartyMonLoop: ; loop over party mons
 ; not trade evolution
 	ld a, [wLinkState]
 	cp LINK_STATE_TRADING
-	jr z, Evolution_PartyMonLoop ; if trading, go the next mon
+	
+;================================
+; Adding trade back NPC
+; ev_trade not being first fix
+;================================
+	jr nz, .notTrading
+
+	ld a, b
+	cp EV_ITEM
+	jr z, .skipTradeEvo3
+	cp EV_MAP
+	jr z, .skipTradeEvo3
+
+	inc hl
+	inc hl
+	jr .evoEntryLoop
+
+.skipTradeEvo3
+	inc hl
+	inc hl
+	inc hl
+	jr .evoEntryLoop
+
+.notTrading
+;	jr z, Evolution_PartyMonLoop ; if trading, go the next mon
+;================================
+
 	ld a, b
 	cp EV_ITEM
 	jp z, .checkItemEvo
@@ -128,7 +154,7 @@ Evolution_PartyMonLoop: ; loop over party mons
 	jr z, .mapEvo
 
 .mapEvoFailed
-	inc hl                       ; skip GLACEON
+	inc hl                       ; skip
 	jp .nextEvoEntry2
 
 .mapEvo
