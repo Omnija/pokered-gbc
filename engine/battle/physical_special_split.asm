@@ -1,7 +1,6 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Physical/Special Split - Mateo
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
 _PhysicalSpecialSplit:: ;Determines if a move is Physical or Special
 	ld a, [wTempMoveID]
 	ld c,a

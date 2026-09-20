@@ -68,13 +68,13 @@ SleepEffect:
 	call BattleRandom
 	and $7
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
 ; Adding sleep turn only last max 6
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
     cp $7
     jr z, .setSleepCounter
+;======================================
 	
-	jr z, .setSleepCounter
 	ld [de], a
 	call PlayCurrentMoveAnimation2
 	ld hl, FellAsleepText
@@ -518,9 +518,26 @@ UpdateStatDone:
 	ld hl, MonsStatsRoseText
 	call PrintText
 
+;===================================
+; Adding BRN/PAR re-applying fix
+;===================================
+	ld a, c
+	and a
+	jr z, .applyBurn
+	cp 2
+	jr nz, .doneStatusPenalty
+	call QuarterSpeedDueToParalysis
+	jr .doneStatusPenalty
+
+.applyBurn
+	call HalveAttackDueToBurn
+
+.doneStatusPenalty
+	ret
 ; these shouldn't be here
-	call QuarterSpeedDueToParalysis ; apply speed penalty to the player whose turn is not, if it's paralyzed
-	jp HalveAttackDueToBurn ; apply attack penalty to the player whose turn is not, if it's burned
+;	call QuarterSpeedDueToParalysis ; apply speed penalty to the player whose turn is not, if it's paralyzed
+;	jp HalveAttackDueToBurn ; apply attack penalty to the player whose turn is not, if it's burned
+;===================================
 
 RestoreOriginalStatModifier:
 	pop hl
@@ -707,12 +724,28 @@ UpdateLoweredStatDone:
 	                              ; even to those not affected by the stat-up move (will be boosted further)
 	ld hl, MonsStatsFellText
 	call PrintText
+;===================================
+; Adding BRN/PAR re-applying fix
+;===================================
+	ld a, c
+	and a
+	jr z, .applyBurn
+	cp 2
+	jr nz, .doneStatusPenalty
+	call QuarterSpeedDueToParalysis
+	jr .doneStatusPenalty
 
+.applyBurn
+	call HalveAttackDueToBurn
+
+.doneStatusPenalty
+	ret
 ; These where probably added given that a stat-down move affecting speed or attack will override
 ; the stat penalties from paralysis and burn respectively.
 ; But they are always called regardless of the stat affected by the stat-down move.
-	call QuarterSpeedDueToParalysis
-	jp HalveAttackDueToBurn
+;	call QuarterSpeedDueToParalysis
+;	jp HalveAttackDueToBurn
+;===================================
 
 CantLowerAnymore_Pop:
 	pop de
@@ -1442,6 +1475,50 @@ DefenseUpSideEffectSuccess:
 	ld [wPlayerMoveEffect], a
 	jp StatModifierUpEffect
 ; New type move effects END
+
+;========================================
+; Adding Modernize Tri Attack move	
+;========================================
+TriAttackEffect:
+	call CheckTargetSubstitute
+	ret nz
+
+	call BattleRandom
+	cp 51
+	ret nc
+
+	call BattleRandom
+	cp 85
+	jr c, .burn
+	cp 170
+	jr c, .freeze
+	ld a, PARALYZE_SIDE_EFFECT1
+	jr .set
+
+.burn
+	ld a, BURN_SIDE_EFFECT1
+	jr .set
+
+.freeze
+	ld a, FREEZE_SIDE_EFFECT
+
+.set
+	ld b, a
+	ldh a, [hWhoseTurn]
+	and a
+	ld a, b
+	jr nz, .enemy
+	ld [wPlayerMoveEffect], a
+	jr .go
+
+.enemy
+	ld [wEnemyMoveEffect], a
+
+.go
+	ld a, 1
+	ld [wAnimationType], a
+	jp FreezeBurnParalyzeEffect
+;========================================
 
 MoveWasDisabledText:
 	text_far _MoveWasDisabledText

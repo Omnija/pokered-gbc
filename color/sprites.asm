@@ -187,7 +187,6 @@ ColorNonOverworldSprites::
 	ld d, a
 	ld a, 2
 	ldh [rSVBK], a
-
 	; If the absorb animation is playing, it's always green. (Needed for leech seed)
 	ld a, d
 	cp ABSORB
@@ -208,6 +207,12 @@ ColorNonOverworldSprites::
 	ld a, d
 	cp TRI_ATTACK
 	ld a, ELECTRIC
+	jr z, .gotType
+
+	; Ember is always Fire/red
+	ld a, d
+	cp EMBER
+	ld a, FIRE
 	jr z, .gotType
 
 	ldh a, [hWhoseTurn]
@@ -261,6 +266,10 @@ LoadAnimationTilesetPalettes:
 ; ==========================================
 ; Adding Poké Ball battle animation colors
 ; ==========================================
+	ld a, [wAnimationID]
+	cp TOSS_ANIM
+	jr nz, .doneBallPalette
+	
 	ld a, [wcf91]
 ;================================
 ; Adding new pokeballs Net/Dusk

@@ -267,6 +267,22 @@ StartBattle:
 	pop bc
 	predef FlagActionPredef
 	call LoadBattleMonFromParty
+
+;=================================
+; Adding TEMP status battle test
+;=================================
+	; TEMP TEST: force Burn on player
+;	ld a, 1 << BRN
+;	ld [wBattleMonStatus], a
+
+	; TEMP TEST: force Poison on player
+;	ld a, 1 << PSN
+;	ld [wBattleMonStatus], a
+
+	; TEMP TEST: force Paralyze on player
+;	ld a, 1 << PARA
+;	ld [wBattleMonStatus], a
+;=================================
 	call LoadScreenTilesFromBuffer1
 	call SendOutMon
 	jr MainInBattleLoop
@@ -573,16 +589,59 @@ HandlePoisonBurnLeechSeed:
 	jr z, .notBurnedOrPoisoned
 	push hl
 	ld hl, HurtByPoisonText
+
+;=======================================
+; Adding BURN/PSN seperate animations
+;=======================================
+	xor a
+	ld [wAnimationType], a
+
 	ld a, [de]
 	and 1 << BRN
 	jr z, .poisoned
+
+	; --- BURN ---
 	ld hl, HurtByBurnText
+	call PrintText
+
+	ld a, [wMoveType]
+	push af
+
+	; Target burned Pokémon
+	ldh a, [hWhoseTurn]
+	xor 1
+	ldh [hWhoseTurn], a
+
+	ld a, EMBER
+	call PlayMoveAnimation
+
+	; Restore original side
+	ldh a, [hWhoseTurn]
+	xor 1
+	ldh [hWhoseTurn], a
+
+	pop af
+	ld [wMoveType], a
+	jr .done
+
 .poisoned
 	call PrintText
-	xor a
-	ld [wAnimationType], a
 	ld a, BURN_PSN_ANIM
-	call PlayMoveAnimation   ; play burn/poison animation
+	call PlayMoveAnimation
+
+.done
+;	ld a, [de]
+;	and 1 << BRN
+;	jr z, .poisoned
+;	ld hl, HurtByBurnText
+;.poisoned
+;	call PrintText
+;	xor a
+;	ld [wAnimationType], a
+;	ld a, BURN_PSN_ANIM
+;	call PlayMoveAnimation   ; play burn/poison animation
+;=======================================
+
 	pop hl
 	call HandlePoisonBurnLeechSeed_DecreaseOwnHP
 .notBurnedOrPoisoned
@@ -862,11 +921,11 @@ FaintEnemyPokemon:
 ; was congruent to 0 modulo 256.
 	xor a
 	ld [wPlayerBideAccumulatedDamage], a
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;=================================
 ; Fix Bide link cable host status
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;=================================
 	ld hl, wEnemyStatsToDouble ; clear enemy statuses
-	
+;;=================================	
 	ld [hli], a
 	ld [hli], a
 	ld [hli], a
@@ -2820,7 +2879,7 @@ MoveSelectionMenu:
 	ldh [hUILayoutFlags], a
 
 ;==========================================
-; Adding Super/Not effective indicators
+; Adding Move effective indicators
 ;==========================================
 	call PrintMoveEffectivenessIcons
 ;==========================================
@@ -3952,13 +4011,14 @@ CheckPlayerStatusConditions:
 	ld hl, wPlayerBattleStatus1
 	ld a, [hl]
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================
 ; Fix for Fly/Dig Invulnerable status
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================
 	; clear bide, thrashing, charging up, trapping moves such as wrap (already cleared for confusion damage), and invulnerable moves
 	and ~((1 << STORING_ENERGY) | (1 << THRASHING_ABOUT) | (1 << CHARGING_UP) | (1 << USING_TRAPPING_MOVE) | (1 << INVULNERABLE))
 ;	; clear bide, thrashing, charging up, and trapping moves such as warp (already cleared for confusion damage)
 ;	and $ff ^ ((1 << STORING_ENERGY) | (1 << THRASHING_ABOUT) | (1 << CHARGING_UP) | (1 << USING_TRAPPING_MOVE))
+;=======================================
 	ld [hl], a
 	ld a, [wPlayerMoveEffect]
 	cp FLY_EFFECT
@@ -5484,12 +5544,12 @@ ApplyAttackToPlayerPokemon:
 ; it's possible for the enemy to do 0 damage with Psywave, but the player always does at least 1 damage
 .loop
 	call BattleRandom
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 ; Fix psywave desyncs link cable
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=================================
 	and a
 	jr z, .loop
-
+;=================================
 	cp b
 	jr nc, .loop
 	ld b, a
@@ -5987,11 +6047,11 @@ MoveHitTest:
 	jr z, .checkForDigOrFlyStatus
 ; This code is buggy. It's supposed to prevent HP draining moves from working on substitutes.
 ; Since CheckTargetSubstitute overwrites a with either $00 or $01, it never works.
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;================================================
 ; Fix HP draining moves substitution break/miss
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;================================================
 	ld a, [de]
-	
+;================================================	
 	cp DRAIN_HP_EFFECT
 	jp z, .moveMissed
 	cp DREAM_EATER_EFFECT
@@ -7980,10 +8040,10 @@ PhysicalSpecialSplit:
 	ld a, [wTempMoveID]
 	ret
 ;==========================================
-; Adding Super/Not effective indicators
+; Adding Move effective indicators
 ;==========================================
-; ▷ = not very effective
-; ▶ = super effective
+; X = not very effective
+; ! = super effective
 ; blank = neutral / support / empty
 ;==========================================
 PrintMoveEffectivenessIcons:

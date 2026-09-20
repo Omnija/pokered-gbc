@@ -35,6 +35,24 @@ HealEffect_:
 	ld a, [hl]
 	and a
 	ld [hl], 2 ; clear status and set number of turns asleep to 2
+	
+;===================================
+; Adding REST fix for badly poison
+;===================================
+	ld hl, wPlayerBattleStatus3
+	ld de, wPlayerToxicCounter
+	ldh a, [hWhoseTurn]
+	and a
+	jr z, .clearToxic
+	ld hl, wEnemyBattleStatus3
+	ld de, wEnemyToxicCounter
+
+.clearToxic
+	res BADLY_POISONED, [hl]
+	xor a
+	ld [de], a
+;===================================
+	
 	ld hl, StartedSleepingEffect ; if mon didn't have an status
 	jr z, .printRestText
 	ld hl, FellAsleepBecameHealthyText ; if mon had an status

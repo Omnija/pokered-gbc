@@ -135,13 +135,27 @@
 	- Restored Gym leader names on trainer card
 	- Thrown pokeballs have individual colours & redesigned
 	- Daycare exp = 1/2 your level per step
-	- Ai leaders/trainer bug fixes
-	- Plenty of under the hood generic bugs fixes
+	- Plenty of under the hood generic bugs fixes amongst those below
 		- Status fixes
-		- Battle fixes
-		- AI fixes
+			- Infinite FRZ status
+			- Badly PSN status
+			- BRN/PAR re-apply stats down fix?
+			- Badges re-apply stats fix
+		- Ai leaders/trainer bug fixes
+			- Blaine / Cooltrainer super effective fix
+			- Lorelei's Dewgong glitch fix
+			- Sabrina's Alakazam glitch fix
+			- Trainer potion fix
 		- Move fixes
+			- Focus Energy crit fix
+			- REST clears badly poison fix
+			- Psywave desyncs link cable fix
+			- Dual type move effectiveness fix
+			- HP draining moves substitution break/miss fix
+			- Bide link cable host status fix
+			- Fly/Dig Invulnerable status fix
 		- Item fixes
+			- Dire Hit cit fix
 
 	- Key item changes (end battle aquired and not pick ups)
 		- Secret Key dropped by the scientist
@@ -149,9 +163,11 @@
 		- Lift Key dropped by rocket grunt
 		- Silph Scope is now dropped by Giovanni
 
-	- Animation changes
+	- Animation move changes
 		- Agility
 		- Double Edge enemy fix
+		- Tri Attacks with fire,ice and lightning effects
+			- Applies 20% status BRN/FRZ/PAR
 
 	- Fixed Typing
 		- Ghost super effective Psychic 

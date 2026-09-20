@@ -436,21 +436,18 @@ SECTION "New Pokemon Features", ROMX
 INCLUDE "engine/pokemon/mon_gender.asm"
 INCLUDE "engine/pokemon/mon_shiny.asm"
 ;===========================================
-; Adding Physical/Special Split - Mateo
-INCLUDE "engine/battle/physical_special_split.asm"
-;===========================================
 ; Adding Day and night cycle
 ; Modified version of Mayze's system
 INCLUDE "data/wild/handle_nightmons.asm"
 
-SECTION "Trainer Features", ROMX
+SECTION "New Trainer Features", ROMX
 ;===========================================
 ; Adding Trainer Names/Levels/Moves
 ; Relocated from trainer_ai.asm
 INCLUDE "engine/battle/read_trainer_party.asm"
 INCLUDE "data/trainers/parties.asm"
 
-SECTION "Overworld Features", ROMX
+SECTION "New Overworld Features", ROMX
 INCLUDE "engine/overworld/item_shortcuts.asm"
 INCLUDE "engine/overworld/step_counters.asm"
 
@@ -471,6 +468,11 @@ INCLUDE "engine/menus/item_descriptions.asm"
 ;===========================================
 ; Adding Automatic Repel System - Mateo
 INCLUDE "engine/overworld/automatic_repel.asm"
+
+SECTION "New Battle Features", ROMX
+;===========================================
+; Adding Physical/Special Split - Mateo
+INCLUDE "engine/battle/physical_special_split.asm"
 
 SECTION "Player Overflowing", ROMX
 ;===========================================

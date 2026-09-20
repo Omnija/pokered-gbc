@@ -811,17 +811,27 @@ AgilityAnim:
 ;===================================
 ; Adding Agility better animations
 ;===================================
-	; fast speed burst
-	battle_anim AGILITY, SE_MOVE_MON_HORIZONTALLY
-	battle_anim AGILITY, SE_RESET_MON_POSITION
-	battle_anim AGILITY, SE_MOVE_MON_HORIZONTALLY
-	battle_anim AGILITY, SE_RESET_MON_POSITION
+	; Bright speed flash
+	battle_anim AGILITY, SE_LIGHT_SCREEN_PALETTE
 
-	; second quick burst
+	; First speed burst
 	battle_anim AGILITY, SE_MOVE_MON_HORIZONTALLY
-	battle_anim AGILITY, SE_RESET_MON_POSITION
+	battle_anim NO_MOVE, SE_RESET_MON_POSITION
 	battle_anim AGILITY, SE_MOVE_MON_HORIZONTALLY
-	battle_anim AGILITY, SE_RESET_MON_POSITION
+	battle_anim NO_MOVE, SE_RESET_MON_POSITION
+
+	; Brief pause
+	battle_anim NO_MOVE, SE_DELAY_ANIMATION_10
+
+	; Second speed burst
+	battle_anim AGILITY, SE_MOVE_MON_HORIZONTALLY
+	battle_anim NO_MOVE, SE_RESET_MON_POSITION
+	battle_anim AGILITY, SE_MOVE_MON_HORIZONTALLY
+	battle_anim NO_MOVE, SE_RESET_MON_POSITION
+
+	; Finish with another quick flash
+	battle_anim NO_MOVE, SE_DARK_SCREEN_FLASH
+	battle_anim NO_MOVE, SE_RESET_SCREEN_PALETTE
 
 ;	battle_anim AGILITY, SE_LIGHT_SCREEN_PALETTE
 ;	battle_anim NO_MOVE, SE_RESET_SCREEN_PALETTE
@@ -1224,9 +1234,27 @@ ConversionAnim:
 	db -1 ; end
 
 TriAttackAnim:
-	battle_anim TRI_ATTACK, SE_DARK_SCREEN_FLASH
+;	battle_anim TRI_ATTACK, SE_DARK_SCREEN_FLASH
 	battle_anim NO_MOVE, SUBANIM_4D, 1, 6
+;	battle_anim NO_MOVE, SE_DARK_SCREEN_FLASH
+;========================================
+; Adding Modernize Tri Attack move	
+;========================================
+	battle_anim THUNDER, SE_DARK_SCREEN_PALETTE
 	battle_anim NO_MOVE, SE_DARK_SCREEN_FLASH
+	; Fire
+	battle_anim NO_MOVE, SUBANIM_20, 1, 6
+	battle_anim NO_MOVE, SUBANIM_20, 1, 6
+
+	; Ice
+	battle_anim NO_MOVE, SUBANIM_2F, 0, 16
+
+	; Electric
+
+	battle_anim NO_MOVE, SUBANIM_2B, 1, 6
+	battle_anim NO_MOVE, SE_DARK_SCREEN_FLASH
+	battle_anim NO_MOVE, SE_RESET_SCREEN_PALETTE
+;========================================
 	db -1 ; end
 
 SuperFangAnim:
