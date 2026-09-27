@@ -500,7 +500,7 @@ PrintPlayTime:
 	ld de, wPlayTimeHours
 	lb bc, 1, 3
 	call PrintNumber
-	ld [hl], $6d
+	ld [hl], ":"
 	inc hl
 	ld de, wPlayTimeMinutes
 	lb bc, LEADING_ZEROES | 1, 2
@@ -513,6 +513,12 @@ SaveScreenInfoText:
 	next "TIME@"
 
 DisplayOptionMenu:
+;=================================
+; Adding Version Label
+;=================================
+	call ClearScreen
+;=================================
+
 	hlcoord 0, 0
 	ld b, 3
 	ld c, 18

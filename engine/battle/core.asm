@@ -414,7 +414,7 @@ MainInBattleLoop:
 ;==============================
 ; Adding move priority system
 ;==============================
-	call HandleMovePriority
+	farcall HandleMovePriority
 	; c = player priority, e = enemy priority
 	ld a, c
 	cp e
@@ -526,54 +526,6 @@ MainInBattleLoop:
 	call DrawHUDsAndHPBars
 	call CheckNumAttacksLeft
 	jp MainInBattleLoop
-
-;==============================
-; Adding move priority system
-;==============================
-HandleMovePriority:
-; This subroutine modifies registers a, hl, bc, and de
-; The player's priority value will be stored in register c and 
-; the enemy's priority value will be stored in register e.
-; These values will be compared after the 'ret' instruction is called
-
-        ld a, [wPlayerSelectedMove]
-        ld b, a
-        ld hl, PriorityMovesList
-        ld c, 7           ; no priority is 7
-.playerPriorityMoveLoop
-        ld a, [hli]       ; load the move ID from priority list and 
-                          ; increment address to the priority value address
-        cp b              ; compare with move being used
-        jr z, .playerUsingPriorityMove
-        inc a             ; if at end of list: -1 + 1 = 0xFF + 0x01 = 0
-        jr z, .noPlayerPriorityMove
-        inc hl            ; increment address to the next move
-        jr .playerPriorityMoveLoop
-.playerUsingPriorityMove
-        ld c, [hl]        ; get new priority value 
-.noPlayerPriorityMove
-
-; Now check enemy priority 
-        ld a, [wEnemySelectedMove]
-        ld d, a
-        ld hl, PriorityMovesList
-        ld e, 7           ; no priority is 7
-.enemyPriorityMoveLoop
-        ld a, [hli]       ; load the move ID from priority list and 
-                          ; increment address to the priority value address
-        cp d              ; compare with move being used
-        jr z, .enemyUsingPriorityMove
-        inc a             ; if at end of list: -1 + 1 = 0xFF + 0x01 = 0
-        jr z, .noEnemyPriorityMove
-        inc hl            ; increment address to the next move
-        jr .enemyPriorityMoveLoop
-.enemyUsingPriorityMove
-        ld e, [hl]        ; get new priority value 
-.noEnemyPriorityMove
-        ret
-
-INCLUDE "data/battle/priority_moves.asm"
-;==============================
 
 HandlePoisonBurnLeechSeed:
 	ld hl, wBattleMonHP
@@ -1982,9 +1934,9 @@ SendOutMon:
 	hlcoord 4, 11
 	predef AnimateSendingOutMon
 
-;;;;;;;;;;;;;;;;
-; Adding Shiny
-;;;;;;;;;;;;;;;;	
+;============================
+; Adding Shiny sparkly anim
+;============================	
 	ld de, wBattleMonDVs
 	callfar IsMonShiny
 	jr z, .noFlash
@@ -1992,7 +1944,7 @@ SendOutMon:
 	res 1, [hl]
 	callfar PlayShinySparkleAnimation
 .noFlash
-	
+;===========================
 	ld a, [wcf91]
 	call PlayCry
 	call PrintEmptyString
@@ -2062,10 +2014,9 @@ ELSE
 	call CenterMonName
 	call PlaceString
 ENDC
-
-;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Shiny/Gender
-;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
+; Adding Shiny/Gender charmap
+;=============================
 	coord hl, 17, 8
 	ld a, [wBattleMonSpecies]
 	ld de, wBattleMonDVs
@@ -2074,7 +2025,7 @@ ENDC
 	ld de, wBattleMonDVs
 	call PrintMonShiny
 	coord de, 17, 11 ; right end
-
+;===========================
 	ld hl, wBattleMonSpecies
 	ld de, wLoadedMon
 	ld bc, wBattleMonDVs - wBattleMonSpecies
@@ -2139,16 +2090,28 @@ IF GEN_2_GRAPHICS
 ELSE
 	hlcoord 6, 1 ; was 4
 ENDC
-
-;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Shiny/Gender
-;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
+; Adding Shiny/Gender charmap
+;=============================
 	ld a, [wEnemyMonSpecies]
 	ld de, wEnemyMonDVs
 	call PrintMonGender
 	coord hl, 9, 1
 	ld de, wEnemyMonDVs
 	call PrintMonShiny
+;===========================
+;=====================================
+; Adding Day and night cycle charmap
+;=====================================
+    call CheckDayNight
+    ld a, "<NIGHT>"       ; Load night icon
+    jr c, .gotTimeIcon
+    ld a, "<DAY>"         ; Load day icon
+.gotTimeIcon
+    hlcoord 2, 1         ; X=10, Y=1 puts it right next to the Shiny icon
+    ld [hl], a
+;=====================================
+	; Restores hl for the Level/Status condition
 	coord hl, 4, 1
 
 	push hl
@@ -2264,9 +2227,9 @@ CenterMonName:
 	pop de
 	ret
 
-;;;;;;;;;;;;;;;;
-; Adding Gender
-;;;;;;;;;;;;;;;;;	
+;=======================
+; Adding Gender charmap
+;=======================
 PrintMonGender:
 	ld [wTempGender], a
 	push hl
@@ -2285,10 +2248,10 @@ PrintMonGender:
 	pop hl
 	ld [hl], a
 	ret
-
-;;;;;;;;;;;;;;;;
-; Adding Shiny
-;;;;;;;;;;;;;;;;	
+;=======================
+;===========================
+; Adding Shiny text charmap
+;===========================
 PrintMonShiny:
 	push hl
 	callfar IsMonShiny
@@ -2301,17 +2264,7 @@ PrintMonShiny:
 	pop hl
 	ld [hl], a
 	ret	
-
-;=======================================
-; Adding Day and night cycle
-; Modified version of Mayze's system
-;=======================================
-;BattleDayText:
-;	db "|DAY|@"
-
-;BattleNightText:
-;	db "|NIGHT|@"
-; =======================================	
+;===========================
 
 DisplayBattleMenu::
 	call LoadScreenTilesFromBuffer1 ; restore saved screen
@@ -2322,30 +2275,6 @@ DisplayBattleMenu::
 	call PrintEmptyString
 	call SaveScreenTilesToBuffer1
 .nonstandardbattle
-
-;=======================================
-; Adding Day and night cycle
-; Modified version of Mayze's system
-;=======================================
-	; Draw day/night box using the same method as start menu
-;	coord hl, 13, -1
-;	lb bc, 1, 5
-;	call TextBoxBorder
-	
-;	coord hl, 3, 3
-;	call CheckDayNight
-;	jr c, .nightBattleText
-	
-;	ld de, BattleDayText
-;	jr .gotBattleTimeText
-	
-;.nightBattleText
-;	ld de, BattleNightText
-	
-;.gotBattleTimeText
-;	call PlaceString
-; =======================================
-
 	ld a, [wBattleType]
 	cp BATTLE_TYPE_SAFARI
 	ld a, BATTLE_MENU_TEMPLATE

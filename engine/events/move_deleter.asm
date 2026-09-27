@@ -1,7 +1,6 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Deleter - Mateo
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
 MoveDeleterText1::
 	text_asm
 	ld hl, MoveDeleterGreetingText
@@ -34,7 +33,6 @@ MoveDeleterText1::
 	ld a, [wDeletableMoves]
 	cp 2
 	jr nc, .chooseMove
-	pop bc
 	ld hl, MoveDeleterOneMoveText
 	call PrintText
 	jp TextScriptEnd

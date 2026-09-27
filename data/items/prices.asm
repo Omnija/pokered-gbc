@@ -78,9 +78,9 @@ ItemPrices::
 	money 0     ; GOOD_ROD
 	money 0     ; SUPER_ROD
 	money 0     ; PP_UP
-	money 0     ; ETHER
+	money 1400     ; ETHER normally 0
 	money 0     ; MAX_ETHER
-	money 0     ; ELIXER
+	money 2000     ; ELIXER normally 0
 	money 0     ; MAX_ELIXER
 ;================================
 ; Adding new pokeballs Net/Dusk

@@ -41,9 +41,9 @@ _Museum2FText6::
 _Museum2FText7::
 	text "Meteorite that"
 	line "fell on MT.MOON."
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=====================================
 ; Adding Expanding Tilesets Technique
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=====================================
 ;	cont "(MOON STONE?)"
-
+;=====================================
 	done

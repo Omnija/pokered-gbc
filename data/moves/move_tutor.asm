@@ -1,7 +1,6 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Relearner/Tutor/Deleter - Mateo
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
 MoveTutorMoves: ; A list of all moves taught by move tutors, their location as a comment
 	db HYPER_BEAM			  ; Saffron City House
 	db SOLARBEAM 			  ; Saffron City House

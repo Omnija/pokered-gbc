@@ -13,9 +13,19 @@ DisplayLinkBattleVersusTextBox:
 	call PlaceString
 ; place bold "VS" tiles between the names
 	hlcoord 9, 8
-	ld a, $69
+;=============================
+; Adding BOLD_V wildcard name	
+;=============================
+	ld a, "<BOLD_V>" ; $69
+;	ld a, $69
+;=============================
 	ld [hli], a
-	ld [hl], $6a
+;=============================
+; Adding BOLD_S wildcard name	
+;=============================
+	ld [hl], "<BOLD_S>" ; $6a
+;	ld [hl], $6a
+;=============================	
 	xor a
 	ld [wUpdateSpritesEnabled], a
 	callfar SetupPlayerAndEnemyPokeballs

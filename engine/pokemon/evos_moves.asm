@@ -321,28 +321,26 @@ Evolution_PartyMonLoop: ; loop over party mons
 ; Adding learn skipped multi level evo move
 ;===========================================
 	push bc
-	ld a, [wCurEnemyLVL]	; load the final level into a.
-	ld c, a	; load the final level to over to c
-	ld a, [wTempCoins1]	; load the evolution level into a
-	ld b, a	; load the evolution level over to b
+	ld a, [wCurEnemyLVL]	; final level
+	ld c, a
+
+	ld a, [wTempLevel]		; evolution level
+	ld b, a
 	dec b
-.inc_level	; marker for looping back 
-	inc b	;increment 	the current evolution level
-	ld a, b	;put the evolution level in a
-	ld [wCurEnemyLVL], a	;and reset the final level to the evolution level
-	push bc	;save b & c on the stack as they hold the currently tracked evolution level a true final level
+
+.inc_level
+	inc b
+	ld a, b
+	ld [wCurEnemyLVL], a
+
+	push bc
 	call LearnMoveFromLevelUp
-	pop bc	;get the current evolution and final level values back from the stack
-	ld a, b	;load the current evolution level into a
-	cp c	;compare it with the final level
-	jr nz, .inc_level	;loop back again if final level has not been reached
-	
 	pop bc
-	
-	jr .skipfix_end
-	call LearnMoveFromLevelUp
-	
-.skipfix_end
+
+	ld a, b
+	cp c
+	jr nz, .inc_level
+	pop bc
 ;====================================
 ;	call LearnMoveFromLevelUp
 ;====================================

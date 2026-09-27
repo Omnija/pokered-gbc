@@ -20,11 +20,11 @@ StartMenuDescriptionTable:
 	next "party@"
 
 .Item:
-	db "Backpack"
+	db "Usable"
 	next "items@"
 
 .Key:
-	db "Key"
+	db "Backpack"
 	next "items@"
 
 .Player:

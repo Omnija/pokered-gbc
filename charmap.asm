@@ -2,12 +2,13 @@
 
 ; Control characters (see home/text.asm)
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Restoring Japanese Town Map
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	charmap "<LF>",		 $1f ; "line feed", used on town map names
-
 	charmap "<NULL>",    $00
+;====================================
+; Adding Restored Japanese Town Map
+;====================================
+	; 1 pixel down line/cont/next is 2
+	charmap "<LF>",		 $1f ; "line feed", used on town map names
+;====================================
 	charmap "<PAGE>",    $49
 	charmap "<PKMN>",    $4a ; "<PK><MN>"
 	charmap "<_CONT>",   $4b ; implements "<CONT>"
@@ -20,7 +21,12 @@
 	charmap "<RIVAL>",   $53 ; wRivalName
 	charmap "#",         $54 ; "POKé"
 	charmap "<CONT>",    $55
-	charmap "<……>",      $56 ; "……"
+;=====================================
+; Adding Expanding Tilesets Technique
+;=====================================
+	charmap "<..>",      $56 ; "……"
+;	charmap "<……>",      $56 ; "……"
+;=====================================
 	charmap "<DONE>",    $57
 	charmap "<PROMPT>",  $58
 	charmap "<TARGET>",  $59
@@ -33,32 +39,33 @@
 
 ; Actual characters (from gfx/font/font_extra.png)
 
-	charmap "<BOLD_A>",  $60 ; unused
-	charmap "<BOLD_B>",  $61 ; unused
-	charmap "<BOLD_C>",  $62 ; unused
-	charmap "<BOLD_D>",  $63 ; unused
-	charmap "<BOLD_E>",  $64 ; unused
-	charmap "<BOLD_F>",  $65 ; unused
-	charmap "<BOLD_G>",  $66 ; unused
-	charmap "<BOLD_H>",  $67 ; unused
-	charmap "<BOLD_I>",  $68 ; unused
-	charmap "<BOLD_V>",  $69
-	charmap "<BOLD_S>",  $6a
-	charmap "<BOLD_L>",  $6b ; unused
-	charmap "<BOLD_M>",  $6c ; unused
-	charmap "<COLON>",   $6d ; colon with tinier dots than ":"
-	charmap "ぃ",         $6e ; hiragana small i, unused
-	charmap "ぅ",         $6f ; hiragana small u, unused
+;	charmap "<BOLD_A>",  $60 ; unused
+;	charmap "<BOLD_B>",  $61 ; unused
+;	charmap "<BOLD_C>",  $62 ; unused
+;	charmap "<BOLD_D>",  $63 ; unused
+;	charmap "<BOLD_E>",  $64 ; unused
+;	charmap "<BOLD_F>",  $65 ; unused
+;	charmap "<BOLD_G>",  $66 ; unused
+;	charmap "<BOLD_H>",  $67 ; unused
+;	charmap "<BOLD_I>",  $68 ; unused
+;	charmap "<BOLD_V>",  $69
+;	charmap "<BOLD_S>",  $6a
+;	charmap "<BOLD_L>",  $6b ; unused
+;	charmap "<BOLD_M>",  $6c ; unused
+;	charmap "<COLON>",   $6d ; colon with tinier dots than ":"
+;	charmap "ぃ",         $6e ; hiragana small i, unused
+;	charmap "ぅ",         $6f ; hiragana small u, unused
 	charmap "‘",         $70 ; opening single quote
 	charmap "’",         $71 ; closing single quote
 	charmap "“",         $72 ; opening quote
 	charmap "”",         $73 ; closing quote
-	charmap "·",         $74 ; middle dot, unused
-	charmap "…",         $75 ; ellipsis
-	charmap "ぁ",         $76 ; hiragana small a, unused
-	charmap "ぇ",         $77 ; hiragana small e, unused
-	charmap "ぉ",         $78 ; hiragana small o, unused
+;	charmap "·",         $74 ; middle dot, unused
+;	charmap "…",         $75 ; ellipsis
+;	charmap "ぁ",         $76 ; hiragana small a, unused
+;	charmap "ぇ",         $77 ; hiragana small e, unused
+;	charmap "ぉ",         $78 ; hiragana small o, unused
 
+	; Border tiles
 	charmap "┌",         $79
 	charmap "─",         $7a
 	charmap "┐",         $7b
@@ -72,8 +79,8 @@
 	charmap "<LV>",      $6e
 
 	charmap "<to>",      $70 ; narrow "to"
-
-	charmap "『",         $72 ; Japanese opening quote, unused
+	
+;	charmap "『",         $72 ; Japanese opening quote, unused
 	charmap "<ID>",      $73
 	charmap "№",         $74
 
@@ -83,19 +90,8 @@
 	charmap "′",         $60 ; gfx/pokedex/pokedex.png
 	charmap "″",         $61 ; gfx/pokedex/pokedex.png
 
-;===============================
-; Adding same pp as move select
-;===============================
-	; needed for StatusScreen (see engine/pokemon/status_screen.asm)
-;	charmap "<BOLD_P>",  $72 ; gfx/font/P.1bpp
-;===============================
-
-
 	; needed for LoadTownMap_Fly (see engine/items/town_map.asm)
 	charmap "▲",         $ed ; gfx/town_map/up_arrow.1bpp
-
-	; needed for PrintAlphabet (see engine/menus/naming_screen.asm)
-	charmap "<ED>",      $f0 ; gfx/font/ED.1bpp
 
 ; Actual characters (from gfx/font/font.png)
 
@@ -166,17 +162,25 @@
 	charmap "'s",        $bd
 	charmap "'t",        $be
 	charmap "'v",        $bf
+	
+;===============================
+; Adding Day/night to font
+	charmap "<NIGHT>",  $ce
+	charmap "<DAY>",    $cf
+;===============================
 ;==============================
 ; Adding new arrows to fonts
 ;==============================
+	charmap "<BOLD_P>", $DA ; Relocated from tile
+	charmap "<BALL>",   $DB ; pokeball icon
 	charmap "◁", 		$DC ; hollow left
 	charmap "◀", 		$DD ; full left
 	charmap "▲", 		$DE ; arrow up
-;;;;;;;;;;;;;;;;
-; Adding Shiny
-;;;;;;;;;;;;;;;;
+;===========================
+; Adding Shiny icon to font
+;===========================
 	charmap "<SHINY>",	 $DF ; sparkly
-	
+;===========================	
 	charmap "'",         $e0
 	charmap "<PK>",      $e1
 	charmap "<MN>",      $e2
@@ -189,10 +193,16 @@
 	charmap "!",         $e7
 	charmap ".",         $e8
 
+;=========================
+; Relocated  V,S and ED 
+;=========================
+	charmap "<BOLD_V>",  $e9 ; Relocated from extra_battle_front
 ;	charmap "ァ",         $e9 ; katakana small a, unused
-	charmap "<ball>",    $e9 ; this is a pokeball
-	charmap "ゥ",         $ea ; katakana small u, unused
-	charmap "ェ",         $eb ; katakana small e, unused
+	charmap "<BOLD_S>",  $ea ; Relocated from extra_battle_front
+;	charmap "ゥ",         $ea ; katakana small u, unused
+	charmap "<ED>",      $eb ; Relocated tile to here
+;	charmap "ェ",         $eb ; katakana small e, unused
+;=========================
 
 	charmap "▷",         $ec ; hollow right
 	charmap "▶",         $ed ; full right
@@ -200,7 +210,11 @@
 	charmap "♂",         $ef
 	charmap "¥",         $f0
 	charmap "×",         $f1
-	charmap "<DOT>",     $f2 ; decimal point; same as "." in English
+;================================
+; Now unused, replaced with "."
+;================================
+;	charmap "<DOT>",     $f2 ; decimal point; same as "." in English
+;================================
 	charmap "/",         $f3
 	charmap ",",         $f4
 	charmap "♀",         $f5

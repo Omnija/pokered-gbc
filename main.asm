@@ -272,8 +272,8 @@ INCLUDE "engine/gfx/screen_effects.asm"
 
 
 SECTION "Predefs", ROMX
-
-INCLUDE "engine/events/give_pokemon.asm"
+; Moved code out to 
+;INCLUDE "engine/events/give_pokemon.asm"
 INCLUDE "engine/predefs.asm"
 
 
@@ -398,15 +398,19 @@ INCLUDE "engine/items/itemfinder.asm"
 SECTION "Vending Machine", ROMX
 
 INCLUDE "engine/events/vending_machine.asm"
-;===========================================
-; Moved from home to engine/pkm CalcStats
+;=============================================
+; Relocated from home to engine/pkm CalcStats
 INCLUDE "engine/pokemon/calc_stats.asm"
 
 SECTION "Itemfinder 2", ROMX
 
 INCLUDE "engine/menus/league_pc.asm"
 INCLUDE "engine/events/hidden_items.asm"
-
+;===========================================
+; Relocated to "Bank1E"
+INCLUDE "engine/movie/evolution.asm"
+INCLUDE "engine/overworld/elevator.asm"
+INCLUDE "engine/items/tm_prices.asm"
 
 SECTION "bank1E", ROMX
 
@@ -419,9 +423,11 @@ INCLUDE "engine/overworld/dust_smoke.asm"
 INCLUDE "data/moves/animations.asm"
 INCLUDE "data/battle_anims/subanimations.asm"
 INCLUDE "data/battle_anims/frame_blocks.asm"
-INCLUDE "engine/movie/evolution.asm"
-INCLUDE "engine/overworld/elevator.asm"
-INCLUDE "engine/items/tm_prices.asm"
+;===========================================
+; Relocated to "Itemfinder 2"
+;INCLUDE "engine/movie/evolution.asm"
+;INCLUDE "engine/overworld/elevator.asm"
+;INCLUDE "engine/items/tm_prices.asm"
 
 INCLUDE "color/animations.asm"
 
@@ -431,6 +437,7 @@ INCLUDE "color/animations.asm"
 ;===========================================
 
 SECTION "New Pokemon Features", ROMX
+
 ;===========================================
 ; Adding Pokemon Shiny & Genders
 INCLUDE "engine/pokemon/mon_gender.asm"
@@ -441,6 +448,7 @@ INCLUDE "engine/pokemon/mon_shiny.asm"
 INCLUDE "data/wild/handle_nightmons.asm"
 
 SECTION "New Trainer Features", ROMX
+
 ;===========================================
 ; Adding Trainer Names/Levels/Moves
 ; Relocated from trainer_ai.asm
@@ -452,6 +460,7 @@ INCLUDE "engine/overworld/item_shortcuts.asm"
 INCLUDE "engine/overworld/step_counters.asm"
 
 SECTION "New NPC Features", ROMX
+
 ;===========================================
 ; Adding Relearner/Tutor/Deleter - Mateo
 INCLUDE "engine/events/move_relearner.asm"
@@ -462,6 +471,7 @@ INCLUDE "engine/events/move_deleter.asm"
 INCLUDE "engine/events/daycare_breeding.asm"
 
 SECTION "New Item Features", ROMX
+
 ;===========================================
 ; Adding Item Descriptions (Info) - Mateo
 INCLUDE "engine/menus/item_descriptions.asm"
@@ -470,11 +480,16 @@ INCLUDE "engine/menus/item_descriptions.asm"
 INCLUDE "engine/overworld/automatic_repel.asm"
 
 SECTION "New Battle Features", ROMX
+
 ;===========================================
 ; Adding Physical/Special Split - Mateo
 INCLUDE "engine/battle/physical_special_split.asm"
+;============================================
+; Adding Move Priority
+INCLUDE "engine/battle/move_priority.asm"
 
 SECTION "Player Overflowing", ROMX
+
 ;===========================================
 ; Adding Female Player - Mateo
 INCLUDE "gfx/fishing.asm" ; Bank1E
@@ -485,7 +500,8 @@ INCLUDE "engine/overworld/player_flying_animations.asm" ; engine/overworld/playe
 ; Relocating from "HOME" overworld
 INCLUDE "home/overflow.asm" ; home/overworld.asm
 
-SECTION "Moved Codes", ROMX
+SECTION "Relocated Codes", ROMX
+
 ;===========================================
 ; Relocated from trainers.asm
 INCLUDE "data/trainers/encounter_types.asm"
@@ -508,4 +524,7 @@ INCLUDE "engine/battle/fishing_encounters.asm"
 ; Moved from bank 1 to here
 INCLUDE "data/items/prices.asm"
 INCLUDE "data/items/names.asm"
+;===========================================
+; Moved from predef bank
+INCLUDE "engine/events/give_pokemon.asm"
 ;===========================================

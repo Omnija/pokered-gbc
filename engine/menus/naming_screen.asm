@@ -94,8 +94,13 @@ DisplayNamingScreen:
 	call RunPaletteCommand
 
 	call LoadHpBarAndStatusTilePatterns
-	call LoadEDTile
-
+	
+;===============================
+; Relocated to charmap fonts
+;===============================
+	ld [hl], "<ED>" ; Writes the $EF tile to the current screen coordinate
+;	call LoadEDTile
+;===============================
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding All Unique Party Menu Sprite Icons
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -339,17 +344,21 @@ DisplayNamingScreen:
 	ld [wTopMenuItemX], a
 	jp EraseMenuCursor
 
-LoadEDTile:
-	ld de, ED_Tile
-	ld hl, vFont tile $70
-	ld bc, (ED_TileEnd - ED_Tile) / $8
+;===============================
+; Relocated to charmap fonts
+;===============================
+;LoadEDTile:
+;	ld de, ED_Tile
+;	ld hl, vFont tile $70
+;	ld bc, (ED_TileEnd - ED_Tile) / $8
 	; to fix the graphical bug on poor emulators
 	;lb bc, BANK(ED_Tile), (ED_TileEnd - ED_Tile) / $8
-	jp CopyVideoDataDouble
+;	jp CopyVideoDataDouble
 
-ED_Tile:
-	INCBIN "gfx/font/ED.1bpp"
-ED_TileEnd:
+;ED_Tile:
+;	INCBIN "gfx/font/ED.1bpp"
+;ED_TileEnd:
+;===============================
 
 PrintAlphabet:
 	xor a
@@ -483,7 +492,7 @@ PrintNamingText:
 ; =============================================
 ;	farcall WriteMonPartySpriteOAMBySpecies
 	farcall LoadSinglePartyMonSprite
-	
+; =============================================	
 ; =============================================
 ; RELOAD FONT AFTER SPRITE LOADED
 ; =============================================
@@ -496,9 +505,16 @@ PrintNamingText:
 	call GetMonName
 	hlcoord 4, 1
 	call PlaceString
-	ld hl, $1
-	add hl, bc
-	ld [hl], "の" ; leftover from Japanese version; blank tile $c9 in English
+;=====================================
+; Adding Expanding Tilesets Technique
+;=====================================
+	ld h, b
+	ld l, c
+    ld [hl], "'s"
+;	ld hl, $1
+;	add hl, bc
+;	ld [hl], "の" ; leftover from Japanese version; blank tile $c9 in English
+;=====================================
 	hlcoord 1, 3
 	ld de, NicknameTextString
 	jr .placeString

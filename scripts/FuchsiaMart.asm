@@ -16,6 +16,7 @@ FuchsiaMartText3:
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Freeing home space from mart
+; Added ETHER
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 FuchsiaCashierText:
-	script_mart ULTRA_BALL, GREAT_BALL, SUPER_POTION, REVIVE, FULL_HEAL, SUPER_REPEL
+	script_mart ULTRA_BALL, GREAT_BALL, SUPER_POTION, REVIVE, ETHER, FULL_HEAL, SUPER_REPEL

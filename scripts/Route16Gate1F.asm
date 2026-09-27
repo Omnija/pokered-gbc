@@ -83,8 +83,14 @@ Route16GateScript3:
 	ret
 
 Route16GateScript_49755:
-	ld b, BICYCLE
-	jp IsItemInBag
+;=================================
+; Adding Key items to start menu
+;=================================
+	CheckEvent EVENT_GOT_BICYCLE
+	ret nz
+;	ld b, BICYCLE
+;	jp IsItemInBag
+;=================================
 
 Route16Gate1F_TextPointers:
 	dw Route16GateText1

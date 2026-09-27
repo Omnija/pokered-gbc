@@ -654,13 +654,13 @@ KadabraEvosMoves:
 	db EV_TRADE, 1, ALAKAZAM
 	db 0
 ; Learnset
-	db 16, CONFUSION
+;	db 16, CONFUSION
 	db 20, DISABLE
-;	db 27, PSYBEAM
+	db 27, PSYBEAM
 	db 31, RECOVER
 	db 38, PSYCHIC_M
 	db 42, REFLECT
-	db EVOLUTION_MOVE, PSYBEAM
+	db EVOLUTION_MOVE, CONFUSION
 	db 0
 
 GravelerEvosMoves:
@@ -1206,13 +1206,13 @@ LeafeonEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 13, WRAP
-	db 15, POISONPOWDER
-	db 18, SLEEP_POWDER
-	db 21, STUN_SPORE
+	db 13, QUICK_ATTACK
+	db 21, LEECH_SEED
 	db 26, ACID
-	db 33, RAZOR_LEAF
+	db 33, VINE_WHIP
+;	db 33, RAZOR_LEAF
 	db 42, SLAM
+	db EVOLUTION_MOVE, RAZOR_LEAF
 	db 0
 
 ;MissingNo50EvosMoves:
@@ -1225,12 +1225,13 @@ EspeonEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 16, CONFUSION
+	db 16, QUICK_ATTACK
 	db 20, DISABLE
 	db 27, PSYBEAM
 	db 31, RECOVER
 	db 38, PSYCHIC_M
 	db 42, REFLECT
+	db EVOLUTION_MOVE, CONFUSION
 	db 0
 
 ;MissingNo51EvosMoves:
@@ -1245,11 +1246,11 @@ UmbreonEvosMoves:
 ; Learnset
 	db 16, QUICK_ATTACK
 	db 25, SEISMIC_TOSS
-	db 30, GUILLOTINE
 	db 36, FOCUS_ENERGY
-	db 43, BITE
+	db 43, CRUNCH
 	db 49, SLASH
 	db 54, DARK_PULSE
+	db EVOLUTION_MOVE, BITE
 	db 0
 
 VulpixEvosMoves:
@@ -1527,13 +1528,14 @@ FlareonEvosMoves:
 	db 0
 ; Learnset
 	db 27, QUICK_ATTACK
-	db 31, EMBER
+;	db 31, EMBER
 	db 37, TAIL_WHIP
 	db 40, BITE
 	db 42, LEER
 	db 44, FIRE_SPIN
 	db 48, RAGE
 	db 54, FLAMETHROWER
+	db EVOLUTION_MOVE, EMBER
 	db 0
 
 JolteonEvosMoves:
@@ -1541,13 +1543,14 @@ JolteonEvosMoves:
 	db 0
 ; Learnset
 	db 27, QUICK_ATTACK
-	db 31, THUNDERSHOCK
+;	db 31, THUNDERSHOCK
 	db 37, TAIL_WHIP
 	db 40, THUNDER_WAVE
 	db 42, DOUBLE_KICK
 	db 44, AGILITY
 	db 48, PIN_MISSILE
 	db 54, THUNDER
+	db EVOLUTION_MOVE, THUNDERSHOCK
 	db 0
 
 VaporeonEvosMoves:
@@ -1555,13 +1558,14 @@ VaporeonEvosMoves:
 	db 0
 ; Learnset
 	db 27, QUICK_ATTACK
-	db 31, WATER_GUN
+;	db 31, WATER_GUN
 	db 37, TAIL_WHIP
 	db 40, BITE
 	db 42, ACID_ARMOR
 	db 44, HAZE
 	db 48, MIST
 	db 54, HYDRO_PUMP
+	db EVOLUTION_MOVE, WATER_GUN
 	db 0
 
 MachopEvosMoves:

@@ -1,8 +1,8 @@
 MapNames:
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Restoring Japanese Town Map
-; <LF>
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
+; Adding Restored Japanese Town Map
+; <LF> charmap
+;====================================
 PalletTownName:      db "PALLET<LF>TOWN@"
 ViridianCityName:    db "VIRIDIAN<LF>CITY@"
 PewterCityName:      db "PEWTER<LF>CITY@"

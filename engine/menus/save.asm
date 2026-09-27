@@ -678,8 +678,12 @@ DisplayChangeBoxMenu:
 
 .notFull
 ;=========================================
-
-	ld [hl], $e9 ; place pokeball tile next to box name if box not empty
+;=============================
+; Adding BALL wildcard name	
+;=============================
+	ld [hl], "<BALL>"
+;	ld [hl], $e9 ; place pokeball tile next to box name if box not empty
+;=============================
 .skipPlacingPokeball
 	add hl, bc
 	inc de

@@ -59,12 +59,12 @@ PlaceNextChar::
 	ret
 
 .NotTerminator
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Restoring Japanese Town Map
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;====================================
+; Adding Restored Japanese Town Map
+;====================================
 	cp "<LF>"
 	jr z, .line_feed
-
+;====================================
 	cp "<NEXT>"
 	jr nz, .NotNext
 	ld bc, 2 * SCREEN_WIDTH
@@ -103,7 +103,12 @@ PlaceNextChar::
 	dict "<TM>",      TMChar
 	dict "<TRAINER>", TrainerChar
 	dict "<CONT>",    ContText
-	dict "<……>",      SixDotsChar
+;=====================================
+; Adding Expanding Tilesets Technique
+;=====================================
+	dict "<..>",      SixDotsChar
+;	dict "<……>",      SixDotsChar
+;=====================================
 	dict "<DONE>",    DoneText
 	dict "<PROMPT>",  PromptText
 	dict "<PKMN>",    PlacePKMN
@@ -567,7 +572,13 @@ TextCommand_DOTS::
 	ld l, c
 
 .loop
-	ld a, "…"
+;=====================================
+; Adding Expanding Tilesets Technique
+;=====================================
+	ld a, "."
+;	ld a, "…"
+;=====================================
+
 	ld [hli], a
 	push de
 	call Joypad

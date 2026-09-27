@@ -266,7 +266,7 @@ wShinyMonFlag::
 ; ===================================
 ; Adding Storing pokemon level
 ; ===================================
-;wTempLevel::
+wTempLevel::
 ; ===================================
 ; Adding Pokemon male/female gender
 ; ===================================
@@ -2922,21 +2922,24 @@ wWalkBikeSurfState::
 ;=====================================
 ; Adding Female Player - Mateo
 ; ====================================
-wPlayerGender:: ds 1
+wPlayerGender:: 
+	ds 1
 	; $00 = male
 	; $01 = female
 ;=======================================
 ; Adding Day and night cycle
 ; Modified version of Mayze's system
 ;=======================================
-wDayNightState:: ds 1
+wDayNightState:: 
+	ds 1
    ; $00 = day
    ; $01 = night
 ;=====================================
 ; Adding ExtraFlags Variable
 ; Use this for w/e needs a check
 ;=====================================
-wExtraFlags:: ds 1
+wExtraFlags:: 
+	ds 1
 	; bit 0 = 
 	; bit 1 = Set trainer rematch available
 	; bit 2 = 

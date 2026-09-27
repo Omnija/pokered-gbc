@@ -46,6 +46,7 @@ IndigoPokecenterText5:
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Freeing home space from mart
+; Added Max Revive and Elixer
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 IndigoCashierText:
-	script_mart ULTRA_BALL, GREAT_BALL, FULL_RESTORE, MAX_POTION, FULL_HEAL, REVIVE, MAX_REPEL
+	script_mart ULTRA_BALL, GREAT_BALL, FULL_RESTORE, MAX_POTION, FULL_HEAL, ELIXER, REVIVE, MAX_REVIVE, MAX_REPEL, 

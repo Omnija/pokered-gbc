@@ -21,7 +21,7 @@ rept 11 ; Padding
 endr
 ELSE
 
-; Moved to trainers folder
+; Relocated to trainers folder
 RedPicFront:: INCBIN "gfx/trainers/trainers/red.pic"
 ENDC
 

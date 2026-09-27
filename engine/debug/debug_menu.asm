@@ -105,10 +105,11 @@ TestBattle:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; This function gives you a way to waste a turn, never know when you'll need it.
 ; Alternatively, add a move to test.
+	; move 1
 	ld hl, wPartyMon1Moves
-	ld a, SPLASH
+	ld a, AGILITY
 	ld [hli], a
-
+	
 	; Fight against a
 	; level 20 Rhydon.
 	ld a, RHYDON

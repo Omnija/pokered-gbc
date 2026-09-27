@@ -22,10 +22,10 @@ SetIshiharaTeam:
 
 IshiharaTeam:
 	db EXEGGUTOR, 90
-	db SHELLDER, 10
+	db STEELIX, 40
 	db JOLTEON, 56
 	db DUGTRIO, 56
-	db EEVEE, 5
+	db ARTICUNO, 50
 IF DEF(_DEBUG)
 	db PIKACHU, 5
 ENDC
@@ -44,9 +44,9 @@ IF DEF(_DEBUG)
 	; Get all badges except Earth Badge.
 	ld a, $ff ^ (1 << BIT_EARTHBADGE)
 	ld [wObtainedBadges], a
-
-;	SetEvent EVENT_GOT_BICYCLE
-;	SetEvent EVENT_GOT_TOWN_MAP
+	SetEvent EVENT_GOT_SECRET_KEY
+	SetEvent EVENT_GOT_BICYCLE
+	SetEvent EVENT_GOT_POKE_FLUTE
 	SetEvent EVENT_GOT_HM01
 	
 	call SetIshiharaTeam
@@ -88,7 +88,7 @@ IF DEF(_DEBUG)
 
 	; Pikachu gets Surf.
 	ld hl, wPartyMon6Moves + 2
-	ld a, SURF
+	ld a, EMBER
 	ld [hl], a
 	ld hl, wPartyMon6PP + 2
 	ld a, 15
@@ -141,6 +141,7 @@ DebugSetPokedexEntries:
 DebugItemsList:
 	db NET_BALL, 10
 	db DUSK_BALL, 10
+	db MASTER_BALL, 50
 	db HP_UP, 50
 	db IRON, 50
 	db PROTEIN, 50
@@ -150,12 +151,14 @@ DebugItemsList:
 ;	db S_S_TICKET, 1
 	db ESCAPE_ROPE, 99
 	db RARE_CANDY, 99
+	db DIRE_HIT, 25
+	db X_ATTACK, 25
 ;	db SECRET_KEY, 1
 ;	db CARD_KEY, 1
 ;	db LIFT_KEY, 1
 ;	db EXP_ALL, 1
-	db OLD_ROD, 1
-	db SUPER_ROD, 1
+;	db OLD_ROD, 1
+;	db SUPER_ROD, 1
 	db -1 ; end
 
 DebugUnusedList:

@@ -325,19 +325,19 @@ IF GEN_2_GRAPHICS
 ;=======================================
 ; Adding Custom Poké Ball palettes
 ;=======================================
-	const PAL_POKEBALL
-	const PAL_GREATBALL
-	const PAL_ULTRABALL
-	const PAL_MASTERBALL
-	const PAL_SAFARIBALL
-	const PAL_NETBALL
-	const PAL_DUSKBALL
+	; const PAL_POKEBALL
+	; const PAL_GREATBALL
+	; const PAL_ULTRABALL
+	; const PAL_MASTERBALL
+	; const PAL_SAFARIBALL
+	; const PAL_NETBALL
+	; const PAL_DUSKBALL
 ;=======================================	
 ; ======================================
 ; Adding SHINY palettes starting point
 ; ======================================
 ; Change this when adding/removing trainers or pokemons
-NUM_MON_PALETTES EQU 207
+NUM_MON_PALETTES EQU 200
 ; ======================================
 
 ENDC

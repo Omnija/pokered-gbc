@@ -319,13 +319,13 @@ INCLUDE "data/trainers/names.asm"
 
 INCLUDE "engine/battle/misc.asm"
 
-; Moved to Main
+; Relocated to Main
 ;INCLUDE "engine/battle/read_trainer_party.asm"
 
 ; Disabled as it's not being used anymore
 ;INCLUDE "data/trainers/special_moves.asm"
 
-; Moved to Main
+; Relocated to Main
 ;INCLUDE "data/trainers/parties.asm"
 
 TrainerAI:

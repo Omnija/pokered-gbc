@@ -136,7 +136,7 @@ PidgeotPicBack::     INCBIN "gfx/pokemon/back/pidgeotb.pic"
 StarmiePicFront::    INCBIN "gfx/pokemon/front/starmie.pic"
 StarmiePicBack::     INCBIN "gfx/pokemon/back/starmieb.pic"
 
-; Moved to trainers folder
+; Relocated to trainers folder
 RedPicBack::         INCBIN "gfx/trainers/trainers/redb.pic"
 OldManPicBack::      INCBIN "gfx/trainers/trainers/oldmanb.pic"
 

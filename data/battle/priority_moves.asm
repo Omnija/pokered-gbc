@@ -5,7 +5,10 @@
 ; To avoid working with negative numbers, we shift the priority 
 ; range to be from 0 to 12.
 PriorityMovesList:
-        db COUNTER,        1
+		db WHIRLWIND,	   1
+		db ROAR,		   1
+        db COUNTER,        2
+	    db BIDE,           8
         db QUICK_ATTACK,   8
        	db EXTREME_SPEED,  10
         db -1 ; end

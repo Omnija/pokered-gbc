@@ -53,7 +53,12 @@ EnemyHUDHAX:
 	and a
 	jr z, .notOwned
 	hlcoord 1, 1
-	ld [hl], $E9
+;=============================
+; Adding BALL wildcard name	
+;=============================
+	ld [hl], "<BALL>"
+;	ld [hl], $e9
+;=============================
 .notOwned
 	pop hl
 .notWildBattle

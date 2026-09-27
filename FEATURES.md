@@ -111,6 +111,7 @@
 	- Move priority system
 	- Overworld poison stops at 1HP then status removed (Gen IV)
 	- Day/Night system with night encounters
+		- Day/Night indicator in battle
 		- Beware!! night time can be dangerous
 		- Wild pokemon evolve differently then nurtured pokemon
 	- Day/Night system evolutions
@@ -133,7 +134,6 @@
 	- Skip if move accuracy is 100%	
 	- Left Shore can spawn Pokémon - missingno fix
 	- Restored Gym leader names on trainer card
-	- Thrown pokeballs have individual colours & redesigned
 	- Daycare exp = 1/2 your level per step
 	- Plenty of under the hood generic bugs fixes amongst those below
 		- Status fixes
@@ -180,6 +180,7 @@
 
 	- Mart changes
 		- Moon stone [Celedon Mart f4]
+		- Elixir and Ether added to some marts
 
 [New Trainers]
 
@@ -283,7 +284,8 @@
 		- Soldier Trainer [Vermillion Gym]
 			- Trainer [New]
 			- Overworld [Replace any UNUSED]
-	
+		- Thrown pokeballs have individual colours & redesigned
+
 ### [ Authors ]
 	- Omnija
 	- Sotaeko

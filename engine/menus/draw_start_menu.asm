@@ -125,14 +125,13 @@ StartMenuPokemonText:
 	db "POKéMON@"
 
 StartMenuItemText:
-	db "BAG@"
-;	db "ITEM@"
-
+	db "ITEM@"
 ;=================================
 ; Addding Key items to startmenu
 ;=================================
 StartMenuKeysText:
-	db "KEY@"
+	db "BAG@"
+;	db "KEY@"
 ;=================================
 StartMenuSaveText:
 	db "SAVE@"

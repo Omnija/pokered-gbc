@@ -321,11 +321,7 @@ ENDC
 	ld [wMonDataLocation], a
 	ld a, [wd0b5]
 	ld [wd11e], a
-;==============================
-; Removed currently handled?
-;==============================
-;	predef LearnMoveFromLevelUp
-;==============================	
+	predef LearnMoveFromLevelUp
 	ld hl, wCanEvolveFlags
 	ld a, [wWhichPokemon]
 	ld c, a

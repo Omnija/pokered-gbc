@@ -262,98 +262,12 @@ LoadAnimationTilesetPalettes:
 	ld [W2_UseOBP1], a
 
 	call LoadAttackSpritePalettes
-
-; ==========================================
-; Adding Poké Ball battle animation colors
-; ==========================================
-	ld a, [wAnimationID]
-	cp TOSS_ANIM
-	jr nz, .doneBallPalette
-	
-	ld a, [wcf91]
-;================================
-; Adding new pokeballs Net/Dusk
-;================================
-	; Net Ball = cyan/blue?
-	cp NET_BALL
-	jr z, .netBall
-
-	; Dusk Ball = Green
-	cp DUSK_BALL
-	jr z, .duskBall
-;================================
-
-	; Great Ball = blue
-	cp GREAT_BALL
-	jr z, .greatBall
-
-	; Ultra Ball = black
-	cp ULTRA_BALL
-	jr z, .ultraBall
-
-	; Master Ball = purple
-	cp MASTER_BALL
-	jr z, .masterBall
-
-	; Safari Ball = green
-	cp SAFARI_BALL
-	jr z, .safariBall
-
-	; Regular Poké Ball = red
-	cp POKE_BALL
-	jr z, .pokeBall
-
-	jr .doneBallPalette
-;================================
-; Adding Poké Ball colours
-;================================
-.pokeBall
-    ld d, PAL_POKEBALL
-    ld e, ATK_PAL_RED
-    call LoadSGBPalette_Sprite
-    jr .doneBallPalette
-
-.greatBall
-    ld d, PAL_GREATBALL
-    ld e, ATK_PAL_RED
-    call LoadSGBPalette_Sprite
-    jr .doneBallPalette
-
-.ultraBall
-    ld d, PAL_ULTRABALL
-    ld e, ATK_PAL_RED
-    call LoadSGBPalette_Sprite
-    jr .doneBallPalette
-
-.masterBall
-    ld d, PAL_MASTERBALL
-    ld e, ATK_PAL_RED
-    call LoadSGBPalette_Sprite
-    jr .doneBallPalette
-
-.safariBall
-    ld d, PAL_SAFARIBALL
-    ld e, ATK_PAL_RED
-    call LoadSGBPalette_Sprite
-    jr .doneBallPalette
-;================================
-; Adding new pokeballs Net/Dusk
-;================================
-.netBall
-    ld d, PAL_NETBALL
-    ld e, ATK_PAL_RED
-    call LoadSGBPalette_Sprite
-    jr .doneBallPalette
-
-.duskBall
-    ld d, PAL_DUSKBALL
-    ld e, ATK_PAL_RED
-    call LoadSGBPalette_Sprite
-    jr .doneBallPalette
-
-.doneBallPalette
-; ==========================================
-
+;=====================================
+; Adding Individual Pokeball colours
+;=====================================
+;	call LoadPokeballPalette
+; Disabled for now
+;=====================================
 	; Indices 0 and 2 both refer to "AnimationTileset1", just different amounts of it.
 	; 0 is in-battle, 2 is during a trade.
 	; Index 1 refers to "AnimationTileset2".
@@ -420,10 +334,58 @@ ClearSpritePaletteMap:
 	pop af
 	ldh [rSVBK], a
 	ret
+;=====================================
+; Adding Individual Pokeball colours
+; Disabled for now
+;=====================================
+; LoadPokeballPalette:
+	; ld a, [wcf91]
+	; cp POKE_BALL
+	; jr z, .poke
+	; cp GREAT_BALL
+	; jr z, .great
+	; cp ULTRA_BALL
+	; jr z, .ultra
+	; cp MASTER_BALL
+	; jr z, .master
+	; cp SAFARI_BALL
+	; jr z, .safari
+	; cp NET_BALL
+	; jr z, .net
+	; cp DUSK_BALL
+	; jr nz, .done
 
+; .dusk
+	; ld d, PAL_DUSKBALL
+	; jr .load
+; .net
+	; ld d, PAL_NETBALL
+	; jr .load
+; .safari
+	; ld d, PAL_SAFARIBALL
+	; jr .load
+; .master
+	; ld d, PAL_MASTERBALL
+	; jr .load
+; .ultra
+	; ld d, PAL_ULTRABALL
+	; jr .load
+; .great
+	; ld d, PAL_GREATBALL
+	; jr .load
+; .poke
+	; ld d, PAL_POKEBALL
+
+; .load
+	; ld e, ATK_PAL_RED
+	; call LoadSGBPalette_Sprite
+	; ret
+
+; .done
+	; ret
+;=====================================
 
 SpritePaletteAssignments: ; Characters on the overworld
-
 ; Animated sprites begin
 
 	; 0x01: SPRITE_RED
@@ -753,8 +715,6 @@ ENDC
 ; Adding Mew under the truck
 	; 0x00: SPRITE_SABRINA
 	db SPR_PAL_RANDOM
-
-
 
 AnimationTileset1Palettes:
 	INCBIN "color/data/animtileset1palettes.bin"
