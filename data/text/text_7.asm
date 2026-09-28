@@ -198,3 +198,26 @@ _UsedCutText::
 	text " hacked"
 	line "away with CUT!"
 	prompt
+;========================================================
+; Adding Use Cut, Surf, and Strength From the Overworld
+; Plus FLASH
+;========================================================
+_LikeToUseFlashText::
+	text "Would you like to"
+	line "use FLASH?"
+	prompt
+
+_UsedFlashText::
+	text "The way is lit!"
+	done
+	
+_NoFlashText::
+	text "No POKéMON knows"
+	line "FLASH!"
+	prompt
+
+_FlashBadgeText::
+	text "You need the"
+	line "BOULDERBADGE."
+	prompt
+;========================================================

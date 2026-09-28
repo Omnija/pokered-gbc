@@ -3027,12 +3027,8 @@ wWhichDungeonWarp::
 ; which dungeon warp within the source map was used
 	ds 1
 
-;========================================================
-; Adding Use Cut, Surf, and Strength From the Overworld
-;========================================================
-wSearchedMove:: db
-;wUnusedD71F::
-;	ds 1
+wUnusedD71F::
+	ds 1
 
 	ds 8
 

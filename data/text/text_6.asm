@@ -57,10 +57,17 @@ _ItemUseBallText06::
 	text_end
 
 _SurfingGotOnText::
-	text "<PLAYER> got on"
-	line "@"
-	text_ram wcd6d
-	text "!"
+;===================================
+; Adding HM Use / Teach interceptor
+; Keys menu only
+;===================================
+	text "You used Surf!"
+;	text "Surf cannot be"
+;	text "<PLAYER> got on"
+;	line "@"
+;	text_ram wcd6d
+;	text "!"
+;===================================
 	prompt
 
 _SurfingNoPlaceToGetOffText::
@@ -218,10 +225,17 @@ _NoCyclingAllowedHereText::
 	prompt
 
 _NoSurfingHereText::
-	text "No SURFing on"
-	line "@"
-	text_ram wcd6d
-	text " here!"
+;===================================
+; Adding HM Use / Teach interceptor
+; Keys menu only
+;===================================
+	text "Surf cannot be"
+	line "used right now!"
+;	text "No SURFing on"
+;	line "@"
+;	text_ram wcd6d
+;	text " here!"
+;===================================
 	prompt
 
 _BoxFullCannotThrowBallText::

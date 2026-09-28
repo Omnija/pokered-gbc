@@ -7,9 +7,6 @@ CheckForSmartItems::
     
     bit BIT_A_BUTTON, a
     jp nz, TryRideBike     ; Select + A = Bike
-    
-;   bit BIT_B_BUTTON, a
-;	jp nz, TryTownMap      ; Select + B = Map
 	
     bit BIT_B_BUTTON, a
     jp nz, TryFishing      ; Select + B = Fishing
@@ -17,9 +14,9 @@ CheckForSmartItems::
     ; Neither - just return
     ret
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 ; Adding Bicycle Shortcut - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;==================================
 TryRideBike:
 	xor a
 .setUp
@@ -47,7 +44,6 @@ TryRideBike:
 
 .checkCyclingRoad
 	ld a,[wd732]
-;	bit 5,a
 	jr z,.useItem
 	call EnableBikeShortcutText
 
@@ -73,48 +69,47 @@ CloseBikeShortcutText: ; Closes the text out properly to prevent glitches
 	ld a,[hLoadedROMBank]
 	push af
 	jp CloseTextDisplay
+;==================================
 
-;===========================
-; Adding Map Shortcut
-;===========================
-TryTownMap:
-
-	
 ;===========================
 ; Adding Fishing Shortcut
 ;===========================
 TryFishing:
-    ld a, [wd728]
+	ld a,[wd728]
+	ld c,a
 
-    ; Super Rod
-    bit 5, a
-    jr nz, .superRod
+	bit 5,c
+	ld a,SUPER_ROD
+	jr nz,.useRod
 
-    ; Good Rod
-    bit 4, a
-    jr nz, .goodRod
+	bit 4,c
+	ld a,GOOD_ROD
+	jr nz,.useRod
 
-    ; Old Rod
-    bit 3, a
-    jr nz, .oldRod
-
-    ret
-
-.superRod
-    ld a, SUPER_ROD
-    jr .useRod
-
-.goodRod
-    ld a, GOOD_ROD
-    jr .useRod
-
-.oldRod
-    ld a, OLD_ROD
+	bit 3,c
+	ld a,OLD_ROD
+	jr nz,.useRod
+	ret
 
 .useRod
-    ld [wcf91], a
-	callfar GetTileAndCoordsInFrontOfPlayer
-    call UseItem
-    ret
+	ld [wcf91],a
+	ld [wPseudoItemID],a
+	ld [wd11e],a
+	call GetItemName
+	call CopyStringToCF4B
 
-	
+	call EnableFishShortcutText
+	call UseItem
+	call CloseFishShortcutText
+	ret
+
+EnableFishShortcutText: ; Gets everything setup to let you display text properly
+	ld [hSpriteIndexOrTextID], a
+	farcall DisplayTextIDInit
+	ret
+
+CloseFishShortcutText: ; Closes the text out properly to prevent glitches
+	ld a,[hLoadedROMBank]
+	push af
+	jp CloseTextDisplay
+;===========================

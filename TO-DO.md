@@ -13,7 +13,7 @@
             - Current gen evolutions
             - Betamon's most will be night type
         - New Moves
-            - New Stab moves for those lacking
+            - New Stab moves for all types
             - Add/replace essential moves
             - Sunny/Raining status boosting moves
         - New Maps
@@ -27,7 +27,6 @@
         - Wild day/night pool
         - Improve shiny palettes
         - Individual icon sprites for each poke
-        - Flash to use overworld
         - Allow HM's to be used with out teaching
         - More MOVE tutors npcs for new moves
         - Update move learnsets
@@ -35,4 +34,4 @@
     
     [Debatable Features]
         - Movedex
-        - Names to TM's in bag
+        - Bag TM/HM names

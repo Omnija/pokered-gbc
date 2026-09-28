@@ -2294,7 +2294,7 @@ ItemUseOldRod:
 ; Relocated to
 ; engine/battle/fishing_encounters.asm
 ;=========================================
-;;	call ReadOldRodData
+;	call ReadOldRodData
 	farcall ReadOldRodData
 	ld a, e
 ;	lb bc, 5, MAGIKARP
@@ -2431,53 +2431,39 @@ FishingInit:
 	scf ; can't fish when surfing
 	ret
 
-; =============================================
+; ========================================
 ;  Adding Fish Again - Ask after fishing
-; =============================================
+; ========================================
 FishAgain:
-    ; Check if battle started
-    ld a, [wIsInBattle]
-    and a
-    ret nz
-    
-    ; Check if caught something
-    ld a, [wCurOpponent]
-    and a
-    ret nz
-    
-    ; Check if facing water
-    call IsNextTileShoreOrWater
-    ret c
-    
-; =============================================
-; Ask "Fish again?" using the repel pattern
-; =============================================
-    push bc
-    ld a, [wcf91]          ; Last rod used
-    ld [wd11e], a
-    call GetItemName
-    call CopyStringToCF4B
-    ld hl, TextFishAgain
-    call PrintText
-    call YesNoChoice
-    ld a, [wCurrentMenuItem]
-    and a
-    jr nz, .saidNo
-    
-    ; Yes - fish again
-    pop bc
-    ld a, [wcf91]
-    ld [wPseudoItemID], a
-    call UseItem
-    jp FishAgain
+	ld a, [wIsInBattle]
+	and a
+	ret nz
 
-.saidNo
-    pop bc
-    ret
+	ld a, [wCurOpponent]
+	and a
+	ret nz
+
+	ld a, [wcf91]
+	ld [wd11e], a
+	call GetItemName
+	call CopyStringToCF4B
+
+	ld hl, TextFishAgain
+	call PrintText
+	call YesNoChoice
+
+	ld a, [wCurrentMenuItem]
+	and a
+	ret nz
+
+	ld a, [wcf91]
+	ld [wPseudoItemID], a
+	call UseItem
+	jp FishAgain
 
 TextFishAgain:
-    text "Did you want"
-	line "to fish again?@@"
+    text "Did you want to"
+	line "fish again!?@@"
 ; =============================================
 
 ItemUseOaksParcel:
@@ -2734,11 +2720,162 @@ ItemUseTMHM:
 	call GetMoveName
 	call CopyStringToCF4B ; copy name to wcf4b
 	pop af
-	ld hl, BootedUpTMText
-	jr nc, .printBootedUpMachineText
-	ld hl, BootedUpHMText
-.printBootedUpMachineText
+;===================================
+; Removed unnecessary booting tm/hm
+;===================================
+;	ld hl, BootedUpTMText
+;	jr nc, .printBootedUpMachineText
+;	ld hl, BootedUpHMText
+;.printBootedUpMachineText
+;	call PrintText
+;===================================
+
+;===================================
+; Adding HM Use / Teach interceptor
+; Keys menu only
+;===================================
+	ld a,[wListMenuID]
+	cp SPECIALLISTMENU
+	jp nz,.teachMenu
+
+	ld a,[wcf91]
+	call IsItemHM
+	jp nc,.teachMenu
+
+	ld hl,UseHMText
 	call PrintText
+	hlcoord 14,7
+	lb bc,8,15
+	ld a,TWO_OPTION_MENU
+	ld [wTextBoxID],a
+	call DisplayTextBoxID
+
+	ld a,[wCurrentMenuItem]
+	and a
+	jp nz,.useMachine
+
+	; YES = use the HM
+	ld a,[wMoveNum]
+	cp CUT
+	jr z,.useCut
+	cp FLY
+	jr z,.useFly
+	cp SURF
+	jr z,.useSurf
+	cp STRENGTH
+	jp z,.useStrength
+	cp FLASH
+	jp z,.useFlash
+	jp .useMachine
+
+; HM01 CUT
+.useCut
+	ld a,CUT
+	ld [wLastFieldMoveID],a
+
+;	ld hl,UseHMCutText
+;	call PrintText
+
+	; go directly into Cut; do not return to the HM menu handler
+	predef UsedCut
+
+	xor a
+	ld [wLastFieldMoveID],a
+	
+	ld a,3
+	ld [wActionResultOrTookBattleTurn],a
+	ret
+
+; HM02 FLY
+.useFly
+	ld a,[wObtainedBadges]
+	bit BIT_THUNDERBADGE,a
+	jr z,.flyNoBadge
+
+	call CheckIfInOutsideMap
+	jr nz,.flyNoMap
+
+	call ChooseFlyDestination
+
+	ld a,[wd732]
+	bit 3,a
+	jr nz,.flyUsed
+
+	; B = cancelled Fly
+	ld hl,wd72e
+	set 1,[hl]
+	xor a
+	ld [wActionResultOrTookBattleTurn],a
+	ret
+
+.flyUsed
+    call RestoreScreenTilesAndReloadTilePatterns
+    call LoadGBPal
+    
+    ld a, 3
+    ld [wActionResultOrTookBattleTurn], a
+    ret
+
+.flyNoMap
+	ld hl,UseHMFlyNoMapText
+	call PrintText
+	jp CloseStartMenu
+
+.flyNoBadge
+	ld hl,UseHMFlyNoBadgeText
+	call PrintText
+	jp CloseStartMenu
+
+; HM03 SURF
+.useSurf
+	ld a,SURFBOARD
+	ld [wcf91],a
+	ld [wPseudoItemID],a
+	call UseItem
+	ld a,3
+	ld [wActionResultOrTookBattleTurn],a
+	ret
+
+; HM04 STRENGTH
+.useStrength
+	ld hl,wd728
+	set 0,[hl]
+
+	ld hl,UseHMStrengthText
+	call PrintText
+
+	xor a
+	ld [wLastFieldMoveID], a
+
+	ld a,3
+	ld [wActionResultOrTookBattleTurn],a
+	ret
+
+; HM05 FLASH
+.useFlash
+	ld a,[wMapPalOffset]
+	and a
+	jr z,.flashNotHere
+
+	xor a
+	ld [wMapPalOffset],a
+	ld hl,UseHMFlashText
+	call PrintText
+	call GBPalWhiteOutWithDelay3
+
+	ld a,3
+	ld [wActionResultOrTookBattleTurn],a
+	ret
+
+.flashNotHere
+	ld hl,UseHMFlashNoText
+	call PrintText
+	ret
+
+; NO = teach normally
+.teachMenu
+;===================================
+
 	ld hl, TeachMachineMoveText
 	call PrintText
 	hlcoord 14, 7
@@ -2805,9 +2942,9 @@ ItemUseTMHM:
 	ld [wcf91], a
 	pop af
 	ld [wWhichPokemon], a
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================
 ; Removing TMs Being Used (infinite TMs)
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=========================================
 ;	ld a, b
 ;	and a
 ;	ret z
@@ -2815,15 +2952,56 @@ ItemUseTMHM:
 ;	call IsItemHM
 ;	ret c
 ;	jp RemoveUsedItem
+;=========================================
 	ret
 
-BootedUpTMText:
-	text_far _BootedUpTMText
+;===================================
+; Adding HM Use / Teach interceptor
+;===================================
+UseHMText:
+	text_far _UseHMText
 	text_end
 
-BootedUpHMText:
-	text_far _BootedUpHMText
+;UseHMCutText:
+;	text_far _UseHMCutText
+;	text_end
+
+;UseHMFlyText:
+;	text_far _UseHMFlyText
+;	text_end
+
+UseHMFlyNoMapText:
+	text_far _CannotFlyHereText
 	text_end
+
+UseHMFlyNoBadgeText:
+	text_far _NewBadgeRequiredText
+	text_end
+
+UseHMStrengthText:
+	text_far _UseHMStrengthText
+	text_end
+
+UseHMFlashText:
+	text_far _UseHMFlashText
+	text_end
+	
+UseHMFlashNoText:
+	text_far _UseHMFlashNoText
+	text_end
+;===================================
+
+;===================================
+; Removed unnecessary booting tm/hm
+;===================================
+;BootedUpTMText:
+;	text_far _BootedUpTMText
+;	text_end
+
+;BootedUpHMText:
+;	text_far _BootedUpHMText
+;	text_end
+;===================================
 
 TeachMachineMoveText:
 	text_far _TeachMachineMoveText
@@ -3121,7 +3299,7 @@ GetSelectedMoveOffset2:
 ; checks if the tile in front of the player is a shore or water tile
 ; used for surfing and fishing
 ; unsets carry if it is, sets carry if not
-IsNextTileShoreOrWater:
+IsNextTileShoreOrWater::
 	ld a, [wCurMapTileset]
 	ld hl, WaterTilesets
 	ld de, 1

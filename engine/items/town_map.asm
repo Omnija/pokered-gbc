@@ -144,12 +144,12 @@ LoadTownMap_Nest:
 	ret
 
 MonsNestText:
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 ; Restoring Japanese Town Map
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 	db "NESTS@"
 ;	db "'s NEST@"
+;=============================
 
 LoadTownMap_Fly::
 	call ClearSprites
@@ -171,9 +171,9 @@ LoadTownMap_Fly::
 	ld [hl], $ff
 	push hl
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 ; Restoring Japanese Town Map
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 ;	hlcoord 0, 0
 ;	ld de, ToText
 ;	call PlaceString
@@ -189,9 +189,9 @@ LoadTownMap_Fly::
 	push hl
 	push hl
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 ; Restoring Japanese Town Map
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 	hlcoord 1, 0 ; 3, 0
 	lb bc, 2, 8 ; 1, 15
 	
@@ -201,9 +201,9 @@ LoadTownMap_Fly::
 	ld b, $4
 	call DrawPlayerOrBirdSprite ; draw bird sprite
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 ; Restoring Japanese Town Map
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 	hlcoord 0, 0 ; 3, 0
 
 	ld de, wcd6d
@@ -211,9 +211,9 @@ LoadTownMap_Fly::
 	ld c, 15
 	call DelayFrames
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 ; Restoring Japanese Town Map
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 	hlcoord 9, 0 ; 18, 0
 	ld [hl], "▲"
 	hlcoord 9, 1 ; 19, 0
@@ -255,9 +255,9 @@ LoadTownMap_Fly::
 	ld [hl], a
 	ret
 .pressedUp
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 ; Restoring Japanese Town Map
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 	decoord 9, 0 ; 18, 0
 	inc hl
 	ld a, [hl]
@@ -270,9 +270,9 @@ LoadTownMap_Fly::
 	ld hl, wFlyLocationsList
 	jp .townMapFlyLoop
 .pressedDown
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 ; Restoring Japanese Town Map
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 	decoord 9, 1 ; 19, 0
 	dec hl
 	ld a, [hl]
@@ -285,9 +285,9 @@ LoadTownMap_Fly::
 	ld hl, wFlyLocationsList + NUM_CITY_MAPS
 	jr .pressedDown
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 ; Restoring Japanese Town Map
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=============================
 ;ToText:
 ;	db "To@"
 

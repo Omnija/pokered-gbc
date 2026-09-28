@@ -14,9 +14,9 @@ GroundRoseText::
 	text_end
 
 BoulderText::
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;========================================================
 ; Adding Use Cut, Surf, and Strength From the Overworld
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;========================================================
 	text_asm
 	ld a, [wd728]
 	bit 0, a ; using Strength?	; check if Strength is already active
@@ -27,7 +27,7 @@ BoulderText::
 	bit BIT_RAINBOWBADGE, a			; check for Erika's badge
 	jr z, .done						; if no RainbowBadge, text ends here
 	ld a, STRENGTH
-	ld [wSearchedMove], a			; store MoveID here, else it won't persist through the farcall
+	ld [wLastFieldMoveID], a			; store MoveID here, else it won't persist through the farcall
 	farcall CheckPartyForMove
 	jr c, .done
 .useStrengthYesNo
@@ -74,7 +74,7 @@ CalmWaterText::
 	bit BIT_SOULBADGE, a	; check for Koga's badge
 	jr z, .done				; if no SoulBadge, text ends here
 	ld a, SURF
-	ld [wSearchedMove], a	; store MoveID here, else it won't persist through the farcall
+	ld [wLastFieldMoveID], a	; store MoveID here, else it won't persist through the farcall
 	farcall CheckPartyForMove
 	jr c, .done
 .useSurfYesNo
@@ -112,7 +112,7 @@ CutTreeText::
 	bit BIT_CASCADEBADGE, a			; check for Misty's badge
 	jr z, .done						; if no CascadeBadge, text ends here
 	ld a, CUT
-	ld [wSearchedMove], a			; store MoveID here, else it won't persist through the farcall
+	ld [wLastFieldMoveID], a			; store MoveID here, else it won't persist through the farcall
 	farcall CheckPartyForMove
 	jr c, .done
 .useCutYesNo
@@ -129,7 +129,7 @@ CutTreeText::
 	predef UsedCut
 .closeTextBox ; see commented note below
 	xor a
-	ld [wSearchedMove], a ; make sure wSearchedMove != CUT before exiting the routine
+	ld [wLastFieldMoveID], a ; make sure wSearchedMove != CUT before exiting the routine
 	ld a, 1
 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
 .done
@@ -169,3 +169,69 @@ PickUpItemText::
 	text_asm
 	predef PickUpItem
 	jp TextScriptEnd
+
+;========================================================
+; Adding Use Cut, Surf, and Strength From the Overworld
+; Plus FLASH
+;========================================================
+FlashText::
+	text_asm
+	ld a,[wObtainedBadges]
+	bit BIT_BOULDERBADGE,a
+	jr z,FlashNoBadge
+
+	ld a,FLASH
+	ld [wLastFieldMoveID],a
+	farcall CheckPartyForMove
+	jr c,FlashNoMove
+
+	ld hl,LikeToUseFlashText
+	call PrintText
+	call YesNoChoice
+	ld a,[wCurrentMenuItem]
+	and a
+	jr nz,FlashTextClose
+
+	xor a
+	ld [wMapPalOffset],a
+	ld hl,FlashLightsAreaText
+	call PrintText
+	call GBPalWhiteOutWithDelay3
+
+FlashTextClose:
+	xor a
+	ld [wLastFieldMoveID],a
+	ld a,1
+	ld [wDoNotWaitForButtonPressAfterDisplayingText],a
+	jp TextScriptEnd
+
+FlashNoMove:
+	ld hl,NoFlashText
+	call PrintText
+	jr FlashTextClose
+
+FlashNoBadge:
+	ld hl,FlashBadgeText
+	call PrintText
+	jr FlashTextClose
+
+FlashLightsAreaText:
+	text_far _FlashLightsAreaText
+	text_end
+
+LikeToUseFlashText:
+	text_far _LikeToUseFlashText
+	text_end
+
+UsedFlashText:
+	text_far _UsedFlashText
+	text_end
+	
+NoFlashText:
+	text_far _NoFlashText
+	text_end
+
+FlashBadgeText:
+	text_far _FlashBadgeText
+	text_end
+;========================================================

@@ -25,7 +25,7 @@ CanMoveBouldersText:
 ; sets carry flag if move is not found
 CheckPartyForMove::
 	push de							; preserves value in 'de' to avoid game crash later
-	ld a, [wSearchedMove]			; copy MoveID from wSearchedMove into 'a'
+	ld a, [wLastFieldMoveID]			; copy MoveID from wSearchedMove into 'a'
 	ld d, a							; d = move that is being searched for
 	ld e, 1							; e = constant representing Mon teamslot that is being checked
 	ld hl, wPartyMon1Moves			; hl = PartyMon1's first move
@@ -77,10 +77,10 @@ CheckPartyForMove::
 	and a							; resets carry flag before exiting routine
 ; if jumping here because no Mon had the move, carry flag will have been set as a result of cp instruction
 .done
+	pop hl
 	pop de							; retrieves value originally in 'de' to avoid game crash
 	ret		
 ;=======================================	
-
 
 IsSurfingAllowed::
 ; Returns whether surfing is allowed in bit 1 of wd728.

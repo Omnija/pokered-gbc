@@ -48,11 +48,13 @@ DrawHP_:
 .printFractionBelowBar
 	ld bc, SCREEN_WIDTH + 1 ; below bar
 .printFraction
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Status Screen DVs - Joenote
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	add hl, bc
+	ld a, [wHPBarType]
+    cp 1
+    jr nz, .doregular
 ;	ld de, wLoadedMonHP
 ;	lb bc, 2, 3
 ;	call PrintNumber
@@ -73,10 +75,20 @@ DrawHP_:
 	ld a, [hJoyHeld]
 	bit 2, a
 	jr z, .checkstart
+
+	; SELECT held - Show EV Stats
+    push hl                 ; Save current HP print cursor
+    hlcoord 9, 7           ; On the dashed line above stat box
+    ld de, EVText       ; "-EVs--"
+    call PlaceString
+    pop hl
 		
-	; SELECT held - Show HP Experience
-	ld de, EVText
+	ld de, HPText
 	call PlaceString
+	
+	; --- Drop cursor 1 row for the number ---
+    ld de, SCREEN_WIDTH
+    add hl, de
 	
 	ld de, wLoadedMonHPExp + 1
 	lb bc, 1, 1 ; 2, 5
@@ -85,11 +97,20 @@ DrawHP_:
 	bit 3, a
 	jr z, .doregular
 	
-	; START held - Show HP DV
-	ld de, DVText
-	call PlaceString
+	; Start held - - Show DV Stats
+    push hl                 ; Save current HP print cursor
+    hlcoord 9, 7           ; On the dashed line above stat box
+    ld de, DVText       ; "-DVs--"
+    call PlaceString
+    pop hl
 	
-	call DVParse          ; Parse DVs first
+	ld de, HPText
+	call PlaceString
+
+	; --- Drop cursor 1 row for the number ---
+    ld de, SCREEN_WIDTH
+    add hl, de
+	
 	ld de, wTempMonDVs + 4 ; Point to HP DV (offset +4)
 	lb bc, 1, 1          ; 1 byte, 1 digit (DV is 0-15)
 	
@@ -130,14 +151,12 @@ StatusScreen:
 
 ; ========== SHINY CHECK ==========
 ; Use wLoadedMonDVs (already loaded for this Pokémon)
-    ld de, wLoadedMonDVs
+	ld de, wLoadedMonDVs
     callfar IsMonShiny
     ld hl, wShinyMonFlag
-    jr nz, .shinyStatus
-    res 0, [hl]          ; Not shiny - flag = 0
-    jr .shinyStatusDone
-.shinyStatus
-    set 0, [hl]          ; Shiny - flag = 1
+    res 0, [hl]
+    jr z, .shinyStatusDone
+    set 0, [hl]
 .shinyStatusDone
 ; ==================================
 
@@ -208,10 +227,13 @@ ENDC
 	jr nz, .dashes
 
 	coord hl, 1, 8 ; Exp bar Position
-	
-	predef DrawHP2
-;	predef DrawHP
-	
+
+;================================
+; Adding EV/DV stat bleeding fix
+;================================
+;	predef DrawHP2
+	predef DrawHP
+;================================	
 	ld hl, wStatusScreenHPBarColor
 	call GetHealthBarColor
 	ld b, SET_PAL_STATUS_SCREEN
@@ -478,17 +500,20 @@ PrintStatsBox:
 	call Joypad
 	ld a, [hJoyHeld]
 	bit 2, a
-
 	jr z, .checkstart
+
 	ld de, wLoadedMonAttackExp
-	lb bc, 2, 3
-	call PrintStat
-	ld de, wLoadedMonDefenseExp
-	call PrintStat
-	ld de, wLoadedMonSpeedExp
-	call PrintStat
-	ld de, wLoadedMonSpecialExp	
-	jp PrintNumber
+    lb bc, 2, 3
+    call PrintStat
+    ld de, wLoadedMonDefenseExp
+    lb bc, 2, 3
+    call PrintStat
+    ld de, wLoadedMonSpeedExp
+    lb bc, 2, 3
+    call PrintStat
+    ld de, wLoadedMonSpecialExp
+    lb bc, 2, 3
+    jp PrintNumber
 	
 ;	ld de, wLoadedMonAttack
 ;	lb bc, 2, 3
@@ -500,30 +525,36 @@ PrintStatsBox:
 ;	ld de, wLoadedMonSpecial
 ;	jp PrintNumber
 	
-.checkstart	;joenote - print DVs if start is held
-	bit 3, a
-	jr z, .doregular
-	ld de, wTempMonDVs
-	lb bc, 1, 2
-	call PrintStat
-	ld de, wTempMonDVs + 1
-	call PrintStat
-	ld de, wTempMonDVs + 2
-	call PrintStat
-	ld de, wTempMonDVs + 3
-	jp PrintNumber
-	ld de, wTempMonDVs + 4
-	jp PrintNumber
+.checkstart    ; Print DVs if START is held
+    bit 3, a
+    jr z, .doregular
+
+    ld de, wTempMonDVs
+    lb bc, 1, 2
+    call PrintStat
+    ld de, wTempMonDVs + 1
+    lb bc, 1, 2
+    call PrintStat
+    ld de, wTempMonDVs + 2
+    lb bc, 1, 2
+    call PrintStat
+    ld de, wTempMonDVs + 3
+    lb bc, 1, 2
+    jp PrintNumber
+
 .doregular
-	ld de, wLoadedMonAttack
-	lb bc, 2, 3
-	call PrintStat
-	ld de, wLoadedMonDefense
-	call PrintStat
-	ld de, wLoadedMonSpeed
-	call PrintStat
-	ld de, wLoadedMonSpecial	
-	jp PrintNumber
+    ld de, wLoadedMonAttack
+    lb bc, 2, 3
+    call PrintStat
+    ld de, wLoadedMonDefense
+    lb bc, 2, 3
+    call PrintStat
+    ld de, wLoadedMonSpeed
+    lb bc, 2, 3
+    call PrintStat
+    ld de, wLoadedMonSpecial
+    lb bc, 2, 3
+    jp PrintNumber
 	
 PrintStat:
 	push hl
@@ -589,10 +620,9 @@ StatusScreen2:
 	hlcoord 11, 10
 	ld de, SCREEN_WIDTH * 2
 ;===============================
-; Adding same pp as move select
+; Adding BOLD_P to charmap
 ;===============================
-	ld a, "P"
-;	ld a, "<BOLD_P>"
+	ld a, "<BOLD_P>"
 ;===============================
 	call StatusScreen_PrintPP ; Print "PP"
 	ld a, b
@@ -687,7 +717,6 @@ StatusScreen2:
 ;	hlcoord 9, 1
 ;	call StatusScreen_ClearName
 	
-	
 	ld a, [wMonHIndex]
 	ld [wd0b5], a
 	ld [wd11e], a
@@ -744,11 +773,12 @@ StatusScreenExpText:
 ;==================================
 ; Adding status screen EV/EV HP
 ;==================================
+HPText:
+	db "HEALTH@"
 EVText:
-	db "EVHP@"
-
+	db "EVs@"
 DVText:
-	db "DVHP@"
+	db "DVs@"
 ;==================================
 StatusScreen_ClearName:
 	ld bc, 10
@@ -764,61 +794,51 @@ StatusScreen_PrintPP:
 	jr nz, StatusScreen_PrintPP
 	ret
 
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Status Screen DVs - Joenote
 ; DVs Score
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 DVParse:
-	push hl
-	push bc
-	ld hl, wTempMonDVs
-	ld b, $00
+    push hl
+    push bc
+    ld hl, wTempMonDVs
+    ld b, $00
 
-	ld a, [wLoadedMonDVs]	;get attack dv
-	swap a
-	and $0F
-	ld [hl], a
-	inc hl
-	and $01
-	sla a
-	sla a
-	sla a
-	or b
-	ld b, a
-	
-	
-	ld a, [wLoadedMonDVs]	;get defense dv
-	and $0F
-	ld [hl], a
-	inc hl
-	and $01
-	sla a
-	sla a
-	or b
-	ld b, a
-	
-	ld a, [wLoadedMonDVs + 1]	;get speed dv
-	swap a
-	and $0F
-	ld [hl], a
-	inc hl
-	and $01
-	sla a
-	or b
-	ld b, a
-	
-	ld a, [wLoadedMonDVs + 1]	;get special dv
-	and $0F
-	ld [hl], a
-	inc hl
-	and $01
-	or b
-	ld b, a
+    ; Attack DV
+    ld a, [wLoadedMonDVs]
+    ld c, a                 ; Keep DVs byte in c
+    swap a
+    and $0F
+    ld [hli], a
+    rra                     ; Bit 0 into Carry
+    rl b                    ; Shift into b (HP DV bit 3)
 
-	; Store HP DV
-	ld [hl], b          ; HP DV at wTempMonDVs[4] (0-15)
-	
-	pop bc
-	pop hl
-	ret
+    ; Defense DV
+    ld a, c
+    and $0F
+    ld [hli], a
+    rra                     ; Bit 0 into Carry
+    rl b                    ; Shift into b (HP DV bit 2)
+
+    ; Speed DV
+    ld a, [wLoadedMonDVs + 1]
+    ld c, a                 ; Keep DVs byte in c
+    swap a
+    and $0F
+    ld [hli], a
+    rra                     ; Bit 0 into Carry
+    rl b                    ; Shift into b (HP DV bit 1)
+
+    ; Special DV
+    ld a, c
+    and $0F
+    ld [hli], a
+    rra                     ; Bit 0 into Carry
+    rl b                    ; Shift into b (HP DV bit 0)
+
+    ; Store calculated HP DV (0-15)
+    ld [hl], b
+    
+    pop bc
+    pop hl
+    ret

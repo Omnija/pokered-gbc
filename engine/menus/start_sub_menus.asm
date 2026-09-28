@@ -518,218 +518,13 @@ INCLUDE "data/items/use_overworld.asm"
 ; Adding Key items to start menu
 ;=================================	
 StartMenu_Keys::
-	ld hl, wItemList
-	xor a
-	ld [hli], a        ; reserve byte 0 for count
-	ld b, a            ; B = number of entries
+	callfar _StartMenu_Keys
 
-	; TOWN MAP
-	CheckEvent EVENT_GOT_TOWN_MAP
-	jr z, .skipTownMap
-	ld a, TOWN_MAP
-	ld [hli], a
-	inc b
-.skipTownMap
-
-	; BICYCLE
-	CheckEvent EVENT_GOT_BICYCLE
-	jr z, .skipBicycle
-	ld a, BICYCLE
-	ld [hli], a
-	inc b
-.skipBicycle
-
-	; Check bit for rods
-	ld a, [wd728]
-
-	; Old Rod
-	bit 3, a
-	jr z, .skipOldRod
-	ld a, OLD_ROD
-	ld [hli], a
-	inc b
-
-	.skipOldRod
-	ld a, [wd728]
-
-	; Good Rod
-	bit 4, a
-	jr z, .skipGoodRod
-	ld a, GOOD_ROD
-	ld [hli], a
-	inc b
-
-	.skipGoodRod
-	ld a, [wd728]
-
-	; Super Rod
-	bit 5, a
-	jr z, .skipSuperRod
-	ld a, SUPER_ROD
-	ld [hli], a
-	inc b
-
-.skipSuperRod
-
-	; POKé FLUTE
-	CheckEvent EVENT_GOT_POKE_FLUTE
-	jr z, .skipPokeFlute
-	ld a, POKE_FLUTE
-	ld [hli], a
-	inc b
-.skipPokeFlute
-
-	; ITEMFINDER
-	CheckEvent EVENT_GOT_ITEMFINDER
-	jr z, .skipItemfinder
-	ld a, ITEMFINDER
-	ld [hli], a
-	inc b
-.skipItemfinder
-
-	; EXP ALL
-	CheckEvent EVENT_GOT_EXP_ALL
-	jr z, .skipExpAll
-	ld a, EXP_ALL
-	ld [hli], a
-	inc b
-.skipExpAll
-
-	; COIN CASE
-	CheckEvent EVENT_GOT_COIN_CASE
-	jr z, .skipCoinCase
-	ld a, COIN_CASE
-	ld [hli], a
-	inc b
-.skipCoinCase
-
-	; S.S. TICKET
-;	CheckEvent EVENT_GOT_SS_TICKET
-;	jr z, .skipSSTicket
-;	ld a, S_S_TICKET
-;	ld [hli], a
-;	inc b
-;.skipSSTicket
-
-	; HM01 CUT
-	CheckEvent EVENT_GOT_HM01
-	jr z, .skipHM01
-	ld a, HM_CUT
-	ld [hli], a
-	inc b
-.skipHM01
-
-	; HM02 FLY
-	CheckEvent EVENT_GOT_HM02
-	jr z, .skipHM02
-	ld a, HM_FLY
-	ld [hli], a
-	inc b
-.skipHM02
-
-	; HM03 SURF
-	CheckEvent EVENT_GOT_HM03
-	jr z, .skipHM03
-	ld a, HM_SURF
-	ld [hli], a
-	inc b
-.skipHM03
-
-	; HM04 STRENGTH
-	CheckEvent EVENT_GOT_HM04
-	jr z, .skipHM04
-	ld a, HM_STRENGTH
-	ld [hli], a
-	inc b
-.skipHM04
-
-	; HM05 FLASH
-	CheckEvent EVENT_GOT_HM05
-	jr z, .skipHM05
-	ld a, HM_FLASH
-	ld [hli], a
-	inc b
-.skipHM05
-
-	; $FF marks Cancel
-	ld a, $FF
-	ld [hl], a
-
-	; store number of actual Keys
-	ld a, b
-	ld [wItemList], a
-
-	; point DisplayListMenuID at wItemList
-	ld hl, wItemList
-	ld a, l
-	ld [wListPointer], a
-	ld a, h
-	ld [wListPointer + 1], a
-
-	ld a, SPECIALLISTMENU
-	ld [wListMenuID], a
-
-	xor a
-	ld [wListScrollOffset], a
-	ld [wCurrentMenuItem], a
-	ld [wLastMenuItem], a
-
-	call DisplayListMenuID
-	
-	jr c, .keysExit
-
-	; Selected item ID
-	ld a, [wcf91]
-
-	cp EXP_ALL
-	jr z, .toggleExpAll
-
-	; Normal Key Item
-	ld [wPseudoItemID], a
-	call UseItem
-
-	; Did the item actually perform its action?
-	ld a, [wActionResultOrTookBattleTurn]
+	ld a,[wActionResultOrTookBattleTurn]
 	and a
-	jr z, .keysExit
-
-	; Action completed, leave the Keys menu
+	jp z,RedisplayStartMenu
 	jp CloseStartMenu
-
-	;EXP ALL Toggle
-.toggleExpAll
-	CheckEvent EVENT_EXP_ALL_ENABLED
-	jr nz, .disableExpAll
-
-	; EXP ALL OFF -> ON
-	SetEvent EVENT_EXP_ALL_ENABLED
-	ld hl, ExpAllEnabledText
-	call PrintText
-	call WaitForTextScrollButtonPress
-	jr .keysExit
-
-.disableExpAll
-	; EXP ALL ON -> OFF
-	ResetEvents EVENT_EXP_ALL_ENABLED
-	ld hl, ExpAllDisabledText
-	call PrintText
-	call WaitForTextScrollButtonPress
-	;EXP ALL Toggle Ends
-		
-.keysExit
-	call LoadScreenTilesFromBuffer2
-	jp RedisplayStartMenu
-	
-ExpAllEnabledText:
-	text "EXP.ALL has been"
-	line "turned ON!@"
-	text_end
-
-ExpAllDisabledText:
-	text "EXP.ALL has been"
-	line "turned OFF!@"
-	text_end
-;=================================
+;=================================	
 
 StartMenu_TrainerInfo::
 	call GBPalWhiteOut
@@ -863,37 +658,35 @@ DrawTrainerInfo:
 ; Adding Access keys instead of badges
 ; Count obtained Access keys
 ;=======================================
-	ld c, 0
+	ld c, "0"
 
 	CheckEvent EVENT_GOT_CARD_KEY
 	jr z, .noCardKey
 	inc c
 .noCardKey
 
-	CheckEvent EVENT_GOT_LIFT_KEY
+	CheckEventReuseA EVENT_GOT_LIFT_KEY
 	jr z, .noLiftKey
 	inc c
 .noLiftKey
 
-	CheckEvent EVENT_GOT_SECRET_KEY
+	CheckEventReuseA EVENT_GOT_SECRET_KEY
 	jr z, .noSecretKey
 	inc c
 .noSecretKey
 
-	CheckEvent EVENT_GOT_SS_TICKET
+	CheckEventReuseA EVENT_GOT_SS_TICKET
 	jr z, .noSSTicket
 	inc c
 .noSSTicket
 
-	CheckEvent EVENT_GOT_SILPH_SCOPE
+	CheckEventReuseA EVENT_GOT_SILPH_SCOPE
 	jr z, .noSilphScope
 	inc c
 .noSilphScope
 
-	ld a, c
-	add "0"
 	hlcoord 11, 9
-	ld [hl], a
+	ld [hl], c
 ;=======================================
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Changing Status Screen Design
@@ -939,6 +732,7 @@ TrainerInfo_FarCopyData:
 ; Adding Access keys instead of badges
 ;=======================================
 TrainerInfoAccess:
+
 .loop
 	call Joypad
 	ld a, [hJoyHeld]
@@ -947,121 +741,84 @@ TrainerInfoAccess:
 
 	cp A_BUTTON
 	jr z, .access
-
-	; B = leave Trainer Info
 	ret
 
 .access
 	call DrawAccessWindow
 
 .wait
-	; Keep popup on screen until B
 	call Joypad
 	ld a, [hJoyHeld]
 	and B_BUTTON
 	jr z, .wait
-
-	; B closes popup
 	ret
+
 ;=======================================
 ; Access Card Popup
 ;=======================================
 DrawAccessWindow:
-    ;--------------------------------
-    ; 12 tiles wide (x4 through x15)
-    ;--------------------------------
-    ld hl, wTrainerInfoTextBoxWidthPlus1
+	ld hl, wTrainerInfoTextBoxWidthPlus1
+	ld a, 11
+	ld [hli], a
+	dec a
+	ld [hli], a
+	dec a
+	ld [hl], a
 
-    ld a, 11
-    ld [hli], a
+	hlcoord 4, 3
+	ld b, 5
+	call TrainerInfo_DrawTextBox
 
-    ld a, 10
-    ld [hli], a
-
-    ld a, 9
-    ld [hl], a
-
-    ;--------------------------------
-    ; Draw box (Top: y3, Bottom: y9)
-    ;--------------------------------
-    hlcoord 4, 3
-    ld b, 5
-    call TrainerInfo_DrawTextBox
-
-    ;--------------------------------
-    ; Clear inside of box
-    ; x5 through x14 (width 10)
-    ; y4 through y8  (height 5)
-    ;--------------------------------
-    hlcoord 5, 4
-    ld b, 5
-    ld de, SCREEN_WIDTH - 10 ; Proper row skip (20 - 10 = 10 tiles)
+	hlcoord 5, 4
+	ld b, 5
+	ld de, SCREEN_WIDTH - 10
 
 .clearRows
-    ld c, 10
+	ld c, 10
 .clearRow
-    ld [hl], " "
-    inc hl
-    dec c
-    jr nz, .clearRow
+	ld [hl], " "
+	inc hl
+	dec c
+	jr nz, .clearRow
+	add hl, de
+	dec b
+	jr nz, .clearRows
 
-    add hl, de
-    dec b
-    jr nz, .clearRows
-
-	;--------------------------------
-	; Card names
-	;--------------------------------
 	hlcoord 5, 4
+	ld bc, SCREEN_WIDTH
 
-	; CARD KEY
 	CheckEvent EVENT_GOT_CARD_KEY
-	jr z, .skipCardKey
+	jr z, .lift
 	ld de, AccessCard_CARD_KEY
 	call PlaceString
-	ld bc, SCREEN_WIDTH
 	add hl, bc
 
-.skipCardKey
-
-	; LIFT KEY
-	CheckEvent EVENT_GOT_LIFT_KEY
-	jr z, .skipLiftKey
+.lift
+	CheckEventReuseA EVENT_GOT_LIFT_KEY
+	jr z, .secret
 	ld de, AccessCard_LIFT_KEY
 	call PlaceString
-	ld bc, SCREEN_WIDTH
 	add hl, bc
 
-.skipLiftKey
-
-	; SECRET KEY
-	CheckEvent EVENT_GOT_SECRET_KEY
-	jr z, .skipSecretKey
+.secret
+	CheckEventReuseA EVENT_GOT_SECRET_KEY
+	jr z, .ticket
 	ld de, AccessCard_SECRET_KEY
 	call PlaceString
-	ld bc, SCREEN_WIDTH
 	add hl, bc
 
-.skipSecretKey
-
-	; S.S. TICKET
-	CheckEvent EVENT_GOT_SS_TICKET
-	jr z, .skipSSTicket
+.ticket
+	CheckEventReuseA EVENT_GOT_SS_TICKET
+	jr z, .scope
 	ld de, AccessCard_S_S_TICKET
 	call PlaceString
-	ld bc, SCREEN_WIDTH
 	add hl, bc
 
-.skipSSTicket
-
-	; SILPH SCOPE
-	CheckEvent EVENT_GOT_SILPH_SCOPE
-	jr z, .skipSilphScope
+.scope
+	CheckEventReuseA EVENT_GOT_SILPH_SCOPE
+	ret z
 	ld de, AccessCard_SILPH_SCOPE
-	call PlaceString
-
-.skipSilphScope
-	ret
+	jp PlaceString
 
 ;=======================================
 ; Temporary card names

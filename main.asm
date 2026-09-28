@@ -478,6 +478,9 @@ INCLUDE "engine/menus/item_descriptions.asm"
 ;===========================================
 ; Adding Automatic Repel System - Mateo
 INCLUDE "engine/overworld/automatic_repel.asm"
+;===========================================
+; Adding Key items to start menu
+INCLUDE "engine/menus/keys_sub_menu.asm"
 
 SECTION "New Battle Features", ROMX
 

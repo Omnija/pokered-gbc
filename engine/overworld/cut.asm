@@ -32,7 +32,7 @@ UsedCut:
 ;=======================================	
 ; Adding Use HM's action by interation
 ;=======================================
-	ld a, [wSearchedMove] 		; check if we need to use abridged routine for overworld Cut
+	ld a, [wLastFieldMoveID] 		; check if we need to use abridged routine for overworld Cut
 	cp CUT						; see CutTreeText in 'home\overworld_text.asm' for full explanation
 	jr z, .usedCutFromOverworld ; skip getting Mon name and screen white out if using overworld Cut
 ;=======================================		

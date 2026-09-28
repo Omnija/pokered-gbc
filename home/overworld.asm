@@ -108,7 +108,7 @@ OverworldLoopLessDelay::
 	bit 2, a
 	jp nz, .noDirectionButtonsPressed
 	call IsPlayerCharacterBeingControlledByGame
-	jr nz, .checkForOpponent
+	jp nz, .checkForOpponent ; was jr
 
 ;=======================================	
 ; Adding Use HM's action by interation
@@ -146,6 +146,19 @@ OverworldLoopLessDelay::
 	call IsSpriteOrSignInFrontOfPlayer
 	ldh a, [hSpriteIndexOrTextID]
 	and a
+;========================================================
+; Adding Use Cut, Surf, and Strength From the Overworld
+; Plus FLASH
+;========================================================	
+	jr nz, .displayDialogue
+
+	ld a,[wMapPalOffset]
+	and a
+	jp z, OverworldLoop
+
+	call EnableAutoTextBoxDrawing
+	tx_pre FlashText
+;========================================================		
 	jp z, OverworldLoop
 
 .displayDialogue

@@ -59,7 +59,35 @@ _WaterIsCalmText::
 _LikeToUseSurfText::
 	text "Would you like to"
 	line "use SURF?"
- done
+	done
+
+;===================================
+; Adding HM Use / Teach interceptor
+;===================================	
+_UseHMText::
+	text "Use this HM now?"
+	prompt
+
+;_UseHMCutText::
+;	text "You used CUT!"
+;	prompt	
+
+;_UseHMFlyText::
+;	text "You used FLY!"
+;	done
+
+_UseHMStrengthText::
+	text "You used STRENGTH!"
+	prompt
+
+_UseHMFlashText::
+	text "You used FLASH!"
+	prompt
+	
+_UseHMFlashNoText::
+	text "FLASH can't be"
+	line "used here!"
+	done
 ;=======================================	
 
 _CurrentTooFastText::

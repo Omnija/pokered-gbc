@@ -29,8 +29,10 @@
 
 [New Qol Features]
 
-	- Fish again if you didn't get a bite
-	- Bicycle Shortcut (A + Select)
+	- Fishing QoL
+		- Fish again if you didn't get a bite
+		- Shortcut with HOLD (SELECT + B)
+	- Bicycle Shortcut HOLD (SELECT + A)
 	- Extra Stats Menu
 		- Hold (Start + Stats)  = Pokemon DVs
 		- Hold (Select + Stats) = Pokemon EVs
@@ -44,7 +46,10 @@
 		- ! mark when box is full
 	- PKMN captures will notified you at half and full box
 	- Allow renaming traded pokemon [Disabled 1OTID Check]
-	- Use Cut, Surf, and Strength from the Overworld
+	- HMs have been modified
+		- Use Cut, Surf, Strength and Flash from the Overworld (tought to pokemon)
+		- HMs in the bag can now be directly used (without teaching to pokemon)
+	- EXP.ALL is now toggleable
 	- Quantity item increments +10 or -10
 	- Super/Not effective in battle move indicators
 	- Power and Accuracy added to move details
@@ -54,14 +59,14 @@
 		- Evolutions list
 	- Added Bill's PC to daycare
 	- Key items are not items
-		- Key Items and HM's do not use bag space
-		- EXP.ALL is now toggleable
-		- Key dedicated section on the start menu
+		- Key Items and HM's do not use item space
+		- Key Items have 2 seperate sections
+			- Usable key items are located in the BAG
+			- Progression key items are located in the player info
+				- Shows how many have been acquired
+				- Press A to show which ones have been obtained
 		- Temp key items are still items
 			- Oak's Parcel, Bike Voucher, Fossils
-	- Access/Progression KEY Items located in the player info 
-		- Shows how many have been acquired
-		- Press A to show which ones have been obtained
 
 [Debug Mode Features]
 
@@ -72,10 +77,15 @@
 
 ## Upgrades to new & existing features
 
+[Upgraded Features]
+
 	- Pokemon trade back NPC in Celedon Mart 1 (Allows ONLY ev_trade pkmn)
 	- RNG state on boot is initialized to a random number
 	- Expand Dex Entries (for more details + pages)
-	- Improved Fishing Rod Encounters (rod data needs to be updated)
+	- Improved Fishing Rod Encounters
+	- Fishing rods are now upgradable
+		- You will not have 3 rods anymore
+		- You will need the previous one to upgrade
 	- Overworld Face the Trainers when seen
 	- Skipping move-learned on multi level-up
 	- Learn multiple moves at the same level
@@ -85,8 +95,7 @@
 	- FRZ pokemon have a 20% chance of thawing
 	- When awakened or thawed can attack same turn
 	- Crystal Audio Engine & songs
-	- Instant Text options
-	- Fishing rods are now upgradable
+	- Instant Text option
 
 ## Features from different generations
 

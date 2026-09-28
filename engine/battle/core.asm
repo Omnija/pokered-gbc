@@ -3264,13 +3264,17 @@ PrintMenuItem:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;		
 .RestOfTheRoutineThing
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;===========================
-; Adding PP to Move Select
-;===========================
+;===============================
+; Adding BOLD_PP to Move Select
+;===============================
 	; PP
+;	hlcoord 1, 11
+;	ld de,PPText
+;	call PlaceString
 	hlcoord 1, 11
-	ld de,PPText
-	call PlaceString
+    ld a, "<BOLD_P>"
+    ld [hli], a
+    ld [hl], a
 ;===========================	
 	; /
 	hlcoord 6, 11
@@ -3371,8 +3375,8 @@ SpecialText: ; Adding for PS Split
 ;===============================
 ; Adding Pwr and Acc to details
 ;===============================
-PPText:
-	db "PP@"
+;PPText:
+;	db "PP@"
 	
 PowerText:
 	db "PWR@"
