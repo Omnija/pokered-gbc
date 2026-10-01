@@ -89,6 +89,10 @@ DrawStartMenu::
 	; Always display day/night
 	call .printDayNightText
 ;=======================================
+; Adding map display current location
+;=======================================
+	call .printMapLocation
+;=======================================
 	
 	ld hl, wd730
 	res 6, [hl] ; turn pauses between printing each letter back on
@@ -101,23 +105,74 @@ DrawStartMenu::
 .printDayNightText
 	; display boder
 	coord hl, 0, 0
-	lb bc, 3, 8
+	lb bc, 1, 8
+;	lb bc, 3, 8
 	call TextBoxBorder
 	coord hl, 2, 2
 	
-	; display night or day
+	; check day/night system
 	call CheckDayNight
-	jr c, .night
-	ld de, DayText
-	jr .gotText
-.night
-	ld de, NightText
-.gotText
+	
+	; display night or day text
+;	jr c, .night
+;	ld de, DayText
+;	jr .gotText
+;.night
+;	ld de, NightText
+;.gotText
+;	call PlaceString
+	
+	; icons
+	coord hl, 1, 1
+	jr c, .nightIcon
+	ld [hl], "<DAY>"
+	jr .time
+.nightIcon
+	ld [hl], "<NIGHT>"
+
+.time
+	; current minute within 30-minute cycle
+	coord hl, 3, 1
+	ld a, [wPlayTimeMinutes]
+	cp 30
+	jr c, .print
+	sub 30
+
+.print
+	ld [wBuffer], a
+	ld de, wBuffer
+	lb bc, 1, 2
+	call PrintNumber
+
+	; /30
+	coord hl, 5, 1
+	ld de, Slash30Text
 	call PlaceString
+
 	ret
 ;=======================================
 
-	
+;======================================
+; Adding map display current location
+;======================================
+.printMapLocation
+	; map location header
+	coord hl, 0, 2
+	lb bc, 2, 8
+	call TextBoxBorder
+
+    ; get current map name
+    ld a, [wCurMap]
+    ld e, a
+    farcall GetMapName
+
+    ; print map name
+    coord hl, 1, 3
+    ld de, wcd6d
+    call PlaceString
+
+	ret
+;======================================
 StartMenuPokedexText:
 	db "POKéDEX@"
 
@@ -149,11 +204,14 @@ StartMenuOptionText:
 ; Adding Day and night cycle
 ; Modified version of Mayze's system
 ;=======================================
-DayText:
-	db " Day@"
+;DayText:
+;	db "<DAY> Day@"
 
-NightText:
-	db "Night@"
+;NightText:
+;	db "<NIGHT>Night@"
+	
+Slash30Text:
+	db "/30m@"
 ;=======================================
 
 PrintStartMenuItem:
@@ -171,12 +229,12 @@ DrawMenuDescription::
 ; prints a short blurb about the
 ; current selection, just like in GSC
 	; display border
-	coord hl, 0, 12
-	lb bc, 4, 8
+	coord hl, 0, 13
+	lb bc, 3, 8
 	call TextBoxBorder
 
 	; prepare the background
-	hlcoord 1, 13
+	hlcoord 1, 14
 	lb bc, 1, 7
 	call ClearScreenArea
 

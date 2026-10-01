@@ -456,7 +456,12 @@ INCLUDE "engine/battle/read_trainer_party.asm"
 INCLUDE "data/trainers/parties.asm"
 
 SECTION "New Overworld Features", ROMX
+
+;=========================================
+; Adding overworld item shortcut combos
 INCLUDE "engine/overworld/item_shortcuts.asm"
+;=========================================
+; Adding step counter branched features
 INCLUDE "engine/overworld/step_counters.asm"
 
 SECTION "New NPC Features", ROMX

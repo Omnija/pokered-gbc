@@ -20,6 +20,7 @@
             - Bill's garden
         - SPC stat split (make it truely competitive)
         - Move comparison when learning a new move
+        - Startmenu step counter?
 
     [Existing Features]
 

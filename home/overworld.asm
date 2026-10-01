@@ -622,8 +622,22 @@ WarpFound2::
 ; ====================================
 	ldh a, [hWarpDestinationMap]
 	ld [wCurMap], a
+	
+;============================
+; Adding flash to more maps
+;============================
+	cp POKEMON_MANSION_1F     ; Checks if POKEMON_MANSION_B1F 
+	jr z, .needsFlash            ; If yes, then jump to .needsFlash
+	cp POWER_PLANT               ; Checks if POWER_PLANT
+	jr z, .needsFlash            ; If yes, then jump to .needsFlash
+;============================	
 	cp ROCK_TUNNEL_1F
 	jr nz, .notRockTunnel
+;============================
+; Adding flash to more maps	
+;============================
+.needsFlash
+;============================	
 	ld a, $06
 	ld [wMapPalOffset], a
 	call GBFadeOutToBlack

@@ -91,7 +91,7 @@
 	charmap "″",         $61 ; gfx/pokedex/pokedex.png
 
 	; needed for LoadTownMap_Fly (see engine/items/town_map.asm)
-	charmap "▲",         $ed ; gfx/town_map/up_arrow.1bpp
+;	charmap "▲",         $ed ; gfx/town_map/up_arrow.1bpp
 
 ; Actual characters (from gfx/font/font.png)
 

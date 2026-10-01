@@ -160,4 +160,45 @@ _DisplayChooseQuantityMenu::
 	ld [wMenuItemToSwap], a ; 0 means no item is currently being swapped
 	ld a, $ff
 	ret
+
+;=============================================
+; Adding OWNED quantity to purchasing menu
+;=============================================
+PrintCurrentlyOwnedItems::
+	hlcoord 7, 7
+	lb bc, 1, 11
+	call TextBoxBorder
+
+	; Print "Owned"
+	hlcoord 8, 8
+	ld de, OwnedText
+	call PlaceString
+
+	; Get quantity of current item
+	ld a, [wd0b5]
+	ld b, a
+	predef GetQuantityOfItemInBag
+	ld a, b
+;	cp 99
+;	jr nc, .bigNumber
+
+	; Print 0-99
+	ld [wItemQuantity], a
+	hlcoord 15, 8
+	ld de, wItemQuantity
+	lb bc, 1, 2
+	jp PrintNumber
+
+;.bigNumber
+	; Print 99+
+;	hlcoord 15, 8
+;	ld de, QuantityText
+;	jp PlaceString
+
+OwnedText:
+	db "Owned: @"
+
+;QuantityText:
+;	db "99+@"
+;==========================================
 	

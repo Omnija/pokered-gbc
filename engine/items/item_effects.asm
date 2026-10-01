@@ -2817,7 +2817,7 @@ ItemUseTMHM:
     ret
 
 .flyNoMap
-	ld hl,UseHMFlyNoMapText
+	ld hl,UseHMCannotUseText
 	call PrintText
 	jp CloseStartMenu
 
@@ -2868,8 +2868,11 @@ ItemUseTMHM:
 	ret
 
 .flashNotHere
-	ld hl,UseHMFlashNoText
+	ld hl,UseHMCannotUseText
 	call PrintText
+    xor a
+	ld a,3
+    ld [wActionResultOrTookBattleTurn],a
 	ret
 
 ; NO = teach normally
@@ -2962,6 +2965,10 @@ UseHMText:
 	text_far _UseHMText
 	text_end
 
+UseHMCannotUseText:
+	text_far _UseHMCannotUseText
+	text_end
+
 ;UseHMCutText:
 ;	text_far _UseHMCutText
 ;	text_end
@@ -2970,9 +2977,9 @@ UseHMText:
 ;	text_far _UseHMFlyText
 ;	text_end
 
-UseHMFlyNoMapText:
-	text_far _CannotFlyHereText
-	text_end
+;UseHMFlyNoMapText:
+;	text_far _UseHMFlyNoMapText
+;	text_end
 
 UseHMFlyNoBadgeText:
 	text_far _NewBadgeRequiredText

@@ -67,6 +67,7 @@
 				- Press A to show which ones have been obtained
 		- Temp key items are still items
 			- Oak's Parcel, Bike Voucher, Fossils
+	- Map location displayed in start menu
 
 [Debug Mode Features]
 
@@ -96,6 +97,7 @@
 	- When awakened or thawed can attack same turn
 	- Crystal Audio Engine & songs
 	- Instant Text option
+	- Display Quantity of items owned in shops
 
 ## Features from different generations
 

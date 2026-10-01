@@ -61,9 +61,9 @@ _LikeToUseSurfText::
 	line "use SURF?"
 	done
 
-;===================================
+;====================================
 ; Adding HM Use / Teach interceptor
-;===================================	
+;====================================	
 _UseHMText::
 	text "Use this HM now?"
 	prompt
@@ -75,6 +75,17 @@ _UseHMText::
 ;_UseHMFlyText::
 ;	text "You used FLY!"
 ;	done
+
+_UseHMCannotUseText::
+	text_ram wcd6d
+	text " cannot be"
+	line "used right now!"
+	prompt
+
+;_UseHMFlyNoMapText::
+;	text "FLY cannot be"
+;	line "used right now!"
+;	prompt
 
 _UseHMStrengthText::
 	text "You used STRENGTH!"
@@ -88,7 +99,7 @@ _UseHMFlashNoText::
 	text "FLASH can't be"
 	line "used here!"
 	done
-;=======================================	
+;====================================		
 
 _CurrentTooFastText::
 	text "The current is"

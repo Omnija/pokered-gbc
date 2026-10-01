@@ -232,6 +232,13 @@ DisplayListMenuIDLoop::
 
 DisplayChooseQuantityMenu::
 ;=============================================
+; Adding OWNED quantity to purchasing menu
+;=============================================
+	ldh a, [hHalveItemPrices]
+	jr nz, .skipOwned
+	callfar PrintCurrentlyOwnedItems
+.skipOwned
+;=============================================
 ; Adding Quantity Menus: Add or Subtract 10
 ;=============================================
  	jpfar _DisplayChooseQuantityMenu

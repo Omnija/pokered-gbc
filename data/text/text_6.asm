@@ -61,7 +61,7 @@ _SurfingGotOnText::
 ; Adding HM Use / Teach interceptor
 ; Keys menu only
 ;===================================
-	text "You used Surf!"
+	text "You used SURF!"
 ;	text "Surf cannot be"
 ;	text "<PLAYER> got on"
 ;	line "@"
@@ -160,13 +160,17 @@ _PPRestoredText::
 	text "PP was restored."
 	prompt
 
-_BootedUpTMText::
-	text "Booted up a TM!"
-	prompt
+;===================================
+; Removed unnecessary booting tm/hm
+;===================================
+;_BootedUpTMText::
+;	text "Booted up a TM!"
+;	prompt
 
-_BootedUpHMText::
-	text "Booted up an HM!"
-	prompt
+;_BootedUpHMText::
+;	text "Booted up an HM!"
+;	prompt
+;===================================
 
 _TeachMachineMoveText::
 	text "It contained"
@@ -229,7 +233,7 @@ _NoSurfingHereText::
 ; Adding HM Use / Teach interceptor
 ; Keys menu only
 ;===================================
-	text "Surf cannot be"
+	text "SURF cannot be"
 	line "used right now!"
 ;	text "No SURFing on"
 ;	line "@"
