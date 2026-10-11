@@ -141,7 +141,7 @@ DrawStartMenu::
 .print
 	ld [wBuffer], a
 	ld de, wBuffer
-	lb bc, 1, 2
+	lb bc, LEADING_ZEROES | 1, 2
 	call PrintNumber
 
 	; /30

@@ -683,6 +683,92 @@ StatusScreen2:
 	cp $4
 	jr nz, .PrintPP
 .PPDone
+
+;=========================================
+; Adding Display move Power
+; Under each move name, beside PP
+;=========================================
+	hlcoord 2, 10
+	ld d, h
+	ld e, l
+	ld hl, wLoadedMonMoves
+	ld b, NUM_MOVES
+
+.PowerAccLoop
+	push bc
+	ld a, [hli]
+	and a
+	jp z, .PowerAccEmpty
+
+	push hl
+	push de
+
+	; Load this move's data from Moves
+	dec a
+	ld hl, Moves
+	ld bc, MoveEnd - Moves
+	call AddNTimes
+	ld a, BANK(Moves)
+	ld de, wPlayerMoveNum
+	call FarCopyData
+
+	; Restore screen position
+	pop de
+	push de
+	ld h, d
+	ld l, e
+
+; Print PWR
+	ld a, "<PWR>"
+	ld [hli], a
+	ld a, " "
+	ld [hli], a
+
+	; Print power, or -- when power is zero
+	ld a, [wPlayerMovePower]
+	and a
+	jr z, .PowerAccNoPower
+	cp 100
+	jr nc, .PowerAccThreeDigits
+
+	ld de, wPlayerMovePower
+	lb bc, 1, 2
+	call PrintNumber
+	jr .PowerAccPowerDone
+
+.PowerAccThreeDigits
+	ld de, wPlayerMovePower
+	lb bc, 1, 3
+	call PrintNumber
+	jr .PowerAccPowerDone
+
+.PowerAccNoPower
+	ld a, "-"
+	ld [hli], a
+	ld [hli], a
+
+.PowerAccPowerDone
+	; Next move's detail row is two rows lower
+	pop de
+	ld bc, SCREEN_WIDTH * 2
+	ld h, d
+	ld l, e
+	add hl, bc
+	ld d, h
+	ld e, l
+
+	pop hl
+	pop bc
+	dec b
+	jp nz, .PowerAccLoop
+	jr .PowerAccDone
+
+.PowerAccEmpty
+	pop bc
+
+.PowerAccDone
+;=====================================	
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Changing Status Screen Design
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -842,3 +928,4 @@ DVParse:
     pop bc
     pop hl
     ret
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

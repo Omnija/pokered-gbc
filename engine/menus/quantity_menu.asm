@@ -161,6 +161,12 @@ _DisplayChooseQuantityMenu::
 	ld a, $ff
 	ret
 
+InitialQuantityText:
+	db "×01@"
+
+SpacesBetweenQuantityAndPriceText:
+	db "      @"
+
 ;=============================================
 ; Adding OWNED quantity to purchasing menu
 ;=============================================
@@ -175,7 +181,7 @@ PrintCurrentlyOwnedItems::
 	call PlaceString
 
 	; Get quantity of current item
-	ld a, [wd0b5]
+	ld a, [wcf91]
 	ld b, a
 	predef GetQuantityOfItemInBag
 	ld a, b
@@ -188,7 +194,7 @@ PrintCurrentlyOwnedItems::
 	ld de, wItemQuantity
 	lb bc, 1, 2
 	jp PrintNumber
-
+	
 ;.bigNumber
 	; Print 99+
 ;	hlcoord 15, 8

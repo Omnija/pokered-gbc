@@ -338,6 +338,7 @@ IF GEN_2_GRAPHICS
 ; ======================================
 ; Change this when adding/removing trainers or pokemons
 NUM_MON_PALETTES EQU 200
+;NUM_MON_PALETTES EQU 207 ; with pokeballs
 ; ======================================
 
 ENDC

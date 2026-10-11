@@ -165,21 +165,27 @@
 	
 ;===============================
 ; Adding Day/night to font
+;===============================
 	charmap "<NIGHT>",  $ce
 	charmap "<DAY>",    $cf
 ;===============================
+;===============================
+; Adding PWR/ACC to fonts
+;===============================
+	charmap "<PWR>",    $d8
+	charmap "<ACC>",    $d9
 ;==============================
 ; Adding new arrows to fonts
 ;==============================
-	charmap "<BOLD_P>", $DA ; Relocated from tile
-	charmap "<BALL>",   $DB ; pokeball icon
-	charmap "◁", 		$DC ; hollow left
-	charmap "◀", 		$DD ; full left
-	charmap "▲", 		$DE ; arrow up
+	charmap "<BOLD_P>", $da ; Relocated from tile
+	charmap "<BALL>",   $db ; pokeball icon
+	charmap "◁", 		$dc ; hollow left
+	charmap "◀", 		$dd ; full left
+	charmap "▲", 		$de ; arrow up
 ;===========================
 ; Adding Shiny icon to font
 ;===========================
-	charmap "<SHINY>",	 $DF ; sparkly
+	charmap "<SHINY>",	 $df ; shiny icon
 ;===========================	
 	charmap "'",         $e0
 	charmap "<PK>",      $e1

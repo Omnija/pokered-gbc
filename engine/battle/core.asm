@@ -280,7 +280,11 @@ StartBattle:
 ;	ld [wBattleMonStatus], a
 
 	; TEMP TEST: force Paralyze on player
-;	ld a, 1 << PARA
+;	ld a, 1 << PAR
+;	ld [wBattleMonStatus], a
+	
+	; TEMP TEST: force Frozen on player
+;	ld a, 1 << FRZ
 ;	ld [wBattleMonStatus], a
 ;=================================
 	call LoadScreenTilesFromBuffer1
@@ -3361,7 +3365,8 @@ DisabledText:
 ; Adding Physical/Special Split - Mateo
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;		
 SupportText:
-	db "SUPPORT@"
+;	db "SUPPORT@"
+	db "STATUS@"
 
 PhysicalText: ; Adding for PS Split
 	db "PHYSICAL@"

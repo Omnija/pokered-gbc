@@ -874,4 +874,4 @@ CheckForPlayerNameInSRAM:
 ; Adding Version Label
 ;=================================
 CustomTitleText:
-    db "ALPHA v1.0@"
+	db "ALPHA ", "<BOLD_V>", "1.0@"

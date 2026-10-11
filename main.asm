@@ -122,12 +122,12 @@ INCLUDE "color/status_screen.asm"
 
 IF GEN_2_GRAPHICS
 EXPBarGraphics:  INCBIN "gfx/gs/exp_bar.2bpp"
-
 ;===========================================
 ; Adding Pokemon Shiny Graphics "Sparkle"
+;===========================================
 ShinySparkleGraphics:           INCBIN "gfx/battle/shiny_sparkle.2bpp"
 ;EXPBarShinySparkleGraphicsEnd:
-
+;===========================================
 EXPBarGraphicsEnd:
 ENDC
 

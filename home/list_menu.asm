@@ -400,15 +400,15 @@ DisplayChooseQuantityMenu::
 ;	ld [wMenuItemToSwap], a ; 0 means no item is currently being swapped
 ;	ld a, $ff
 ;	ret
+
+;InitialQuantityText:
+;	db "×01@"
+
+;SpacesBetweenQuantityAndPriceText:
+;	db "      @"
 ;=============================================================
 ; All code above was moved to engine/menus/quantity_menu.asm
 ;=============================================================
-
-InitialQuantityText::
-	db "×01@"
-
-SpacesBetweenQuantityAndPriceText::
-	db "      @"
 
 ExitListMenu::
 	ld a, [wCurrentMenuItem]
