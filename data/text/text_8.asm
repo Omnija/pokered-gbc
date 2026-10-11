@@ -159,6 +159,17 @@ _DayCareMText3::
     cont "Day Care Man."
     done
 
+;=================================
+; Adding Everstone item as gift	
+;=================================
+_DittoEverstoneGiftText::
+	text "DITTO seems to"
+	line "have something"
+	cont "for you!"
+
+	para "<PLAYER> received"
+	line "an EVERSTONE!"
+	done
 ;==================================
 ; Adding Trainer Rematch - Joenote
 ;==================================
@@ -166,7 +177,6 @@ _RematchTrainerText::
 	text "<PLAYER> is it time"
 	line "for a rematch?"
 	done
-
 ;=================================
 ; Adding Bulbasaur Gift - Yellow
 ;=================================

@@ -128,7 +128,6 @@
 	- Day/Night system evolutions
 	- Move/Map system evolutions
 	- Learn moves on evolution
-	- Additional Pokeballs (Net and Dusk)
 	- Converted gen 1 (Stat Exp) system to modernized (EV system)
 		- 252 per stat limit
 		- 504 total limit
@@ -192,6 +191,11 @@
 	- Mart changes
 		- Moon stone [Celedon Mart f4]
 		- Elixir and Ether added to some marts
+
+[New Items]
+
+	- Pokeballs (Net and Dusk)
+	- Everstone [toggleable]
 
 [New Trainers]
 

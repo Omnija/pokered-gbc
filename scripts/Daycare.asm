@@ -304,7 +304,35 @@ DayCareMText2: ; Day Care Man
 	text_asm
 	callfar DayCareManScript
 	jp TextScriptEnd
-	
+
+;=================================
+; Adding Everstone item as gift	
+;=================================
 DayCareMText3: ; Ditto
+	text_asm
+	CheckEvent EVENT_GOT_EVERSTONE
+	jr nz, .alreadyGotEverstone
+
+	; First interaction: receive Everstone
+	SetEvent EVENT_GOT_EVERSTONE
+	ld hl, DittoEverstoneGiftText
+	call PrintText
+	jp TextScriptEnd
+
+.alreadyGotEverstone
+	; Already received it
+	ld hl, DittoAfterEverstoneText
+	call PrintText
+	jp TextScriptEnd
+
+DittoEverstoneGiftText:
+	text_far _DittoEverstoneGiftText
+	text_end
+
+DittoAfterEverstoneText:
 	text_far _DayCareMText3
 	text_end
+;DayCareMText3: ; Ditto
+;	text_far _DayCareMText3
+;	text_end
+;=================================

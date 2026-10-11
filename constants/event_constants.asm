@@ -404,10 +404,13 @@
 	const EVENT_BEAT_ROUTE16_SNORLAX
 ;=================================
 ; Adding Key items to start menu
+; Adding Everstone key item
 ; Exp All toggle
 ;=================================
-	const_skip 3
+	const_skip 1
 	const EVENT_EXP_ALL_ENABLED
+	const EVENT_GOT_EVERSTONE
+	const EVENT_EVERSTONE_ENABLED
 ;	const_skip 4
 ;=================================
 	const EVENT_GOT_HM02

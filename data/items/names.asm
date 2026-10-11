@@ -42,12 +42,11 @@ ItemNames::
 	db "DOME FOSSIL@"
 	db "HELIX FOSSIL@"
 	db "SECRET KEY@"
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Link Cable Evolution Item
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;================================
+; Adding Everstone item
+	db "EVERSTONE@"
 ;	db "?????@"
-	db "LINK CABLE@"
-	
+;================================	
 	db "BIKE VOUCHER@"
 	db "X ACCURACY@"
 	db "LEAF STONE@"

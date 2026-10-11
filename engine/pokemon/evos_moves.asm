@@ -22,6 +22,25 @@ EvolutionAfterBattle:
 	push de
 	ld hl, wPartyCount
 	push hl
+;================================
+; Adding Everstone item
+;================================	
+; Everstone enabled?
+	CheckEvent EVENT_EVERSTONE_ENABLED
+	jr z, .everstoneOff
+
+	; Skip evolution and restore saved state
+	pop hl ; discard saved party pointer
+	pop de
+	pop bc
+	pop hl
+	pop af
+	ldh [hTileAnimations], a
+	ret
+
+.everstoneOff
+	; Continue with the original EvolutionAfterBattle code here
+;================================	
 
 Evolution_PartyMonLoop: ; loop over party mons
 	ld hl, wWhichPokemon

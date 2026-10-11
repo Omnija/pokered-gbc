@@ -291,6 +291,7 @@ ItemSortList::
  	db BICYCLE
  	db ITEMFINDER
  	db EXP_ALL
+ 	db EVERSTONE ; new item
  	db TOWN_MAP
  	; Rods
  	db OLD_ROD
@@ -300,8 +301,8 @@ ItemSortList::
  	db POKE_BALL
  	db GREAT_BALL
  	db ULTRA_BALL
- 	db NET_BALL	; custom ball
- 	db DUSK_BALL ;custom ball
+ 	db NET_BALL		; new ball type
+ 	db DUSK_BALL 	; new ball type
  	db SAFARI_BALL
  	db MASTER_BALL
  	; Common Items

@@ -83,8 +83,16 @@ _StartMenu_Keys::
 	inc b
 .skipExpAll
 
-	ld c, HM_CUT
+	; EVERSTONE
+	CheckEvent EVENT_GOT_EVERSTONE
+	jr z, .skipEverstone
+	ld a, EVERSTONE
+	ld [hli], a
+	inc b
+.skipEverstone
 
+	; HMs
+	ld c, HM_CUT
 	CheckEvent EVENT_GOT_HM01
 	jr z, .skipHM01
 	ld a, c
@@ -143,19 +151,23 @@ _StartMenu_Keys::
 	ld [wListMenuID], a
 
 	xor a
+	ld [wPrintItemPrices], a 
 	ld [wListScrollOffset], a
 	ld [wCurrentMenuItem], a
 	ld [wLastMenuItem], a
 
 	call DisplayListMenuID
 	
-	jr c, .keysExit
+	jp c, .keysExit
 
 	; Selected item ID
 	ld a, [wcf91]
 
 	cp EXP_ALL
 	jr z, .toggleExpAll
+	
+	cp EVERSTONE
+	jr z, .toggleEverstone
 
 	ld [wPseudoItemID], a
 	cp HM01
@@ -167,14 +179,13 @@ _StartMenu_Keys::
 	; Did the item actually perform its action?
 	ld a, [wActionResultOrTookBattleTurn]
 	and a
-	jr z, .keysExit
+	jp z, .keysExit
 
 	; Action completed, leave the Keys menu
 ;	jp CloseStartMenu
 	ld a,1
 	ld [wActionResultOrTookBattleTurn],a
 	ret
-
 
 .useItem_partyMenu
 	ld a,[wUpdateSpritesEnabled]
@@ -230,6 +241,26 @@ _StartMenu_Keys::
 	call PrintText
 	call WaitForTextScrollButtonPress
 	;EXP ALL Toggle Ends
+			
+	; Everstone Toggle
+.toggleEverstone
+	CheckEvent EVENT_EVERSTONE_ENABLED
+	jr nz, .disableEvolution
+
+	; Evolution OFF -> ON
+	SetEvent EVENT_EVERSTONE_ENABLED
+	ld hl, EverstoneEnabledText
+	call PrintText
+	call WaitForTextScrollButtonPress
+	jr .keysExit
+
+.disableEvolution
+	; Evolution ON -> OFF
+	ResetEvent EVENT_EVERSTONE_ENABLED
+	ld hl, EverstoneDisabledText
+	call PrintText
+	call WaitForTextScrollButtonPress
+	jr .keysExit
 		
 .keysExit
 ;	call LoadScreenTilesFromBuffer2
@@ -246,6 +277,16 @@ ExpAllEnabledText:
 
 ExpAllDisabledText:
 	text "EXP.ALL has been"
+	line "turned OFF!"
+	done
+	
+EverstoneEnabledText:
+	text "EVERSTONE has been"
+	line "turned ON!"
+	done
+
+EverstoneDisabledText:
+	text "EVERSTONE has been"
 	line "turned OFF!"
 	done
 ;====================================

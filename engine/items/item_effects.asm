@@ -112,6 +112,10 @@ ItemUsePtrTable:
 	dw ItemUseBall       ; NET_BALL
 	dw ItemUseBall       ; DUSK_BALL
 ;================================
+; Adding Everstone item
+;================================
+	dw UnusableItem      ; EVERSTONE
+;================================
 
 ItemUseBall:
 ; Balls can't be used out of battle.

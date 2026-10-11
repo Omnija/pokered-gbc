@@ -42,7 +42,13 @@ ItemPrices::
 	money 0     ; DOME_FOSSIL
 	money 0     ; HELIX_FOSSIL
 	money 0     ; SECRET_KEY
-	money 0     ; XXX
+;================================
+; Adding Everstone item
+;================================
+	money 0  	 ; EVERSTONE
+;================================
+;	money 0     ; XXX
+;================================
 	money 0     ; BIKE_VOUCHER
 	money 950   ; X_ACCURACY
 	money 2100  ; LEAF_STONE

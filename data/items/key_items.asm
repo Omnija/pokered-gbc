@@ -61,6 +61,7 @@ KeyItemBitfield:
 	TRUE,  \ ; DOME_FOSSIL
 	TRUE,  \ ; HELIX_FOSSIL
 	TRUE,  \ ; SECRET_KEY
+	TRUE,  \ ; EVERSTONE
 	TRUE,  \ ; BIKE_VOUCHER
 	FALSE, \ ; X_ACCURACY
 	FALSE, \ ; LEAF_STONE
@@ -101,5 +102,6 @@ KeyItemBitfield:
 	FALSE, \ ; ELIXER
 	FALSE, \ ; MAX_ELIXER
 	FALSE, \ ; NET_BALL
-	FALSE    ; DUSK_BALL
-	
+	FALSE	 ; DUSK_BALL
+
+		
