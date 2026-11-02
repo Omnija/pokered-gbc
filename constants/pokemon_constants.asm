@@ -152,7 +152,7 @@
 	const WEEZING            ; $8F
 	const PERSIAN            ; $90
 	const MAROWAK            ; $91
-	const_skip               ; $92
+	const BELLOSSOM          ; $78		; const_skip               ; $8C
 	const HAUNTER            ; $93
 	const ABRA               ; $94
 	const ALAKAZAM           ; $95
@@ -162,13 +162,13 @@
 	const BULBASAUR          ; $99
 	const VENUSAUR           ; $9A
 	const TENTACRUEL         ; $9B
-	const_skip               ; $9C
+	const MILKTANK           ; $78		; const_skip               ; $8C
 	const GOLDEEN            ; $9D
 	const SEAKING            ; $9E
-	const_skip               ; $9F
-	const_skip               ; $A0
-	const_skip               ; $A1
-	const_skip               ; $A2
+	const MOLAEE             ; $78		; const_skip               ; $8C
+	const MOLAUGG            ; $78		; const_skip               ; $8C
+	const SHARPOON           ; $78		; const_skip               ; $8C
+	const ANNIHILAPE         ; $78		 ;const_skip               ; $A2
 	const PONYTA             ; $A3
 	const RAPIDASH           ; $A4
 	const RATTATA            ; $A5

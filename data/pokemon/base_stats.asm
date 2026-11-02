@@ -50,6 +50,7 @@ INCLUDE "data/pokemon/base_stats/crobat.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/oddish.asm"
 INCLUDE "data/pokemon/base_stats/gloom.asm"
 INCLUDE "data/pokemon/base_stats/vileplume.asm"
+INCLUDE "data/pokemon/base_stats/bellossom.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/paras.asm"
 INCLUDE "data/pokemon/base_stats/parasect.asm"
 INCLUDE "data/pokemon/base_stats/venonat.asm"
@@ -62,6 +63,7 @@ INCLUDE "data/pokemon/base_stats/psyduck.asm"
 INCLUDE "data/pokemon/base_stats/golduck.asm"
 INCLUDE "data/pokemon/base_stats/mankey.asm"
 INCLUDE "data/pokemon/base_stats/primeape.asm"
+INCLUDE "data/pokemon/base_stats/annihilape.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/growlithe.asm"
 INCLUDE "data/pokemon/base_stats/arcanine.asm"
 INCLUDE "data/pokemon/base_stats/poliwag.asm"
@@ -147,6 +149,7 @@ INCLUDE "data/pokemon/base_stats/electabuzz.asm"
 INCLUDE "data/pokemon/base_stats/magmar.asm"
 INCLUDE "data/pokemon/base_stats/pinsir.asm"
 INCLUDE "data/pokemon/base_stats/tauros.asm"
+INCLUDE "data/pokemon/base_stats/milktank.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/magikarp.asm"
 INCLUDE "data/pokemon/base_stats/gyarados.asm"
 INCLUDE "data/pokemon/base_stats/lapras.asm"
@@ -177,6 +180,9 @@ INCLUDE "data/pokemon/base_stats/mewtwo.asm"
 INCLUDE "data/pokemon/base_stats/mew.asm"
 ; New pokemon lines
 INCLUDE "data/pokemon/base_stats/manboo.asm"		; New pokemon
+INCLUDE "data/pokemon/base_stats/molaee.asm"		; New pokemon
+INCLUDE "data/pokemon/base_stats/molaugg.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/sankor.asm"		; New pokemon
+INCLUDE "data/pokemon/base_stats/sharpoon.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/grotesque.asm" 	; New pokemon
 BaseStatsEnd::

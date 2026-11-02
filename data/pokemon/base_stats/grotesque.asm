@@ -1,9 +1,9 @@
 	db DEX_GROTESQUE ; pokedex id
 
-	db  79,  73, 110,  78,  85
+	db  80,  85, 60,  115,  60
 	;   hp  atk  def  spd  spc
 
-	db WATER, STEEL ; type
+	db WATER, DARK ; type
 	db 45 ; catch rate
 	db 218 ; base exp
 

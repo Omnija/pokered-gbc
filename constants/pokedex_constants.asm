@@ -54,6 +54,7 @@
 	const DEX_ODDISH     ; 43
 	const DEX_GLOOM      ; 44
 	const DEX_VILEPLUME  ; 45
+	const DEX_BELLOSSOM	 ; 42	; New pokemon
 	const DEX_PARAS      ; 46
 	const DEX_PARASECT   ; 47
 	const DEX_VENONAT    ; 48
@@ -66,6 +67,7 @@
 	const DEX_GOLDUCK    ; 55
 	const DEX_MANKEY     ; 56
 	const DEX_PRIMEAPE   ; 57
+	const DEX_ANNIHILAPE     ; 151	; New pokemon
 	const DEX_GROWLITHE  ; 58
 	const DEX_ARCANINE   ; 59
 	const DEX_POLIWAG    ; 60
@@ -151,6 +153,7 @@
 	const DEX_MAGMAR     ; 126
 	const DEX_PINSIR     ; 127
 	const DEX_TAUROS     ; 128
+	const DEX_MILKTANK	 ; 42	; New pokemon	
 	const DEX_MAGIKARP   ; 129
 	const DEX_GYARADOS   ; 130
 	const DEX_LAPRAS     ; 131
@@ -181,7 +184,10 @@
 	const DEX_MEW        ; 151
 ; New pokemon lines
 	const DEX_MANBOO     ; 151	; New pokemon
+	const DEX_MOLAEE	 ; 42	; New pokemo
+	const DEX_MOLAUGG	 ; 42	; New pokemo
 	const DEX_SANKOR	 ; 151	; New pokemon
+	const DEX_SHARPOON	 ; 42	; New pokemo
 	const DEX_GROTESQUE  ; 151	; New pokemon
 	
 NUM_POKEMON EQU const_value - 1

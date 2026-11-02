@@ -74,6 +74,12 @@ ReadTrainer:
 ; ; if this code is being run,
 ; the trainer has a single level for all pokemon
 	ld [wCurEnemyLVL], a
+;=======================================
+; Adding Rematch Trainer level scaling
+;=======================================
+    call ScaleRematchTrainerLevel
+;=======================================
+
 .LoopTrainerData
 	ld a, [hli]
 
@@ -89,10 +95,14 @@ ReadTrainer:
 	ld a, ENEMY_PARTY_DATA
 	ld [wMonDataLocation], a
 	push hl
+;=======================================
+; Adding Rematch Trainer level scaling
+;=======================================	
+	farcall EvolveRematchTrainerMon
+;=======================================
 	call AddPartyMon
 	pop hl
 	jr .LoopTrainerData
-
 
 ;============================================
 ; Adding Individual Trainer Level and Moves
@@ -104,6 +114,11 @@ ReadTrainer:
 	cp -1 ; have we reached the end of the trainer data?
 	jr z, .FinishUp
 	ld [wCurEnemyLVL], a
+;=======================================
+; Adding Rematch Trainer level scaling
+;=======================================
+	call ScaleRematchTrainerLevel
+;=======================================
 	ld a, [hli]
 	ld [wcf91], a
 	ld a, ENEMY_PARTY_DATA
@@ -225,6 +240,12 @@ ReadTrainer:
 ;	ld [wEnemyMon6Moves + 2], a
 
 .FinishUp
+;=======================================
+; Adding Rematch Trainer level scaling
+;=======================================
+    ld hl, wExtraFlags
+    res 2, [hl]
+;=======================================
 ; clear wAmountMoneyWon addresses
 	xor a
 	ld de, wAmountMoneyWon
@@ -268,3 +289,53 @@ GetTrainerMonDVs:: ; called from engine/battle/core.asm
 	ret
 
 INCLUDE "data/trainers/trainer_dvs.asm"
+
+;=======================================
+; Adding Rematch Trainer level scaling
+; Scale trainer levels for accepted rematches
+; +5 levels per earned Badge, max level 100
+; Gym leaders remain unchanged
+;============================================
+ScaleRematchTrainerLevel:
+    ld a, [wExtraFlags]
+    bit 2, a
+    ret z
+
+    ; Don't scale gym leaders
+    ld a, [wGymLeaderNo]
+    and a
+    ret nz
+
+    push bc
+    push de
+    push hl
+
+    ; Count earned Badges
+    ld a, [wObtainedBadges]
+    ld b, a
+    ld c, 0
+    ld d, 8
+.countBadges
+    srl b
+    jr nc, .nextBadge
+    ld a, c
+    add 5
+    ld c, a
+.nextBadge
+    dec d
+    jr nz, .countBadges
+
+    ; Add the level bonus and cap at MAX_LEVEL
+    ld a, [wCurEnemyLVL]
+    add c
+    cp MAX_LEVEL + 1
+    jr c, .storeLevel
+    ld a, MAX_LEVEL
+.storeLevel
+    ld [wCurEnemyLVL], a
+
+    pop hl
+    pop de
+    pop bc
+    ret
+;============================================

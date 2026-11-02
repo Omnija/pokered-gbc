@@ -123,6 +123,7 @@ IF GEN_2_GRAPHICS
 	const PAL_ODDISH     ; $4F
 	const PAL_GLOOM      ; $50
 	const PAL_VILEPLUME  ; $51
+;	const PAL_BELLOSSOM  ; $4E		; New pokemon
 	const PAL_PARAS      ; $52
 	const PAL_PARASECT   ; $53
 	const PAL_VENONAT    ; $54
@@ -135,6 +136,7 @@ IF GEN_2_GRAPHICS
 	const PAL_GOLDUCK    ; $5B
 	const PAL_MANKEY     ; $5C
 	const PAL_PRIMEAPE   ; $5D
+;	const PAL_ANNIHILAPE   ; $5D		; New pokemon
 	const PAL_GROWLITHE  ; $5E
 	const PAL_ARCANINE   ; $5F
 	const PAL_POLIWAG    ; $60
@@ -218,6 +220,7 @@ IF GEN_2_GRAPHICS
 	const PAL_MAGMAR     ; $A2
 	const PAL_PINSIR     ; $A3
 	const PAL_TAUROS     ; $A4
+;	const PAL_MILKTANK   ; $4E		; New pokemon
 	const PAL_MAGIKARP   ; $A5
 	const PAL_GYARADOS   ; $A6
 	const PAL_LAPRAS     ; $A7
@@ -248,7 +251,10 @@ IF GEN_2_GRAPHICS
 	const PAL_MEW        ; $BB
 ; New pokemon Line	
 ;	const PAL_MANBOO     ; $B7		; New pokemon
+;	const PAL_MOLAEE    ; $B7		; New pokemon
+;	const PAL_MOLAUGG     ; $B7		; New pokemon
 ;	const PAL_SANKOR     ; $B8		; New pokemon
+;	const PAL_SHARPOON     ; $B7		; New pokemon
 ;	const PAL_GROTESQUE  ; $B9		; New pokemon
 
 ; Trainers Begin

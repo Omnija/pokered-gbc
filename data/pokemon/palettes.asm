@@ -47,10 +47,11 @@ IF GEN_2_GRAPHICS
 	db PAL_WIGGLYTUFF
 	db PAL_ZUBAT
 	db PAL_GOLBAT
-	db PAL_GOLBAT	; New pokemon CROBAT
+	db PAL_GOLBAT		; New pokemon CROBAT
 	db PAL_ODDISH
 	db PAL_GLOOM
 	db PAL_VILEPLUME
+	db PAL_VENUSAUR		;New pokemon BELLOSSOM 	
 	db PAL_PARAS
 	db PAL_PARASECT
 	db PAL_VENONAT
@@ -63,6 +64,7 @@ IF GEN_2_GRAPHICS
 	db PAL_GOLDUCK
 	db PAL_MANKEY
 	db PAL_PRIMEAPE
+	db PAL_ONIX		; New pokemon ANNIHILAPE
 	db PAL_GROWLITHE
 	db PAL_ARCANINE
 	db PAL_POLIWAG
@@ -141,13 +143,14 @@ IF GEN_2_GRAPHICS
 	db PAL_STARMIE
 	db PAL_MR_MIME
 	db PAL_SCYTHER
-	db PAL_VILEPLUME		; New pokemon SCIZOR
-	db PAL_ABRA			; New pokemon KLEAVOR
+	db PAL_VILEPLUME ; New pokemon SCIZOR
+	db PAL_ABRA		 ; New pokemon KLEAVOR
 	db PAL_JYNX
 	db PAL_ELECTABUZZ
 	db PAL_MAGMAR
 	db PAL_PINSIR
 	db PAL_TAUROS
+	db PAL_LICKITUNG	; New pokemon MILKTANK		 
 	db PAL_MAGIKARP
 	db PAL_GYARADOS
 	db PAL_LAPRAS
@@ -177,9 +180,12 @@ IF GEN_2_GRAPHICS
 	db PAL_MEWTWO
 	db PAL_MEW
 ; New pokemon Lines
-	db PAL_DRATINI		; New pokemon MANBOO
-	db PAL_DRAGONAIR	; New pokemon SANKOR
-	db PAL_GENGAR	 	; New pokemon GROTESQUE
+	db PAL_DRAGONAIR	; New pokemonMANBOO
+	db PAL_DRAGONAIR	; New pokemon MOLAEE 
+	db PAL_DRAGONAIR	; New pokemonMOLAUGG 
+	db PAL_DRAGONAIR	; New pokemonSANKOR 
+	db PAL_DRAGONAIR	; New pokemonSHARPOON 
+	db PAL_GENGAR	 	; New pokemonGROTESQUE 
 
 TrainerPalettes: ; Gen II trainer sprites are given their own palettes
 ; Trainers begin
@@ -296,6 +302,7 @@ ELSE
 	db PAL_GREENMON  ; ODDISH
 	db PAL_REDMON    ; GLOOM
 	db PAL_REDMON    ; VILEPLUME
+	db PAL_GREENMON  ; BELLOSSOM 	;New pokemon 
 	db PAL_REDMON    ; PARAS
 	db PAL_REDMON    ; PARASECT
 	db PAL_PURPLEMON ; VENONAT
@@ -308,13 +315,14 @@ ELSE
 	db PAL_CYANMON   ; GOLDUCK
 	db PAL_BROWNMON  ; MANKEY
 	db PAL_BROWNMON  ; PRIMEAPE
+	db PAL_BROWNMON  ; ANNIHILAPE ; New pokemon
 	db PAL_BROWNMON  ; GROWLITHE
 	db PAL_REDMON    ; ARCANINE
 	db PAL_BLUEMON   ; POLIWAG
 	db PAL_BLUEMON   ; POLIWHIRL
 	db PAL_BLUEMON   ; POLIWRATH
 	db PAL_GREENMON  ; POLITOED		; New pokemon
-	db PAL_BLUEMON  ; POLIKING		; New pokemon
+	db PAL_BLUEMON   ; POLIKING		; New pokemon
 	db PAL_YELLOWMON ; ABRA
 	db PAL_YELLOWMON ; KADABRA
 	db PAL_YELLOWMON ; ALAKAZAM
@@ -392,6 +400,7 @@ ELSE
 	db PAL_REDMON    ; MAGMAR
 	db PAL_BROWNMON  ; PINSIR
 	db PAL_GREYMON   ; TAUROS
+	db PAL_PINKMON	 ; MILKTANK		; New pokemon 
 	db PAL_REDMON    ; MAGIKARP
 	db PAL_BLUEMON   ; GYARADOS
 	db PAL_CYANMON   ; LAPRAS
@@ -422,7 +431,10 @@ ELSE
 	db PAL_MEWMON    ; MEW
 ; New pokemon lines
 	db PAL_GREYMON   ; MANBOO		; New pokemon
+	db PAL_BLUEMON   ; MOLAEE		; New pokemon
+	db PAL_BLUEMON   ; MOLAUGG		; New pokemon
 	db PAL_BLUEMON   ; SANKOR		; New pokemon
+	db PAL_BLUEMON   ; SHARPOON		; New pokemon
 	db PAL_BROWNMON  ; GROTESQUE	; New pokemon
 ; Trainers use index 0 of MonsterPalettes
 

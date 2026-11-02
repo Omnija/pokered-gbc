@@ -209,7 +209,7 @@
 [New Evolutions]
 
 		- Lickitung Evolution
-			- Lickilong [Lvl 32]
+			- Lickilong [Move - Body Slam]
 		- Goldbat Evolution
 			- Crobat    [Night Time]
 		- Farfetch'd Evolution
@@ -246,10 +246,19 @@
 		- Scyther Evolution	
 			- Scizor   		[Trade]
 			- Kleavor		[Rock Tunnel 1F/B1F]
+		- Gloom Evolution
+			- Bellossom		[Moon Stone]
 
-[New Pokemons Lines]	
+[New Pokemons]	
 
+		- Milktank [Safari zone]
 		- Manboo line [Group 1, 3 & 4] Super Rod
+			- Sunmola
+				- Sankor	[Day Time]
+					- Sharpoon	[Day Time]
+					- Grotesque	[Night Time]
+				- Moonola	[Night Time]
+					- Cosmola [ Level 36]
 
 [New TYPE Moves]
 

@@ -167,6 +167,17 @@ HandlePokedexSideMenu:
 	pop af
 	ld [wCurrentMenuItem], a
 	push bc
+;===============================
+; Adding Pokedex extra dex page
+;===============================	
+	; Clear side menu cursor
+	hlcoord 13, 8
+	ld de, 20
+	lb bc, " ", 7
+	call DrawTileLine
+;===============================
+
+	; Clear Pokemon list cursor
 	hlcoord 1, 3 ; was 0
 	ld de, 20
 	lb bc, " ", 13
@@ -175,22 +186,26 @@ HandlePokedexSideMenu:
 	ret
 
 .buttonBPressed
-	push bc
-	
+;===============================
+; Adding Pokedex extra dex page
+; cursor fix
+;===============================
+;	push bc
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Changing Pokedex Layout
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 ;===============================
 ; Adding Pokedex extra dex page
 ;===============================
-	hlcoord 14, 8 ; was 15
+;	hlcoord 14, 8 ; was 15
 ;	hlcoord 14, 10 ; was 15
 ;===============================
 
-	ld de, 20
-	lb bc, " ", 7
-	call DrawTileLine ; cover up the menu cursor in the side menu
-	pop bc
+;	ld de, 20
+;	lb bc, " ", 7
+;	call DrawTileLine ; cover up the menu cursor in the side menu
+;	pop bc
+;===============================
 	jr .exitSideMenu
 
 .choseData

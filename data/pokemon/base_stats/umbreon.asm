@@ -3,7 +3,7 @@
 	db  95,  65,  110,  65,  65
 	;   hp  atk  def  spd  spc
 
-	db NORMAL, NORMAL ; type
+	db DARK, DARK, ; type
 	db 45 ; catch rate
 	db 184 ; base exp
 

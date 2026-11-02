@@ -63,13 +63,13 @@ _SpiritoiseDexEntry::
 	dex
 	
 _PolikingDexEntry::
-	text "An adept swimmer"
-	next "at both the front"
-	next "crawl and breast"
-
-	page "stroke. Easily"
-	next "overtakes the best"
-	next "human swimmers"
+	text "Very lazy. Just"
+	next "eats, sleeps... "
+	next "and floats?"
+	
+	page "As its rotund bulk"
+	next "builds it becomes"
+	next "more lazy"
 	dex
 
 _KleavorDexEntry::
@@ -81,3 +81,64 @@ _KleavorDexEntry::
 	next "shields itself"
 	next "with hard stone"
 	dex
+
+_BellossomDexEntry::
+	text "BELLOSSOM gather"
+	next "at times and "
+	next "appear to dance"
+
+	page "They say that the "
+	next "dance is a ritual"
+	next "to summon the sun"
+	dex
+	
+_MilktankDexEntry::
+	text "MILTANK gives over"
+	next "five gallons of"
+	next "milk daily"
+
+	page "Its sweet milk is"
+	next "enjoyed by kids"
+	next "and adults too"
+	dex
+	
+_MolaeeDexEntry::
+	text "A medium, quite"
+	next "fish. Spends most"
+	next "of it's time bath- "
+
+	page "ing in the moon-"
+	next "light. It's ugly "
+	next "looking now"
+	dex
+	
+_MolauggDexEntry::
+	text "A large, quite"
+	next "fish. Spends most"
+	next "of it's time swim- "
+
+	page "ing in the deep"
+	next "end. It's angry"
+	next "looking"
+	dex
+	
+_SharpoonDexEntry::
+	text "A big shark with"
+	next "a spear attached"
+	next "to it's nose."
+
+	page "It isn't afraid"
+	next "to swing it's"
+	next "harpoon at you"
+	dex
+	
+_AnnihilapeDexEntry::
+	text "It imbues its fi-"
+	next "sts with the power"
+	next "of its rage."
+
+	page "Enemies struck by"
+	next "these imbued fists"
+	next "will be shattered"
+	dex
+	

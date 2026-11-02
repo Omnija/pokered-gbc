@@ -220,6 +220,7 @@ DisplayRepelWoreOffText::
 ;RepelWoreOffText::
 ;	text_far _RepelWoreOffText
 ;	text_end
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	
 ;==================================
 ; Adding Trainer Rematch - Joenote
@@ -227,3 +228,4 @@ DisplayRepelWoreOffText::
 RematchTrainerText::
 	text_far _RematchTrainerText
 	text_end
+;==================================

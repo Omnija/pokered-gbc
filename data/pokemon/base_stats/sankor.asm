@@ -1,6 +1,6 @@
 	db DEX_SANKOR ; pokedex id
 
-	db  59,  53,  90,  58,  65
+	db  50,  90,  65,  60,  65
 	;   hp  atk  def  spd  spc
 
 	db WATER, STEEL ; type

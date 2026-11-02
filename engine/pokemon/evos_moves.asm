@@ -719,9 +719,9 @@ WriteMonMoves_ShiftMoveData:
 Evolution_FlagAction:
 	predef_jump FlagActionPredef
 	
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=====================================
 ; Adding Map/Move Evolutions - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=====================================
 CheckForMove: ; New routine used by EV_MOVE
 	ld a, [wWhichPokemon]
 	ld hl, wPartyMon1Moves
@@ -845,6 +845,405 @@ PrepareRelearnableMoveList::
 	ld hl, wRelearnableMoves
 	ld [hl], c
 	ret
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;=======================================
+; Adding Rematch Trainer level scaling
+; wcf91 = species
+; wCurEnemyLVL = scaled level
+;=======================================
+EvolveRematchTrainerMon::
+	ld a, [wExtraFlags]
+	bit 2, a
+	ret z
 
+; Always perform qualifying level evolutions first.
+; Repeat to allow multiple evolution stages.
+.findEvolution
+	call .GetRematchEvoPointer
+
+.scanLevelEvos
+	ld a, [hli]
+	and a
+	jp z, .findOtherEvos
+	cp EV_LEVEL
+	jr z, .checkLevelEvo
+	cp EV_ITEM
+	jr z, .skipThreeLevel
+	cp EV_MAP
+	jr z, .skipThreeLevel
+
+	; EV_TRADE, EV_MOVE, EV_DAY, EV_NIGHT
+	inc hl
+	inc hl
+	jr .scanLevelEvos
+
+.checkLevelEvo
+	ld a, [hli]
+	ld b, a
+	ld a, [wCurEnemyLVL]
+	cp b
+	jr c, .skipLevelTarget
+
+	ld a, [hli]
+	ld [wcf91], a
+	jp .findEvolution
+
+.skipLevelTarget
+	inc hl
+	jr .scanLevelEvos
+
+.skipThreeLevel
+	inc hl
+	inc hl
+	inc hl
+	jr .scanLevelEvos
+
+;================================================
+; Find all other eligible evolution branches.
+; Select randomly between eligible branches.
+;================================================
+.findOtherEvos
+	call .GetRematchEvoPointer
+	ld c, 0 ; Number of non-level branches
+
+.scanOtherEvos
+	ld a, [hli]
+	and a
+	jp z, .chooseOtherEvo
+
+	cp EV_LEVEL
+	jr z, .skipTwoOther
+	cp EV_ITEM
+	jr z, .countThreeOther
+	cp EV_MAP
+	jr z, .countThreeOther
+
+	; Other evolution types have one parameter + target.
+	inc c
+	inc hl
+	inc hl
+	jr .scanOtherEvos
+
+.countThreeOther
+	; EV_ITEM: item, level, target
+	; EV_MAP: start map, end map, target
+	inc c
+	inc hl
+	inc hl
+	inc hl
+	jr .scanOtherEvos
+
+.skipTwoOther
+	; EV_LEVEL: level, target
+	inc hl
+	inc hl
+	jr .scanOtherEvos
+
+.checkOtherCandidate
+	ld b, a
+	push bc
+	push de
+	call .CheckRematchEvoCondition
+	pop de
+	pop bc
+;	jr nc, .nextOtherCandidate
+	inc c
+
+.nextOtherCandidate
+	inc hl ; skip target species
+	jr .scanOtherEvos
+
+.chooseOtherEvo
+	ld a, c
+	and a
+	ret z ; No eligible evolution
+
+	; Choose a random eligible branch.
+	; Evolution tables have fewer than 16 branches.
+	cp 1
+	jr z, .singleCandidate
+	push bc
+	call Random
+	and $0f
+	pop bc
+
+.reduceRandom
+	cp c
+	jr c, .randomIndexReady
+	sub c
+	jr .reduceRandom
+
+.singleCandidate
+	xor a
+
+.randomIndexReady
+	ld e, a ; Selected candidate index
+
+	call .GetRematchEvoPointer
+
+.scanChosenEvo
+	ld a, [hli]
+	and a
+	ret z ; Safety fallback
+
+	ld b, a ; Evolution type
+	cp EV_LEVEL
+	jr z, .skipTwoChosen
+
+	; Every non-level entry is a candidate.
+	ld a, e
+	and a
+	jr z, .chosenTarget
+	dec e
+
+	; EV_ITEM and EV_MAP have two parameters.
+	ld a, b
+	cp EV_ITEM
+	jr z, .skipThreeChosen
+	cp EV_MAP
+	jr z, .skipThreeChosen
+
+	; EV_TRADE, EV_MOVE, EV_DAY, EV_NIGHT
+	inc hl ; Skip requirement
+	inc hl ; Skip target
+	jr .scanChosenEvo
+
+.skipThreeChosen
+	inc hl ; Skip first parameter
+	inc hl ; Skip second parameter
+	inc hl ; Skip target
+	jr .scanChosenEvo
+
+.chosenTarget
+	; HL points to the selected entry's parameters.
+	ld a, b
+	cp EV_ITEM
+	jr z, .chosenItemMapTarget
+	cp EV_MAP
+	jr z, .chosenItemMapTarget
+
+	inc hl ; Skip requirement, point to target species
+	jp .selectedEvolution
+
+.chosenItemMapTarget
+	inc hl ; Skip first parameter
+	inc hl ; Point to target species
+	jp .selectedEvolution
+
+.skipTwoChosen
+	inc hl ; Skip level requirement
+	inc hl ; Skip target species
+	jr .scanChosenEvo
+.nextChosenCandidate
+	inc hl
+	jr .scanChosenEvo
+
+.selectedEvolution
+	ld a, [hli] ; Target species
+	ld d, a
+
+	; Item and trade evolutions are not guaranteed.
+	ld a, b
+	cp EV_ITEM
+	jr z, .randomEvolutionChance
+	cp EV_TRADE
+	jr z, .randomEvolutionChance
+
+	ld a, d
+	ld [wcf91], a
+	jp .findEvolution
+
+.randomEvolutionChance
+	; Remove 50% chance of failure
+;	push bc
+;	push de
+;	call Random
+;	and 1 ; 50% chance
+;	pop de
+;	pop bc
+;	ret z ; Chance failed
+
+	ld a, d
+	ld [wcf91], a
+	jp .findEvolution
+
+;================================================
+; Get evolution-table pointer for wcf91 species
+;================================================
+.GetRematchEvoPointer
+	ld a, [wcf91]
+	dec a
+	ld b, 0
+	ld hl, EvosMovesPointerTable
+	add a
+	rl b
+	ld c, a
+	add hl, bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ret
+
+;================================================
+; Check one non-level evolution condition
+; Input:
+;   B = evolution type
+;   HL = evolution requirement data
+; Output:
+;   Carry set if eligible
+;   HL points to target species
+;================================================
+.CheckRematchEvoCondition
+	ld a, b
+	cp EV_ITEM
+	jr z, .checkItem
+	cp EV_TRADE
+	jr z, .checkTrade
+	cp EV_MAP
+	jr z, .checkMap
+	cp EV_MOVE
+	jr z, .checkMove
+	cp EV_DAY
+	jr z, .checkDayNight
+	cp EV_NIGHT
+	jr z, .checkDayNight
+	jr .notEligible
+
+.checkItem
+	inc hl ; Skip evolution item
+	ld a, [hli] ; Required level
+	ld b, a
+	ld a, [wCurEnemyLVL]
+	cp b
+	jr c, .notEligible
+	jr .eligible
+
+.checkTrade
+	ld a, [hli] ; Required level
+	ld b, a
+	ld a, [wCurEnemyLVL]
+	cp b
+	jr c, .notEligible
+	jr .eligible
+
+.checkMap
+	ld a, [hli] ; Starting map
+	ld d, a
+	ld a, [hli] ; Ending map
+	ld e, a
+
+	ld a, [wCurMap]
+	cp d
+	jr c, .notEligible
+	cp e
+	jr c, .eligible
+	jr z, .eligible
+	jr .notEligible
+
+.checkDayNight
+	ld a, [hli] ; Required level
+	ld d, a
+	ld a, [wCurEnemyLVL]
+	cp d
+	jr c, .notEligible
+
+	push bc
+	push hl
+	call CheckDayNight
+	pop hl
+	pop bc
+	jr c, .checkNight
+
+	; Carry clear means daytime.
+	ld a, b
+	cp EV_DAY
+	jr z, .eligible
+	jr .notEligible
+
+.checkNight
+	ld a, b
+	cp EV_NIGHT
+	jr z, .eligible
+	jr .notEligible
+
+.checkMove
+	ld a, [hli] ; Required move
+	ld [wMoveNum], a
+	push hl
+	call .RematchSpeciesKnowsMove
+	pop hl
+	ret c
+	jr .notEligible
+
+.eligible
+	scf
+	ret
+
+.notEligible
+	and a
+	ret
+
+;================================================
+; Check whether the species has the required move
+; among its last four level-up moves at this level.
+;================================================
+.RematchSpeciesKnowsMove
+	ld a, [wcf91]
+	dec a
+	ld b, 0
+	ld hl, EvosMovesPointerTable
+	add a
+	rl b
+	ld c, a
+	add hl, bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+
+.moveSkipEvos
+	ld a, [hli]
+	and a
+	jr nz, .moveSkipEvos
+
+	; B, C, D, E hold the latest four moves.
+	ld bc, 0
+	ld de, 0
+
+.moveLoop
+	push bc
+	ld a, [hli]
+	and a
+	jr z, .moveCheckSlots
+	ld b, a
+	ld a, [wCurEnemyLVL]
+	cp b
+	jr c, .moveCheckSlots
+
+	ld a, [hli] ; Learned move
+	pop bc
+
+	; Keep only the latest four moves.
+	ld b, c
+	ld c, d
+	ld d, e
+	ld e, a
+	jr .moveLoop
+
+.moveCheckSlots
+	pop bc
+	ld a, [wMoveNum]
+	cp b
+	jr z, .moveKnown
+	cp c
+	jr z, .moveKnown
+	cp d
+	jr z, .moveKnown
+	cp e
+	jr z, .moveKnown
+	and a
+	ret
+
+.moveKnown
+	scf
+	ret
+;=======================================
 INCLUDE "data/pokemon/evos_moves.asm"

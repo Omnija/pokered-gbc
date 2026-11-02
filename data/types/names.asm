@@ -8,7 +8,8 @@ TypeNames:
 	dw .Rock
 	dw .Bird	; (Unused - Neutral)
 	dw .Bug
-	dw .Ghost
+	dw .Dark
+;	dw .Ghost
     dw .Steel
 
 ;	dw .Unknown
@@ -23,7 +24,8 @@ ENDR
 	dw .Psychic
 	dw .Ice
 	dw .Dragon
-    dw .Dark
+	dw .Ghost
+;    dw .Dark
     dw .Fairy
 
 .Normal:   db "NORMAL@"

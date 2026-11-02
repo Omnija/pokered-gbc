@@ -3,7 +3,7 @@
 	db  65,  65,  65,  110,  130
 	;   hp  atk  def  spd  spc
 
-	db NORMAL, NORMAL ; type
+	db PSYCHIC_TYPE, PSYCHIC_TYPE ; type
 	db 45 ; catch rate
 	db 184 ; base exp
 

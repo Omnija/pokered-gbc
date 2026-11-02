@@ -144,7 +144,7 @@ PokedexEntryPointers:
 	dw WeezingDexEntry
 	dw PersianDexEntry
 	dw MarowakDexEntry
-	dw MissingNoDexEntry
+	dw BellossomDexEntry		; dw MissingNoDexEntry
 	dw HaunterDexEntry
 	dw AbraDexEntry
 	dw AlakazamDexEntry
@@ -154,13 +154,13 @@ PokedexEntryPointers:
 	dw BulbasaurDexEntry
 	dw VenusaurDexEntry
 	dw TentacruelDexEntry
-	dw MissingNoDexEntry
+	dw MilktankDexEntry		; dw MissingNoDexEntry
 	dw GoldeenDexEntry
 	dw SeakingDexEntry
-	dw MissingNoDexEntry
-	dw MissingNoDexEntry
-	dw MissingNoDexEntry
-	dw MissingNoDexEntry
+	dw MolaeeDexEntry		; dw MissingNoDexEntry
+	dw MolauggDexEntry		; dw MissingNoDexEntry
+	dw SharpoonDexEntry		; dw MissingNoDexEntry
+	dw AnnihilapeDexEntry		;dw MissingNoDexEntry
 	dw PonytaDexEntry
 	dw RapidashDexEntry
 	dw RattataDexEntry
@@ -1037,7 +1037,7 @@ DewgongDexEntry:
 	
 SankorDexEntry:
 	db "SHARK@"
-	db 2,4
+	db 4,4
 	dw 1650
 	text_far _SankorDexEntry
 	text_end
@@ -1211,6 +1211,13 @@ MarowakDexEntry:
 	text_far _MarowakDexEntry
 	text_end
 
+BellossomDexEntry:
+	db "FLOWER@"
+	db 1,4
+	dw 128
+	text_far _BellossomDexEntry
+	text_end
+
 HaunterDexEntry:
 	db "GAS@"
 	db 5,3
@@ -1274,6 +1281,13 @@ TentacruelDexEntry:
 	text_far _TentacruelDexEntry
 	text_end
 
+MilktankDexEntry:
+	db "MILK COW@"
+	db 3,11
+	dw 1660
+	text_far _MilktankDexEntry
+	text_end
+
 GoldeenDexEntry:
 	db "GOLDFISH@"
 	db 2,0
@@ -1286,6 +1300,34 @@ SeakingDexEntry:
 	db 4,3
 	dw 860
 	text_far _SeakingDexEntry
+	text_end
+
+MolaeeDexEntry:
+	db "SUNFISH@"
+	db 5,2
+	dw 550
+	text_far _MolaeeDexEntry
+	text_end
+	
+MolauggDexEntry:
+	db "SUNFISH@"
+	db 6,3
+	dw 960
+	text_far _MolauggDexEntry
+	text_end
+	
+SharpoonDexEntry:
+	db "SPEARFISH@"
+	db 10,3
+	dw 2550
+	text_far _SharpoonDexEntry
+	text_end
+
+AnnihilapeDexEntry:
+	db "RAGE APE@"
+	db 3,11
+	dw 1235
+	text_far _AnnihilapeDexEntry
 	text_end
 
 PonytaDexEntry:

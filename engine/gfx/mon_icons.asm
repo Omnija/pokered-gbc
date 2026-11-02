@@ -520,6 +520,7 @@ INCBIN "gfx/icons/pokemon/crobat.2bpp"      ; crobat
 INCBIN "gfx/icons/pokemon/oddish.2bpp"      ; oddish
 INCBIN "gfx/icons/pokemon/gloom.2bpp"       ; gloom
 INCBIN "gfx/icons/pokemon/vileplume.2bpp"   ; vileplume
+INCBIN "gfx/icons/pokemon/bellossom.2bpp"   ; bellossom
 INCBIN "gfx/icons/pokemon/paras.2bpp"       ; paras
 INCBIN "gfx/icons/pokemon/parasect.2bpp"    ; parasect
 INCBIN "gfx/icons/pokemon/venonat.2bpp"     ; venonat
@@ -532,6 +533,7 @@ INCBIN "gfx/icons/pokemon/psyduck.2bpp"     ; psyduck
 INCBIN "gfx/icons/pokemon/golduck.2bpp"     ; golduck
 INCBIN "gfx/icons/pokemon/mankey.2bpp"      ; mankey
 INCBIN "gfx/icons/pokemon/primeape.2bpp"    ; primeape
+INCBIN "gfx/icons/pokemon/annihilape.2bpp"  ; annihilape
 INCBIN "gfx/icons/pokemon/growlithe.2bpp"   ; growlithe
 INCBIN "gfx/icons/pokemon/arcanine.2bpp"    ; arcanine
 INCBIN "gfx/icons/pokemon/poliwag.2bpp"     ; poliwag
@@ -596,14 +598,14 @@ INCBIN "gfx/icons/pokemon/koffing.2bpp"     ; koffing
 INCBIN "gfx/icons/pokemon/weezing.2bpp"     ; weezing
 INCBIN "gfx/icons/pokemon/rhyhorn.2bpp"     ; rhyhorn
 INCBIN "gfx/icons/pokemon/rhydon.2bpp"      ; rhydon
-INCBIN "gfx/icons/pokemon/chansey.2bpp"     ; chansey
-INCBIN "gfx/icons/pokemon/blissey.2bpp"     ; blissey
-INCBIN "gfx/icons/pokemon/tangela.2bpp"     ; tangela
 
 SECTION "Party Mon Sprites Gfx 2", ROMX
 
 PartyMonSprites2:
 ;INCBIN "gfx/icons/party_mon_sprites.2bpp", $4000
+INCBIN "gfx/icons/pokemon/chansey.2bpp"     ; chansey
+INCBIN "gfx/icons/pokemon/blissey.2bpp"     ; blissey
+INCBIN "gfx/icons/pokemon/tangela.2bpp"     ; tangela
 INCBIN "gfx/icons/pokemon/tangaline.2bpp"   ; tangaline
 INCBIN "gfx/icons/pokemon/kangaskhan.2bpp"  ; kangaskhan
 INCBIN "gfx/icons/pokemon/horsea.2bpp"      ; horsea
@@ -622,6 +624,7 @@ INCBIN "gfx/icons/pokemon/electabuzz.2bpp"  ; electabuzz
 INCBIN "gfx/icons/pokemon/magmar.2bpp"      ; magmar
 INCBIN "gfx/icons/pokemon/pinsir.2bpp"      ; pinsir
 INCBIN "gfx/icons/pokemon/tauros.2bpp"      ; tauros
+INCBIN "gfx/icons/pokemon/milktank.2bpp"    ; milktank
 INCBIN "gfx/icons/pokemon/magikarp.2bpp"    ; magikarp
 INCBIN "gfx/icons/pokemon/gyarados.2bpp"    ; gyarados
 INCBIN "gfx/icons/pokemon/lapras.2bpp"      ; lapras
@@ -651,7 +654,10 @@ INCBIN "gfx/icons/pokemon/dragonite.2bpp"   ; dragonite
 INCBIN "gfx/icons/pokemon/mewtwo.2bpp"      ; mewtwo
 INCBIN "gfx/icons/pokemon/mew.2bpp"         ; mew
 INCBIN "gfx/icons/pokemon/manboo.2bpp"      ; manboo 
+INCBIN "gfx/icons/pokemon/molaee.2bpp"      ; molaee
+INCBIN "gfx/icons/pokemon/molaugg.2bpp"      ; molaugg 
 INCBIN "gfx/icons/pokemon/sankor.2bpp"      ; sankor
+INCBIN "gfx/icons/pokemon/sharpoon.2bpp"      ; sharpoon
 INCBIN "gfx/icons/pokemon/grotesque.2bpp"   ; grotesque
 
 POPS

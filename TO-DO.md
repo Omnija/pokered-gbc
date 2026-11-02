@@ -7,7 +7,7 @@
         - Scaling trainer rematches
         - Day/night wild fishing
         - New Items
-            - Everstone
+            - Everstone ✔️
             - Anti Vitamin (remove ev)
         - New Pokemon
             - Current gen evolutions
@@ -28,7 +28,7 @@
         - Wild day/night pool
         - Improve shiny palettes
         - Individual icon sprites for each poke
-        - Allow HM's to be used with out teaching
+        - Allow HM's to be used with out teaching ✔️
         - More MOVE tutors npcs for new moves
         - Update move learnsets
 
