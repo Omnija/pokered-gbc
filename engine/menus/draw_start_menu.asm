@@ -156,10 +156,15 @@ DrawStartMenu::
 ; Adding map display current location
 ;======================================
 .printMapLocation
-	; map location header
+;	; map location header
 	coord hl, 0, 2
 	lb bc, 2, 8
 	call TextBoxBorder
+
+	; Clear previous map name instead of border
+;	coord hl, 0, 3
+;	lb bc, 2, 10
+;	call ClearScreenArea
 
     ; get current map name
     ld a, [wCurMap]
@@ -167,7 +172,8 @@ DrawStartMenu::
     farcall GetMapName
 
     ; print map name
-    coord hl, 1, 3
+;    coord hl, 0, 3 ; clear map header
+    coord hl, 1, 3 ; map location header
     ld de, wcd6d
     call PlaceString
 

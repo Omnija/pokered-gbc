@@ -560,5 +560,6 @@ TradeEvoAllowList:
 	db SEADRA
 	db EEVEE
 	db POLIWHIRL
+	db SLOWPOKE
     db 0
 ;=========================
