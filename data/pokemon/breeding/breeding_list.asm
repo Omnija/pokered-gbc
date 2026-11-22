@@ -1,7 +1,6 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Breeding System - Mateo
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
 BreedingList::
 ;Which Pokemon is the baby?
 	db RHYHORN
@@ -34,8 +33,8 @@ BreedingList::
 	db SQUIRTLE
 	db PINSIR
 	db TANGELA
-	db LICKITUNG		; db 0 ; MISSINGNO.
-	db ZUBAT			; db 0 ; MISSINGNO.
+	db LICKITUNG		; LICKILONG
+	db ZUBAT			; CROBAT
 	db GROWLITHE
 	db ONIX
 	db SPEAROW
@@ -46,33 +45,33 @@ BreedingList::
 	db CHANSEY
 	db MACHOP
 	db MR_MIME
-	db HITMON			; db HITMONLEE
-	db HITMON			; db HITMONCHAN
+	db HITMON			; HITMONLEE
+	db HITMON			; HITMONCHAN
 	db EKANS
 	db PARASECT
 	db PSYDUCK
 	db DROWZEE
 	db GEODUDE
-	db FARFETCHD		; db 0 ; MISSINGNO.
+	db FARFETCHD		; SWANDOE
 	db MAGMAR
-	db ONIX				; db 0 ; MISSINGNO.
+	db ONIX				; STEELIX
 	db ELECTABUZZ
 	db MAGNEMITE
 	db KOFFING
-	db HORSEA			; db 0 ; MISSINGNO.
+	db HORSEA			; KINGDRA
 	db MANKEY
 	db SEEL
 	db DIGLETT
 	db TAUROS
-	db SCYTHER			; db 0 ; MISSINGNO.
-	db TANGELA			; db 0 ; MISSINGNO.
-	db SLOWPOKE			; db 0 ; MISSINGNO.
+	db SCYTHER			; SCIZOR
+	db TANGELA			; TANGALINE
+	db SLOWPOKE			; SLOWKING
 	db FARFETCHD
 	db VENONAT
 	db DRATINI
-	db SHELLDER			; db 0 ; MISSINGNO.
-	db POLIWAG			; db 0 ; MISSINGNO.
-	db CHANSEY			; db 0 ; MISSINGNO.
+	db SHELLDER			; MURMUDER
+	db POLIWAG			; POLITOED
+	db CHANSEY			; BLISSEY
 	db DODUO
 	db POLIWAG
 	db JYNX
@@ -82,23 +81,23 @@ BreedingList::
 	db DITTO
 	db MEOWTH
 	db KRABBY
-	db EEVEE			; db 0 ; MISSINGNO.
-	db EEVEE			; db 0 ; MISSINGNO.
-	db EEVEE			; db 0 ; MISSINGNO.
+	db EEVEE			; LEAFEON 
+	db EEVEE			; ESPEON    
+	db EEVEE			; UMBREON
 	db VULPIX
 	db VULPIX
 	db PIKACHU
 	db PIKACHU
-	db EEVEE			; db 0 ; MISSINGNO.
-	db EEVEE			; db 0 ; MISSINGNO.
+	db EEVEE			; GLACEON
+	db EEVEE			; SYLVEON
 	db DRATINI
 	db DRATINI
 	db KABUTO
 	db KABUTO
 	db HORSEA
 	db HORSEA
-	db HITMON			; db 0 ; MISSINGNO.
-	db HITMON			; db 0 ; MISSINGNO.
+	db HITMON			; HITMON 
+	db HITMON			; HITMONTOP  
 	db SANDSHREW
 	db SANDSHREW
 	db OMANYTE
@@ -118,38 +117,38 @@ BreedingList::
 	db WEEDLE
 	db WEEDLE
 	db WEEDLE
-	db MANBOO		; db 0 ; MISSINGNO.
+	db MANBOO			; MANBOO 
 	db DODUO
 	db MANKEY
 	db DIGLETT
 	db VENONAT
 	db SEEL
-	db MANBOO		; db 0 ; MISSINGNO.
-	db MANBOO		; db 0 ; MISSINGNO.
+	db MANBOO			; SANKOR  
+	db MANBOO			; GROTESQUE  
 	db CATERPIE
 	db CATERPIE
 	db CATERPIE
 	db MACHOP
-	db BULBASAUR		; db 0 ; MISSINGNO.
+	db BULBASAUR		; DROSERASAUR   
 	db PSYDUCK
 	db DROWZEE
 	db ZUBAT
 	db MEWTWO
 	db SNORLAX
 	db MAGIKARP
-	db CHARMANDER		; db 0 ; MISSINGNO.
-	db SQUIRTLE		; db 0 ; MISSINGNO.
+	db CHARMANDER		; CHARILISK
+	db SQUIRTLE			; SPIRITOISE  
 	db GRIMER
-	db POLIWAG	; db 0 ; MISSINGNO.
+	db POLIWAG			; POLIKING
 	db KRABBY
 	db SHELLDER
-	db SCYTHER		; db 0 ; MISSINGNO.
+	db SCYTHER			; KLEAVOR
 	db VOLTORB
 	db CLEFAIRY
 	db KOFFING
 	db MEOWTH
 	db CUBONE
-	db 0 ; MISSINGNO.
+	db ODDISH			; BELLOSSOM
 	db GASTLY
 	db ABRA
 	db ABRA
@@ -159,13 +158,13 @@ BreedingList::
 	db BULBASAUR
 	db BULBASAUR
 	db TENTACOOL
-	db 0 ; MISSINGNO.
+	db MILKTANK			; MILKTANK
 	db GOLDEEN
 	db GOLDEEN
-	db 0 ; MISSINGNO.
-	db 0 ; MISSINGNO.
-	db 0 ; MISSINGNO.
-	db 0 ; MISSINGNO.
+	db MANBOO			; MOLAEE 
+	db MANBOO			; MOLAUGG  
+	db MANBOO			; SHARPOON 
+	db MANKEY			; ANNIHILAPE
 	db PONYTA
 	db PONYTA
 	db RATTATA
@@ -175,23 +174,27 @@ BreedingList::
 	db GEODUDE
 	db PORYGON
 	db AERODACTYL
-	db 0 ; MISSINGNO.
+	db CUBONE			; RIBCLOBBER
 	db MAGNEMITE
-	db 0 ; MISSINGNO.
-	db 0 ; MISSINGNO.
+	db GRUBLET			; GRUBLET	
+	db GRUBLET			; SIRPUPA
 	db CHARMANDER
 	db SQUIRTLE
 	db CHARMANDER
 	db SQUIRTLE
 	db CHARMANDER
-	db 0 ; MISSINGNO.
-	db 0 ; MISSINGNO.
-	db 0 ; MISSINGNO.
-	db 0 ; MISSINGNO.
+	db GRUBLET			; BARONSECT
+	db 0 ; MISSINGNO.   ; FOSSIL_KABUTOPS
+	db 0 ; MISSINGNO.	; FOSSIL_AERODACTYL 
+	db 0 ; MISSINGNO. 	; MON_GHOST  
 	db ODDISH
 	db ODDISH
 	db ODDISH
 	db BELLSPROUT
 	db BELLSPROUT
 	db BELLSPROUT
+; Additional pokemon
+	db HOPNEKO
+	db HOPNEKO
+	db HOPNEKO
 db $FF ; end of list

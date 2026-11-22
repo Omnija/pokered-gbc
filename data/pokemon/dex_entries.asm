@@ -160,7 +160,7 @@ PokedexEntryPointers:
 	dw MolaeeDexEntry		; dw MissingNoDexEntry
 	dw MolauggDexEntry		; dw MissingNoDexEntry
 	dw SharpoonDexEntry		; dw MissingNoDexEntry
-	dw AnnihilapeDexEntry		;dw MissingNoDexEntry
+	dw AnnihilapeDexEntry	; dw MissingNoDexEntry
 	dw PonytaDexEntry
 	dw RapidashDexEntry
 	dw RattataDexEntry
@@ -170,26 +170,30 @@ PokedexEntryPointers:
 	dw GeodudeDexEntry
 	dw PorygonDexEntry
 	dw AerodactylDexEntry
-	dw MissingNoDexEntry
+	dw RibclobberDexEntry	; dw MissingNoDexEntry
 	dw MagnemiteDexEntry
-	dw MissingNoDexEntry
-	dw MissingNoDexEntry
+	dw GrubletDexEntry		; dw MissingNoDexEntry
+	dw SirpupaDexEntry		; dw MissingNoDexEntry
 	dw CharmanderDexEntry
 	dw SquirtleDexEntry
 	dw CharmeleonDexEntry
 	dw WartortleDexEntry
 	dw CharizardDexEntry
-	dw MissingNoDexEntry
-	dw MissingNoDexEntry
-	dw MissingNoDexEntry
-	dw MissingNoDexEntry
+	dw BaronsectDexEntry	; dw MissingNoDexEntry
+	dw MissingNoDexEntry	; FOSSIL_KABUTOPS
+	dw MissingNoDexEntry	; FOSSIL_AERODACTYL
+	dw MissingNoDexEntry	; MON_GHOST
 	dw OddishDexEntry
 	dw GloomDexEntry
 	dw VileplumeDexEntry
 	dw BellsproutDexEntry
 	dw WeepinbellDexEntry
 	dw VictreebelDexEntry
-
+; additional pokemon
+	dw HopnekoDexEntry
+	dw SkipnekoDexEntry
+	dw LeapnekoDexEntry
+	
 ; string: species name
 ; height in feet, inches
 ; weight in pounds
@@ -1393,11 +1397,32 @@ AerodactylDexEntry:
 	text_far _AerodactylDexEntry
 	text_end
 
+RibclobberDexEntry:
+	db "PROTECTOR@"
+	db 7,10
+	dw 1300
+	text_far _RibclobberDexEntry
+	text_end
+
 MagnemiteDexEntry:
 	db "MAGNET@"
 	db 1,0
 	dw 130
 	text_far _MagnemiteDexEntry
+	text_end
+
+GrubletDexEntry:
+	db "WORM@"
+	db 1,0
+	dw 25
+	text_far _GrubletDexEntry
+	text_end
+	
+SirpupaDexEntry:
+	db "PUPA@"
+	db 2,04
+	dw 65
+	text_far _SirpupaDexEntry
 	text_end
 
 CharmanderDexEntry:
@@ -1433,6 +1458,13 @@ CharizardDexEntry:
 	db 5,7
 	dw 2000
 	text_far _CharizardDexEntry
+	text_end
+
+BaronsectDexEntry:
+	db "SCARAB@"
+	db 4,7
+	dw 106
+	text_far _BaronsectDexEntry
 	text_end
 
 OddishDexEntry:
@@ -1476,7 +1508,29 @@ VictreebelDexEntry:
 	dw 340
 	text_far _VictreebelDexEntry
 	text_end
-
+	
+; Additional pokemon
+HopnekoDexEntry:
+	db "CATGRASS@"
+	db 1,4
+	dw 110
+	text_far _HopnekoDexEntry
+	text_end
+	
+SkipnekoDexEntry:
+	db "CATGRASS@"
+	db 2,0
+	dw 220
+	text_far _SkipnekoDexEntry
+	text_end
+	
+LeapnekoDexEntry:
+	db "CATGRASS@"
+	db 3,0
+	dw 44
+	text_far _LeapnekoDexEntry
+	text_end
+	
 MissingNoDexEntry:
 	db "???@"
 	db 10 ; 1.0 m
@@ -1485,7 +1539,7 @@ MissingNoDexEntry:
 ;;;;;;;;;;;;;;;;;;;;;
 ; Adding MissingNo
 ;;;;;;;;;;;;;;;;;;;;;
-	text_far _MissingnoDexEntry
-	text_end
+;	text_far _MissingnoDexEntry
+;	text_end
 	
 ;	db "コメント　さくせいちゅう@" ; コメント作成中 (Comment to be written)

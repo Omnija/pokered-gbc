@@ -1,0 +1,23 @@
+	db DEX_BARONSECT ; pokedex id
+
+	db  75,  100,  85,  80,  60
+	;   hp  atk  def  spd  spc
+
+	db BUG, DARK ; type
+	db 45 ; catch rate
+	db 159 ; base exp
+
+	INCBIN "gfx/pokemon/front/baronsect.pic", 0, 1 ; sprite dimensions
+	dw BaronsectPicFront, BaronsectPicBack
+
+	db FURY_ATTACK, NO_MOVE, NO_MOVE, NO_MOVE ; level 1 learnset
+	db GROWTH_MEDIUM_FAST ; growth rate
+
+	; tm/hm learnset
+	tmhm SWORDS_DANCE, TOXIC,        TAKE_DOWN,    DOUBLE_EDGE,  HYPER_BEAM,   \
+	     RAGE,         MEGA_DRAIN,   MIMIC,        DOUBLE_TEAM,  REFLECT,      \
+	     BIDE,         SWIFT,        SKULL_BASH,   REST,         SUBSTITUTE,   \
+	     CUT
+	; end
+
+	db BANK(BaronsectPicFront)

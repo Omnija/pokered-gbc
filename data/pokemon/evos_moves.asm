@@ -173,16 +173,16 @@ EvosMovesPointerTable:: ; added so it can be farcall
 	dw GeodudeEvosMoves
 	dw PorygonEvosMoves
 	dw AerodactylEvosMoves
-	dw MissingNoACEvosMoves
+	dw RibclobberEvosMoves		;dw MissingNoACEvosMoves
 	dw MagnemiteEvosMoves
-	dw MissingNoAEEvosMoves
-	dw MissingNoAFEvosMoves
+	dw GrubletEvosMoves			;dw MissingNoAEEvosMoves
+	dw SirpupaEvosMoves			;dw MissingNoAFEvosMoves
 	dw CharmanderEvosMoves
 	dw SquirtleEvosMoves
 	dw CharmeleonEvosMoves
 	dw WartortleEvosMoves
 	dw CharizardEvosMoves
-	dw MissingNoB5EvosMoves
+	dw BaronsectEvosMoves		;dw MissingNoB5EvosMoves
 	dw FossilKabutopsEvosMoves
 	dw FossilAerodactylEvosMoves
 	dw MonGhostEvosMoves
@@ -192,7 +192,11 @@ EvosMovesPointerTable:: ; added so it can be farcall
 	dw BellsproutEvosMoves
 	dw WeepinbellEvosMoves
 	dw VictreebelEvosMoves
-
+; Additional pokemon
+	dw HopnekoEvosMoves
+	dw SkipnekoEvosMoves
+	dw LeapnekoEvosMoves
+	
 RhydonEvosMoves:
 ; Evolutions
 	db 0
@@ -636,7 +640,7 @@ PidgeyEvosMoves:
 SlowpokeEvosMoves:
 ; Evolutions
 	db EV_LEVEL, 37, SLOWBRO
-	db EV_ITEM, WATER_STONE, 1, SLOWKING
+	db EV_TRADE, 1, SLOWKING
 	db 0
 ; Learnset
 	db 18, DISABLE
@@ -2068,6 +2072,7 @@ PersianEvosMoves:
 
 MarowakEvosMoves:
 ; Evolutions
+	db EV_LEVEL, 42, RIBCLOBBER
 	db 0
 ; Learnset
 	db 25, LEER
@@ -2410,11 +2415,22 @@ AerodactylEvosMoves:
 	db 54, HYPER_BEAM
 	db 0
 
-MissingNoACEvosMoves:
+RibclobberEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db 25, LEER
+	db 33, FOCUS_ENERGY
+	db 41, THRASH
+	db 48, BONEMERANG
+	db 55, RAGE
 	db 0
+
+;MissingNoACEvosMoves:
+; Evolutions
+;	db 0
+; Learnset
+;	db 0
 
 MagnemiteEvosMoves:
 ; Evolutions
@@ -2429,17 +2445,36 @@ MagnemiteEvosMoves:
 	db 47, SCREECH
 	db 0
 
-MissingNoAEEvosMoves:
+GrubletEvosMoves:
 ; Evolutions
-	db 0
+    db EV_LEVEL, 14, SIRPUPA
+    db 0
 ; Learnset
-	db 0
+    db 6, LEECH_LIFE
+    db 0
+	
+;MissingNoAEEvosMoves:
+; Evolutions
+;	db 0
+; Learnset
+;	db 0
 
-MissingNoAFEvosMoves:
+SirpupaEvosMoves:
 ; Evolutions
-	db 0
+    db EV_LEVEL, 26, BARONSECT
+    db 0
 ; Learnset
-	db 0
+	db 17, KARATE_CHOP
+    db 20, SCREECH
+    db 24, BITE
+	db EVOLUTION_MOVE, HARDEN
+    db 0
+	
+;MissingNoAFEvosMoves:
+; Evolutions
+;	db 0
+; Learnset
+;	db 0
 
 CharmanderEvosMoves:
 ; Evolutions
@@ -2508,11 +2543,22 @@ CharizardEvosMoves:
 	db EVOLUTION_MOVE, WING_ATTACK
 	db 0
 
-MissingNoB5EvosMoves:
+BaronsectEvosMoves:
 ; Evolutions
-	db 0
+    db 0
 ; Learnset
-	db 0
+    db 26, FOCUS_ENERGY
+    db 31, CRUNCH ; or your primary physical Dark move
+    db 36, DIZZY_PUNCH
+    db 42, SUBMISSION
+    db 48, SWORDS_DANCE
+    db 0
+	
+;MissingNoB5EvosMoves:
+; Evolutions
+;	db 0
+; Learnset
+;	db 0
 
 FossilKabutopsEvosMoves:
 ; Evolutions
@@ -2604,3 +2650,39 @@ VictreebelEvosMoves:
 	db 15, POISONPOWDER
 	db 18, SLEEP_POWDER
 	db 0
+
+; Additional Pokemon
+HopnekoEvosMoves:
+; Evolutions
+    db EV_LEVEL, 18, SKIPNEKO
+    db 0
+; Learnset
+    db 6, ABSORB
+    db 10, SPORE ; or SLEEP_POWDER
+    db 14, SLEEP_POWDER
+    db 0
+
+SkipnekoEvosMoves:
+; Evolutions
+    db EV_LEVEL, 28, LEAPNEKO
+    db 0
+; Learnset
+    db 6, ABSORB
+    db 10, SPORE
+    db 14, BITE
+    db 20, MEGA_DRAIN
+    db 24, SCREECH
+    db 0
+
+LeapnekoEvosMoves:
+; Evolutions
+    db 0
+; Learnset
+    db 20, MEGA_DRAIN
+    db 24, SCREECH
+	db 28, RAZOR_LEAF
+    db 32, NIGHT_SHADE ; or custom STAB Dark move
+    db 36, SOLARBEAM
+    db 44, AGILITY
+    db 0
+	

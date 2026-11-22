@@ -190,6 +190,7 @@ IF GEN_2_GRAPHICS
 	const PAL_EXEGGUTOR  ; $8B
 	const PAL_CUBONE     ; $8C
 	const PAL_MAROWAK    ; $8D
+;	const PAL_RIBCLOBBER ; $5D		; New pokemon
 ;	const PAL_HITMON	 ; $8E		; New pokemon
 	const PAL_HITMONLEE  ; $8E
 	const PAL_HITMONCHAN ; $8F
@@ -215,6 +216,7 @@ IF GEN_2_GRAPHICS
 	const PAL_MR_MIME    ; $9E
 	const PAL_SCYTHER    ; $9F
 ;	const PAL_SCIZOR     ; $9F		; New pokemon
+;	const PAL_KLEAVOR    ; $9F		; New pokemon
 	const PAL_JYNX       ; $A0
 	const PAL_ELECTABUZZ ; $A1
 	const PAL_MAGMAR     ; $A2
@@ -256,6 +258,12 @@ IF GEN_2_GRAPHICS
 ;	const PAL_SANKOR     ; $B8		; New pokemon
 ;	const PAL_SHARPOON     ; $B7		; New pokemon
 ;	const PAL_GROTESQUE  ; $B9		; New pokemon
+;	const PAL_GRUBLET     ; $B7		; New pokemon
+;	const PAL_SIRPUPA    ; $B7		; New pokemon
+;	const PAL_BARONSECT     ; $B7		; New pokemon
+;	const PAL_HOPNEKO     ; $B8		; New pokemon
+;	const PAL_LEAPNEKO     ; $B7		; New pokemon
+;	const PAL_SKIPNEKO  ; $B9		; New pokemon
 
 ; Trainers Begin
 	const PAL_YOUNGSTER     ; $BC

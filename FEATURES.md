@@ -208,6 +208,8 @@
 
 [New Evolutions]
 
+		- Slowpoke Evolution
+			- Slowking [Trade]
 		- Lickitung Evolution
 			- Lickilong [Move - Body Slam]
 		- Goldbat Evolution
@@ -248,17 +250,25 @@
 			- Kleavor		[Rock Tunnel 1F/B1F]
 		- Gloom Evolution
 			- Bellossom		[Moon Stone]
+		- Marowak
+			- Ribclobber	[Level 38]
 
 [New Pokemons]	
 
 		- Milktank [Safari zone]
-		- Manboo line [Group 1, 3 & 4] Super Rod
+		- Manbo beta [Group 1, 3 & 4] Super Rod
 			- Sunmola
-				- Sankor	[Day Time]
-					- Sharpoon	[Day Time]
-					- Grotesque	[Night Time]
-				- Moonola	[Night Time]
-					- Cosmola [ Level 36]
+				- Moonola	[ Level 20 - Night Time]
+					- Cosmola [ Level 36]			
+				- Sankor	[ Level 20 - Day Time]
+					- Sharpoon	[Level 36 - Day Time]
+					- Grotesque	[Level 36 - Night Time]
+		- Grublet beta [Wild night time]
+			- Sirpupa	[level 14]
+				- Baronsect [level 26]
+		- Hopneko beta	[Wild night time]
+			-Skipneko	[Level 18]
+				Leapneko	[Level 27]
 
 [New TYPE Moves]
 
@@ -321,3 +331,4 @@
 	- Jojobear13
 	- Mayze
 	- Pret Community
+	- Unamed others for resources or ideas

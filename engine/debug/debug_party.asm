@@ -22,7 +22,7 @@ SetIshiharaTeam:
 
 IshiharaTeam:
 	db EXEGGUTOR, 90
-	db STEELIX, 40
+	db EEVEE, 5
 	db JOLTEON, 56
 	db DUGTRIO, 56
 	db ARTICUNO, 50
@@ -47,7 +47,12 @@ IF DEF(_DEBUG)
 	SetEvent EVENT_GOT_SECRET_KEY
 	SetEvent EVENT_GOT_BICYCLE
 	SetEvent EVENT_GOT_POKE_FLUTE
+;	SetEvent EVENT_GOT_EVERSTONE
 	SetEvent EVENT_GOT_HM01
+	SetEvent EVENT_GOT_HM02
+	SetEvent EVENT_GOT_HM03
+	SetEvent EVENT_GOT_HM04
+	SetEvent EVENT_GOT_HM05
 	
 	call SetIshiharaTeam
 

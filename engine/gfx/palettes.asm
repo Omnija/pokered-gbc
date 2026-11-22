@@ -63,7 +63,14 @@ SetPalFunctions:
 DeterminePaletteID:
 	ld [wd11e], a
 	and a
-
+;===============================================================
+; Added zero means trainer, not a Pokemon index
+; Species ID 0 is used as the trainer marker.
+; Do not call IndexToPokedex with 0, because it subtracts 1
+; and reads from one byte before PokedexOrder.
+; Skip the conversion and go directly to TrainerPalettes.
+	jr z, .trainer 
+;===============================================================
 	push bc
 	predef IndexToPokedex ; turn Pokemon ID number into Pokedex number
 	pop bc
@@ -73,6 +80,10 @@ DeterminePaletteID:
 	and a
 	jr nz, .skipDexNumConversion ; Check if trainer?
 
+;===============================================================
+; Added zero means trainer, not a Pokemon index
+.trainer 
+;===============================================================
 IF GEN_2_GRAPHICS ; Trainers are given individualized palettes
 	; In link battle, don't rely in wTrainerClass (for some reason it's set to
 	; OPP_GARY, so ignore it)
@@ -105,7 +116,14 @@ ENDC
 DetermineBackSpritePaletteID:
 	ld [wd11e], a
 	and a
-
+;===============================================================	
+; Added zero means trainer, not a Pokemon index
+; Species ID 0 is used as the trainer marker.
+; Do not call IndexToPokedex with 0, because it subtracts 1
+; and reads from one byte before PokedexOrder.
+; Skip the conversion and go directly to TrainerPalettes.
+	jr z, .trainer 
+;===============================================================
 	push bc
 	predef IndexToPokedex ; turn Pokemon ID number into Pokedex number
 	pop bc
@@ -114,7 +132,11 @@ DetermineBackSpritePaletteID:
 	ld hl, MonsterPalettes
 	and a
 	jr nz, .getPaletteID ; Check if trainer?
-
+	
+;===============================================================
+; Added zero means trainer, not a Pokemon index
+.trainer 
+;===============================================================
 IF GEN_2_GRAPHICS
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Female Player Palette - Mateo

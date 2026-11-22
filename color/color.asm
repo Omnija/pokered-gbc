@@ -51,6 +51,8 @@ SetPal_BattleAfterBlack:
 	ld a, 1
 	ld [W2_ForceBGPUpdate], a
 	ld [W2_ForceOBPUpdate], a
+
+	xor a	; Added clear A to zero fix
 	ldh [rSVBK], a
 	ret
 
@@ -65,6 +67,7 @@ SetPal_Battle:
 	ld a, 1
 	ld [W2_ForceBGPUpdate], a
 	ld [W2_ForceOBPUpdate], a
+	xor a	; Added clear A to zero fix
 	ldh [rSVBK], a
 
 	; Wait 3 frames (if LCD is on) to allow tilemap updates to apply. Prevents garbage

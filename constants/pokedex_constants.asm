@@ -122,6 +122,7 @@
 	const DEX_EXEGGUTOR  ; 103
 	const DEX_CUBONE     ; 104
 	const DEX_MAROWAK    ; 105
+	const DEX_RIBCLOBBER ; 107	; New pokemon
 	const DEX_HITMON	 ; 107	; New pokemon
 	const DEX_HITMONLEE  ; 106
 	const DEX_HITMONCHAN ; 107
@@ -184,10 +185,15 @@
 	const DEX_MEW        ; 151
 ; New pokemon lines
 	const DEX_MANBOO     ; 151	; New pokemon
-	const DEX_MOLAEE	 ; 42	; New pokemo
-	const DEX_MOLAUGG	 ; 42	; New pokemo
+	const DEX_MOLAEE	 ; 42	; New pokemon
+	const DEX_MOLAUGG	 ; 42	; New pokemon
 	const DEX_SANKOR	 ; 151	; New pokemon
-	const DEX_SHARPOON	 ; 42	; New pokemo
+	const DEX_SHARPOON	 ; 42	; New pokemon
 	const DEX_GROTESQUE  ; 151	; New pokemon
-	
+	const DEX_GRUBLET	 ; 107	; New pokemon
+	const DEX_SIRPUPA	 ; 107	; New pokemon
+	const DEX_BARONSECT	 ; 107	; New pokemon
+	const DEX_HOPNEKO	 ; 107	; New pokemon
+	const DEX_SKIPNEKO	 ; 107	; New pokemon
+	const DEX_LEAPNEKO	 ; 107	; New pokemon
 NUM_POKEMON EQU const_value - 1

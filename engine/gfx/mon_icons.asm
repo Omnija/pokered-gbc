@@ -588,6 +588,7 @@ INCBIN "gfx/icons/pokemon/exeggcute.2bpp"   ; exeggcute
 INCBIN "gfx/icons/pokemon/exeggutor.2bpp"   ; exeggutor
 INCBIN "gfx/icons/pokemon/cubone.2bpp"      ; cubone
 INCBIN "gfx/icons/pokemon/marowak.2bpp"     ; marowak
+INCBIN "gfx/icons/pokemon/ribclobber.2bpp"  ; riclobber
 INCBIN "gfx/icons/pokemon/hitmon.2bpp" 		; hitmon
 INCBIN "gfx/icons/pokemon/hitmonlee.2bpp"   ; hitmonlee
 INCBIN "gfx/icons/pokemon/hitmonchan.2bpp"  ; hitmonchan
@@ -655,9 +656,14 @@ INCBIN "gfx/icons/pokemon/mewtwo.2bpp"      ; mewtwo
 INCBIN "gfx/icons/pokemon/mew.2bpp"         ; mew
 INCBIN "gfx/icons/pokemon/manboo.2bpp"      ; manboo 
 INCBIN "gfx/icons/pokemon/molaee.2bpp"      ; molaee
-INCBIN "gfx/icons/pokemon/molaugg.2bpp"      ; molaugg 
+INCBIN "gfx/icons/pokemon/molaugg.2bpp"     ; molaugg 
 INCBIN "gfx/icons/pokemon/sankor.2bpp"      ; sankor
-INCBIN "gfx/icons/pokemon/sharpoon.2bpp"      ; sharpoon
+INCBIN "gfx/icons/pokemon/sharpoon.2bpp"    ; sharpoon
 INCBIN "gfx/icons/pokemon/grotesque.2bpp"   ; grotesque
-
+INCBIN "gfx/icons/pokemon/grublet.2bpp"  	; grublet
+INCBIN "gfx/icons/pokemon/sirpupa.2bpp" 	; sirpupa
+INCBIN "gfx/icons/pokemon/baronsect.2bpp" 	; baronsect
+INCBIN "gfx/icons/pokemon/hopneko.2bpp"  	; hopneko
+INCBIN "gfx/icons/pokemon/skipneko.2bpp" 	; skipneko
+INCBIN "gfx/icons/pokemon/leapneko.2bpp"  	; leapneko
 POPS

@@ -3,36 +3,44 @@
     [New Features]
 
         - SoS pokemon chaining
-        - Gym Leader rematches
-        - Scaling trainer rematches
-        - Day/night wild fishing
+        - Gym Leader rematches ⚠️
+        - Badge scaling trainer rematches ✔️
+        - Day/night wild fishing ❓
         - New Items
             - Everstone ✔️
             - Anti Vitamin (remove ev)
         - New Pokemon
-            - Current gen evolutions
-            - Betamon's most will be night type
+            - Current gen evolutions ⚠️
+            - Betamon's most will be night type ⚠️
         - New Moves
-            - New Stab moves for all types
-            - Add/replace essential moves
-            - Sunny/Raining status boosting moves
+            - Add/replace custom essential moves
+            - Sunny/Raining status boosting moves ❓
         - New Maps
             - Bill's garden
         - SPC stat split (make it truely competitive)
-        - Move comparison when learning a new move
-        - Startmenu step counter?
+        - Move comparison when learning a new move ❓
+        - Startmenu step counter ❓
 
     [Existing Features]
 
-        - Fishing rod pool
-        - Wild day/night pool
+        (Update or fix)
+        - Fishing rod encounters
+        - Wild day/night encouters
         - Improve shiny palettes
-        - Individual icon sprites for each poke
+        - Create missing party icon
+        - Create missing Backsprites
+        - Create missing or improve descriptions
+        - Update new cries
         - Allow HM's to be used with out teaching ✔️
         - More MOVE tutors npcs for new moves
-        - Update move learnsets
+        - Update/edit move learnsets and move pools
 
     
     [Debatable Features]
         - Movedex
         - Bag TM/HM names
+
+[Legend]
+    - Completed ✔️
+    - Inprogress ⚠️
+    - Unsure ❓

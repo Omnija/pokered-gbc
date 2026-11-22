@@ -118,6 +118,7 @@ INCLUDE "data/pokemon/base_stats/exeggcute.asm"
 INCLUDE "data/pokemon/base_stats/exeggutor.asm"
 INCLUDE "data/pokemon/base_stats/cubone.asm"
 INCLUDE "data/pokemon/base_stats/marowak.asm"
+INCLUDE "data/pokemon/base_stats/ribclobber.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/hitmon.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/hitmonlee.asm"
 INCLUDE "data/pokemon/base_stats/hitmonchan.asm"
@@ -185,4 +186,10 @@ INCLUDE "data/pokemon/base_stats/molaugg.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/sankor.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/sharpoon.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/grotesque.asm" 	; New pokemon
+INCLUDE "data/pokemon/base_stats/grublet.asm" 		; New pokemon
+INCLUDE "data/pokemon/base_stats/sirpupa.asm" 		; New pokemon
+INCLUDE "data/pokemon/base_stats/baronsect.asm" 	; New pokemon
+INCLUDE "data/pokemon/base_stats/hopneko.asm" 		; New pokemon
+INCLUDE "data/pokemon/base_stats/skipneko.asm" 		; New pokemon
+INCLUDE "data/pokemon/base_stats/leapneko.asm" 		; New pokemon
 BaseStatsEnd::

@@ -624,6 +624,7 @@ UmbreonPicFront::     INCBIN "gfx/pokemon/gsfront/umbreon.pic"
 UmbreonPicBack::      INCBIN "gfx/pokemon/gsback/umbreonb.pic"
 
 SECTION "Pics 13", ROMX ; Bank 38
+
 BlisseyPicFront::     INCBIN "gfx/pokemon/gsfront/blissey.pic"
 BlisseyPicBack::      INCBIN "gfx/pokemon/gsback/blisseyb.pic"
 GlaceonPicFront::     INCBIN "gfx/pokemon/gsfront/glaceon.pic"
@@ -662,6 +663,23 @@ SharpoonPicFront::   INCBIN "gfx/pokemon/gsfront/sharpoon.pic"
 SharpoonPicBack::    INCBIN "gfx/pokemon/gsback/sharpoonb.pic"
 AnnihilapePicFront::   INCBIN "gfx/pokemon/gsfront/annihilape.pic"
 AnnihilapePicBack::    INCBIN "gfx/pokemon/gsback/annihilapeb.pic"
+RibclobberPicFront::   INCBIN "gfx/pokemon/gsfront/ribclobber.pic"
+RibclobberPicBack::    INCBIN "gfx/pokemon/gsback/ribclobberb.pic"
+
+SECTION "Pics 14", ROMX ; Bank 39
+
+GrubletPicFront::   INCBIN "gfx/pokemon/gsfront/grublet.pic"
+GrubletPicBack::    INCBIN "gfx/pokemon/gsback/grubletb.pic"
+SirpupaPicFront::   INCBIN "gfx/pokemon/gsfront/sirpupa.pic"
+SirpupaPicBack::    INCBIN "gfx/pokemon/gsback/sirpupab.pic"
+BaronsectPicFront::   INCBIN "gfx/pokemon/gsfront/baronsect.pic"
+BaronsectPicBack::    INCBIN "gfx/pokemon/gsback/baronsectb.pic"
+HopnekoPicFront::   INCBIN "gfx/pokemon/gsfront/hopneko.pic"
+HopnekoPicBack::    INCBIN "gfx/pokemon/gsback/hopnekob.pic"
+SkipnekoPicFront::   INCBIN "gfx/pokemon/gsfront/skipneko.pic"
+SkipnekoPicBack::    INCBIN "gfx/pokemon/gsback/skipnekob.pic"
+LeapnekoPicFront::   INCBIN "gfx/pokemon/gsfront/leapneko.pic"
+LeapnekoPicBack::    INCBIN "gfx/pokemon/gsback/leapnekob.pic"
 ENDC
 
 IF !GEN_2_GRAPHICS
@@ -923,7 +941,6 @@ GloomPicBack::        INCBIN "gfx/pokemon/back/gloomb.pic"
 
 SECTION "Pics 12", ROMX ; Bank 37
 
-
 BellsproutPicFront::  INCBIN "gfx/pokemon/front/bellsprout.pic"
 BellsproutPicBack::   INCBIN "gfx/pokemon/back/bellsproutb.pic"
 WeepinbellPicFront::  INCBIN "gfx/pokemon/front/weepinbell.pic"
@@ -977,6 +994,7 @@ UmbreonPicFront::     INCBIN "gfx/pokemon/front/umbreon.pic"
 UmbreonPicBack::      INCBIN "gfx/pokemon/back/umbreonb.pic"
 
 SECTION "Pics 13", ROMX ; Bank 38
+
 BlisseyPicFront::     INCBIN "gfx/pokemon/front/blissey.pic"
 BlisseyPicBack::      INCBIN "gfx/pokemon/back/blisseyb.pic"
 GlaceonPicFront::     INCBIN "gfx/pokemon/front/glaceon.pic"
@@ -1015,4 +1033,21 @@ SharpoonPicFront::   INCBIN "gfx/pokemon/front/sharpoon.pic"
 SharpoonPicBack::    INCBIN "gfx/pokemon/back/sharpoonb.pic"
 AnnihilapePicFront::   INCBIN "gfx/pokemon/front/annihilape.pic"
 AnnihilapePicBack::    INCBIN "gfx/pokemon/back/annihilapeb.pic"
+RibclobberPicFront::   INCBIN "gfx/pokemon/front/ribclobber.pic"
+RibclobberPicBack::    INCBIN "gfx/pokemon/back/ribclobberb.pic"
+
+SECTION "Pics 14", ROMX ; Bank 39
+
+GrubletPicFront::   INCBIN "gfx/pokemon/front/grublet.pic"
+GrubletPicBack::    INCBIN "gfx/pokemon/back/grubletb.pic"
+SirpupaPicFront::   INCBIN "gfx/pokemon/front/sirpupa.pic"
+SirpupaPicBack::    INCBIN "gfx/pokemon/back/sirpupab.pic"
+BaronsectPicFront::   INCBIN "gfx/pokemon/front/baronsect.pic"
+BaronsectPicBack::    INCBIN "gfx/pokemon/back/baronsectb.pic"
+HopnekoPicFront::   INCBIN "gfx/pokemon/front/hopneko.pic"
+HopnekoPicBack::    INCBIN "gfx/pokemon/back/hopnekob.pic"
+SkipnekoPicFront::   INCBIN "gfx/pokemon/front/skipneko.pic"
+SkipnekoPicBack::    INCBIN "gfx/pokemon/back/skipnekob.pic"
+LeapnekoPicFront::   INCBIN "gfx/pokemon/front/leapneko.pic"
+LeapnekoPicBack::    INCBIN "gfx/pokemon/back/leapnekob.pic"
 ENDC

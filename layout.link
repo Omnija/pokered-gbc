@@ -217,9 +217,11 @@ ROMX $37
 ROMX $38
 	"Pics 13"
 ROMX $39
+	"Pics 14"
+ROMX $40
 	org $4000
 	"Party Mon Sprites Gfx 1"
-ROMX $40
+ROMX $41
 	org $4000
 	"Party Mon Sprites Gfx 2"
 	"Party Mon Sprites Routines"

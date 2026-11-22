@@ -1,0 +1,23 @@
+	db DEX_LEAPNEKO ; pokedex id
+
+	db  75,  95,  65,  115, 60
+	;   hp  atk  def  spd  spc
+
+	db GRASS, DARK ; type
+	db 45 ; catch rate
+	db 184 ; base exp
+
+	INCBIN "gfx/pokemon/front/leapneko.pic", 0, 1 ; sprite dimensions
+	dw LeapnekoPicFront, LeapnekoPicBack
+
+	db STUN_SPORE, SLEEP_POWDER, ACID, PETAL_DANCE ; level 1 learnset
+	db GROWTH_MEDIUM_SLOW ; growth rate
+
+	; tm/hm learnset
+	tmhm SWORDS_DANCE, TOXIC,        BODY_SLAM,    TAKE_DOWN,    DOUBLE_EDGE,  \
+	     HYPER_BEAM,   RAGE,         MEGA_DRAIN,   SOLARBEAM,    MIMIC,        \
+	     DOUBLE_TEAM,  REFLECT,      BIDE,         REST,         SUBSTITUTE,   \
+	     CUT
+	; end
+
+	db BANK(LeapnekoPicFront)

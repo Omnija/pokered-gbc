@@ -85,7 +85,7 @@ _KleavorDexEntry::
 _BellossomDexEntry::
 	text "BELLOSSOM gather"
 	next "at times and "
-	next "appear to dance"
+	next "appear to dance."
 
 	page "They say that the "
 	next "dance is a ritual"
@@ -95,7 +95,7 @@ _BellossomDexEntry::
 _MilktankDexEntry::
 	text "MILTANK gives over"
 	next "five gallons of"
-	next "milk daily"
+	next "milk daily."
 
 	page "Its sweet milk is"
 	next "enjoyed by kids"
@@ -113,12 +113,12 @@ _MolaeeDexEntry::
 	dex
 	
 _MolauggDexEntry::
-	text "A large, quite"
+	text "A large, angry"
 	next "fish. Spends most"
 	next "of it's time swim- "
 
 	page "ing in the deep"
-	next "end. It's angry"
+	next "end. It's cosmic"
 	next "looking"
 	dex
 	
@@ -140,5 +140,75 @@ _AnnihilapeDexEntry::
 	page "Enemies struck by"
 	next "these imbued fists"
 	next "will be shattered"
+	dex
+	
+_RibclobberDexEntry::
+	text "Its skeleton fused"
+	next "into dense, armor-"
+	next "like plating."
+
+	page "It swings massive"
+	next "bone club to shat-"
+	next "ter any boulder"
+	dex
+
+_GrubletDexEntry::
+	text "A tiny, ambitious"
+	next "larva that trains"
+	next "by lifting twigs."
+
+	page "It dreams of the"
+	next "day it will grow"
+	next "into a noble bug"
+	dex
+
+_SirpupaDexEntry::
+	text "Its hard shell re-"
+	next "sembles a suit of"
+	next "heavy plate armor"
+
+	page "It stands still"
+	next "like a loyal guard"
+	next "awaiting battle"
+	dex
+
+_BaronsectDexEntry::
+	text "A proud nocturnal"
+	next "lord that battles"
+	next "with four fists."
+
+	page "Each punch packs"
+	next "enough force to"
+	next "shatter boulders"
+	dex
+	
+_HopnekoDexEntry::
+	text "It hides in shady"
+	next "thickets, using"
+	next "leaf-like ears to"
+
+	page "listen for prey in"
+	next "the dark before"
+	next "pouncing swiftly"
+	dex
+
+_SkipnekoDexEntry::
+	text "Its bright flower"
+	next "blooms at night,"
+	next "luring insects in"
+
+	page "with sweet scent"
+	next "while it stalks in"
+	next "the shadows"
+	dex
+
+_LeapnekoDexEntry::
+	text "Despite its sweet"
+	next "floral appearance,"
+	next "it is a cunning"
+
+	page "nocturnal hunter"
+	next "that silently leaps"
+	next "from the dark"
 	dex
 	

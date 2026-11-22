@@ -51,7 +51,7 @@ IF GEN_2_GRAPHICS
 	db PAL_ODDISH
 	db PAL_GLOOM
 	db PAL_VILEPLUME
-	db PAL_VENUSAUR		;New pokemon BELLOSSOM 	
+	db PAL_VENUSAUR		; New pokemon BELLOSSOM 	
 	db PAL_PARAS
 	db PAL_PARASECT
 	db PAL_VENONAT
@@ -119,6 +119,7 @@ IF GEN_2_GRAPHICS
 	db PAL_EXEGGUTOR
 	db PAL_CUBONE
 	db PAL_MAROWAK
+	db PAL_CUBONE		; New pokemon RIBCLOBBER
 	db PAL_CUBONE		; New pokemon HITMON
 	db PAL_HITMONLEE
 	db PAL_HITMONCHAN
@@ -180,12 +181,18 @@ IF GEN_2_GRAPHICS
 	db PAL_MEWTWO
 	db PAL_MEW
 ; New pokemon Lines
-	db PAL_DRAGONAIR	; New pokemonMANBOO
+	db PAL_DRAGONAIR	; New pokemon MANBOO
 	db PAL_DRAGONAIR	; New pokemon MOLAEE 
-	db PAL_DRAGONAIR	; New pokemonMOLAUGG 
-	db PAL_DRAGONAIR	; New pokemonSANKOR 
-	db PAL_DRAGONAIR	; New pokemonSHARPOON 
-	db PAL_GENGAR	 	; New pokemonGROTESQUE 
+	db PAL_DRAGONAIR	; New pokemon MOLAUGG 
+	db PAL_DRAGONAIR	; New pokemon SANKOR 
+	db PAL_DRAGONAIR	; New pokemon SHARPOON 
+	db PAL_GENGAR	 	; New pokemon GROTESQUE 
+	db PAL_DRAGONITE	; New pokemon GRUBLET
+	db PAL_DRAGONITE	; New pokemon SIRPUPA
+	db PAL_DRAGONITE	; New pokemon BARONSECT
+	db PAL_BULBASAUR	; New pokemon HOPNEKO
+	db PAL_IVYSAUR		; New pokemon SKIPNEKO
+	db PAL_CLEFABLE		; New pokemon LEAPNEKO
 
 TrainerPalettes: ; Gen II trainer sprites are given their own palettes
 ; Trainers begin
@@ -315,7 +322,7 @@ ELSE
 	db PAL_CYANMON   ; GOLDUCK
 	db PAL_BROWNMON  ; MANKEY
 	db PAL_BROWNMON  ; PRIMEAPE
-	db PAL_BROWNMON  ; ANNIHILAPE ; New pokemon
+	db PAL_BROWNMON  ; ANNIHILAPE 	; New pokemon
 	db PAL_BROWNMON  ; GROWLITHE
 	db PAL_REDMON    ; ARCANINE
 	db PAL_BLUEMON   ; POLIWAG
@@ -370,6 +377,7 @@ ELSE
 	db PAL_GREENMON  ; EXEGGUTOR
 	db PAL_GREYMON   ; CUBONE
 	db PAL_GREYMON   ; MAROWAK
+	db PAL_GREYMON   ; RIBCLOBBER	; New pokemon
 	db PAL_BROWNMON  ; HITMON		; New pokemon
 	db PAL_BROWNMON  ; HITMONLEE
 	db PAL_BROWNMON  ; HITMONCHAN
@@ -436,6 +444,11 @@ ELSE
 	db PAL_BLUEMON   ; SANKOR		; New pokemon
 	db PAL_BLUEMON   ; SHARPOON		; New pokemon
 	db PAL_BROWNMON  ; GROTESQUE	; New pokemon
+	db PAL_GREYMON   ; GRUBLET		; New pokemon
+	db PAL_GREYMON   ; SIRPUPA		; New pokemon
+	db PAL_GREYMON   ; BARONSECT	; New pokemon
+	db PAL_GREYMON   ; HOPNEKO		; New pokemon
+	db PAL_GREYMON   ; SKIPNEKO		; New pokemon
+	db PAL_GREYMON   ; LEAPNEKO		; New pokemon
 ; Trainers use index 0 of MonsterPalettes
-
 ENDC

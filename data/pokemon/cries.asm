@@ -178,22 +178,26 @@ CryData::
 	mon_cry SFX_CRY_24, $F0, $10 ; Geodude
 	mon_cry SFX_CRY_25, $AA, $FF ; Porygon
 	mon_cry SFX_CRY_23, $20, $F0 ; Aerodactyl
-	mon_cry SFX_CRY_00, $00, $00 ; MissingNo.
+	mon_cry SFX_CRY_08, $4F, $50 ; Ribclobber ; MissingNo.
 	mon_cry SFX_CRY_1C, $80, $60 ; Magnemite
-	mon_cry SFX_CRY_00, $00, $00 ; MissingNo.
-	mon_cry SFX_CRY_00, $00, $00 ; MissingNo.
+	mon_cry SFX_CRY_15, $EE, $01 ; Grublet ; MissingNo.
+	mon_cry SFX_CRY_13, $FF, $01 ; Sirpupa ; MissingNo.
 	mon_cry SFX_CRY_04, $60, $40 ; Charmander
 	mon_cry SFX_CRY_1D, $60, $40 ; Squirtle
 	mon_cry SFX_CRY_04, $20, $40 ; Charmeleon
 	mon_cry SFX_CRY_1D, $20, $40 ; Wartortle
 	mon_cry SFX_CRY_04, $00, $80 ; Charizard
-	mon_cry SFX_CRY_1D, $00, $80 ; MissingNo.
-	mon_cry SFX_CRY_00, $00, $00 ; MissingNo.
-	mon_cry SFX_CRY_00, $00, $00 ; MissingNo.
-	mon_cry SFX_CRY_00, $00, $00 ; MissingNo.
+	mon_cry SFX_CRY_13, $60, $80 ; Baronsect 	; MissingNo.
+	mon_cry SFX_CRY_00, $00, $00 ; MissingNo.	; FOSSIL_KABUTOPS 
+	mon_cry SFX_CRY_00, $00, $00 ; MissingNo.	; FOSSIL_AERODACTYL
+	mon_cry SFX_CRY_00, $00, $00 ; MissingNo.	; MON_GHOST 
 	mon_cry SFX_CRY_08, $DD, $01 ; Oddish
 	mon_cry SFX_CRY_08, $AA, $40 ; Gloom
 	mon_cry SFX_CRY_23, $22, $FF ; Vileplume
 	mon_cry SFX_CRY_21, $55, $01 ; Bellsprout
 	mon_cry SFX_CRY_25, $44, $20 ; Weepinbell
 	mon_cry SFX_CRY_25, $66, $CC ; Victreebel
+; Additional pokemon
+	mon_cry SFX_CRY_1A, $88, $60 ; Hopneko
+	mon_cry SFX_CRY_1A, $88, $60 ; Skipneko
+	mon_cry SFX_CRY_1A, $88, $60 ; Leapneko

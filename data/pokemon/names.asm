@@ -159,8 +159,8 @@ MonsterNames::
 	db "MILKTANK@@"		; db "MISSINGNO."
 	db "GOLDEEN@@@"
 	db "SEAKING@@@"
-	db "MOONOLA@@@"		; db "MISSINGNO." MOLAEE
-	db "COSMOLA@@@"		; db "MISSINGNO." MOLAUGG
+	db "MOONOLA@@@"		; db "MISSINGNO."
+	db "COSMOLA@@@"		; db "MISSINGNO."
 	db "SHARPOON@@"		; db "MISSINGNO."
 	db "ANNIHILAPE"		; db "MISSINGNO."
 	db "PONYTA@@@@"
@@ -172,22 +172,27 @@ MonsterNames::
 	db "GEODUDE@@@"
 	db "PORYGON@@@"
 	db "AERODACTYL"
-	db "MISSINGNO."
+	db "RIBCLOBBER"		; db "MISSINGNO."
 	db "MAGNEMITE@"
-	db "MISSINGNO."
-	db "MISSINGNO."
+	db "GRUBLET@@@"		; db "MISSINGNO."
+	db "SIRPUPA@@@"		; db "MISSINGNO."
 	db "CHARMANDER"
 	db "SQUIRTLE@@"
 	db "CHARMELEON"
 	db "WARTORTLE@"
 	db "CHARIZARD@"
-	db "MISSINGNO."
-	db "MISSINGNO."
-	db "MISSINGNO."
-	db "MISSINGNO."
+	db "BARONSECT@"		; db "MISSINGNO."
+	db "MISSINGNO."		; FOSSIL_KABUTOPS
+	db "MISSINGNO."		; FOSSIL_AERODACTYL
+	db "MISSINGNO."		; MON_GHOST
 	db "ODDISH@@@@"
 	db "GLOOM@@@@@"
 	db "VILEPLUME@"
 	db "BELLSPROUT"
 	db "WEEPINBELL"
 	db "VICTREEBEL"
+; Additional Pokemon
+	db "HOPNEKO@@@"
+	db "SKIPNEKO@@"
+	db "LEAPNEKO@@"
+	
