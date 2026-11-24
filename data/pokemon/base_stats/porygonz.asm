@@ -1,4 +1,4 @@
-	db DEX_PORYGONz ; pokedex id
+	db DEX_PORYGONZ ; pokedex id
 
 	db  85,  80,  75,  90,  135
 	;   hp  atk  def  spd  spc

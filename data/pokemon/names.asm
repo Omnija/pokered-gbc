@@ -195,4 +195,9 @@ MonsterNames::
 	db "HOPNEKO@@@"
 	db "SKIPNEKO@@"
 	db "LEAPNEKO@@"
+	db "PORYGON2@@"
+	db "PORYGONZ@@"
+	db "MAGMORTAR@"
+	db "ELECTIVIRE"
+	db "MOGURADOS@"
 	

@@ -321,6 +321,36 @@ StartNewGame:
 	res 1, [hl]
 StartNewGameDebug:
 	call OakSpeech
+	
+;=============================================
+; Adding pokedex debug fix full list display
+;=============================================
+IF DEF(_DEBUG)
+    ; Only fill the Pokedex when starting from DebugMenu
+    ld a, [wd732]
+    bit 1, a
+    jr z, .skipDebugPokedex
+
+    ; Mark all Pokemon as seen
+    ld hl, wPokedexSeen
+    ld b, wPokedexSeenEnd - wPokedexSeen
+    ld a, $ff
+.fillSeen
+    ld [hli], a
+    dec b
+    jr nz, .fillSeen
+
+    ; Mark all Pokemon as owned
+    ld hl, wPokedexOwned
+    ld b, wPokedexOwnedEnd - wPokedexOwned
+.fillOwned
+    ld [hli], a
+    dec b
+    jr nz, .fillOwned
+
+.skipDebugPokedex
+ENDC
+;=============================================
 	ld c, 20
 	call DelayFrames
 

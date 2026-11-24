@@ -148,12 +148,15 @@ IF GEN_2_GRAPHICS
 	db PAL_ABRA		 ; New pokemon KLEAVOR
 	db PAL_JYNX
 	db PAL_ELECTABUZZ
+	db PAL_ELECTABUZZ  ; New pokemon ELECTIVIRE
 	db PAL_MAGMAR
+	db PAL_MAGMAR  ; New pokemon MAGMORTAR
 	db PAL_PINSIR
 	db PAL_TAUROS
 	db PAL_LICKITUNG	; New pokemon MILKTANK		 
 	db PAL_MAGIKARP
 	db PAL_GYARADOS
+	db PAL_MAGMAR  ; New pokemon MOGURADOS	 
 	db PAL_LAPRAS
 	db PAL_DITTO
 	db PAL_EEVEE
@@ -166,6 +169,8 @@ IF GEN_2_GRAPHICS
 	db PAL_VAPOREON		; New pokemon GLACEON
 	db PAL_PORYGON		; New pokemon SYLVEON
 	db PAL_PORYGON
+	db PAL_PORYGON		; New pokemon PORYGON2
+	db PAL_PORYGON		; New pokemon PORYGON-Z
 	db PAL_OMANYTE
 	db PAL_OMASTAR
 	db PAL_KABUTO
@@ -190,8 +195,8 @@ IF GEN_2_GRAPHICS
 	db PAL_DRAGONITE	; New pokemon GRUBLET
 	db PAL_DRAGONITE	; New pokemon SIRPUPA
 	db PAL_DRAGONITE	; New pokemon BARONSECT
-	db PAL_BULBASAUR	; New pokemon HOPNEKO
-	db PAL_IVYSAUR		; New pokemon SKIPNEKO
+	db PAL_ODDISH	; New pokemon HOPNEKO
+	db PAL_ODDISH 		; New pokemon SKIPNEKO
 	db PAL_CLEFABLE		; New pokemon LEAPNEKO
 
 TrainerPalettes: ; Gen II trainer sprites are given their own palettes
@@ -405,12 +410,15 @@ ELSE
 	db PAL_REDMON    ; SCIZOR		; New pokemon
 	db PAL_MEWMON    ; JYNX
 	db PAL_YELLOWMON ; ELECTABUZZ
+	db PAL_YELLOWMON    ; ELECTIVIRE		; New pokemon
 	db PAL_REDMON    ; MAGMAR
+	db PAL_REDMON    ; MAGMORTAR		; New pokemon
 	db PAL_BROWNMON  ; PINSIR
 	db PAL_GREYMON   ; TAUROS
 	db PAL_PINKMON	 ; MILKTANK		; New pokemon 
 	db PAL_REDMON    ; MAGIKARP
 	db PAL_BLUEMON   ; GYARADOS
+	db PAL_REDMON    ; MOGURADOS		; New pokemon
 	db PAL_CYANMON   ; LAPRAS
 	db PAL_GREYMON   ; DITTO
 	db PAL_GREYMON   ; EEVEE
@@ -423,6 +431,8 @@ ELSE
 	db PAL_BLUEMON   ; GLACEON		; New pokemon
 	db PAL_PINKMON   ; SYLVEON		; New pokemon
 	db PAL_GREYMON   ; PORYGON
+	db PAL_GREYMON   ; PORYGON		; New pokemon
+	db PAL_GREYMON   ; PORYGON		; New pokemon
 	db PAL_BLUEMON   ; OMANYTE
 	db PAL_BLUEMON   ; OMASTAR
 	db PAL_BROWNMON  ; KABUTO

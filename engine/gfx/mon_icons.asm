@@ -622,12 +622,15 @@ INCBIN "gfx/icons/pokemon/scizor.2bpp"      ; scizor
 INCBIN "gfx/icons/pokemon/kleavor.2bpp"     ; kleavor
 INCBIN "gfx/icons/pokemon/jynx.2bpp"        ; jynx
 INCBIN "gfx/icons/pokemon/electabuzz.2bpp"  ; electabuzz
+INCBIN "gfx/icons/pokemon/electivire.2bpp"   ; electivire
 INCBIN "gfx/icons/pokemon/magmar.2bpp"      ; magmar
+INCBIN "gfx/icons/pokemon/magmortar.2bpp"   ; magmortar
 INCBIN "gfx/icons/pokemon/pinsir.2bpp"      ; pinsir
 INCBIN "gfx/icons/pokemon/tauros.2bpp"      ; tauros
 INCBIN "gfx/icons/pokemon/milktank.2bpp"    ; milktank
 INCBIN "gfx/icons/pokemon/magikarp.2bpp"    ; magikarp
 INCBIN "gfx/icons/pokemon/gyarados.2bpp"    ; gyarados
+INCBIN "gfx/icons/pokemon/mogurados.2bpp"    ; mogurados
 INCBIN "gfx/icons/pokemon/lapras.2bpp"      ; lapras
 INCBIN "gfx/icons/pokemon/ditto.2bpp"       ; ditto
 INCBIN "gfx/icons/pokemon/eevee.2bpp"       ; eevee
@@ -640,6 +643,8 @@ INCBIN "gfx/icons/pokemon/umbreon.2bpp"     ; umbreon
 INCBIN "gfx/icons/pokemon/glaceon.2bpp"     ; glaceon
 INCBIN "gfx/icons/pokemon/sylveon.2bpp"     ; sylveon
 INCBIN "gfx/icons/pokemon/porygon.2bpp"     ; porygon
+INCBIN "gfx/icons/pokemon/porygon2.2bpp"    ; porygon2
+INCBIN "gfx/icons/pokemon/porygonz.2bpp"    ; porygonz
 INCBIN "gfx/icons/pokemon/omanyte.2bpp"     ; omanyte
 INCBIN "gfx/icons/pokemon/omastar.2bpp"     ; omastar
 INCBIN "gfx/icons/pokemon/kabuto.2bpp"      ; kabuto

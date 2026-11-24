@@ -201,6 +201,11 @@
 	const HOPNEKO          
 	const SKIPNEKO       
 	const LEAPNEKO       
+	const PORYGON2      
+	const PORYGONZ      
+	const MAGMORTAR
+	const ELECTIVIRE
+	const MOGURADOS
 
 NUM_POKEMON_INDEXES EQU const_value - 1
 

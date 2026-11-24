@@ -1,7 +1,6 @@
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===============================
 ; Adding Pokedex Text Overflow
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
+;===============================
 _ManbooDexEntry::
 	text "A small, quite"
 	next "fish. Spends most"
@@ -208,7 +207,57 @@ _LeapnekoDexEntry::
 	next "it is a cunning"
 
 	page "nocturnal hunter"
-	next "that silently leaps"
-	next "from the dark"
+	next "that silently le-"
+	next "aps from the dark"
+	dex
+	
+_Porygon2DexEntry::
+	text "This upgraded"
+	next "version of PORYGON"
+	next "is designed for"
+
+	page "space exploration."
+	next "It can't fly,"
+	next "though"
+	dex
+
+_PorygonZDexEntry::
+	text "Its programming"
+	next "was modified to"
+	next "enable work in"
+
+	page "alien dimensions."
+	next "It did not work "
+	next "as planned"
+	dex
+	
+_MagmortarDexEntry::
+	text "It blasts firebal-"
+	next "ls of over 3,600"
+	next "degrees F from the"
+
+	page "ends of its arms."
+	next "It lives in"
+	next "volcanic craters"
+	dex
+	
+_ElectivireDexEntry::
+	text "It pushes the tips"
+	next "of its two tails"
+	next "against the foe,"
+
+	page "then lets loose"
+	next "with over 20,000"
+	next "volts of power"
+	dex
+	
+_MoguradosDexEntry::
+	text "Lacking eyes, it"
+	next "hunts by sensing"
+	next "tremors. Its huge"
+
+	page "maw crushes solid"
+	next "rock as it tunnels"
+	next "deep underground"
 	dex
 	

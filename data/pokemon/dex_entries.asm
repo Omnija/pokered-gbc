@@ -193,6 +193,11 @@ PokedexEntryPointers:
 	dw HopnekoDexEntry
 	dw SkipnekoDexEntry
 	dw LeapnekoDexEntry
+	dw Porygon2DexEntry
+	dw PorygonZDexEntry
+	dw MagmortarDexEntry
+	dw ElectivireDexEntry
+	dw MoguradosDexEntry
 	
 ; string: species name
 ; height in feet, inches
@@ -1529,6 +1534,41 @@ LeapnekoDexEntry:
 	db 3,0
 	dw 44
 	text_far _LeapnekoDexEntry
+	text_end
+	
+Porygon2DexEntry:
+	db "VIRTUAL@"
+	db 2,0
+	dw 710
+	text_far _Porygon2DexEntry
+	text_end
+
+PorygonZDexEntry:
+	db "VIRTUAL@"
+	db 2,1
+	dw 750
+	text_far _PorygonZDexEntry
+	text_end
+
+MagmortarDexEntry:
+	db "BLAST@"
+	db 5,3
+	dw 1490
+	text_far _MagmortarDexEntry
+	text_end
+	
+ElectivireDexEntry:
+	db "THUNDER@"
+	db 5,11
+	dw 3050
+	text_far _ElectivireDexEntry
+	text_end
+	
+MoguradosDexEntry:
+	db "EARTH WYRM@"
+	db 20,4
+	dw 4950
+	text_far _MoguradosDexEntry
 	text_end
 	
 MissingNoDexEntry:

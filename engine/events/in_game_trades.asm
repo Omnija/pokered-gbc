@@ -561,5 +561,9 @@ TradeEvoAllowList:
 	db EEVEE
 	db POLIWHIRL
 	db SLOWPOKE
+	db PORYGON
+	db PORYGON2
+	db MAGMAR
+	db ELECTABUZZ
     db 0
 ;=========================

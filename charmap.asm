@@ -172,16 +172,16 @@
 ;===============================
 ; Adding PWR/ACC to fonts
 ;===============================
-	charmap "<PWR>",    $d8
-	charmap "<ACC>",    $d9
+	charmap "<PWR>",    $d8	; Explosion
+	charmap "<ACC>",    $d9	; Crosshair
 ;==============================
 ; Adding new arrows to fonts
 ;==============================
 	charmap "<BOLD_P>", $da ; Relocated from tile
-	charmap "<BALL>",   $db ; pokeball icon
-	charmap "◁", 		$dc ; hollow left
-	charmap "◀", 		$dd ; full left
-	charmap "▲", 		$de ; arrow up
+	charmap "<BALL>",   $db ; Pokeball icon
+	charmap "◁", 		$dc ; Hollow left
+	charmap "◀", 		$dd ; Full left
+	charmap "▲", 		$de ; Arrow up
 ;===========================
 ; Adding Shiny icon to font
 ;===========================

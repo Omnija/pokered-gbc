@@ -230,7 +230,8 @@ INCLUDE "engine/battle/unused_stats_functions.asm"
 INCLUDE "engine/battle/scroll_draw_trainer_pic.asm"
 INCLUDE "engine/battle/trainer_ai.asm"
 INCLUDE "engine/battle/draw_hud_pokeball_gfx.asm"
-INCLUDE "gfx/trade.asm"
+; Moved to out to
+;INCLUDE "gfx/trade.asm"
 INCLUDE "engine/pokemon/evos_moves.asm"
 INCLUDE "engine/battle/move_effects/heal.asm"
 INCLUDE "engine/battle/move_effects/transform.asm"
@@ -401,6 +402,9 @@ INCLUDE "engine/events/vending_machine.asm"
 ;=============================================
 ; Relocated from home to engine/pkm CalcStats
 INCLUDE "engine/pokemon/calc_stats.asm"
+;=============================================
+; Relocated from "Battle Engine 7"
+INCLUDE "gfx/trade.asm"
 
 SECTION "Itemfinder 2", ROMX
 

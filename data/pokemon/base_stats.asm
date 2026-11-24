@@ -147,12 +147,15 @@ INCLUDE "data/pokemon/base_stats/scizor.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/kleavor.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/jynx.asm"
 INCLUDE "data/pokemon/base_stats/electabuzz.asm"
+INCLUDE "data/pokemon/base_stats/electivire.asm" 		; New pokemon
 INCLUDE "data/pokemon/base_stats/magmar.asm"
+INCLUDE "data/pokemon/base_stats/magmortar.asm" 		; New pokemon
 INCLUDE "data/pokemon/base_stats/pinsir.asm"
 INCLUDE "data/pokemon/base_stats/tauros.asm"
 INCLUDE "data/pokemon/base_stats/milktank.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/magikarp.asm"
 INCLUDE "data/pokemon/base_stats/gyarados.asm"
+INCLUDE "data/pokemon/base_stats/mogurados.asm" 		; New pokemon
 INCLUDE "data/pokemon/base_stats/lapras.asm"
 INCLUDE "data/pokemon/base_stats/ditto.asm"
 INCLUDE "data/pokemon/base_stats/eevee.asm"
@@ -165,6 +168,8 @@ INCLUDE "data/pokemon/base_stats/umbreon.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/glaceon.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/sylveon.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/porygon.asm"
+INCLUDE "data/pokemon/base_stats/porygon2.asm"		; New pokemon
+INCLUDE "data/pokemon/base_stats/porygonz.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/omanyte.asm"
 INCLUDE "data/pokemon/base_stats/omastar.asm"
 INCLUDE "data/pokemon/base_stats/kabuto.asm"

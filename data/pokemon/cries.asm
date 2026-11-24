@@ -201,3 +201,9 @@ CryData::
 	mon_cry SFX_CRY_1A, $88, $60 ; Hopneko
 	mon_cry SFX_CRY_1A, $88, $60 ; Skipneko
 	mon_cry SFX_CRY_1A, $88, $60 ; Leapneko
+	mon_cry SFX_CRY_25, $AA, $FF ; Porygon2
+	mon_cry SFX_CRY_25, $AA, $FF ; PorygonZ
+	mon_cry SFX_CRY_04, $FF, $30 ; Magmortar
+	mon_cry SFX_CRY_06, $8F, $FF ; Electivire
+	mon_cry SFX_CRY_17, $00, $80 ; Mogurados
+	

@@ -39,7 +39,6 @@ EvolutionAfterBattle:
 	ret
 
 .everstoneOff
-	; Continue with the original EvolutionAfterBattle code here
 ;================================	
 
 Evolution_PartyMonLoop: ; loop over party mons
@@ -339,6 +338,11 @@ Evolution_PartyMonLoop: ; loop over party mons
 ;===========================================
 ; Adding learn skipped multi level evo move
 ;===========================================
+    ; Don't run the level-up move loop during trades
+    ld a, [wLinkState]
+    cp LINK_STATE_TRADING
+    jr z, .learnEvolutionMoves
+
 	push bc
 	ld a, [wCurEnemyLVL]	; final level
 	ld c, a
@@ -360,6 +364,9 @@ Evolution_PartyMonLoop: ; loop over party mons
 	cp c
 	jr nz, .inc_level
 	pop bc
+	
+; Don't run the level-up move loop during trades	
+.learnEvolutionMoves
 ;====================================
 ;	call LearnMoveFromLevelUp
 ;====================================

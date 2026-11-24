@@ -194,7 +194,12 @@ BreedingList::
 	db BELLSPROUT
 	db BELLSPROUT
 ; Additional pokemon
-	db HOPNEKO
-	db HOPNEKO
-	db HOPNEKO
+	db HOPNEKO			; HOPENEKO
+	db HOPNEKO			; SKIPNEKO
+	db HOPNEKO			; LEAPNEKO
+	db PORYGON			; PORYGON2
+	db PORYGON			; PORYGONZ
+	db MAGMAR			; MAGMORTAR
+	db ELECTABUZZ		; ELECTIVIRE
+	db MAGIKARP			; MOGURADOS
 db $FF ; end of list

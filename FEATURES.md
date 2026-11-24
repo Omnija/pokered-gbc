@@ -223,7 +223,7 @@
 		- Tangela Evolution
 			- Tangaline [Move - Growth]
 		- Shellder Evolution
-			- Murmuder  [SEAFOAM_ISLANDS_(1F) & CERULEAN_CAVE_1F/B1F]
+			- Murmuder  [SEAFOAM_ISLANDS_(1F)] & [Disabled CERULEAN_CAVE_1F/B1F]
 		- Chansey Evolution
 			- Blissey 	[Move - Softboiled]
 		- Eevee Evolutions
@@ -252,6 +252,16 @@
 			- Bellossom		[Moon Stone]
 		- Marowak
 			- Ribclobber	[Level 38]
+		- Porygon
+			- Porygon2 		[Trade level 28]
+			- PorygonZ		[Trade Level 42]
+		- Electabuzz
+			- Electivirre	[Trade]
+		- Magmar
+			- Magmortar	[Trade]
+		- Magikarp
+			- Gyarados	[Day Time]
+			- Mogurados [Night Time]
 
 [New Pokemons]	
 
@@ -331,4 +341,4 @@
 	- Jojobear13
 	- Mayze
 	- Pret Community
-	- Unamed others for resources or ideas
+	- Forgotten others for resources or ideas

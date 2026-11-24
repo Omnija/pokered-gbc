@@ -196,6 +196,11 @@ EvosMovesPointerTable:: ; added so it can be farcall
 	dw HopnekoEvosMoves
 	dw SkipnekoEvosMoves
 	dw LeapnekoEvosMoves
+	dw Porygon2EvosMoves
+	dw PorygonzEvosMoves
+	dw MagmortarEvosMoves
+	dw ElectivireEvosMoves
+	dw MoguradosEvosMoves
 	
 RhydonEvosMoves:
 ; Evolutions
@@ -456,7 +461,7 @@ ShellderEvosMoves:
 ; Evolutions
 	db EV_ITEM, WATER_STONE, 1, CLOYSTER
 	db EV_MAP, SEAFOAM_ISLANDS_1F, SEAFOAM_ISLANDS_1F, MURMUDER		; Map Evolution
-	db EV_MAP, CERULEAN_CAVE_1F, CERULEAN_CAVE_B1F, MURMUDER		; Map Evolution
+;	db EV_MAP, CERULEAN_CAVE_1F, CERULEAN_CAVE_B1F, MURMUDER		; Map Evolution
 	db 0
 ; Learnset
 	db 18, SUPERSONIC
@@ -820,6 +825,7 @@ SwandoeEvosMoves:
 
 MagmarEvosMoves:
 ; Evolutions
+	db EV_TRADE, 1, MAGMORTAR
 	db 0
 ; Learnset
 	db 36, LEER
@@ -850,6 +856,7 @@ SteelixEvosMoves:
 
 ElectabuzzEvosMoves:
 ; Evolutions
+	db EV_TRADE, 1, ELECTIVIRE
 	db 0
 ; Learnset
 	db 34, THUNDERSHOCK
@@ -1320,9 +1327,6 @@ SylveonEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 9, BABYDOLL_EYES	
-	db 13, QUICK_ATTACK
-	db 17, SWIFT
 	db 20, DRAININGKISS
 	db 29, LIGHT_SCREEN 
 	db 33, MOONLIGHT
@@ -1910,7 +1914,9 @@ SnorlaxEvosMoves:
 
 MagikarpEvosMoves:
 ; Evolutions
-	db EV_LEVEL, 20, GYARADOS
+;	db EV_LEVEL, 20, GYARADOS
+	db EV_DAY, 20, GYARADOS
+	db EV_NIGHT, 20, MOGURADOS
 	db 0
 ; Learnset
 	db 15, TACKLE
@@ -2397,6 +2403,7 @@ GeodudeEvosMoves:
 
 PorygonEvosMoves:
 ; Evolutions
+    db EV_TRADE, 28, PORYGON2
 	db 0
 ; Learnset
 	db 23, PSYBEAM
@@ -2683,6 +2690,61 @@ LeapnekoEvosMoves:
 	db 28, RAZOR_LEAF
     db 32, NIGHT_SHADE ; or custom STAB Dark move
     db 36, SOLARBEAM
-    db 44, AGILITY
     db 0
+
+Porygon2EvosMoves:
+; Evolutions
+    db EV_TRADE, 42, PORYGONZ
+	db 0
+; Learnset
+	db 23, PSYBEAM
+	db 28, RECOVER
+	db 35, AGILITY
+	db 42, TRI_ATTACK
+	db 0
+	
+PorygonzEvosMoves:
+; Evolutions
+	db 0
+; Learnset
+	db 23, PSYBEAM
+	db 28, RECOVER
+	db 35, AGILITY
+	db 42, TRI_ATTACK
+	db 0
+
+MagmortarEvosMoves:
+; Evolutions
+	db 0
+; Learnset
+	db 36, LEER
+	db 39, CONFUSE_RAY
+	db 43, FIRE_PUNCH
+	db 48, SMOKESCREEN
+	db 52, SMOG
+	db 55, FLAMETHROWER
+	db 0
+	
+ElectivireEvosMoves:
+; Evolutions
+	db 0
+; Learnset
+	db 34, THUNDERSHOCK
+	db 37, SCREECH
+	db 42, THUNDERPUNCH
+	db 49, LIGHT_SCREEN
+	db 54, THUNDER
+	db 0
+
+MoguradosEvosMoves:
+; Evolutions
+	db 0
+; Learnset
+;	db 20, BITE
+	db 25, DRAGON_RAGE
+	db 32, LEER
+	db 41, ROCK_THROW
+	db 52, EARTHQUAKE
+	db EVOLUTION_MOVE, BITE
+	db 0
 	
