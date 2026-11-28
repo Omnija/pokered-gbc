@@ -43,6 +43,12 @@ CeladonGymScript3:
 	ld [wJoyIgnore], a
 
 CeladonGymText_48963:
+;==================================
+; Adding Post-Champion gym rematch
+;==================================
+	CheckEvent EVENT_GOT_TM21
+	jr nz, .gymVictory
+;==================================
 	ld a, $9
 	ldh [hSpriteIndexOrTextID], a
 	call DisplayTextID
@@ -103,6 +109,26 @@ CeladonGymText1:
 	text_asm
 	CheckEvent EVENT_BEAT_ERIKA
 	jr z, .beginBattle
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+	; Post-Champion rematch
+	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+	jr z, .afterChampionCheck
+	callfar TrainerRematch
+	ld a, [wExtraFlags]
+	bit 2, a
+	jr z, .afterChampionCheck
+
+	; Leader's rematch dialogue
+	ld hl, CeladonGymRematchText
+	call PrintText
+	jr .startBattle
+	
+.afterChampionCheck
+;==========================================
+	
 	CheckEventReuseA EVENT_GOT_TM21
 	jr nz, .afterVictory
 	call z, CeladonGymText_48963
@@ -115,11 +141,43 @@ CeladonGymText1:
 .beginBattle
 	ld hl, CeladonGymText_48a5e
 	call PrintText
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+.startBattle
+;==========================================
+
 	ld hl, wd72d
 	set 6, [hl]
 	set 7, [hl]
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+	; Select battle-end dialogue
+	ld a, [wExtraFlags]
+	bit 2, a
+	jr z, .normalBattleText
+
+	; Rematch defeat dialogue
+	ld hl, CeladonGymRematchDefeatText
+	ld de, CeladonGymRematchDefeatText
+	jr .saveBattleText
+
+.normalBattleText
+	; Original battle dialogue
+;==========================================
+	
 	ld hl, CeladonGymText_48a63
 	ld de, CeladonGymText_48a63
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+.saveBattleText
+;==========================================
+	
 	call SaveEndBattleTextPointers
 	ldh a, [hSpriteIndex]
 	ld [wSpriteIndex], a
@@ -284,3 +342,15 @@ CeladonGymEndBattleText8:
 CeladonGymAfterBattleText8:
 	text_far _CeladonGymAfterBattleText8
 	text_end
+
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+CeladonGymRematchText:
+	text_far _GymLeaderRematchPreBattleText
+	text_end
+	
+CeladonGymRematchDefeatText:
+	text_far _GymLeaderRematchDefeatText
+	text_end
+;==========================================

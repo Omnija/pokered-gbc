@@ -154,7 +154,7 @@ PokedexEntryPointers:
 	dw BulbasaurDexEntry
 	dw VenusaurDexEntry
 	dw TentacruelDexEntry
-	dw MilktankDexEntry		; dw MissingNoDexEntry
+	dw MiltankDexEntry		; dw MissingNoDexEntry
 	dw GoldeenDexEntry
 	dw SeakingDexEntry
 	dw MolaeeDexEntry		; dw MissingNoDexEntry
@@ -198,6 +198,10 @@ PokedexEntryPointers:
 	dw MagmortarDexEntry
 	dw ElectivireDexEntry
 	dw MoguradosDexEntry
+	dw SnopupDexEntry
+	dw HailhowlDexEntry
+	dw SnubbullDexEntry
+	dw GranbullDexEntry
 	
 ; string: species name
 ; height in feet, inches
@@ -1290,11 +1294,11 @@ TentacruelDexEntry:
 	text_far _TentacruelDexEntry
 	text_end
 
-MilktankDexEntry:
+MiltankDexEntry:
 	db "MILK COW@"
 	db 3,11
 	dw 1660
-	text_far _MilktankDexEntry
+	text_far _MiltankDexEntry
 	text_end
 
 GoldeenDexEntry:
@@ -1569,6 +1573,34 @@ MoguradosDexEntry:
 	db 20,4
 	dw 4950
 	text_far _MoguradosDexEntry
+	text_end
+
+SnopupDexEntry:
+	db "FLEECE PUP@"
+	db 2,4
+	dw 320
+	text_far _SnopupDexEntry
+	text_end
+
+HailhowlDexEntry:
+	db "FROST WOLF@"
+	db 5,7
+	dw 1680
+	text_far _HailhowlDexEntry
+	text_end
+
+SnubbullDexEntry:
+	db "FAIRY@"
+	db 2,0
+	dw 172
+	text_far _SnubbullDexEntry
+	text_end
+
+GranbullDexEntry:
+	db "FAIRY@"
+	db 4,7
+	dw 1074
+	text_far _GranbullDexEntry
 	text_end
 	
 MissingNoDexEntry:

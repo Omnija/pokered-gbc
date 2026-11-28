@@ -42,6 +42,12 @@ PewterGymScript3:
 	ld a, $f0
 	ld [wJoyIgnore], a
 PewterGymScript_5c3df:
+;==================================
+; Adding Post-Champion gym rematch
+;==================================
+	CheckEvent EVENT_GOT_TM34
+	jr nz, .gymVictory
+;==================================
 	ld a, $4
 	ldh [hSpriteIndexOrTextID], a
 	call DisplayTextID
@@ -94,6 +100,26 @@ PewterGymText1:
 	text_asm
 	CheckEvent EVENT_BEAT_BROCK
 	jr z, .beginBattle
+
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+	; Post-Champion rematch
+	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+	jr z, .afterChampionCheck
+	callfar TrainerRematch
+	ld a, [wExtraFlags]
+	bit 2, a
+	jr z, .afterChampionCheck
+
+	; Leader's rematch dialogue
+	ld hl, PewterGymRematchText
+	call PrintText
+	jr .startBattle
+	
+.afterChampionCheck
+;==========================================
+	
 	CheckEventReuseA EVENT_GOT_TM34
 	jr nz, .gymVictory
 	call z, PewterGymScript_5c3df
@@ -106,11 +132,41 @@ PewterGymText1:
 .beginBattle
 	ld hl, PewterGymText_5c49e
 	call PrintText
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+.startBattle
+;==========================================
+
 	ld hl, wd72d
 	set 6, [hl]
 	set 7, [hl]
+;==========================================
+
+	; Select battle-end dialogue
+	ld a, [wExtraFlags]
+	bit 2, a
+	jr z, .normalBattleText
+
+	; Rematch defeat dialogue
+	ld hl, PewterGymRematchDefeatText
+	ld de, PewterGymRematchDefeatText
+	jr .saveBattleText
+
+.normalBattleText
+	; Original battle dialogue
+;==================================	
+
 	ld hl, PewterGymText_5c4bc
 	ld de, PewterGymText_5c4bc
+
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+.saveBattleText
+;==========================================
+
 	call SaveEndBattleTextPointers
 	ldh a, [hSpriteIndex]
 	ld [wSpriteIndex], a
@@ -218,3 +274,15 @@ PewterGymText_5c524:
 PewterGymText_5c529:
 	text_far _PewterGymText_5c529
 	text_end
+
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+PewterGymRematchText:
+	text_far _GymLeaderRematchPreBattleText
+	text_end
+	
+PewterGymRematchDefeatText:
+	text_far _GymLeaderRematchDefeatText
+	text_end
+;==========================================

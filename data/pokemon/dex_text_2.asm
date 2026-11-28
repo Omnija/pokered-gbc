@@ -91,7 +91,7 @@ _BellossomDexEntry::
 	next "to summon the sun"
 	dex
 	
-_MilktankDexEntry::
+_MiltankDexEntry::
 	text "MILTANK gives over"
 	next "five gallons of"
 	next "milk daily."
@@ -259,5 +259,45 @@ _MoguradosDexEntry::
 	page "maw crushes solid"
 	next "rock as it tunnels"
 	next "deep underground"
+	dex
+
+_SnopupDexEntry::
+	text "It drapes a thick"
+	next "fleece over its"
+	next "body to blend in"
+
+	page "with herds before"
+	next "ambushing prey in"
+	next "deep snow"
+	dex
+
+_HailhowlDexEntry::
+	text "Its bone-chilling"
+	next "howl echoes across"
+	next "frozen peaks, a"
+
+	page "warning that a"
+	next "blizzard is about"
+	next "to strike"
+	dex
+
+_SnubbullDexEntry::
+	text "Although it looks"
+	next "frightening, it is"
+	next "actually kind and"
+
+	page "affectionate. It"
+	next "is very popular"
+	next "among women"
+	dex
+
+_GranbullDexEntry::
+	text "It is actually"
+	next "timid and easily"
+	next "spooked. If"
+
+	page "attacked, it"
+	next "flails about to"
+	next "fend off its foe"
 	dex
 	

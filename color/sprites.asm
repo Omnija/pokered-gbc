@@ -478,7 +478,7 @@ ENDC
 	db SPR_PAL_RANDOM
 
 	; 0x1b: SPRITE_ERIKA
-	db SPR_PAL_RANDOM
+	db SPR_PAL_GREEN
 
 	; 0x1c: SPRITE_MOM_GEISHA
 	db SPR_PAL_RANDOM
@@ -547,8 +547,8 @@ ENDC
 	; 0x2f: SPRITE_FISHER2
 	db SPR_PAL_RANDOM
 
-	; 0x30: SPRITE_BLACKBELT
-	db SPR_PAL_RANDOM
+	; 0x30: SPRITE_BLACKBELT/KOGA
+	db SPR_PAL_PURPLE
 
 	; 0x31: SPRITE_GUARD ($30)
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -713,8 +713,8 @@ ELSE
 ENDC	
 ;===============================
 ; Adding Mew under the truck
-	; 0x00: SPRITE_SABRINA
 	db SPR_PAL_RANDOM
+;===============================
 
 AnimationTileset1Palettes:
 	INCBIN "color/data/animtileset1palettes.bin"

@@ -137,7 +137,7 @@ IF GEN_2_GRAPHICS
 	db PAL_KANGASKHAN
 	db PAL_HORSEA
 	db PAL_SEADRA
-	db PAL_WARTORTLE		; New pokemon KINGDRA
+	db PAL_VAPOREON		; New pokemon KINGDRA
 	db PAL_GOLDEEN
 	db PAL_SEAKING
 	db PAL_STARYU
@@ -153,7 +153,7 @@ IF GEN_2_GRAPHICS
 	db PAL_MAGMAR  ; New pokemon MAGMORTAR
 	db PAL_PINSIR
 	db PAL_TAUROS
-	db PAL_LICKITUNG	; New pokemon MILKTANK		 
+	db PAL_LICKITUNG	; New pokemon MILTANK		 
 	db PAL_MAGIKARP
 	db PAL_GYARADOS
 	db PAL_MAGMAR  ; New pokemon MOGURADOS	 
@@ -198,6 +198,10 @@ IF GEN_2_GRAPHICS
 	db PAL_ODDISH	; New pokemon HOPNEKO
 	db PAL_ODDISH 		; New pokemon SKIPNEKO
 	db PAL_CLEFABLE		; New pokemon LEAPNEKO
+	db PAL_DRAGONAIR		; New pokemon SNOPUP
+	db PAL_DRAGONAIR		; New pokemon HAILHOWL
+	db PAL_CLEFABLE		; New pokemon SNUBBULL
+	db PAL_CLEFABLE		; New pokemon GRANBULL
 
 TrainerPalettes: ; Gen II trainer sprites are given their own palettes
 ; Trainers begin
@@ -415,7 +419,7 @@ ELSE
 	db PAL_REDMON    ; MAGMORTAR		; New pokemon
 	db PAL_BROWNMON  ; PINSIR
 	db PAL_GREYMON   ; TAUROS
-	db PAL_PINKMON	 ; MILKTANK		; New pokemon 
+	db PAL_PINKMON	 ; MILTANK		; New pokemon 
 	db PAL_REDMON    ; MAGIKARP
 	db PAL_BLUEMON   ; GYARADOS
 	db PAL_REDMON    ; MOGURADOS		; New pokemon
@@ -460,5 +464,9 @@ ELSE
 	db PAL_GREYMON   ; HOPNEKO		; New pokemon
 	db PAL_GREYMON   ; SKIPNEKO		; New pokemon
 	db PAL_GREYMON   ; LEAPNEKO		; New pokemon
+	db PAL_BLUEMON		; New pokemon SNOPUP
+	db PAL_BLUEMON		; New pokemon HAILHOWL
+	db PAL_PINKMON		; New pokemon SNUBBULL
+	db PAL_PINKMON		; New pokemon GRANBULL
 ; Trainers use index 0 of MonsterPalettes
 ENDC

@@ -23,7 +23,8 @@ IncrementMovementCounter::
 ; Adding Rematch Trainer System
 ; Modified version of joes rematch system
 ; wextraflag 
-; 1 is rematch available
+; 1 A rematch is available after the 256-step check
+; 2 Player accepted a rematch scale party
 ;============================================	
 ; Trainer rematch check [uses extra_flag bit 1]
 CheckTrainerRematches::

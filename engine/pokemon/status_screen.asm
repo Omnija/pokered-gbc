@@ -688,7 +688,7 @@ StatusScreen2:
 ; Adding Display move Power
 ; Under each move name, beside PP
 ;=========================================
-	hlcoord 2, 10
+	hlcoord 1, 10
 	ld d, h
 	ld e, l
 	ld hl, wLoadedMonMoves
@@ -718,36 +718,76 @@ StatusScreen2:
 	ld h, d
 	ld l, e
 
-; Print PWR
+	; Print PWR
 	ld a, "<PWR>"
 	ld [hli], a
-	ld a, " "
-	ld [hli], a
 
-	; Print power, or -- when power is zero
+	; Print power in a 3-character field
 	ld a, [wPlayerMovePower]
 	and a
-	jr z, .PowerAccNoPower
-	cp 100
-	jr nc, .PowerAccThreeDigits
+	jr nz, .PowerAccHasPower
 
-	ld de, wPlayerMovePower
-	lb bc, 1, 2
-	call PrintNumber
-	jr .PowerAccPowerDone
-
-.PowerAccThreeDigits
-	ld de, wPlayerMovePower
-	lb bc, 1, 3
-	call PrintNumber
-	jr .PowerAccPowerDone
-
-.PowerAccNoPower
+	; No power: display " --"
+	ld a, " "
+	ld [hli], a
 	ld a, "-"
 	ld [hli], a
 	ld [hli], a
+	jr .PowerAccPowerDone
+
+.PowerAccHasPower
+	ld de, wPlayerMovePower
+	lb bc, 1, 3
+	call PrintNumber
 
 .PowerAccPowerDone
+	; Position ACC at a fixed column
+	pop de
+	push de
+	ld h, d
+	ld l, e
+	ld bc, 5
+	add hl, bc
+
+	; Print ACC
+	ld a, "<ACC>"
+	ld [hli], a
+	push hl
+
+	; Convert accuracy to percentage
+	ld a, [wPlayerMoveAccuracy]
+	cp $FF
+	jr z, .PowerAccAccuracy100
+
+	xor a
+	ldh [hMultiplicand], a
+	ldh [hMultiplicand + 1], a
+	ld a, [wPlayerMoveAccuracy]
+	ldh [hMultiplicand + 2], a
+
+	ld a, 100
+	ldh [hMultiplier], a
+	call Multiply
+
+	ld a, 255
+	ldh [hDivisor], a
+	ld b, 4
+	call Divide
+
+	ldh a, [hQuotient + 3]
+	ld [wcd6d], a
+	jr .PowerAccPrintAccuracy
+
+.PowerAccAccuracy100
+	ld a, 100
+	ld [wcd6d], a
+
+.PowerAccPrintAccuracy
+	pop hl
+	ld de, wcd6d
+	lb bc, 1, 3
+	call PrintNumber
+
 	; Next move's detail row is two rows lower
 	pop de
 	ld bc, SCREEN_WIDTH * 2
@@ -767,7 +807,7 @@ StatusScreen2:
 	pop bc
 
 .PowerAccDone
-;=====================================	
+;========================================
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Changing Status Screen Design

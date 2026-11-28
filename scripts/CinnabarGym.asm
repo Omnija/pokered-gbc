@@ -142,6 +142,13 @@ CinnabarGymScript3:
 	ld a, $f0
 	ld [wJoyIgnore], a
 CinnabarGymScript3_75857:
+;==================================
+; Adding Post-Champion gym rematch
+;==================================
+	CheckEvent EVENT_GOT_TM38
+	jr nz, .gymVictory
+;==================================
+
 	ld a, $a
 	ldh [hSpriteIndexOrTextID], a
 	call DisplayTextID
@@ -210,6 +217,26 @@ CinnabarGymText1:
 	text_asm
 	CheckEvent EVENT_BEAT_BLAINE
 	jr z, .beginBattle
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+	; Post-Champion rematch
+	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+	jr z, .afterChampionCheck
+	callfar TrainerRematch
+	ld a, [wExtraFlags]
+	bit 2, a
+	jr z, .afterChampionCheck
+
+	; Leader's rematch dialogue
+	ld hl, CinnabarGymRematchText
+	call PrintText
+	jr .startBattle
+	
+.afterChampionCheck
+;==========================================
+	
 	CheckEventReuseA EVENT_GOT_TM38
 	jr nz, .afterVictory
 	call z, CinnabarGymScript3_75857
@@ -222,8 +249,37 @@ CinnabarGymText1:
 .beginBattle
 	ld hl, BlaineBattleText
 	call PrintText
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+.startBattle
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+	; Select battle-end dialogue
+	ld a, [wExtraFlags]
+	bit 2, a
+	jr z, .normalBattleText
+
+	; Rematch defeat dialogue
+	ld hl, CinnabarGymRematchDefeatText
+	ld de, CinnabarGymRematchDefeatText
+	jr .saveBattleText
+
+.normalBattleText
+	; Original battle dialogue
+;==========================================
+	
 	ld hl, BlaineEndBattleText
 	ld de, BlaineEndBattleText
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+.saveBattleText
+;==========================================
+	
 	call SaveEndBattleTextPointers
 	ld a, $7
 	ld [wGymLeaderNo], a
@@ -472,3 +528,16 @@ CinnabarGymText_75ac2:
 CinnabarGymText_75ac7:
 	text_far _CinnabarGymText_75ac7
 	text_end
+
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+CinnabarGymRematchText:
+	text_far _GymLeaderRematchPreBattleText
+	text_end
+	
+CinnabarGymRematchDefeatText:
+	text_far _GymLeaderRematchDefeatText
+	text_end
+;==========================================
+

@@ -1,4 +1,4 @@
-	db DEX_MILKTANK ; pokedex id
+	db DEX_MILTANK ; pokedex id
 
 	db  95, 80,  105, 100,  70
 	;   hp  atk  def  spd  spc
@@ -7,8 +7,8 @@
 	db 45 ; catch rate
 	db 211 ; base exp
 
-	INCBIN "gfx/pokemon/front/milktank.pic", 0, 1 ; sprite dimensions
-	dw MilktankPicFront, MilktankPicBack
+	INCBIN "gfx/pokemon/front/miltank.pic", 0, 1 ; sprite dimensions
+	dw MiltankPicFront, MiltankPicBack
 
 	db TACKLE, NO_MOVE, NO_MOVE, NO_MOVE ; level 1 learnset
 	db GROWTH_SLOW ; growth rate
@@ -21,4 +21,4 @@
 	     STRENGTH
 	; end
 
-	db BANK(MilktankPicFront)
+	db BANK(MiltankPicFront)

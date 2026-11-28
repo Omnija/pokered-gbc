@@ -43,6 +43,12 @@ CeruleanGymScript3:
 	ld [wJoyIgnore], a
 
 CeruleanGymScript_5c70d:
+;==================================
+; Adding Post-Champion gym rematch
+;==================================
+	CheckEvent EVENT_GOT_TM11
+	jr nz, .gymVictory
+;==================================
 	ld a, $5
 	ldh [hSpriteIndexOrTextID], a
 	call DisplayTextID
@@ -89,6 +95,26 @@ CeruleanGymText1:
 	text_asm
 	CheckEvent EVENT_BEAT_MISTY
 	jr z, .beginBattle
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+	; Post-Champion rematch
+	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+	jr z, .afterChampionCheck
+	callfar TrainerRematch
+	ld a, [wExtraFlags]
+	bit 2, a
+	jr z, .afterChampionCheck
+
+	; Leader's rematch dialogue
+	ld hl, CeruleanGymRematchText
+	call PrintText
+	jr .startBattle
+	
+.afterChampionCheck
+;==========================================
+	
 	CheckEventReuseA EVENT_GOT_TM11
 	jr nz, .afterVictory
 	call z, CeruleanGymScript_5c70d
@@ -101,11 +127,43 @@ CeruleanGymText1:
 .beginBattle
 	ld hl, CeruleanGymText_5c7be
 	call PrintText
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+.startBattle
+;==========================================
+	
 	ld hl, wd72d
 	set 6, [hl]
 	set 7, [hl]
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+	; Select battle-end dialogue
+	ld a, [wExtraFlags]
+	bit 2, a
+	jr z, .normalBattleText
+
+	; Rematch defeat dialogue
+	ld hl, CeruleanGymRematchDefeatText
+	ld de, CeruleanGymRematchDefeatText
+	jr .saveBattleText
+
+.normalBattleText
+	; Original battle dialogue
+;==========================================
+
 	ld hl, CeruleanGymText_5c7d8
 	ld de, CeruleanGymText_5c7d8
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+.saveBattleText
+;==========================================
+	
 	call SaveEndBattleTextPointers
 	ldh a, [hSpriteIndex]
 	ld [wSpriteIndex], a
@@ -203,3 +261,15 @@ CeruleanGymText_5c82a:
 CeruleanGymText_5c82f:
 	text_far _CeruleanGymText_5c82f
 	text_end
+
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+CeruleanGymRematchText:
+	text_far _GymLeaderRematchPreBattleText
+	text_end
+	
+CeruleanGymRematchDefeatText:
+	text_far _GymLeaderRematchDefeatText
+	text_end
+;==========================================

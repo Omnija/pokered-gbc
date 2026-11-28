@@ -3,7 +3,7 @@
 	db  75,  75, 155,  45,  45
 	;   hp  atk  def  spd  spc
 
-	db WATER, STEEL ; type
+	db STEEL, STEEL ; type
 	db 60 ; catch rate
 	db 203 ; base exp
 

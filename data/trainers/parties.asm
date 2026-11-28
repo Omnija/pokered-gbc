@@ -563,13 +563,29 @@ GiovanniData:
 	db "GIOVANNI@", $FF, 37, NIDORINO, 35, KANGASKHAN, 37, RHYHORN, 41, NIDOQUEEN, -1
 ; Viridian Gym
 ;	db "GIOVANNI@", $FF, 45, RHYHORN, 42, DUGTRIO, 44, NIDOQUEEN, 45, NIDOKING, 50, RHYDON, -1
-	db "GIOVANNI@",MOVES
-		db 45,RHYHORN,STOMP,TAIL_WHIP,FURY_ATTACK,HORN_DRILL
-		db 42,DUGTRIO,DIG,SAND_ATTACK,FISSURE,EARTHQUAKE
-		db 44,NIDOQUEEN,DOUBLE_KICK,TAIL_WHIP,EARTHQUAKE,THUNDER
-		db 45,NIDOKING,DOUBLE_KICK,THRASH,EARTHQUAKE,BLIZZARD
-		db 50,RHYDON,FURY_ATTACK,HORN_DRILL,EARTHQUAKE,ROCK_SLIDE
+;==============================================
+; Restored default moveset for rematch space
+;==============================================
+	db "GIOVANNI@", LEVELS
+		db 45, RHYHORN,STOMP
+		db 42, DUGTRIO
+		db 44, NIDOQUEEN
+		db 45, NIDOKING
+		db 50, RHYDON
 	db -1
+;	db "GIOVANNI@",MOVES
+;		db 45,RHYHORN,STOMP,TAIL_WHIP,FURY_ATTACK,HORN_DRILL
+;		db 42,DUGTRIO,DIG,SAND_ATTACK,FISSURE,EARTHQUAKE
+;		db 44,NIDOQUEEN,DOUBLE_KICK,TAIL_WHIP,EARTHQUAKE,THUNDER
+;		db 45,NIDOKING,DOUBLE_KICK,THRASH,EARTHQUAKE,BLIZZARD
+;		db 50,RHYDON,FURY_ATTACK,HORN_DRILL,EARTHQUAKE,ROCK_SLIDE
+;	db -1	
+;==================================
+; Adding Post-Champion gym rematch
+;==================================
+GiovanniRematchData:
+	db "GIOVANNI@", 85, DUGTRIO, MAROWAK, NIDOQUEEN, NIDOKING, MOGURADOS, RHYHORN, -1
+;==================================
 
 RocketFData:
 RocketData:
@@ -670,7 +686,7 @@ CooltrainerFData:
 
 BrunoData:
 ;	db "BRUNO@", $FF, 53, ONIX, 55, HITMONCHAN, 55, HITMONLEE, 56, ONIX, 58, MACHAMP, -1
-	db "BRUNO@",MOVES
+	db "BRUNO@", MOVES
 		db 53,ONIX,EARTHQUAKE,SCREECH,ROCK_SLIDE,BIND
 		db 55,HITMONCHAN,ICE_PUNCH,THUNDERPUNCH,FIRE_PUNCH,MEGA_PUNCH
 		db 55,HITMONLEE,FOCUS_ENERGY,HI_JUMP_KICK,MEGA_KICK,COUNTER
@@ -680,60 +696,162 @@ BrunoData:
 
 BrockData:
 ;	db "BROCK@", $FF, 12, GEODUDE, 14, ONIX, -1
-	db "BROCK@",MOVES
-		db 12,GEODUDE,TACKLE,DEFENSE_CURL,NO_MOVE,NO_MOVE
-		db 14,ONIX,TACKLE,SCREECH,BIDE,BIND
+;==============================================
+; Restored default moveset for rematch space
+;==============================================
+	db "BROCK@", LEVELS
+		db 12, GEODUDE
+		db 14, ONIX
 	db -1
+
+;	db "BROCK@",MOVES
+;		db 12,GEODUDE,TACKLE,DEFENSE_CURL,NO_MOVE,NO_MOVE
+;		db 14,ONIX,TACKLE,SCREECH,BIDE,BIND
+;	db -1
+
+;==================================
+; Adding Post-Champion gym rematch
+;==================================
+BrockRematchData:
+	db "BROCK@", 85, OMASTAR, AERODACTYL, KABUTOPS, GOLEM, PRIMEAPE, ONIX, -1
+;==================================
 
 MistyData:
 ;	db "MISTY@", $FF, 18, STARYU, 21, STARMIE, -1
-	db "MISTY@",MOVES
-		db 18,STARYU,TACKLE,WATER_GUN,NO_MOVE,NO_MOVE
-		db 21,STARMIE,TACKLE,WATER_GUN,HARDEN,BUBBLEBEAM
+;==============================================
+; Restored default moveset for rematch space
+;==============================================
+	db "MISTY@", LEVELS
+		db 18, STARYU
+		db 21, STARMIE
 	db -1
+	
+;	db "MISTY@", MOVES
+;		db 18,STARYU,TACKLE,WATER_GUN,NO_MOVE,NO_MOVE
+;		db 21,STARMIE,TACKLE,WATER_GUN,HARDEN,BUBBLEBEAM
+;	db -1
+
+;==================================
+; Adding Post-Champion gym rematch
+;==================================
+MistyRematchData:
+	db "MISTY@", 85, SEADRA, POLIWHIRL, SHELLDER, VAPOREON, MANBOO, STARMIE, -1
+;==================================
 
 LtSurgeData:
 ;	db "LT.SURGE@", $FF, 21, VOLTORB, 18, PIKACHU, 24, RAICHU, -1
-	db "LT.SURGE@",MOVES
-		db 21,VOLTORB,TACKLE,SCREECH,SONICBOOM,SELFDESTRUCT
-		db 18,PIKACHU,TAIL_WHIP,THUNDER_WAVE,QUICK_ATTACK,DOUBLE_TEAM
-		db 24,RAICHU,THUNDER_WAVE,MEGA_PUNCH,DOUBLE_TEAM,THUNDERBOLT
+;==============================================
+; Restored default moveset for rematch space
+;==============================================
+	db "LT.SURGE@", LEVELS
+		db 21, VOLTORB
+		db 18, PIKACHU
+		db 24, RAICHU
 	db -1
+	
+;	db "LT.SURGE@", MOVES
+;		db 21,VOLTORB,TACKLE,SCREECH,SONICBOOM,SELFDESTRUCT
+;		db 18,PIKACHU,TAIL_WHIP,THUNDER_WAVE,QUICK_ATTACK,DOUBLE_TEAM
+;		db 24,RAICHU,THUNDER_WAVE,MEGA_PUNCH,DOUBLE_TEAM,THUNDERBOLT
+;	db -1
+
+;==================================
+; Adding Post-Champion gym rematch
+;==================================
+LtSurgeRematchData:
+	db "LT.SURGE@", 85, MAGNETON, ELECTABUZZ, ELECTRODE, JOLTEON, PORYGONZ, RAICHU, -1
+;==================================
 
 ErikaData:
 ;	db "ERIKA@", $FF, 29, VICTREEBEL, 24, TANGELA, 29, VILEPLUME, -1
-	db "ERIKA@",MOVES
-		db 29,VICTREEBEL,SLEEP_POWDER,STUN_SPORE,ACID,RAZOR_LEAF
-		db 24,TANGELA,CONSTRICT,BIND,MEGA_DRAIN,NO_MOVE
-		db 29,VILEPLUME,POISONPOWDER,SLEEP_POWDER,ACID,PETAL_DANCE
+;==============================================
+; Restored default moveset for rematch space
+;==============================================
+	db "ERIKA@", LEVELS
+		db 29, VICTREEBEL
+		db 24, TANGELA
+		db 29, VILEPLUME
 	db -1
+;	db "ERIKA@",MOVES
+;		db 29,VICTREEBEL,SLEEP_POWDER,STUN_SPORE,ACID,RAZOR_LEAF
+;		db 24,TANGELA,CONSTRICT,BIND,MEGA_DRAIN,NO_MOVE
+;		db 29,VILEPLUME,POISONPOWDER,SLEEP_POWDER,ACID,PETAL_DANCE
+;	db -1
+;==================================
+; Adding Post-Champion gym rematch
+;==================================
+ErikaRematchData:
+	db "ERIKA@", 85, TANGELA, VICTREEBEL, LEAFEON, EXEGGUTOR, SCYTHER, GLOOM, -1
+;==================================
 
 KogaData:
 ;	db "KOGA@", $FF, 37, KOFFING, 39, MUK, 37, KOFFING, 43, WEEZING, -1
-	db "KOGA@",MOVES
-		db 37,CROBAT,TOXIC,BITE,CONFUSE_RAY,WING_ATTACK
-		db 39,MUK,DISABLE,TOXIC,MINIMIZE,SLUDGE
-		db 40,VENOMOTH,POISONPOWDER,LEECH_LIFE,STUN_SPORE,PSYBEAM
-		db 43,WEEZING,TACKLE,SLUDGE,SMOKESCREEN,TOXIC
+;==============================================
+; Restored default moveset for rematch space
+;==============================================
+	db "KOGA@", LEVELS
+		db 37, CROBAT
+		db 39, MUK
+		db 40, VENOMOTH
+		db 43, WEEZING
 	db -1
+;	db "KOGA@",MOVES
+;		db 37,CROBAT,TOXIC,BITE,CONFUSE_RAY,WING_ATTACK
+;		db 39,MUK,DISABLE,TOXIC,MINIMIZE,SLUDGE
+;		db 40,VENOMOTH,POISONPOWDER,LEECH_LIFE,STUN_SPORE,PSYBEAM
+;		db 43,WEEZING,TACKLE,SLUDGE,SMOKESCREEN,TOXIC
+;	db -1
+;==================================
+; Adding Post-Champion gym rematch
+;==================================
+KogaRematchData:
+	db "KOGA@", 85, VENOMOTH, ARBOK, GOLBAT, WEEZING, GENGAR, MUK, -1
+;==================================
 
 BlaineData:
 ;	db "BLAINE@", $FF, 42, GROWLITHE, 40, PONYTA, 42, RAPIDASH, 47, ARCANINE, -1
-	db "BLAINE@",MOVES
-		db 42,MAGMAR,LEER,CONFUSE_RAY,FIRE_PUNCH,FIRE_BLAST
-		db 41,NINETALES,QUICK_ATTACK,CONFUSE_RAY,FLAMETHROWER,FIRE_SPIN
-		db 42,RAPIDASH,TAIL_WHIP,STOMP,FIRE_SPIN,FIRE_BLAST
-		db 47,ARCANINE,ROAR,TAKE_DOWN,AGILITY,FIRE_BLAST
+;==============================================
+; Restored default moveset for rematch space
+;==============================================
+	db "BLAINE@", LEVELS
+		db 42, MAGMAR
+		db 41, NINETALES
+		db 42, RAPIDASH
+		db 47, ARCANINE
 	db -1
+;	db "BLAINE@",MOVES
+;		db 42,MAGMAR,LEER,CONFUSE_RAY,FIRE_PUNCH,FIRE_BLAST
+;		db 41,NINETALES,QUICK_ATTACK,CONFUSE_RAY,FLAMETHROWER,FIRE_SPIN
+;		db 42,RAPIDASH,TAIL_WHIP,STOMP,FIRE_SPIN,FIRE_BLAST
+;		db 47,ARCANINE,ROAR,TAKE_DOWN,AGILITY,FIRE_BLAST
+;	db -1
+;==================================
+; Adding Post-Champion gym rematch
+;==================================
+BlaineRematchData:
+	db "BLAINE@", 85, MAGMAR, RAPIDASH, NINETALES, FLAREON, KANGASKHAN, ARCANINE, -1
+;==================================
 
 SabrinaData:
 ;	db "SABRINA@", $FF, 38, KADABRA, 37, MR_MIME, 38, VENOMOTH, 43, ALAKAZAM, -1
-	db "SABRINA@",MOVES
-		db 38,KADABRA,KINESIS,DISABLE,RECOVER,PSYCHIC_M
-		db 37,MR_MIME,BARRIER,LIGHT_SCREEN,DOUBLESLAP,PSYCHIC_M
-		db 38,HYPNO,HYPNOSIS,DISABLE,HEADBUTT,PSYCHIC_M
-		db 43,ALAKAZAM,PSYWAVE,RECOVER,PSYCHIC_M,REFLECT
+	db "SABRINA@", LEVELS
+		db 38, KADABRA
+		db 37, MR_MIME
+		db 38, HYPNO
+		db 43, ALAKAZAM
 	db -1
+;	db "SABRINA@",MOVES
+;		db 38,KADABRA,KINESIS,DISABLE,RECOVER,PSYCHIC_M
+;		db 37,MR_MIME,BARRIER,LIGHT_SCREEN,DOUBLESLAP,PSYCHIC_M
+;		db 38,HYPNO,HYPNOSIS,DISABLE,HEADBUTT,PSYCHIC_M
+;		db 43,ALAKAZAM,PSYWAVE,RECOVER,PSYCHIC_M,REFLECT
+;	db -1
+;==================================
+; Adding Post-Champion gym rematch
+;==================================
+SabrinaRematchData:
+	db "SABRINA@", 85, JYNX, MR_MIME, SLOWPOKE, ESPEON, BLISSEY, ALAKAZAM, -1
+;==================================
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Soldier Trainer

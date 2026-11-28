@@ -52,12 +52,36 @@ ReadTrainer:
 ; - if [wLoneAttackNo] != 0, one pokemon on the team has a special move
 ; else the first byte is the level of every pokemon on the team
 .IterateTrainer
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+	ld a, [wExtraFlags]
+	bit 2, a
+	jr z, .normalTrainerData
+
+	ld a, [wGymLeaderNo]
+	dec a
+	cp 8
+	jr nc, .normalTrainerData
+
+	add a
+	push bc
+	ld c, a
+	ld b, 0
+	ld hl, GymRematchDataPointers
+	add hl, bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	pop bc
+
+.normalTrainerData
+;==========================================
 
 ;==================================
 ; Adding Individual Trainer Names
 ;==================================
 	call SetCustomName
-	
 ;============================================
 ; Adding Individual Trainer Level and Moves
 ;============================================
@@ -339,3 +363,17 @@ ScaleRematchTrainerLevel:
     pop bc
     ret
 ;============================================
+
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+GymRematchDataPointers:
+	dw BrockRematchData
+	dw MistyRematchData
+	dw LtSurgeRematchData
+	dw ErikaRematchData
+	dw KogaRematchData
+	dw SabrinaRematchData
+	dw BlaineRematchData
+	dw GiovanniRematchData
+;==========================================

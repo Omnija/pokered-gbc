@@ -3,7 +3,7 @@
 	db  95,  75, 85,  30,  100
 	;   hp  atk  def  spd  spc
 
-	db WATER, PSYCHIC_TYPE ; type
+	db STEEL, PSYCHIC_TYPE ; type
 	db 75 ; catch rate
 	db 164 ; base exp
 

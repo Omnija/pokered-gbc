@@ -162,7 +162,7 @@ CryData::
 	mon_cry SFX_CRY_0F, $80, $01 ; Bulbasaur
 	mon_cry SFX_CRY_0F, $00, $C0 ; Venusaur
 	mon_cry SFX_CRY_1A, $EE, $FF ; Tentacruel
-	mon_cry SFX_CRY_1D, $11, $50 ; Milktank ;mon_cry SFX_CRY_00, $00, $00 ; MissingNo.
+	mon_cry SFX_CRY_1D, $11, $50 ; Miltank ;mon_cry SFX_CRY_00, $00, $00 ; MissingNo.
 	mon_cry SFX_CRY_16, $80, $40 ; Goldeen
 	mon_cry SFX_CRY_16, $10, $FF ; Seaking
 	mon_cry SFX_CRY_16, $10, $FA ; Molaee  ; MissingNo.
@@ -206,4 +206,8 @@ CryData::
 	mon_cry SFX_CRY_04, $FF, $30 ; Magmortar
 	mon_cry SFX_CRY_06, $8F, $FF ; Electivire
 	mon_cry SFX_CRY_17, $00, $80 ; Mogurados
+	mon_cry SFX_CRY_1F, $30, $40 ; Snopup
+	mon_cry SFX_CRY_15, $05, $50 ; Hailhowl
+	mon_cry SFX_CRY_1F, $20, $45 ; Snubbull
+	mon_cry SFX_CRY_15, $10, $80 ; Granbull
 	

@@ -156,7 +156,7 @@ MonsterNames::
 	db "BULBASAUR@"
 	db "VENUSAUR@@"
 	db "TENTACRUEL"
-	db "MILKTANK@@"		; db "MISSINGNO."
+	db "MILTANK@@@"		; db "MISSINGNO."
 	db "GOLDEEN@@@"
 	db "SEAKING@@@"
 	db "MOONOLA@@@"		; db "MISSINGNO."
@@ -200,4 +200,8 @@ MonsterNames::
 	db "MAGMORTAR@"
 	db "ELECTIVIRE"
 	db "MOGURADOS@"
+	db "SNOPUP@@@@"
+	db "HAILHOWL@@"
+	db "SNUBBULL@@"
+	db "GRANBULL@@"
 	

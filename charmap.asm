@@ -169,11 +169,10 @@
 	charmap "<NIGHT>",  $ce
 	charmap "<DAY>",    $cf
 ;===============================
-;===============================
 ; Adding PWR/ACC to fonts
 ;===============================
-	charmap "<PWR>",    $d8	; Explosion
-	charmap "<ACC>",    $d9	; Crosshair
+	charmap "<PWR>",    $d8	; POWER
+	charmap "<ACC>",    $d9	; ACCURACY
 ;==============================
 ; Adding new arrows to fonts
 ;==============================

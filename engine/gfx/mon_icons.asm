@@ -627,7 +627,7 @@ INCBIN "gfx/icons/pokemon/magmar.2bpp"      ; magmar
 INCBIN "gfx/icons/pokemon/magmortar.2bpp"   ; magmortar
 INCBIN "gfx/icons/pokemon/pinsir.2bpp"      ; pinsir
 INCBIN "gfx/icons/pokemon/tauros.2bpp"      ; tauros
-INCBIN "gfx/icons/pokemon/milktank.2bpp"    ; milktank
+INCBIN "gfx/icons/pokemon/miltank.2bpp"    ; milktank
 INCBIN "gfx/icons/pokemon/magikarp.2bpp"    ; magikarp
 INCBIN "gfx/icons/pokemon/gyarados.2bpp"    ; gyarados
 INCBIN "gfx/icons/pokemon/mogurados.2bpp"    ; mogurados
@@ -671,4 +671,8 @@ INCBIN "gfx/icons/pokemon/baronsect.2bpp" 	; baronsect
 INCBIN "gfx/icons/pokemon/hopneko.2bpp"  	; hopneko
 INCBIN "gfx/icons/pokemon/skipneko.2bpp" 	; skipneko
 INCBIN "gfx/icons/pokemon/leapneko.2bpp"  	; leapneko
+INCBIN "gfx/icons/pokemon/temp.2bpp" 	; snopup
+INCBIN "gfx/icons/pokemon/temp.2bpp"  	; hailhowl
+INCBIN "gfx/icons/pokemon/snubbull.2bpp" 	; snubbull
+INCBIN "gfx/icons/pokemon/granbull.2bpp"  	; granbull
 POPS

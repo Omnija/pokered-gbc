@@ -694,19 +694,18 @@ _HM04Description::
 	prompt
 
 _HM05Description::
-	text "HM05 - Dive"
+	text "HM05 - Flash"
 	line "Use out of battle"
-	cont "to dive into deep"
-	cont "water."
+	cont "to light dark"
+	cont "places."
 	prompt
 
 _TM01Description::
-	text "TM01 -"
-	line "DynamicPunch"
+	text "TM01 - Mega Punch"
 	prompt
 
 _TM02Description::
-	text "TM02 - Dragon Claw"
+	text "TM02 - Razor Wind"
 	prompt
 
 _TM03Description::
@@ -715,7 +714,7 @@ _TM03Description::
 	prompt
 
 _TM04Description::
-	text "TM04 - Steel Wing"
+	text "TM04 - Whirlwind"
 	prompt
 
 _TM05Description::
@@ -739,18 +738,16 @@ _TM09Description::
 	prompt
 
 _TM10Description::
-	text "TM10 - "
-	line "Double Edge"
+	text "TM10 -"
+	line "Double-Edge"
 	prompt
 
 _TM11Description::
-	text "TM11 -"
-	line "Water Pulse"
+	text "TM11 - BubbleBeam"
 	prompt
 
 _TM12Description::
-	text "TM12 -"
-	line "Muddy Water"
+	text "TM12 - Water Gun"
 	prompt
 
 _TM13Description::
@@ -766,7 +763,7 @@ _TM15Description::
 	prompt
 
 _TM16Description::
-	text "TM16 - Iron Tail"
+	text "TM16 - Pay Day"
 	prompt
 
 _TM17Description::
@@ -783,20 +780,19 @@ _TM19Description::
 	prompt
 
 _TM20Description::
-	text "TM20 - Metal Claw"
+	text "TM20 - Rage"
 	prompt
 
 _TM21Description::
-	text "TM21 - Giga Drain"
+	text "TM21 - Mega Drain"
 	prompt
 
 _TM22Description::
-	text "TM22 - Solar Beam"
+	text "TM22 - SolarBeam"
 	prompt
 
 _TM23Description::
-	text "TM23 -"
-	line "DragonBreath"
+	text "TM23 - Dragon Rage"
 	prompt
 
 _TM24Description::
@@ -825,8 +821,7 @@ _TM29Description::
 	prompt
 
 _TM30Description::
-	text "TM30 -"
-	line "Shadow Ball"
+	text "TM30 - Teleport"
 	prompt
 
 _TM31Description::
@@ -843,21 +838,19 @@ _TM33Description::
 	prompt
 
 _TM34Description::
-	text "TM34 - Headbutt"
+	text "TM34 - Bide"
 	prompt
 
 _TM35Description::
-	text "TM35 -"
-	line "AncientPower"
+	text "TM35 - Metronome"
 	prompt
 
 _TM36Description::
-	text "TM36 - Rock Tomb"
+	text "TM36 - Selfdestruct"
 	prompt
 
 _TM37Description::
-	text "TM37 -"
-	line "Flamethrower"
+	text "TM37 - Egg Bomb"
 	prompt
 
 _TM38Description::
@@ -873,17 +866,15 @@ _TM40Description::
 	prompt
 
 _TM41Description::
-	text "TM41 -"
-	line "Aerial Ace"
+	text "TM41 - Softboiled"
 	prompt
 
 _TM42Description::
-	text "TM42 -"
-	line "Dream Eater"
+	text "TM42 - Dream Eater"
 	prompt
 
 _TM43Description::
-	text "TM43 - Dark Pulse"
+	text "TM43 - Sky Attack"
 	prompt
 
 _TM44Description::
@@ -908,782 +899,13 @@ _TM48Description::
 	prompt
 
 _TM49Description::
-	text "TM49 -"
-	line "DazzlinGleam"
+	text "TM49 - Tri Attack"
 	prompt
 
 _TM50Description::
-	text "TM50 - Flash"
+	text "TM50 - Substitute"
 	prompt
 
 _EmptyDescription::
 	text " "
-	done
-
-_MasterBallDescription_Mart::
-	text "The best Ball."
-	line "It never misses."
-	done
-
-_UltraBallDescription_Mart::
-	text "A Ball with high"
-	line "rate of success."
-	done
-
-_GreatBallDescription_Mart::
-	text "A Ball with"
-	line "decent success."
-	done
-
-_PokeBallDescription_Mart::
-	text "An item for"
-	line "catching #mon."
-	done
-
-_TownMapDescription_Mart::
-	text "A map of the"
-	line "region."
-	done
-
-_BicycleDescription_Mart::
-	text "Allows for quick"
-	line "traveling!"
-	done
-
-_SurfboardDescription_Mart::
-	text "..."
-	done
-
-_SafariBallDescription_Mart::
-	text "A Ball used in"
-	line "the Safari Zone."
-	done
-
-_PokedexDescription_Mart::
-	text "A #mon"
-	line "encyclopedia."
-	done
-
-_MoonStoneDescription_Mart::
-	text "Evolves certain"
-	line "#mon."
-	done
-
-_AntidoteDescription_Mart::
-	text "Cures a poisoned"
-	line "#mon."
-	done
-
-_BurnHealDescription_Mart::
-	text "Cures a #mon"
-	line "of its burn."
-	done
-
-_IceHealDescription_Mart::
-	text "Thaws a frozen"
-	line "#mon."
-	done
-
-_AwakeningDescription_Mart::
-	text "Wakes a sleeping"
-	line "#mon."
-	done
-
-_ParalyzeHealDescription_Mart::
-	text "Cures a #mon"
-	line "of paralysis."
-	done
-
-_FullRestoreDescription_Mart::
-	text "Fully restores HP"
-	line "and status."
-	done
-
-_MaxPotionDescription_Mart::
-	text "Heals a #mon"
-	line "to its full HP."
-	done
-
-_HyperPotionDescription_Mart::
-	text "Heals a #mon"
-	line "by 200 HP."
-	done
-
-_SuperPotionDescription_Mart::
-	text "Heals a #mon"
-	line "by 50 HP."
-	done
-
-_PotionDescription_Mart::
-	text "Heals a #mon"
-	line "by 20 HP."
-	done
-
-_SafariBaitDescription_Mart::
-	text "Lures #mon in"
-	line "the Safari Zone."
-	done
-
-_SafariRockDescription_Mart::
-	text "Angers #mon in"
-	line "the Safari Zone."
-	done
-
-_OldSeaMapDescription_Mart::
-	text "A sea chart that"
-	line "marks an island."
-	done
-
-_MysticTicketDescription_Mart::
-	text "A ticket to"
-	line "Navel Rock."
-	done
-
-_EonTicketDescription_Mart::
-	text "A ferry ticket to"
-	line "Southern Island."
-	done
-
-_TeruSama1ADescription_Mart::
-	text "..."
-	done
-
-_TeruSama1BDescription_Mart::
-	text "..."
-	done
-
-_TeruSama1CDescription_Mart::
-	text "..."
-	done
-
-_EscapeRopeDescription_Mart::
-	text "Use for escaping"
-	line "from caves, etc."
-	done
-
-_RepelDescription_Mart::
-	text "Repels #mon"
-	line "for 100 steps."
-	done
-
-_OldAmberDescription_Mart::
-	text "An ancient stone"
-	line "containing genes."
-	done
-
-_FireStoneDescription_Mart::
-	text "Evolves certain"
-	line "#mon."
-	done
-
-_ThunderStoneDescription_Mart::
-	text "Evolves certain"
-	line "#mon."
-	done
-
-_WaterStoneDescription_Mart::
-	text "Evolves certain"
-	line "#mon."
-	done
-
-_HPUpDescription_Mart::
-	text "Raises the HP of"
-	line "one #mon."
-	done
-
-_ProteinDescription_Mart::
-	text "Raises Attack of"
-	line "one #mon."
-	done
-
-_IronDescription_Mart::
-	text "Raises Defense of"
-	line "one #mon."
-	done
-
-_CarbosDescription_Mart::
-	text "Raises Speed of"
-	line "one #mon."
-	done
-
-_CalciumDescription_Mart::
-	text "Raises Special of"
-	line "one #mon."
-	done
-
-_RareCandyDescription_Mart::
-	text "Raises level of"
-	line "#mon by 1."
-	done
-
-_DomeFossilDescription_Mart::
-	text "A fossil of a"
-	line "seafloor #mon."
-	done
-
-_HelixFossilDescription_Mart::
-	text "A fossil of a"
-	line "seafloor #mon."
-	done
-
-_SecretKeyDescription_Mart::
-	text "Unlocks a door."
-	done
-
-_SunStoneDescription_Mart::
-	text "Evolves certain"
-	line "#mon."
-	done
-
-_BikeVoucherDescription_Mart::
-	text "Can be redeemed"
-	line "for a Bicycle."
-	done
-
-_XAccuracyDescription_Mart::
-	text "Raises accuracy"
-	line "of attacks."
-	done
-
-_LeafStoneDescription_Mart::
-	text "Evolves certain"
-	line "#mon."
-	done
-
-_CardKeyDescription_Mart::
-	text "Opens something."
-	done
-
-_NuggetDescription_Mart::
-	text "A chunk of pure"
-	line "gold."
-	done
-
-_ThiefBallDescription_Mart::
-	text "A Ball capable of"
-	line "stealing #mon."
-	done
-
-_PokeDollDescription_Mart::
-	text "Use to escape"
-	line "from wild battle."
-	done
-
-_FullHealDescription_Mart::
-	text "Eliminates all"
-	line "status ailments."
-	done
-
-_ReviveDescription_Mart::
-	text "Revives a fainted"
-	line "#mon half HP."
-	done
-
-_MaxReviveDescription_Mart::
-	text "Revives a fainted"
-	line "#mon max HP."
-	done
-
-_GuardSpecDescription_Mart::
-	text "Prevents stat"
-	line "reduction."
-	done
-
-_SuperRepelDescription_Mart::
-	text "Repels #mon"
-	line "for 200 steps."
-	done
-
-_MaxRepelDescription_Mart::
-	text "Repels #mon"
-	line "for 250 steps."
-	done
-
-_DireHitDescription_Mart::
-	text "Raises critical"
-	line "hit chance."
-	done
-
-_CoinDescription_Mart::
-	text "Redeem for prizes"
-	line "at Game Corner."
-	done
-
-_FreshWaterDescription_Mart::
-	text "Heals a #mon"
-	line "by 50 HP."
-	done
-
-_SodaPopDescription_Mart::
-	text "Heals a #mon"
-	line "by 60 HP."
-	done
-
-_LemonadeDescription_Mart::
-	text "Heals a #mon"
-	line "by 80 HP."
-	done
-
-_SSTicketDescription_Mart::
-	text "A ticket to board"
-	line "the S.S. Anne."
-	done
-
-_GoldTeethDescription_Mart::
-	text "A shiny pair of"
-	line "dentures."
-	done
-
-_XAttackDescription_Mart::
-	text "Raises Attack"
-	line "stat in battle."
-	done
-
-_XDefendDescription_Mart::
-	text "Raises Defense"
-	line "stat in battle."
-	done
-
-_XSpeedDescription_Mart::
-	text "Raises Speed"
-	line "stat in battle."
-	done
-
-_XSpecialDescription_Mart::
-	text "Raises Special"
-	line "stat in battle."
-	done
-
-_CoinCaseDescription_Mart::
-	text "A case that holds"
-	line "9,999 Coins."
-	done
-
-_OaksParcelDescription_Mart::
-	text "A package for"
-	line "Prof.Oak."
-	done
-
-_ItemFinderDescription_Mart::
-	text "Helps locate"
-	line "hidden items."
-	done
-
-_SilphScopeDescription_Mart::
-	text "An item that"
-	line "reveals ghosts."
-	done
-
-_PokeFluteDescription_Mart::
-	text "Wakes sleeping"
-	line "#mon."
-	done
-
-_LiftKeyDescription_Mart::
-	text "An elevator key."
-	done
-
-_EXPShareDescription_Mart::
-	text "Shares Exp. among"
-	line "the team."
-	done
-
-_OldRodDescription_Mart::
-	text "An old, beat-up"
-	line "fishing rod."
-	done
-
-_GoodRodDescription_Mart::
-	text "A new, good-"
-	line "quality rod."
-	done
-
-_SuperRodDescription_Mart::
-	text "An awesome, high-"
-	line "tech fishing rod."
-	done
-
-_PPUpDescription_Mart::
-	text "Raises max PP of"
-	line "a selected move."
-	done
-
-_EtherDescription_Mart::
-	text "Restores 10 PP"
-	line "of one move."
-	done
-
-_MaxEtherDescription_Mart::
-	text "Fully restores PP"
-	line "a one move."
-	done
-
-_ElixerDescription_Mart::
-	text "Restores 10 PP to"
-	line "all moves."
-	done
-
-_MaxElixerDescription_Mart::
-	text "Fully restores PP"
-	line "of all moves."
-	done
-;================================
-; Adding new pokeballs Net/Dusk
-;================================
-_NetBallDescription_Mart::
-	text "Makes it easier"
-	line "to catch water"
-	cont "and bug #mon."
-	done
-	
-_DuskBallDescription_Mart::
-	text "Makes it easier to"
-	line "catch #mon in"
-	cont "caves or at night."
-	done
-;================================
-_FloorB2FDescription_Mart::
-	text "B2F"
-	done
-
-_FloorB1FDescription_Mart::
-	text "B1F"
-	done
-
-_Floor1FDescription_Mart::
-	text "1F"
-	done
-
-_Floor2FDescription_Mart::
-	text "2F"
-	done
-
-_Floor3FDescription_Mart::
-	text "3F"
-	done
-
-_Floor4FDescription_Mart::
-	text "4F"
-	done
-
-_Floor5FDescription_Mart::
-	text "5F"
-	done
-
-_Floor6FDescription_Mart::
-	text "6F"
-	done
-
-_Floor7FDescription_Mart::
-	text "7F"
-	done
-
-_Floor8FDescription_Mart::
-	text "8F"
-	done
-
-_Floor9FDescription_Mart::
-	text "9F"
-	done
-
-_Floor10FDescription_Mart::
-	text "10F"
-	done
-
-_Floor11FDescription_Mart::
-	text "11F"
-	done
-
-_FloorB4FDescription_Mart::
-	text "B4F"
-	done
-
-_OranBerryDescription_Mart::
-	text "Restores 10 HP"
-	line "when used."
-	done
-
-_SitrusBerryDescription_Mart::
-	text "Restores 30 HP"
-	line "when used."
-	done
-
-_LeppaBerryDescription_Mart::
-	text "Restores 10 PP"
-	line "when used."
-	done
-
-_PechaBerryDescription_Mart::
-	text "Cures a #mon of"
-	line "being Poisoned."
-	done
-
-_RawstBerryDescription_Mart::
-	text "Cures a #mon of"
-	line "being Burned."
-	done
-
-_AspearBerryDescription_Mart::
-	text "Cures a #mon of"
-	line "being Frozen."
-	done
-
-_ChestoBerryDescription_Mart::
-	text "Wakes up a #mon"
-	line "that is Asleep."
-	done
-
-_CheriBerryDescription_Mart::
-	text "Cures a #mon of"
-	line "Paralysis."
-	done
-
-_LumBerryDescription_Mart::
-	text "Cures #mon of"
-	line "status conditions"
-	done
-
-_SwegBerryDescription_Mart::
-	text "Raises level of"
-	line "#mon by 1."
-	done
-
-_GoHomeDescription_Mart::
-	text "Go home."
-	done
-
-_HM01Description_Mart::
-	text "HM01 - Cut"
-	done
-
-_HM02Description_Mart::
-	text "HM02 - Fly"
-	done
-
-_HM03Description_Mart::
-	text "HM03 - Surf"
-	done
-
-_HM04Description_Mart::
-	text "HM04 - Strength"
-	done
-
-_HM05Description_Mart::
-	text "HM05 - Dive"
-	done
-
-_TM01Description_Mart::
-	text "TM01 -"
-	line "DynamicPunch"
-	done
-
-_TM02Description_Mart::
-	text "TM02 - Dragon Claw"
-	done
-
-_TM03Description_Mart::
-	text "TM03 -"
-	line "Swords Dance"
-	done
-
-_TM04Description_Mart::
-	text "TM04 - Steel Wing"
-	done
-
-_TM05Description_Mart::
-	text "TM05 - Mega Kick"
-	done
-
-_TM06Description_Mart::
-	text "TM06 - Toxic"
-	done
-
-_TM07Description_Mart::
-	text "TM07 - Horn Drill"
-	done
-
-_TM08Description_Mart::
-	text "TM08 - Body Slam"
-	done
-
-_TM09Description_Mart::
-	text "TM09 - Take Down"
-	done
-
-_TM10Description_Mart::
-	text "TM10 - "
-	line "Double Edge"
-	done
-
-_TM11Description_Mart::
-	text "TM11 -"
-	line "Water Pulse"
-	done
-
-_TM12Description_Mart::
-	text "TM12 -"
-	line "Muddy Water"
-	done
-
-_TM13Description_Mart::
-	text "TM13 - Ice Beam"
-	done
-
-_TM14Description_Mart::
-	text "TM14 - Blizzard"
-	done
-
-_TM15Description_Mart::
-	text "TM15 - Hyper Beam"
-	done
-
-_TM16Description_Mart::
-	text "TM16 - Iron Tail"
-	done
-
-_TM17Description_Mart::
-	text "TM17 - Submission"
-	done
-
-_TM18Description_Mart::
-	text "TM18 - Counter"
-	done
-
-_TM19Description_Mart::
-	text "TM19 -"
-	line "Seismic Toss"
-	done
-
-_TM20Description_Mart::
-	text "TM20 - Metal Claw"
-	done
-
-_TM21Description_Mart::
-	text "TM21 - Giga Drain"
-	done
-
-_TM22Description_Mart::
-	text "TM22 - Solar Beam"
-	done
-
-_TM23Description_Mart::
-	text "TM23 -"
-	line "DragonBreath"
-	done
-
-_TM24Description_Mart::
-	text "TM24 -"
-	line "Thunderbolt"
-	done
-
-_TM25Description_Mart::
-	text "TM25 - Thunder"
-	done
-
-_TM26Description_Mart::
-	text "TM26 - Earthquake"
-	done
-
-_TM27Description_Mart::
-	text "TM27 - Fissure"
-	done
-
-_TM28Description_Mart::
-	text "TM28 - Dig"
-	done
-
-_TM29Description_Mart::
-	text "TM29 - Psychic"
-	done
-
-_TM30Description_Mart::
-	text "TM30 -"
-	line "Shadow Ball"
-	done
-
-_TM31Description_Mart::
-	text "TM31 - Mimic"
-	done
-
-_TM32Description_Mart::
-	text "TM32 -"
-	line "Double Team"
-	done
-
-_TM33Description_Mart::
-	text "TM33 - Reflect"
-	done
-
-_TM34Description_Mart::
-	text "TM34 - Headbutt"
-	done
-
-_TM35Description_Mart::
-	text "TM35 -"
-	line "AncientPower"
-	done
-
-_TM36Description_Mart::
-	text "TM36 - Rock Tomb"
-	done
-
-_TM37Description_Mart::
-	text "TM37 -"
-	line "Flamethrower"
-	done
-
-_TM38Description_Mart::
-	text "TM38 - Fire Blast"
-	done
-
-_TM39Description_Mart::
-	text "TM39 - Swift"
-	done
-
-_TM40Description_Mart::
-	text "TM40 - Skull Bash"
-	done
-
-_TM41Description_Mart::
-	text "TM41 -"
-	line "Aerial Ace"
-	done
-
-_TM42Description_Mart::
-	text "TM42 -"
-	line "Dream Eater"
-	done
-
-_TM43Description_Mart::
-	text "TM43 - Dark Pulse"
-	done
-
-_TM44Description_Mart::
-	text "TM44 - Rest"
-	done
-
-_TM45Description_Mart::
-	text "TM45 -"
-	line "Thunder Wave"
-	done
-
-_TM46Description_Mart::
-	text "TM46 - Psywave"
-	done
-
-_TM47Description_Mart::
-	text "TM47 - Explosion"
-	done
-
-_TM48Description_Mart::
-	text "TM48 - Rock Slide"
-	done
-
-_TM49Description_Mart::
-	text "TM49 -"
-	line "DazzlinGleam"
-	done
-
-_TM50Description_Mart::
-	text "TM50 - Flash"
 	done

@@ -3,23 +3,25 @@
     [New Features]
 
         - SoS pokemon chaining
-        - Gym Leader rematches ⚠️
+        - Gym Leader rematches ✔️
         - Badge scaling trainer rematches ✔️
         - Day/night wild fishing ❓
         - New Items
             - Everstone ✔️
             - Anti Vitamin (remove ev)
         - New Pokemon
-            - Current gen evolutions ⚠️
+            - Current gen evolutions ✔️
+                - Note: not adding Magnezone
             - Betamon's most will be night type ⚠️
         - New Moves
-            - Add/replace custom essential moves
+            - Add/replace custom essential moves 
             - Sunny/Raining status boosting moves ❓
         - New Maps
             - Bill's garden
         - SPC stat split (make it truely competitive)
         - Move comparison when learning a new move ❓
         - Startmenu step counter ❓
+        - Learn move comparison
 
     [Existing Features]
 

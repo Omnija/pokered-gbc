@@ -1184,7 +1184,14 @@ SplashAnim:
 	db -1 ; end
 
 AcidArmorAnim:
-	battle_anim ACID_ARMOR, SE_SLIDE_MON_DOWN_AND_HIDE
+;===================================
+; Adding better animations
+;===================================
+	battle_anim ACID_ARMOR, SE_SLIDE_MON_DOWN
+	battle_anim NO_MOVE, SE_WAVY_SCREEN
+	battle_anim NO_MOVE, SE_SHOW_MON_PIC
+;===================================
+;	battle_anim ACID_ARMOR, SE_SLIDE_MON_DOWN_AND_HIDE
 	db -1 ; end
 
 CrabHammerAnim:

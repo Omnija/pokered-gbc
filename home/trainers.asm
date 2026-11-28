@@ -557,7 +557,7 @@ PlayTrainerMusic::
 ; wextraflag 
 ; 1 is rematch available
 ;============================================
-TrainerRematch:
+TrainerRematch::
     ld hl, wExtraFlags
     bit 1, [hl]
     jr z, .no_rematch

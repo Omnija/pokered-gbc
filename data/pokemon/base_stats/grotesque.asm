@@ -3,7 +3,7 @@
 	db  80,  85, 60,  115,  60
 	;   hp  atk  def  spd  spc
 
-	db WATER, DARK ; type
+	db GHOST, DARK ; type
 	db 45 ; catch rate
 	db 218 ; base exp
 

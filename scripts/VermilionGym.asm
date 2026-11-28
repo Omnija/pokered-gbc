@@ -62,6 +62,13 @@ VermilionGymLTSurgePostBattle:
 	ld [wJoyIgnore], a
 
 VermilionGymReceiveTM24:
+;==================================
+; Adding Post-Champion gym rematch
+;==================================
+	CheckEvent EVENT_GOT_TM24
+	jr nz, .gymVictory
+;==================================
+
 	ld a, $6
 	ldh [hSpriteIndexOrTextID], a
 	call DisplayTextID
@@ -111,6 +118,26 @@ LTSurgeText:
 	text_asm
 	CheckEvent EVENT_BEAT_LT_SURGE
 	jr z, .beforeBeat
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+	; Post-Champion rematch
+	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+	jr z, .afterChampionCheck
+	callfar TrainerRematch
+	ld a, [wExtraFlags]
+	bit 2, a
+	jr z, .afterChampionCheck
+
+	; Leader's rematch dialogue
+	ld hl, VermilionGymRematchText
+	call PrintText
+	jr .startBattle
+	
+.afterChampionCheck
+;==========================================
+
 	CheckEventReuseA EVENT_GOT_TM24
 	jr nz, .afterBeat
 	call z, VermilionGymReceiveTM24
@@ -123,11 +150,43 @@ LTSurgeText:
 .beforeBeat
 	ld hl, LTSurgePreBattleText
 	call PrintText
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+.startBattle
+;==========================================	
+	
 	ld hl, wd72d
 	set 6, [hl]
 	set 7, [hl]
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+	; Select battle-end dialogue
+	ld a, [wExtraFlags]
+	bit 2, a
+	jr z, .normalBattleText
+
+	; Rematch defeat dialogue
+	ld hl, VermilionGymRematchDefeatText
+	ld de, VermilionGymRematchDefeatText
+	jr .saveBattleText
+
+.normalBattleText
+	; Original battle dialogue
+;==========================================	
+
 	ld hl, ReceivedThunderbadgeText
 	ld de, ReceivedThunderbadgeText
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+.saveBattleText
+;==========================================
+	
 	call SaveEndBattleTextPointers
 	ldh a, [hSpriteIndex]
 	ld [wSpriteIndex], a
@@ -250,3 +309,15 @@ VermilionGymFanPostBattleText:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 VermilionCashierText:
 	script_mart POKE_BALL, SUPER_POTION, ICE_HEAL, AWAKENING, PARLYZ_HEAL, REPEL
+
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+VermilionGymRematchText:
+	text_far _GymLeaderRematchPreBattleText
+	text_end
+	
+VermilionGymRematchDefeatText:
+	text_far _GymLeaderRematchDefeatText
+	text_end
+;==========================================

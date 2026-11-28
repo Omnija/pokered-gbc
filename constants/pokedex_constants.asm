@@ -156,7 +156,7 @@
 	const DEX_MAGMORTAR  ; 137	; New pokemon
 	const DEX_PINSIR     ; 127
 	const DEX_TAUROS     ; 128
-	const DEX_MILKTANK	 ; 42	; New pokemon	
+	const DEX_MILTANK	 ; 42	; New pokemon	
 	const DEX_MAGIKARP   ; 129
 	const DEX_GYARADOS   ; 130
 	const DEX_MOGURADOS  ; 137	; New pokemon
@@ -201,5 +201,9 @@
 	const DEX_HOPNEKO	 ; 107	; New pokemon
 	const DEX_SKIPNEKO	 ; 107	; New pokemon
 	const DEX_LEAPNEKO	 ; 107	; New pokemon
+	const DEX_SNOPUP	 ; 107	; New pokemon
+	const DEX_HAILHOWL	 ; 107	; New pokemon
+	const DEX_SNUBBULL	 ; 107	; New pokemon
+	const DEX_GRANBULL	 ; 107	; New pokemon
 	
 NUM_POKEMON EQU const_value - 1

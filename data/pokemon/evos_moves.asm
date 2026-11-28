@@ -157,7 +157,7 @@ EvosMovesPointerTable:: ; added so it can be farcall
 	dw BulbasaurEvosMoves
 	dw VenusaurEvosMoves
 	dw TentacruelEvosMoves
-	dw MilktankEvosMoves		; dw MissingNo9CEvosMoves
+	dw MiltankEvosMoves		; dw MissingNo9CEvosMoves
 	dw GoldeenEvosMoves
 	dw SeakingEvosMoves
 	dw MolaeeEvosMoves		;dw MissingNo9FEvosMoves
@@ -201,6 +201,10 @@ EvosMovesPointerTable:: ; added so it can be farcall
 	dw MagmortarEvosMoves
 	dw ElectivireEvosMoves
 	dw MoguradosEvosMoves
+	dw SnopupEvosMoves
+	dw HailhowlEvosMoves
+	dw SnubbullEvosMoves
+	dw GranbullEvosMoves
 	
 RhydonEvosMoves:
 ; Evolutions
@@ -825,7 +829,7 @@ SwandoeEvosMoves:
 
 MagmarEvosMoves:
 ; Evolutions
-	db EV_TRADE, 1, MAGMORTAR
+	db EV_TRADE, 38, MAGMORTAR
 	db 0
 ; Learnset
 	db 36, LEER
@@ -856,7 +860,7 @@ SteelixEvosMoves:
 
 ElectabuzzEvosMoves:
 ; Evolutions
-	db EV_TRADE, 1, ELECTIVIRE
+	db EV_TRADE, 38, ELECTIVIRE
 	db 0
 ; Learnset
 	db 34, THUNDERSHOCK
@@ -2204,7 +2208,7 @@ TentacruelEvosMoves:
 	db 50, HYDRO_PUMP
 	db 0
 
-MilktankEvosMoves:
+MiltankEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
@@ -2746,5 +2750,60 @@ MoguradosEvosMoves:
 	db 41, ROCK_THROW
 	db 52, EARTHQUAKE
 	db EVOLUTION_MOVE, BITE
+	db 0
+
+SnopupEvosMoves:
+; Evolutions
+	db EV_LEVEL, 30, HAILHOWL
+	db 0
+; Learnset
+	db 8, QUICK_ATTACK
+	db 14, BITE
+	db 20, AURORA_BEAM
+	db 26, ICE_PUNCH
+	db 33, SLASH
+	db 40, CRUNCH
+	db 48, BLIZZARD
+	db 0
+
+HailhowlEvosMoves:
+; Evolutions
+	db 0
+; Learnset
+	db 14, BITE
+	db 20, AURORA_BEAM
+	db 26, ICE_PUNCH
+	db 33, SLASH
+	db 40, CRUNCH
+	db 48, BLIZZARD
+	db EVOLUTION_MOVE, NIGHT_SLASH
+	db 0
+
+SnubbullEvosMoves:
+; Evolutions
+	db EV_LEVEL, 23, GRANBULL
+	db 0
+; Learnset
+	db 7, BITE
+	db 13, LICK
+	db 19, HEADBUTT
+	db 25, ROAR
+	db 31, RAGE
+	db 37, PLAY_ROUGH
+	db 43, DOUBLE_EDGE ; Payback → event move
+	db 49, CRUNCH
+
+GranbullEvosMoves:
+; Evolutions
+	db 0
+; Learnset
+	db 7, BITE
+	db 13, LICK
+	db 19, HEADBUTT
+	db 25, ROAR
+	db 31, RAGE
+	db 37, PLAY_ROUGH
+	db 43, DOUBLE_EDGE ; Payback → event move
+	db 49, CRUNCH
 	db 0
 	

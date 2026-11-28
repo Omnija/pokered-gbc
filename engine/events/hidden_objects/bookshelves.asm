@@ -6,7 +6,7 @@ PrintBookshelfText::
 	lda_coord 8, 9
 	ld [wTilePlayerStandingOn], a			; so the game knows EXACTLY where we are and what we're standing on
 	predef GetTileAndCoordsInFrontOfPlayer	; so the game knows EXACTLY what's in front of us
-	call UpdateSprites
+;	call UpdateSprites	; commented out, breaks night palettes
 	farcall IsNextTileShoreOrWater			; are we looking at water?
 	jr c, .checkIfCutTreeMap				; if not, check if we're on a map that has Cut trees
 .shoreOrWater

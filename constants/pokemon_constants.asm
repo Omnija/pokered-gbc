@@ -162,7 +162,7 @@
 	const BULBASAUR          ; $99
 	const VENUSAUR           ; $9A
 	const TENTACRUEL         ; $9B
-	const MILKTANK           ; $78		; const_skip               ; $8C
+	const MILTANK           ; $78		; const_skip               ; $8C
 	const GOLDEEN            ; $9D
 	const SEAKING            ; $9E
 	const MOLAEE             ; $78		; const_skip               ; $8C
@@ -206,6 +206,10 @@
 	const MAGMORTAR
 	const ELECTIVIRE
 	const MOGURADOS
+	const SNOPUP
+	const HAILHOWL
+	const SNUBBULL
+	const GRANBULL
 
 NUM_POKEMON_INDEXES EQU const_value - 1
 

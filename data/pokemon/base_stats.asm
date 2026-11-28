@@ -152,7 +152,7 @@ INCLUDE "data/pokemon/base_stats/magmar.asm"
 INCLUDE "data/pokemon/base_stats/magmortar.asm" 		; New pokemon
 INCLUDE "data/pokemon/base_stats/pinsir.asm"
 INCLUDE "data/pokemon/base_stats/tauros.asm"
-INCLUDE "data/pokemon/base_stats/milktank.asm"		; New pokemon
+INCLUDE "data/pokemon/base_stats/miltank.asm"		; New pokemon
 INCLUDE "data/pokemon/base_stats/magikarp.asm"
 INCLUDE "data/pokemon/base_stats/gyarados.asm"
 INCLUDE "data/pokemon/base_stats/mogurados.asm" 		; New pokemon
@@ -197,4 +197,8 @@ INCLUDE "data/pokemon/base_stats/baronsect.asm" 	; New pokemon
 INCLUDE "data/pokemon/base_stats/hopneko.asm" 		; New pokemon
 INCLUDE "data/pokemon/base_stats/skipneko.asm" 		; New pokemon
 INCLUDE "data/pokemon/base_stats/leapneko.asm" 		; New pokemon
+INCLUDE "data/pokemon/base_stats/snopup.asm" 	; New pokemon
+INCLUDE "data/pokemon/base_stats/hailhowl.asm" 		; New pokemon
+INCLUDE "data/pokemon/base_stats/snubbull.asm" 		; New pokemon
+INCLUDE "data/pokemon/base_stats/granbull.asm" 		; New pokemon
 BaseStatsEnd::

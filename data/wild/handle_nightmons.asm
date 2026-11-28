@@ -366,9 +366,9 @@ Route4NightMons:
 
 Route5NightMons:
 	db 14, MEOWTH
-	db 15, HOPNEKO
 	db 15, GASTLY
 	db 16, RATTATA
+	db 15, SNUBBULL
 	db 31, PERSIAN ; rare night threat
 	db $ff
 
@@ -385,7 +385,7 @@ Route7NightMons:
 	db 19, GASTLY
 	db 20, MEOWTH
 	db 22, DROWZEE
-	db 37, GLOOM ; rare night threat
+	db 37, HYPNO ; rare night threat
 	db $ff
 
 Route8NightMons:
@@ -393,14 +393,14 @@ Route8NightMons:
 	db 18, SIRPUPA
 	db 19, KOFFING
 	db 20, PERSIAN
-	db 35, HYPNO ; rare night threat
+	db 35, LEAPNEKO ; rare night threat
 	db $ff
 
 Route9NightMons:
 	db 16, GOLBAT
 	db 17, GEODUDE
 	db 18, VOLTORB
-	db 20, RATICATE
+	db 20, SNOPUP
 	db 35, GRAVELER ; rare night threat
 	db $ff
 
@@ -449,13 +449,13 @@ Route15NightMons:
 	db 27, GLOOM
 	db 29, WEEPINBELL
 	db 30, VENOMOTH
-	db 46, GOLBAT ; rare night threat
+	db 46, HAUNTER ; rare night threat
 	db $ff
 
 Route16NightMons:
 	db 22, RATICATE
 	db 23, GOLBAT
-	db 23, DROWZEE
+	db 23, SNOPUP
 	db 24, MEOWTH
 	db 40, PERSIAN ; rare night threat
 	db $ff
@@ -463,7 +463,7 @@ Route16NightMons:
 Route17NightMons:
 	db 26, GOLBAT
 	db 27, RATICATE
-	db 28, GOLBAT
+	db 28, SNOPUP
 	db 29, POLIWHIRL
 	db 44, FEAROW ; rare night threat
 	db $ff
@@ -497,7 +497,7 @@ Route23NightMons:
 	db 38, GEODUDE
 	db 40, GRAVELER
 	db 41, POLIWHIRL
-	db 56, RHYDON ; rare night threat
+	db 56, HAILHOWL ; rare night threat
 	db $ff
 
 Route24NightMons:
@@ -509,9 +509,9 @@ Route24NightMons:
 	db $ff
 
 Route25NightMons:
-	db 12, HOPNEKO
+	db 12, SPEAROW
 	db 13, ZUBAT
-	db 14, VENONAT
-	db 16, SKIPNEKO
+	db 14, SNUBBULL
+	db 16, ABRA
 	db 30, HYPNO ; rare night threat
 	db $ff

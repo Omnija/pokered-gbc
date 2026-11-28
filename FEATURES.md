@@ -111,6 +111,7 @@
 	- Trainers have individual name [OT Labels]
 	- Trainer individual [DV's/ Names/ Levels/ Movesets]
 	- Trainer rematches + Step Counter
+	- Post-Champion Gym Leader rematches
 	- Daycare Breeding System + Step Counter 
 	- Physical/Special split moves
 	- New Types - Fairy/Steel/Dark
@@ -175,7 +176,8 @@
 
 	- Animation move changes
 		- Agility
-		- Double Edge enemy fix
+		- Acid Armour
+		- Double Edge [Enemy fix]
 		- Tri Attacks with fire,ice and lightning effects
 			- Applies 20% status BRN/FRZ/PAR
 
@@ -212,7 +214,7 @@
 			- Slowking [Trade]
 		- Lickitung Evolution
 			- Lickilong [Move - Body Slam]
-		- Goldbat Evolution
+		- Golbat Evolution
 			- Crobat    [Night Time]
 		- Farfetch'd Evolution
 			- Swandoe   [Lvl 32]
@@ -240,7 +242,7 @@
 			- Droserasor	[Moon Stone]
 		- Charmeleon Evolution
 			- Charilisk		[Moon Stone]
-		- Warturtle Evolution	
+		- Wartortle Evolution	
 			- Spiritoise 	[Moon Stone]
 		- Poliwhirl Evolution	
 			- Politoed 		[Trade]
@@ -256,16 +258,16 @@
 			- Porygon2 		[Trade level 28]
 			- PorygonZ		[Trade Level 42]
 		- Electabuzz
-			- Electivirre	[Trade]
+			- Electivire	[Trade level 38]
 		- Magmar
-			- Magmortar	[Trade]
+			- Magmortar	[Trade level 38]
 		- Magikarp
 			- Gyarados	[Day Time]
 			- Mogurados [Night Time]
 
 [New Pokemons]	
 
-		- Milktank [Safari zone]
+		- Miltank [Safari zone]
 		- Manbo beta [Group 1, 3 & 4] Super Rod
 			- Sunmola
 				- Moonola	[ Level 20 - Night Time]
@@ -279,6 +281,10 @@
 		- Hopneko beta	[Wild night time]
 			-Skipneko	[Level 18]
 				Leapneko	[Level 27]
+		- Snopup [Wild night time]
+			- Hailhowl [Level 30]
+		- Snubbull [Wild night time]
+			- Granbull	[Level 23]
 
 [New TYPE Moves]
 

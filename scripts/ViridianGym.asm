@@ -134,6 +134,12 @@ ViridianGymScript3:
 	ld a, $f0
 	ld [wJoyIgnore], a
 ViridianGymScript3_74995:
+;==================================
+; Adding Post-Champion gym rematch
+;==================================
+	CheckEvent EVENT_GOT_TM27
+	jr nz, .gymVictory
+;==================================
 	ld a, $c
 	ldh [hSpriteIndexOrTextID], a
 	call DisplayTextID
@@ -203,6 +209,26 @@ ViridianGymText1:
 	text_asm
 	CheckEvent EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
 	jr z, .beginBattle
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+	; Post-Champion rematch
+	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+	jr z, .afterChampionCheck
+	callfar TrainerRematch
+	ld a, [wExtraFlags]
+	bit 2, a
+	jr z, .afterChampionCheck
+
+	; Leader's rematch dialogue
+	ld hl, ViridianGymRematchText
+	call PrintText
+	jr .startBattle
+	
+.afterChampionCheck
+;==========================================
+	
 	CheckEventReuseA EVENT_GOT_TM27
 	jr nz, .afterVictory
 	call z, ViridianGymScript3_74995
@@ -224,11 +250,43 @@ ViridianGymText1:
 .beginBattle
 	ld hl, ViridianGymText_74ace
 	call PrintText
+
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+.startBattle
+;==========================================	
+	
 	ld hl, wd72d
 	set 6, [hl]
 	set 7, [hl]
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+	; Select battle-end dialogue
+	ld a, [wExtraFlags]
+	bit 2, a
+	jr z, .normalBattleText
+
+	; Rematch defeat dialogue
+	ld hl, ViridianGymRematchDefeatText
+	ld de, ViridianGymRematchDefeatText
+	jr .saveBattleText
+
+.normalBattleText
+	; Original battle dialogue
+;==========================================	
+	
 	ld hl, ViridianGymText_74ad3
 	ld de, ViridianGymText_74ad3
+	
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+.saveBattleText
+;==========================================
+	
 	call SaveEndBattleTextPointers
 	ldh a, [hSpriteIndex]
 	ld [wSpriteIndex], a
@@ -435,3 +493,15 @@ ViridianGymText_74bd4:
 ViridianGymText_74bd9:
 	text_far _ViridianGymText_74bd9
 	text_end
+
+;==========================================
+; Adding Post-Champion gym leader rematch
+;==========================================
+ViridianGymRematchText:
+	text_far _GymLeaderRematchPreBattleText
+	text_end
+	
+ViridianGymRematchDefeatText:
+	text_far _GymLeaderRematchDefeatText
+	text_end
+;==========================================
