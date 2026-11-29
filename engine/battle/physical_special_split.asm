@@ -181,29 +181,52 @@ _PhysicalSpecialSplit:: ;Determines if a move is Physical or Special
 	db PHYSICAL;STRUGGLE     EQU $A5
 ;============================
 ; Adding Types to new moves	
-;Steel
+;============================
+; Steel
 	db PHYSICAL	; METAL_CLAW
-	db PHYSICAL	; BULLET_PUNCH	
+	db PHYSICAL	; BULLET_PUNCH
 	db SPECIAL	; FLASH_CANNON
-	db PHYSICAL	; IRON_STRIKE
 	db PHYSICAL	; METEOR_MASH
-	db STATUS	; IRON_DEFENSE
-	db STATUS	; AUTOTOMIZE
-;Dark
+
+; Dark
 	db PHYSICAL	; CRUNCH
 	db SPECIAL	; DARK_PULSE
 	db PHYSICAL	; FEINT_ATTACK
 	db PHYSICAL	; NIGHT_SLASH
 
-;Fairy
-	db PHYSICAL ; PLAYROUGH	
-	db SPECIAL	; MOONBLAST	
-	db SPECIAL	; DRAININGKISS	
+; Fairy
+	db PHYSICAL	; PLAY_ROUGH
+	db SPECIAL	; MOONBLAST
+	db SPECIAL	; DRAINING_KISS
 	db SPECIAL	; DISARMING_VOICE
-	db SPECIAL	; DAZZLING_GLEAM
-	db STATUS	; MMOONLIGHT	
-	db STATUS	; BABYDOLL_EYES	
-;Normal
-	db PHYSICAL ; EXTREME_SPEED
-;=================================
+
+; Normal
+	db PHYSICAL	; EXTREME_SPEED
+
+; Ice
+	db PHYSICAL	; ICE_FANG
+	db PHYSICAL	; ICICLE_CRASH
+
+; Grass
+	db PHYSICAL	; LEAF_BLADE
+
+; Ghost
+	db SPECIAL	; SHADOW_BALL
+	db PHYSICAL	; SHADOW_PUNCH
+
+; Bug
+	db PHYSICAL	; X_SCISSOR
+	db SPECIAL	; SIGNAL_BEAM
+
+; Poison
+	db PHYSICAL	; POISON_JAB
+	db SPECIAL	; SLUDGE_BOMB
+
+; Dragon
+	db PHYSICAL	; DRAGON_CLAW
+	db SPECIAL	; DRAGON_PULSE
+
+; Rock
+	db SPECIAL	; POWER_GEM
+;============================
     

@@ -210,4 +210,5 @@ CryData::
 	mon_cry SFX_CRY_15, $05, $50 ; Hailhowl
 	mon_cry SFX_CRY_1F, $20, $45 ; Snubbull
 	mon_cry SFX_CRY_15, $10, $80 ; Granbull
-	
+	mon_cry SFX_CRY_1C, $10, $80 ; Pinpan
+	mon_cry SFX_CRY_1C, $20, $80 ; Panhex

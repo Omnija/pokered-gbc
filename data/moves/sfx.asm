@@ -166,33 +166,52 @@ MoveSoundTable:
 	db SFX_BATTLE_2C,          $d8, $04 ; SUBSTITUTE
 	db SFX_BATTLE_0B,          $00, $80 ; STRUGGLE
 	
-;;;;;;;;;;;;;;;;;;	
-; New Type Moves
-;;;;;;;;;;;;;;;;;;	
-;Steel
-	db SFX_NOT_VERY_EFFECTIVE, $01, $ff ; Metal Claw
-	db SFX_BATTLE_0B,          $01, $80 ; Bullet Punch
-	db SFX_BATTLE_28,          $00, $80 ; Flash Cannon
-	db SFX_NOT_VERY_EFFECTIVE, $00, $a0 ; Iron Strike
-	db SFX_BATTLE_2B,          $1f, $60 ; Meteor Mash
-	db SFX_BATTLE_32,          $40, $c0 ; Iron Defense
-	db SFX_FAINT_FALL,         $20, $c0 ; Autotomize
-;Dark
-	db SFX_BATTLE_1E,          $00, $80 ; Crunch
-	db SFX_PSYCHIC_M,          $00, $80 ; Dark Pulse
-	db SFX_BATTLE_25,          $00, $10 ; Feint Attack
-	db SFX_NOT_VERY_EFFECTIVE, $00, $a0 ; Night Slash
+;============================
+; Adding Types to new moves	
+;============================
+; Steel
+	db SFX_NOT_VERY_EFFECTIVE, $01, $ff ; METAL_CLAW
+	db SFX_BATTLE_0D,          $10, $60 ; BULLET_PUNCH
+	db SFX_BATTLE_28,          $00, $80 ; FLASH_CANNON
+	db SFX_BATTLE_22,          $11, $c0 ; METEOR_MASH
 
-;Fairy
-	db SFX_BATTLE_0B,          $01, $80 ; PlayRough
-	db SFX_BATTLE_26,          $01, $60 ; Moonblast
-	db SFX_BATTLE_09,          $88, $10 ; Draining Kiss
-	db SFX_BATTLE_31,          $00, $80 ; Disarming Voice
-	db SFX_BATTLE_13,          $f8, $ff ; Dazzling Gleam
-	db SFX_BATTLE_25,          $00, $80 ; Moonlight
-	db SFX_NOT_VERY_EFFECTIVE, $09, $ff ; Baby Doll Eyes
-	
-;Normal
-	db SFX_BATTLE_25,          $0a, $10 ; Extreme Speed
-	
-	db SFX_BATTLE_0B,          $00, $80
+; Dark
+	db SFX_BATTLE_1E,          $00, $80 ; CRUNCH
+	db SFX_PSYCHIC_M,          $00, $80 ; DARK_PULSE
+	db SFX_BATTLE_25,          $00, $10 ; FEINT_ATTACK
+	db SFX_NOT_VERY_EFFECTIVE, $01, $ff ; NIGHT_SLASH
+
+; Fairy
+	db SFX_BATTLE_20,          $00, $c0 ; PLAY_ROUGH
+	db SFX_BATTLE_28,          $00, $80 ; MOONBLAST
+	db SFX_BATTLE_24,          $40, $c0 ; DRAINING_KISS
+	db SFX_BATTLE_27,          $00, $80 ; DISARMING_VOICE
+
+; Normal
+	db SFX_BATTLE_25,          $0a, $10 ; EXTREME_SPEED
+
+; Ice
+	db SFX_BATTLE_1E,          $00, $80 ; ICE_FANG
+	db SFX_BATTLE_22,          $11, $c0 ; ICICLE_CRASH
+
+; Grass
+	db SFX_NOT_VERY_EFFECTIVE, $10, $a0 ; LEAF_BLADE
+
+; Ghost
+	db SFX_PSYBEAM,            $00, $80 ; SHADOW_BALL
+	db SFX_BATTLE_0D,          $20, $80 ; SHADOW_PUNCH
+
+; Bug
+	db SFX_NOT_VERY_EFFECTIVE, $00, $a0 ; X_SCISSOR
+	db SFX_BATTLE_28,          $00, $80 ; SIGNAL_BEAM
+
+; Poison
+	db SFX_BATTLE_1B,          $00, $80 ; POISON_JAB
+	db SFX_BATTLE_2A,          $00, $80 ; SLUDGE_BOMB
+
+; Dragon
+	db SFX_NOT_VERY_EFFECTIVE, $00, $a0 ; DRAGON_CLAW
+	db SFX_BATTLE_29,          $f0, $80 ; DRAGON_PULSE
+
+; Rock
+	db SFX_BATTLE_14,          $01, $e0 ; POWER_GEM

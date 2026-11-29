@@ -206,4 +206,6 @@ BreedingList::
 	db SNOPUP			; HAILHOWL
 	db SNUBBULL			; SNUBBULL
 	db SNUBBULL			; GRANBULL
+	db PINPAN			; PINPAN
+	db PINPAN			; PANHEX
 db $FF ; end of list

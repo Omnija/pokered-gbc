@@ -204,4 +204,5 @@ MonsterNames::
 	db "HAILHOWL@@"
 	db "SNUBBULL@@"
 	db "GRANBULL@@"
-	
+	db "PINPAN@@@@"
+	db "PANHEX@@@@"

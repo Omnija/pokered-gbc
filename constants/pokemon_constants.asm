@@ -210,6 +210,8 @@
 	const HAILHOWL
 	const SNUBBULL
 	const GRANBULL
+	const PINPAN
+	const PANHEX
 
 NUM_POKEMON_INDEXES EQU const_value - 1
 

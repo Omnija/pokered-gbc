@@ -205,5 +205,7 @@
 	const DEX_HAILHOWL	 ; 107	; New pokemon
 	const DEX_SNUBBULL	 ; 107	; New pokemon
 	const DEX_GRANBULL	 ; 107	; New pokemon
+	const DEX_PINPAN	 ; 107	; New pokemon
+	const DEX_PANHEX	 ; 107	; New pokemon
 	
 NUM_POKEMON EQU const_value - 1

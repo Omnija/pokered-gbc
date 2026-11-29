@@ -197,8 +197,10 @@ INCLUDE "data/pokemon/base_stats/baronsect.asm" 	; New pokemon
 INCLUDE "data/pokemon/base_stats/hopneko.asm" 		; New pokemon
 INCLUDE "data/pokemon/base_stats/skipneko.asm" 		; New pokemon
 INCLUDE "data/pokemon/base_stats/leapneko.asm" 		; New pokemon
-INCLUDE "data/pokemon/base_stats/snopup.asm" 	; New pokemon
+INCLUDE "data/pokemon/base_stats/snopup.asm" 		; New pokemon
 INCLUDE "data/pokemon/base_stats/hailhowl.asm" 		; New pokemon
 INCLUDE "data/pokemon/base_stats/snubbull.asm" 		; New pokemon
 INCLUDE "data/pokemon/base_stats/granbull.asm" 		; New pokemon
+INCLUDE "data/pokemon/base_stats/pinpan.asm" 		; New pokemon
+INCLUDE "data/pokemon/base_stats/panhex.asm" 		; New pokemon
 BaseStatsEnd::

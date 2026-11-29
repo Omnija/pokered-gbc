@@ -193,6 +193,7 @@ Evolution_PartyMonLoop: ; loop over party mons
 	ld a, [wLoadedMonLevel]
 	ld b, a
 	jp .doEvolution
+	
 ;====================================
 ; Adding day and night evolutions
 ;====================================
@@ -347,9 +348,11 @@ Evolution_PartyMonLoop: ; loop over party mons
 	ld a, [wCurEnemyLVL]	; final level
 	ld c, a
 
-	ld a, [wTempLevel]		; evolution level
-	ld b, a
-	dec b
+	xor a
+	ld b, a ; start checking from level 1
+;	ld a, [wTempLevel]		; evolution level
+;	ld b, a
+;	dec b
 
 .inc_level
 	inc b
@@ -510,7 +513,10 @@ LearnEvolutionMoves:
 LearnMoveFromLevelUp:
 	ld hl, EvosMovesPointerTable
 	ld a, [wd11e] ; species
-	ld [wcf91], a
+	
+	; small fix
+	push af       ; preserve species across LearnMove
+;	ld [wcf91], a
 	dec a
 	ld bc, 0
 	ld hl, EvosMovesPointerTable
@@ -587,7 +593,10 @@ LearnMoveFromLevelUp:
 ;===========================================
 
 .done
-	ld a, [wcf91]
+	; small fix
+    pop af
+;	ld a, [wcf91]
+
 	ld [wd11e], a
 	ret
 

@@ -5,7 +5,8 @@ TowerMons5:
 	db 22, GASTLY
 	db 23, GASTLY
 	db 19, GASTLY
-	db 18, GASTLY
+;	db 18, GASTLY
+	db 18, PINPAN
 	db 25, HAUNTER
 	db 20, CUBONE
 	db 22, CUBONE

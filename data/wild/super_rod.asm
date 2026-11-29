@@ -88,21 +88,27 @@ SuperRodData:
 	db 15, MAGIKARP
 
 .Group8:
-	db 4
+;	db 4
+	db 5
+	db 15, MANBOO	; Sunmola
 	db 15, STARYU
 	db 15, HORSEA
 	db 15, SHELLDER
 	db 15, GOLDEEN
 
 .Group9:
-	db 4
+;	db 4
+	db 5
+	db 30, SANKOR	; Sunmola
 	db 37, SLOWBRO
 	db 33, SEAKING
 	db 28, KINGLER
 	db 32, SEADRA
 
 .Group10:
-	db 4
+;	db 4
+	db 5
+	db 25, MOLAEE	; Moonola
 	db 33, SEAKING
 	db 15, KRABBY
 	db 15, GOLDEEN

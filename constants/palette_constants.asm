@@ -273,6 +273,8 @@ IF GEN_2_GRAPHICS
 ;	const PAL_HAILHOWL     ; $B8		; New pokemon
 ;	const PAL_SNUBBULL  ; $B9		; New pokemon
 ;	const PAL_GARNBULL     ; $B7		; New pokemon
+;	const PAL_PINPAN  ; $B9		; New pokemon
+;	const PAL_PANHEX     ; $B7		; New pokemon
 
 ; Trainers Begin
 	const PAL_YOUNGSTER     ; $BC

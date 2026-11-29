@@ -8,6 +8,7 @@ PriorityMovesList:
 		db WHIRLWIND,	   1
 		db ROAR,		   1
         db COUNTER,        2
+	    db BULLET_PUNCH,   8
 	    db BIDE,           8
         db QUICK_ATTACK,   8
        	db EXTREME_SPEED,  10

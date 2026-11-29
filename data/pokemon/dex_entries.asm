@@ -202,6 +202,8 @@ PokedexEntryPointers:
 	dw HailhowlDexEntry
 	dw SnubbullDexEntry
 	dw GranbullDexEntry
+	dw PinpanDexEntry
+	dw PanhexDexEntry
 	
 ; string: species name
 ; height in feet, inches
@@ -1601,6 +1603,20 @@ GranbullDexEntry:
 	db 4,7
 	dw 1074
 	text_far _GranbullDexEntry
+	text_end
+
+PinpanDexEntry:
+	db "CURSED@"
+	db 1,8
+	dw 95
+	text_far _PinpanDexEntry
+	text_end
+
+PanhexDexEntry:
+	db "JIANGSHI@"
+	db 4,3
+	dw 920
+	text_far _PanhexDexEntry
 	text_end
 	
 MissingNoDexEntry:

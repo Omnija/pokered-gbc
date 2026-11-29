@@ -698,6 +698,10 @@ SnubbullPicFront::   INCBIN "gfx/pokemon/gsfront/snubbull.pic"
 SnubbullPicBack::    INCBIN "gfx/pokemon/gsback/snubbullb.pic"
 GranbullPicFront::   INCBIN "gfx/pokemon/gsfront/granbull.pic"
 GranbullPicBack::    INCBIN "gfx/pokemon/gsback/granbullb.pic"
+PinpanPicFront::   INCBIN "gfx/pokemon/gsfront/pinpan.pic"
+PinpanPicBack::    INCBIN "gfx/pokemon/gsback/pinpanb.pic"
+PanhexPicFront::   INCBIN "gfx/pokemon/gsfront/panhex.pic"
+PanhexPicBack::    INCBIN "gfx/pokemon/gsback/panhexb.pic"
 ENDC
 
 IF !GEN_2_GRAPHICS
@@ -1087,4 +1091,8 @@ SnubbullPicFront::   INCBIN "gfx/pokemon/front/snubbull.pic"
 SnubbullPicBack::    INCBIN "gfx/pokemon/back/snubbullb.pic"
 GranbullPicFront::   INCBIN "gfx/pokemon/front/granbull.pic"
 GranbullPicBack::    INCBIN "gfx/pokemon/back/granbullb.pic"
+PinpanPicFront::   INCBIN "gfx/pokemon/front/pinpan.pic"
+PinpanPicBack::    INCBIN "gfx/pokemon/back/pinpanb.pic"
+PanhexPicFront::   INCBIN "gfx/pokemon/front/panhex.pic"
+PanhexPicBack::    INCBIN "gfx/pokemon/back/panhexb.pic"
 ENDC

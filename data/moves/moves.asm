@@ -181,30 +181,53 @@ MoveEnd:
 	move SLASH,        NO_ADDITIONAL_EFFECT,        70, NORMAL,       100, 20
 	move SUBSTITUTE,   SUBSTITUTE_EFFECT,            0, NORMAL,       100, 10
 	move STRUGGLE,     RECOIL_EFFECT,               50, BIRD, 	      100, 10	; Changed from normal to "Bird" type (Neutral)
-;;;;;;;;;;;;;;;;;;	
-; New Type Moves
-;;;;;;;;;;;;;;;;;;	
-;Steel
-	move METAL_CLAW,    ATTACK_UP1_SIDE_EFFECT,      50, STEEL,     95, 35 ; Metal Claw
-	move BULLET_PUNCH,  NO_ADDITIONAL_EFFECT,        40, STEEL,    100, 30 ; Bullet Punch
-	move FLASH_CANNON,  SPECIAL_DOWN_SIDE_EFFECT,    80, STEEL,    100, 10 ; Flash Cannon
-	move IRON_STRIKE,   DEFENSE_DOWN_SIDE_EFFECT,   100, STEEL,     75, 15 ; Iron Strike
-	move METEOR_MASH,   ATTACK_UP1_SIDE_EFFECT2,     90, STEEL,     90, 10 ; Meteor Mash
-	move IRON_DEFENSE,  DEFENSE_UP2_EFFECT,           0, STEEL,    100, 15 ; Iron Defense
-	move AUTOTOMIZE,    SPEED_UP2_EFFECT,          	  0, STEEL,    100, 20 ; Autotomize
-;Dark
-	move CRUNCH,        DEFENSE_DOWN_SIDE_EFFECT,    80, DARK,     100, 15 ; Crunch
-	move DARK_PULSE,    FLINCH_SIDE_EFFECT1,         80, DARK,     100, 15 ; Dark Pulse
-	move FEINT_ATTACK,  SWIFT_EFFECT,                60, DARK,     100, 20 ; Feint Attack
-	move NIGHT_SLASH,   NO_ADDITIONAL_EFFECT,        70, DARK,     100, 15 ; Night Slash
 
-;Fairy
-	move PLAYROUGH,  	DEFENSE_DOWN_SIDE_EFFECT,    95, FAIRY,    100, 15 ; PlayRough
-	move MOONBLAST,		SPECIAL_DOWN_SIDE_EFFECT,    95, FAIRY,    100, 15 ; Moonblast
-	move DRAININGKISS,  DRAIN_HP_EFFECT,             50, FAIRY,    100, 10 ; Draining Kiss
-	move DISARMING_VOICE,	SWIFT_EFFECT,            40, FAIRY,    100, 15 ; Disarming Voice
-	move DAZZLING_GLEAM,	NO_ADDITIONAL_EFFECT,    80, FAIRY,    100, 10 ; Dazzling Gleam
-	move MOONLIGHT, 	HEAL_EFFECT,                  0, FAIRY,    100, 20 ; Moonlight
-	move BABYDOLL_EYES,	ATTACK_DOWN1_EFFECT,          0, FAIRY,    100, 30 ; Baby Doll Eyes
-;Normal
-	move EXTREME_SPEED, NO_ADDITIONAL_EFFECT,        80, NORMAL,   100, 5 ; Extreme Speed
+;=========================
+; Adding New Typing Moves
+;=========================
+; Steel
+	move METAL_CLAW,      ATTACK_UP1_SIDE_EFFECT,   50, STEEL,    95, 35 ; Metal Claw
+	move BULLET_PUNCH,    NO_ADDITIONAL_EFFECT,     40, STEEL,   100, 30 ; Bullet Punch
+	move FLASH_CANNON,    SPECIAL_DOWN_SIDE_EFFECT, 80, STEEL,   100, 10 ; Flash Cannon
+	move METEOR_MASH,     ATTACK_UP1_SIDE_EFFECT2,  90, STEEL,    90, 10 ; Meteor Mash
+
+; Dark
+	move CRUNCH,          DEFENSE_DOWN_SIDE_EFFECT, 80, DARK,    100, 15 ; Crunch
+	move DARK_PULSE,      FLINCH_SIDE_EFFECT1,      80, DARK,    100, 15 ; Dark Pulse
+	move FEINT_ATTACK,    SWIFT_EFFECT,             60, DARK,    100, 20 ; Feint Attack
+	move NIGHT_SLASH,     NO_ADDITIONAL_EFFECT,     70, DARK,    100, 15 ; Night Slash
+
+; Fairy
+	move PLAY_ROUGH,      ATTACK_DOWN_SIDE_EFFECT,  90, FAIRY,    90, 10 ; Play Rough
+	move MOONBLAST,       SPECIAL_DOWN_SIDE_EFFECT, 95, FAIRY,   100, 15 ; Moonblast
+	move DRAINING_KISS,   DRAIN_HP_EFFECT,          50, FAIRY,   100, 10 ; Draining Kiss
+	move DISARMING_VOICE, SWIFT_EFFECT,             40, FAIRY,   100, 15 ; Disarming Voice
+
+; Normal
+	move EXTREME_SPEED,   NO_ADDITIONAL_EFFECT,     80, NORMAL,  100,  5 ; Extreme Speed
+
+; Ice
+	move ICE_FANG,        FLINCH_SIDE_EFFECT1,      65, ICE,     95, 15 ; Ice Fang
+	move ICICLE_CRASH,    FLINCH_SIDE_EFFECT2,      85, ICE,     90, 10 ; Icicle Crash
+
+; Grass
+	move LEAF_BLADE,      NO_ADDITIONAL_EFFECT,     90, GRASS,  100, 15 ; Leaf Blade
+
+; Ghost
+	move SHADOW_BALL,     SPECIAL_DOWN_SIDE_EFFECT, 80, GHOST,  100, 15 ; Shadow Ball
+	move SHADOW_PUNCH,    SWIFT_EFFECT,             60, GHOST,  100, 20 ; Shadow Punch
+
+; Bug
+	move X_SCISSOR,       NO_ADDITIONAL_EFFECT,     80, BUG,    100, 15 ; X-Scissor
+	move SIGNAL_BEAM,     CONFUSION_SIDE_EFFECT,    75, BUG,    100, 15 ; Signal Beam
+
+; Poison
+	move POISON_JAB,      POISON_SIDE_EFFECT2,      80, POISON, 100, 20 ; Poison Jab
+	move SLUDGE_BOMB,     POISON_SIDE_EFFECT2,      90, POISON, 100, 10 ; Sludge Bomb
+
+; Dragon
+	move DRAGON_CLAW,     NO_ADDITIONAL_EFFECT,     80, DRAGON, 100, 15 ; Dragon Claw
+	move DRAGON_PULSE,    NO_ADDITIONAL_EFFECT,     85, DRAGON, 100, 10 ; Dragon Pulse
+
+; Rock
+	move POWER_GEM,       NO_ADDITIONAL_EFFECT,     80, ROCK,   100, 20 ; Power Gem

@@ -102,23 +102,23 @@ _MiltankDexEntry::
 	dex
 	
 _MolaeeDexEntry::
-	text "A medium, quite"
-	next "fish. Spends most"
-	next "of it's time bath- "
+	text "A medium-sized"
+	next "fish that floats"
+	next "near the surface."
 
-	page "ing in the moon-"
-	next "light. It's ugly "
-	next "looking now"
+	page "It basks quietly"
+	next "in moonlight to"
+	next "store up energy."
 	dex
 	
 _MolauggDexEntry::
-	text "A large, angry"
-	next "fish. Spends most"
-	next "of it's time swim- "
+	text "A gigantic, heavy"
+	next "fish that lives"
+	next "in deep waters."
 
-	page "ing in the deep"
-	next "end. It's cosmic"
-	next "looking"
+	page "Its huge, cosmic"
+	next "body easily bears"
+	next "immense pressure."
 	dex
 	
 _SharpoonDexEntry::
@@ -300,4 +300,23 @@ _GranbullDexEntry::
 	next "flails about to"
 	next "fend off its foe"
 	dex
-	
+
+_PinpanDexEntry::
+	text "A tiny doll made"
+	next "of tightly bound"
+	next "straw. A large"
+
+	page "iron pin seals a"
+	next "spirit inside,"
+	next "letting it walk"
+	dex
+
+_PanhexDexEntry::
+	text "A cursed bear that"
+	next "hops stiffly in"
+	next "the dead of night."
+
+	page "The paper charm"
+	next "on its head keeps"
+	next "its rage in check"
+	dex

@@ -175,34 +175,57 @@ NUM_ATTACKS EQU const_value - 1
 
 	const STRUGGLE     ; a5
 
-;;;;;;;;;;;;;;;;;;	
-; New Type Moves
-;;;;;;;;;;;;;;;;;;	
+;=========================
+; Adding New Typing Moves
+;=========================
 ;Steel
-	const METAL_CLAW	; Metal Claw
-	const BULLET_PUNCH	; Bullet Punch
-	const FLASH_CANNON	; Flash Cannon
-	const IRON_STRIKE	; Iron Strike
-	const METEOR_MASH	; Meteor Mash
-	const IRON_DEFENSE	; Iron Defense
-	const AUTOTOMIZE	; Autotomize
+	const METAL_CLAW	; Metal Claw  - phy
+	const BULLET_PUNCH	; Bullet Punch  - phy
+	const FLASH_CANNON	; Flash Cannon  - spc
+	const METEOR_MASH	; Meteor Mash  - phy
 ;Dark
-	const CRUNCH		; Crunch
-	const DARK_PULSE	; Dark Pulse
-	const FEINT_ATTACK	; Feint Attack
-	const NIGHT_SLASH	; Night Slash
+	const CRUNCH		; Crunch  - phy
+	const DARK_PULSE	; Dark Pulse - spc
+	const FEINT_ATTACK	; Feint Attack  - phy
+	const NIGHT_SLASH	; Night Slash  - phy
 
 ;Fairy
-	const PLAYROUGH		    ; PlayRough
-	const MOONBLAST			; Moonblast
-	const DRAININGKISS		; Draining Kiss
-	const DISARMING_VOICE	; Disarming Voice
-	const DAZZLING_GLEAM	; Dazzling Gleam
-	const MOONLIGHT		 	; Moonlight
-	const BABYDOLL_EYES		; Baby Doll Eyes
+	const PLAY_ROUGH		; Play Rough - phy
+	const MOONBLAST			; Moonblast	- spc
+	const DRAINING_KISS		; Draining Kiss - spc
+	const DISARMING_VOICE	; Disarming Voice - spc
 
 ;Normal
-	const EXTREME_SPEED		; Extreme Speed
+	const EXTREME_SPEED		; Extreme Speed   - phy
+	
+;Ice
+	const ICE_FANG			; Ice Fang   - phy
+	const ICICLE_CRASH		; Icicle Crash   - phy
+	
+;Grass
+	const LEAF_BLADE		; Leaf Blade   - phy
+	
+;Ghost
+	const SHADOW_BALL		; Shadow Ball   - spc
+	const SHADOW_PUNCH		; Shadow Punch  - phy
+	
+;Bug
+	const X_SCISSOR			; X Scissor   - phy
+	const SIGNAL_BEAM		; Signal Beam   - spc
+	
+;Poison
+	const POISON_JAB		; Poison Jab   - phy
+	const SLUDGE_BOMB		; Sludge Bomb   - spc
+	
+;Dragon
+	const DRAGON_CLAW		; Dragon Claw   - phy
+	const DRAGON_PULSE		; Dragon Pulse   - spc
+;Rock
+	const POWER_GEM			; Power Gem   - spc	
+
+;Fighting
+;	const CROSS_CHOP		; Cross Chop   - phy
+
 
 	; Moves do double duty as animation identifiers.
 

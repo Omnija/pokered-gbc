@@ -202,6 +202,8 @@ IF GEN_2_GRAPHICS
 	db PAL_DRAGONAIR		; New pokemon HAILHOWL
 	db PAL_CLEFABLE		; New pokemon SNUBBULL
 	db PAL_CLEFABLE		; New pokemon GRANBULL
+	db PAL_STARMIE		; New pokemon PINPAN
+	db PAL_STARMIE		; New pokemon PANHEX
 
 TrainerPalettes: ; Gen II trainer sprites are given their own palettes
 ; Trainers begin
@@ -468,5 +470,7 @@ ELSE
 	db PAL_BLUEMON		; New pokemon HAILHOWL
 	db PAL_PINKMON		; New pokemon SNUBBULL
 	db PAL_PINKMON		; New pokemon GRANBULL
+	db PAL_GREYMON		; New pokemon PINPAN
+	db PAL_GREYMON		; New pokemon PANHEX
 ; Trainers use index 0 of MonsterPalettes
 ENDC

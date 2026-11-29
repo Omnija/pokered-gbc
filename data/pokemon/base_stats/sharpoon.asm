@@ -1,6 +1,6 @@
 	db DEX_SHARPOON ; pokedex id
 
-	db  70,  120,  50,  95,  30
+	db  70,  120,  70,  85,  55
 	;   hp  atk  def  spd  spc
 
 	db WATER, STEEL ; type

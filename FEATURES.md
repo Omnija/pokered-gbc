@@ -268,7 +268,7 @@
 [New Pokemons]	
 
 		- Miltank [Safari zone]
-		- Manbo beta [Group 1, 3 & 4] Super Rod
+		- Manbo beta [Group 8 & 9] Super Rod
 			- Sunmola
 				- Moonola	[ Level 20 - Night Time]
 					- Cosmola [ Level 36]			
@@ -285,35 +285,57 @@
 			- Hailhowl [Level 30]
 		- Snubbull [Wild night time]
 			- Granbull	[Level 23]
+		- Pinpan	[Wild night time and spooky places]
+			- Panhex	[Level 30 - Night Time]
 
 [New TYPE Moves]
 
 	[Steel]
-		-Metal Claw
-		-Bullet Punch
-		-Flash Cannon
-		-Iron Strike
-		-Meteor Mash
-		-Iron Defense
-		-Autotomize
-		
+		- Metal Claw
+		- Bullet Punch
+		- Flash Cannon
+		- Meteor Mash
+
 	[Dark]
-		-Crunch
-		-Dark Pulse
-		-Feint Attack
-		-Night Slash
-		
+		- Crunch
+		- Dark Pulse
+		- Feint Attack
+		- Night Slash
+
 	[Fairy]
-		-PlayRough
-		-Moonblast
-		-Draining Kiss
-		-Disarming Voice
-		-Dazzling Gleam
-		-Moonlight
-		-Baby Doll Eyes
+		- Play Rough
+		- Moonblast
+		- Draining Kiss
+		- Disarming Voice
 
 	[Normal]
-		-Extreme Speed
+		- Extreme Speed
+
+	[Ice]
+		- Ice Fang
+		- Icicle Crash
+
+	[Grass]
+		- Leaf Blade
+
+	[Ghost]
+		- Shadow Ball
+		- Shadow Punch
+
+	[Bug]
+		- X-Scissor
+		- Signal Beam
+
+	[Poison]
+		- Poison Jab
+		- Sludge Bomb
+
+	[Dragon]
+		- Dragon Claw
+		- Dragon Pulse
+
+	[Rock]
+		- Power Gem
 	
 	[Yellow Features]
 		- Bulbasaur, Charmander, and Squirtle: NPC gifts (like Yellow)

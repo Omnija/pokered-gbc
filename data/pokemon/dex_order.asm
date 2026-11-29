@@ -202,4 +202,5 @@ PokedexOrder:
 	db DEX_HAILHOWL
 	db DEX_SNUBBULL
 	db DEX_GRANBULL
-	
+	db DEX_PINPAN
+	db DEX_PANHEX

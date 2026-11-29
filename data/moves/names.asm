@@ -165,31 +165,52 @@ MoveNames::
 	db "SUBSTITUTE@"
 	db "STRUGGLE@"
 	
-;;;;;;;;;;;;;;;;;;	
-; New Type Moves
-;;;;;;;;;;;;;;;;;;	
-;Steel
+;============================
+; Adding Types to new moves	
+;============================
+; Steel
 	db "METAL CLAW@"
 	db "BULLET PUNCH@"
 	db "FLASH CANNON@"
-	db "IRON STRIKE@"
 	db "METEOR MASH@"
-	db "IRON DEFENSE@"
-	db "AUTOTOMIZE@"
-;Dark
+
+; Dark
 	db "CRUNCH@"
 	db "DARK PULSE@"
 	db "FEINT ATTACK@"
 	db "NIGHT SLASH@"
 
-;Fairy
-	db "PLAYROUGH@"
+; Fairy
+	db "PLAY ROUGH@"
 	db "MOONBLAST@"
-	db "DRAINING KISS@"
-	db "DISARMING VOICE@"
-	db "DAZZLING GLEAM@"
-	db "MOONLIGHT@"
-	db "BABYDOLL EYES@"
+	db "DRAIN KISS@"
+	db "DISARM VOICE@"
 
-;Normal
+; Normal
 	db "EXTREME SPEED@"
+
+; Ice
+	db "ICE FANG@"
+	db "ICICLE CRASH@"
+
+; Grass
+	db "LEAF BLADE@"
+
+; Ghost
+	db "SHADOW BALL@"
+	db "SHADOW PUNCH@"
+
+; Bug
+	db "X-SCISSOR@"
+	db "SIGNAL BEAM@"
+
+; Poison
+	db "POISON JAB@"
+	db "SLUDGE BOMB@"
+
+; Dragon
+	db "DRAGON CLAW@"
+	db "DRAGON PULSE@"
+
+; Rock
+	db "POWER GEM@"
