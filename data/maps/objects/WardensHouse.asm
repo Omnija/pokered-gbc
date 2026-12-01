@@ -13,5 +13,6 @@ WardensHouse_Object:
 	object SPRITE_WARDEN, 2, 3, STAY, NONE, 1 ; person
 	object SPRITE_POKE_BALL, 8, 3, STAY, NONE, 2, RARE_CANDY
 	object SPRITE_BOULDER, 8, 4, STAY, BOULDER_MOVEMENT_BYTE_2, 3 ; person
+	object SPRITE_SCIENTIST, 0, 3, STAY, UP,  6	; move tutor
 
 	def_warps_to WARDENS_HOUSE

@@ -12,9 +12,9 @@
         - New Pokemon
             - Current gen evolutions ✔️
                 - Note: not adding Magnezone
-            - Betamon's most will be night type ⚠️
+            - Betamon's most will be night type ✔️
         - New Moves
-            - Add/replace custom essential moves 
+            - Add/replace essential moves ⚠️
             - Sunny/Raining status boosting moves ❓
         - New Maps
             - Bill's garden
@@ -26,16 +26,16 @@
     [Existing Features]
 
         (Update or fix)
-        - Fishing rod encounters
-        - Wild day/night encouters
+        - Fishing rod encounters ⚠️
+        - Wild day/night encouters ⚠️
         - Improve shiny palettes
         - Create missing party icon
         - Create missing Backsprites
         - Create missing or improve descriptions
         - Update new cries
         - Allow HM's to be used with out teaching ✔️
-        - More MOVE tutors npcs for new moves
-        - Update/edit move learnsets and move pools
+        - MOVE tutors npcs for new moves ⚠️
+        - Update/edit move learnsets and move pools ⚠️
 
     
     [Debatable Features]

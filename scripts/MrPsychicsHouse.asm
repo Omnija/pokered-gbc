@@ -54,9 +54,19 @@ SaffronHouse2Text2:
 SaffronHouse2Text3:
 	text_far MoveRelearnerText1
 	text_end 
-	
+;===============================
+; Adding Move Tutor NPC
+; Modified Mateos tutor system
+;===============================
 SaffronHouse2Text4:
 	text_asm
-	callfar MoveTutorScriptSpecial
+	ld a, TUTOR_SAFFRON
+	ld [wWhichTrade], a
+	callfar MoveTutorCityScript
 	jp TextScriptEnd
-
+	
+;SaffronHouse2Text4:
+;	text_asm
+;	callfar MoveTutorScriptSpecial
+;	jp TextScriptEnd
+;==============================

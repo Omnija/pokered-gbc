@@ -64,3 +64,19 @@ OAKS_AIDE_BAG_FULL        EQU $00
 OAKS_AIDE_GOT_ITEM        EQU $01
 OAKS_AIDE_NOT_ENOUGH_MONS EQU $80
 OAKS_AIDE_REFUSED         EQU $ff
+
+;===============================
+; Adding Move Tutor NPC
+; Modified Mateos tutor system
+;===============================
+	const_def
+	const TUTOR_PEWTER
+	const TUTOR_CERULEAN
+	const TUTOR_VERMILION
+	const TUTOR_CELADON
+	const TUTOR_LAVENDER
+	const TUTOR_FUCHSIA
+	const TUTOR_SAFFRON
+	const TUTOR_CINNABAR
+	const TUTOR_INDIGO_PLATEAU
+;===============================

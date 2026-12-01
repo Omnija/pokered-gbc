@@ -39,6 +39,7 @@ NameRaterScript_1da20:
 
 NameRatersHouse_TextPointers:
 	dw NameRaterText1
+	dw NameRaterText2
 
 NameRaterText1:
 	text_asm
@@ -109,3 +110,15 @@ NameRaterText_1dacc:
 NameRaterText_1dad1:
 	text_far _NameRaterText_1dad1
 	text_end
+
+;===============================
+; Adding Move Tutor NPC
+; Modified Mateos tutor system
+;===============================
+NameRaterText2:
+	text_asm
+	ld a, TUTOR_LAVENDER
+	ld [wWhichTrade], a
+	callfar MoveTutorCityScript
+	jp TextScriptEnd
+;===============================

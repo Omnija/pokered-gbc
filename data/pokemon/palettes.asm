@@ -195,15 +195,15 @@ IF GEN_2_GRAPHICS
 	db PAL_DRAGONITE	; New pokemon GRUBLET
 	db PAL_DRAGONITE	; New pokemon SIRPUPA
 	db PAL_DRAGONITE	; New pokemon BARONSECT
-	db PAL_ODDISH	; New pokemon HOPNEKO
+	db PAL_ODDISH		; New pokemon HOPNEKO
 	db PAL_ODDISH 		; New pokemon SKIPNEKO
 	db PAL_CLEFABLE		; New pokemon LEAPNEKO
-	db PAL_DRAGONAIR		; New pokemon SNOPUP
-	db PAL_DRAGONAIR		; New pokemon HAILHOWL
+	db PAL_DRAGONAIR	; New pokemon SNOPUP
+	db PAL_DRAGONAIR	; New pokemon HAILHOWL
 	db PAL_CLEFABLE		; New pokemon SNUBBULL
 	db PAL_CLEFABLE		; New pokemon GRANBULL
-	db PAL_STARMIE		; New pokemon PINPAN
-	db PAL_STARMIE		; New pokemon PANHEX
+	db PAL_HYPNO		; New pokemon PINPAN
+	db PAL_KABUTOPS		; New pokemon PANHEX
 
 TrainerPalettes: ; Gen II trainer sprites are given their own palettes
 ; Trainers begin

@@ -1460,6 +1460,16 @@ _PartyMenuUseTMText::
 	line "#MON?"
 	done
 
+;===============================
+; Adding Move Tutor NPC
+; Modified Mateos tutor system
+;===============================	
+_PartyMenuTutorText::
+    text "Teach which"
+    line "#MON a move?"
+	done
+;===============================
+
 _PartyMenuSwapMonText::
 	text "Move #MON"
 	line "where?"

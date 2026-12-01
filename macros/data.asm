@@ -49,6 +49,38 @@ n = n + 1
 ENDR
 ENDM
 
+;===============================
+; Adding Move Tutor NPC
+; Modified Mateos tutor system
+;===============================
+; Packs 32 tutor move slots (1..32) into 4 bytes (little-endian)
+tutor_flags: MACRO
+n = 0
+REPT 4
+_TUTOR_BYTE EQUS "_tutor{d:n}"
+_TUTOR_BYTE = 0
+PURGE _TUTOR_BYTE
+n = n + 1
+ENDR
+
+REPT _NARG
+n = (\1 - 1) / 8
+i = (\1 - 1) % 8
+_TUTOR_BYTE EQUS "_tutor{d:n}"
+_TUTOR_BYTE = _TUTOR_BYTE | (1 << i)
+PURGE _TUTOR_BYTE
+	SHIFT
+ENDR
+
+n = 0
+REPT 4
+_TUTOR_BYTE EQUS "_tutor{d:n}"
+	db _TUTOR_BYTE
+PURGE _TUTOR_BYTE
+n = n + 1
+ENDR
+ENDM
+;===============================
 
 ; Constant data (db, dw, dl) macros
 

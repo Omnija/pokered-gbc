@@ -55,7 +55,6 @@ _MoveDeleterOneMoveText::
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Relearner - Mateo
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
 _MoveRelearnerGreetingText::
 	text "I'm the #mon"
 	line "Move Maniac!"
@@ -108,8 +107,9 @@ _MoveRelearnerNoMovesText::
 _MoveTutorWelcomeText::
 	text "Hello, I am a"
 	line "Move Tutor."
-	
-	para "For only ¥500, I"
+
+	para "For only 4000¥, I"	
+;	para "For only ¥500, I"
 	line "can teach a move"
 	cont "to one of your"
 	cont "#mon."
@@ -119,7 +119,7 @@ _TeachTutorMoveText::
 	text "Want me to teach"
 	line "@"
 	text_ram wcf4b
-	db $0
+	text ""
 	cont "to a #mon?"
 	done
 
@@ -140,7 +140,6 @@ _MoveTutorNotEnoughMoneyText::
 	line "don't have enough"
 	cont "money."
 	done
-
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Adding Breeding System - Mateo

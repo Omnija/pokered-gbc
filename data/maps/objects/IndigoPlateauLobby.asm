@@ -10,10 +10,12 @@ IndigoPlateauLobby_Object:
 
 	def_objects
 	object SPRITE_NURSE, 7, 5, STAY, DOWN, 1 ; person
-	object SPRITE_GYM_GUIDE, 4, 9, STAY, RIGHT, 2 ; person
+	object SPRITE_CLERK, 4, 9, STAY, RIGHT, 2 ; person
+;	object SPRITE_GYM_GUIDE, 4, 9, STAY, RIGHT, 2 ; person
 	object SPRITE_COOLTRAINER_F, 5, 1, STAY, DOWN, 3 ; person
 	object SPRITE_CLERK, 0, 5, STAY, RIGHT, 4 ; person
 	object SPRITE_LINK_RECEPTIONIST, 13, 6, STAY, DOWN, 5 ; person
 	object SPRITE_CHANSEY, 8, 5, STAY, DOWN, 6 ; Adding Chansey - Yellow
+	object SPRITE_SCIENTIST, 1, 10, WALK, ANY_DIR,  7	; move tutor
 
 	def_warps_to INDIGO_PLATEAU_LOBBY

@@ -3,6 +3,7 @@ VermilionTradeHouse_Script:
 
 VermilionTradeHouse_TextPointers:
 	dw VermilionHouse3Text1
+	dw VermilionHouse3Text2
 
 VermilionHouse3Text1:
 	text_asm
@@ -20,3 +21,16 @@ VermilionHouse3Text1:
 
 Trader4Name:
 	db "ELYSSA@"
+
+;===============================
+; Adding Move Tutor NPC
+; Modified Mateos tutor system
+;===============================
+VermilionHouse3Text2:
+	text_asm
+	ld a, TUTOR_VERMILION
+	ld [wWhichTrade], a
+	callfar MoveTutorCityScript
+	jp TextScriptEnd
+;===============================
+

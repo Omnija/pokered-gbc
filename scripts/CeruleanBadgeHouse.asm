@@ -7,6 +7,7 @@ CeruleanBadgeHouse_Script:
 
 CeruleanBadgeHouse_TextPointers:
 	dw CeruleanHouse2Text1
+	dw CeruleanHouse2Text2 ; move tutor
 
 CeruleanHouse2Text1:
 	text_asm
@@ -116,3 +117,15 @@ CeruleanHouse2Text_74eb4:
 CeruleanHouse2Text_74eb9:
 	text_far _CeruleanHouse2Text_74eb9
 	text_end
+
+;===============================
+; Adding Move Tutor NPC
+; Modified Mateos tutor system
+;===============================
+CeruleanHouse2Text2:
+	text_asm
+	ld a, TUTOR_CERULEAN
+	ld [wWhichTrade], a
+	callfar MoveTutorCityScript
+	jp TextScriptEnd
+;===============================

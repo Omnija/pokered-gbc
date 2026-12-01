@@ -170,11 +170,6 @@
 	const SUPER_FANG   ; a2
 	const SLASH        ; a3
 	const SUBSTITUTE   ; a4
-
-NUM_ATTACKS EQU const_value - 1
-
-	const STRUGGLE     ; a5
-
 ;=========================
 ; Adding New Typing Moves
 ;=========================
@@ -183,6 +178,7 @@ NUM_ATTACKS EQU const_value - 1
 	const BULLET_PUNCH	; Bullet Punch  - phy
 	const FLASH_CANNON	; Flash Cannon  - spc
 	const METEOR_MASH	; Meteor Mash  - phy
+	
 ;Dark
 	const CRUNCH		; Crunch  - phy
 	const DARK_PULSE	; Dark Pulse - spc
@@ -225,7 +221,11 @@ NUM_ATTACKS EQU const_value - 1
 
 ;Fighting
 ;	const CROSS_CHOP		; Cross Chop   - phy
+; Original Move
 
+NUM_ATTACKS EQU const_value - 1
+
+	const STRUGGLE     ; a5
 
 	; Moves do double duty as animation identifiers.
 

@@ -10,5 +10,6 @@ CeruleanBadgeHouse_Object:
 
 	def_objects
 	object SPRITE_MIDDLE_AGED_MAN, 5, 3, STAY, RIGHT, 1 ; person
+	object SPRITE_SCIENTIST, 3, 5, WALK, ANY_DIR,  2	; move tutor
 
 	def_warps_to CERULEAN_BADGE_HOUSE

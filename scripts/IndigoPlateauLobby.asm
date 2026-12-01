@@ -21,6 +21,7 @@ IndigoPlateauLobby_TextPointers:
 	dw IndigoCashierText
 	dw IndigoTradeNurseText
 	dw IndigoPokecenterText5 ; Adding Chansey - Yellow
+	dw IndigoPokecenterText6
 
 IndigoHealNurseText:
 	script_pokecenter_nurse
@@ -50,3 +51,15 @@ IndigoPokecenterText5:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 IndigoCashierText:
 	script_mart ULTRA_BALL, GREAT_BALL, FULL_RESTORE, MAX_POTION, FULL_HEAL, ELIXER, REVIVE, MAX_REVIVE, MAX_REPEL, 
+
+;===============================
+; Adding Move Tutor NPC
+; Modified Mateos tutor system
+;===============================
+IndigoPokecenterText6:
+	text_asm
+	ld a, TUTOR_INDIGO_PLATEAU
+	ld [wWhichTrade], a
+	callfar MoveTutorCityScript
+	jp TextScriptEnd
+;===============================

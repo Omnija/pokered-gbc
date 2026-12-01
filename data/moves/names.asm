@@ -163,8 +163,6 @@ MoveNames::
 	db "SUPER FANG@"
 	db "SLASH@"
 	db "SUBSTITUTE@"
-	db "STRUGGLE@"
-	
 ;============================
 ; Adding Types to new moves	
 ;============================
@@ -214,3 +212,6 @@ MoveNames::
 
 ; Rock
 	db "POWER GEM@"
+;============================
+; Original Move
+	db "STRUGGLE@"

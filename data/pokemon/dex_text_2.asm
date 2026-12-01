@@ -317,6 +317,6 @@ _PanhexDexEntry::
 	next "the dead of night."
 
 	page "The paper charm"
-	next "on its head keeps"
+	next "on its chest keeps"
 	next "its rage in check"
 	dex

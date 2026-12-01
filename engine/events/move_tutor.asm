@@ -1,157 +1,107 @@
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Tutor - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===============================
+; Adding Move Tutor NPC
+; Modified Mateos tutor system
+;===============================
 ; Handles Move Tutor functionality
 ; Costs ¥500, the same as the Move Relearner
-; To make a person a tutor, have their Text Pointer point to a structure like this example
 
 ;ExamplePersonScript:
-;	db 8 ;TX_ASM
-;	ld a, Move Tutor Number
+;	text_asm
+;	ld a, TUTOR_SAFFRON ; location
 ;	ld [wWhichTrade], a
-;	farcall MoveTutorScript
+;	callfar MoveTutorCityScript
 ;	jp TextScriptEnd
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-MoveTutorScriptSpecial::
-; This code is for the NPC who teaches Signature Moves to fully evolved starters 
-; Handles choosing Frenzy Plant, Hydro Cannon, or Blast Burn, then teaching the move
-	call SaveScreenTilesToBuffer2
-	call EnableAutoTextBoxDrawing
-	ld hl,MoveTutorWelcomeText
-	call PrintText
-
-	; display the menu to choose which move to learn
-	xor a
-	ld [wCurrentMenuItem], a
-	ld [wLastMenuItem], a
-	ld a, $3
-	ld [wMenuWatchedKeys], a
-	ld a, $3
-	ld [wMaxMenuItem], a
-	ld a, $5
-	ld [wTopMenuItemY], a
-	ld a, $1
-	ld [wTopMenuItemX], a
-	ld hl, wd730
-	set 6, [hl]
-	coord hl, 0, 3
-	ld b, $8
-	ld c, $d
-	call TextBoxBorder
-	call UpdateSprites
-	coord hl, 2, 5
-	ld de, ElementalHyperbeamsText
-	call PlaceString
-	ld hl, wd730
-	res 6, [hl]
-	call HandleMenuInput
-	bit 1, a
-	jr nz, .done
-	ld a, [wCurrentMenuItem]
-	cp $3
-	jr z, .done
-
-	; convert wCurrentMenuItem to a Move Tutor ID and continue
-	inc a
-	jr DisplayTeachTutorMoveText
-
-.done
-	ld hl,MoveTutorComeAgainText
-	jp PrintText
-
-
-MoveTutorScript::
-; This is used by all other Move Tutors, who only teach one move
-	call SaveScreenTilesToBuffer2
-	call EnableAutoTextBoxDrawing
-	ld hl,MoveTutorWelcomeText
-	call PrintText
-	ld a,[wWhichTrade] ; which move tutor is this?
-	; fallthrough
-
-DisplayTeachTutorMoveText:
-	ld [wd11e],a
-	farcall TutorToMove
-	ld a,[wd11e]
-	ld [wMoveNum],a
+;===============================
+DisplayTutorMoveName:
+	ld a, [wd11e]
+	ld [wWhichTrade], a ; save selected move ID safely outside wTempMoveNameBuffer
+	ld [wMoveNum], a
 	call GetMoveName
 	call CopyStringToCF4B ; copy name to wcf4b
-	ld hl,TeachTutorMoveText
+	ld hl, TeachTutorMoveText
 	call PrintText
 	coord hl, 14, 7
-	ld bc,$080f
-	ld a,TWO_OPTION_MENU
-	ld [wTextBoxID],a
+	ld bc, $080f
+	ld a, TWO_OPTION_MENU
+	ld [wTextBoxID], a
 	call DisplayTextBoxID ; yes/no menu
-	ld a,[wCurrentMenuItem]
+	ld a, [wCurrentMenuItem]
 	and a
-	jr z,.checkMoney
+	jr z, .checkMoney
 	; chose no
-	ld hl,MoveTutorComeAgainText
+	ld hl, MoveTutorComeAgainText
 	jp PrintText
-	
-.checkMoney ; If you said yes, Make sure you have money
+
+.checkMoney ; If you said yes, make sure you have money
 	xor a
 	ldh [$9f], a
 	ldh [$a1], a
-	ld a, 5
-	ldh [$a0], a  ; 500 money
+	ld a, $40 ; 4000 money
+	ldh [$a0], a
 	call HasEnoughMoney
-	jr nc, .chooseMon ; Go ahead if you have enough
-	
+	jr nc, .chooseMon
+
 	; not enough money
 	ld hl, MoveTutorNotEnoughMoneyText
 	jp PrintText
 
 .chooseMon
-	ld hl,wcf4b
-	ld de,wTempMoveNameBuffer
-	ld bc,14
+	ld hl, wcf4b
+	ld de, wTempMoveNameBuffer
+	ld bc, 14 ; 12 chars + terminator
 	call CopyData
 	xor a
-	ld [wUpdateSpritesEnabled],a
-	ld a,$06 ; move tutor party menu
-	ld [wPartyMenuTypeOrMessageID],a
+	ld [wUpdateSpritesEnabled], a
+	ld a, $06 ; move tutor party menu
+	ld [wPartyMenuTypeOrMessageID], a
 	call DisplayPartyMenu
 	push af
-	ld hl,wTempMoveNameBuffer
-	ld de,wcf4b
-	ld bc,14
+	ld hl, wTempMoveNameBuffer
+	ld de, wcf4b
+	ld bc, 14
 	call CopyData
 	pop af
-	jr nc,.checkIfAbleToLearnMove
-; if the player cancelled teaching the move
-	jr .done
-	
+	jr nc, .checkIfAbleToLearnMove
+	jp .done
+
 .checkIfAbleToLearnMove
-	farcall CanLearnTutor ; check if the pokemon can learn the move
-	ld a,[wWhichPokemon]
-	ld hl,wPartyMonNicks
+	call .prepTarget
+	farcall CanLearnTutor
+
+	ld a, [wWhichTrade]
+	ld [wMoveNum], a
+	call GetMoveName
+	call CopyStringToCF4B
+
+	ld a, [wWhichPokemon]
+	ld hl, wPartyMonNicks
 	call GetPartyMonName
+
 	ld a, [wTempMoveID]
-	and a ; can the pokemon learn the move?
-	jr nz,.checkIfAlreadyLearnedMove
-; if the pokemon can't learn the move
-	ld a,SFX_DENIED
-	call PlaySoundWaitForCurrent ; play sound
-	ld hl,MonCannotLearnTutorMoveText
+	and a
+	jr nz, .checkIfAlreadyLearnedMove
+
+	ld a, SFX_DENIED
+	call PlaySoundWaitForCurrent
+	ld hl, MonCannotLearnTutorMoveText
 	call PrintText
 	jr .chooseMon
 
 .checkIfAlreadyLearnedMove
-	farcall CheckIfMoveIsKnown ; check if the pokemon already knows the move
-	jr c,.chooseMon
-	predef LearnMove ; teach move
+	call .prepTarget
+	farcall CheckIfMoveIsKnown
+	jp c, .chooseMon
+
+	call .prepTarget
+	predef LearnMove
 	ld a, b
-	and a ; did you learn the move, or cancel learning?
+	and a
 	jr z, .done
 
-	; Charge 500 money if you learned it
+	; Charge money if you learned it
 	xor a
-	ld [wWhichTrade], a
 	ld [wTrainerFacingDirection], a
-	ld a, $5
+	ld a, $40 ; 4000 is being charged
 	ld [wTrainerEngageDistance], a
 	ld hl, wTrainerFacingDirection
 	ld de, wPlayerMoney + 2
@@ -162,8 +112,77 @@ DisplayTeachTutorMoveText:
 	call GBPalWhiteOutWithDelay3
 	call RestoreScreenTilesAndReloadTilePatterns
 	call LoadGBPal
-	ld hl,MoveTutorComeAgainText
+	ld hl, MoveTutorComeAgainText
 	jp PrintText
+
+.prepTarget
+	ld a, [wWhichPokemon]
+	ld c, a
+	ld b, 0
+	ld hl, wPartySpecies
+	add hl, bc
+	ld a, [hl]
+	ld [wcf91], a
+
+	ld a, [wWhichTrade]
+	ld [wMoveNum], a
+	ld [wd11e], a
+	ret
+
+;===============================
+; Adding Move Tutor NPC
+; Modified Mateos tutor system
+;===============================
+MoveTutorCityScript::
+	call SaveScreenTilesToBuffer2
+	call EnableAutoTextBoxDrawing
+
+	ld hl, MoveTutorWelcomeText
+	call PrintText
+
+	; Build the selected city's move list.
+	ld hl, PrepareTutorCityMoveList
+	ld b, Bank(PrepareTutorCityMoveList)
+	call Bankswitch
+
+	ld a, [wRelearnableMoves]
+	and a
+	jr z, .cancel
+
+	; Display available moves.
+	xor a
+	ld [wCurrentMenuItem], a
+	ld [wLastMenuItem], a
+	ld [wListScrollOffset], a
+
+	ld a, MOVESLISTMENU
+	ld [wListMenuID], a
+
+	ld de, wRelearnableMoves
+	ld hl, wListPointer
+	ld [hl], e
+	inc hl
+	ld [hl], d
+
+	xor a
+	ld [wPrintItemPrices], a
+	call DisplayListMenuID
+	jr c, .cancel
+
+	; wcf91 contains the selected move ID.
+	ld a, [wcf91]
+;	ld [wd11e], a
+	ld [wMoveNum], a
+	call GetMoveName
+	jp DisplayTutorMoveName
+
+.cancel
+;	call GBPalWhiteOutWithDelay3
+;	call RestoreScreenTilesAndReloadTilePatterns
+;	call LoadGBPal
+	ld hl, MoveTutorComeAgainText
+	jp PrintText
+;===============================
 
 MoveTutorWelcomeText:
 	text_far _MoveTutorWelcomeText
@@ -184,9 +203,3 @@ MonCannotLearnTutorMoveText:
 MoveTutorNotEnoughMoneyText:
 	text_far _MoveTutorNotEnoughMoneyText
 	text_end
-
-ElementalHyperbeamsText:
-	db   "Hyper Beam"
-	next "Solar Beam"
-	next "Aurora Beam"
-	next "Cancel@"

@@ -140,6 +140,19 @@ DisplayListMenuIDLoop::
 	add hl, bc
 	ld a, [hl]
 	ld [wcf91], a
+;===============================	
+; Adding Move Tutor NPC
+; Modified Mateos tutor system
+;===============================	
+	ld a, [wListMenuID]
+	cp MOVESLISTMENU
+	jr nz, .notMovesListMenu
+	ld a, [wcf91]
+	ld [wd11e], a
+	call GetMoveName
+	jr .storeChosenEntry
+.notMovesListMenu
+;===============================	
 	ld a, [wListMenuID]
 	and a ; PCPOKEMONLISTMENU?
 	jr z, .pokemonList

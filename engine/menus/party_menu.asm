@@ -129,7 +129,8 @@ RedrawPartyMenu_::
 	call CanLearnTutor
 	pop hl
 	jr .showAbleNotAble
-	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
 .teachMoveMenu
 	push hl
 	predef CanLearnTM ; check if the pokemon can learn the move
@@ -287,10 +288,12 @@ PartyMenuMessagePointers:
 	dw PartyMenuUseTMText
 	dw PartyMenuSwapMonText
 	dw PartyMenuItemUseText
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Tutor Menu - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
-	dw PartyMenuUseTMText
+;===============================
+; Adding Move Tutor NPC
+; Modified Mateos tutor system
+;===============================
+	dw PartyMenuTutorText
+;===============================
 
 PartyMenuNormalText:
 	text_far _PartyMenuNormalText
@@ -362,3 +365,13 @@ SetPartyMenuHPBarColor:
 	ld hl, wWhichPartyMenuHPBar
 	inc [hl]
 	ret
+
+;===============================
+; Adding Move Tutor NPC
+; Modified Mateos tutor system
+;===============================
+PartyMenuTutorText:
+	text_far _PartyMenuTutorText
+	text_end
+;===============================
+

@@ -16,5 +16,6 @@ CinnabarLab_Object:
 
 	def_objects
 	object SPRITE_FISHING_GURU, 1, 3, STAY, NONE, 1 ; person
+	object SPRITE_SCIENTIST, 9, 5, WALK, ANY_DIR,  6	; move tutor
 
 	def_warps_to CINNABAR_LAB

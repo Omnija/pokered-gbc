@@ -475,6 +475,9 @@ SECTION "New NPC Features", ROMX
 INCLUDE "engine/events/move_relearner.asm"
 INCLUDE "engine/events/move_tutor.asm"
 INCLUDE "engine/events/move_deleter.asm"
+;===============================================
+; Adding move tutor npc learnset
+INCLUDE "data/moves/tutor_learnset.asm"
 ;===========================================
 ; Adding Breeding System - Mateo
 INCLUDE "engine/events/daycare_breeding.asm"

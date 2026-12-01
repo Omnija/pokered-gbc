@@ -7,6 +7,7 @@ WardensHouse_TextPointers:
 	dw BoulderText
 	dw FuchsiaHouse2Text4
 	dw FuchsiaHouse2Text5
+	dw FuchsiaHouse2Text6
 
 FuchsiaHouse2Text1:
 	text_asm
@@ -115,3 +116,15 @@ FuchsiaHouse2Text_75176:
 FuchsiaHouse2Text_7517b:
 	text_far _FuchsiaHouse2Text_7517b
 	text_end
+
+;===============================
+; Adding Move Tutor NPC
+; Modified Mateos tutor system
+;===============================
+FuchsiaHouse2Text6:
+	text_asm
+	ld a, TUTOR_FUCHSIA
+	ld [wWhichTrade], a
+	callfar MoveTutorCityScript
+	jp TextScriptEnd
+;===============================

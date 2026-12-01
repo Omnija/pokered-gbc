@@ -11,5 +11,6 @@ CeladonMansion2F_Object:
 	sign  4,  9, 1 ; CeladonMansion2Text1
 
 	def_objects
+	object SPRITE_SCIENTIST, 0, 6, STAY, UP,  2	; move tutor
 
 	def_warps_to CELADON_MANSION_2F

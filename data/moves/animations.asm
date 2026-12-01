@@ -163,7 +163,6 @@ AttackAnimationPointers:
 	dw SuperFangAnim
 	dw SlashAnim
 	dw SubstituteAnim
-	dw StruggleAnim
 	
 ;;;;;;;;;;;;;;;;;;	
 ; New Type Moves
@@ -216,7 +215,8 @@ AttackAnimationPointers:
 
 ;Fighting
 ;	dw CrossChopAnim
-
+	
+	dw StruggleAnim
 	dw ShowPicAnim
 	dw EnemyFlashAnim
 	dw PlayerFlashAnim

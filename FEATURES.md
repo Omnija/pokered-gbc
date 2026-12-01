@@ -105,7 +105,6 @@
 
 	- Female playable character [FR/LF & Green JP]
 	- Running Shoes and faster Bike/Surf by Holding (B)
-	- Deleter/Relearner/Tutor [Psychics house]
 	- Pokemon Genders
 	- Shiny Pokemon + Shiny Palettes
 	- Trainers have individual name [OT Labels]
@@ -133,6 +132,17 @@
 		- 252 per stat limit
 		- 504 total limit
 		- Stat increase only show after a level up
+	- Deleter/Relearner
+	- City wide MOVE Tutors ⚠️
+		- Pewter: HEADBUTT, BULLET_PUNCH
+		- Cerulean: ICICLE_CRASH, HAZE, WATERFALL, ICE_PUNCH
+		- Vermilion: LOW_KICK, AGILITY, THUNDERPUNCH, SHADOW_PUNCH
+		- Celadon: MOONBLAST, PLAY_ROUGH, RAZOR_LEAF, LEAF_BLADE
+		- Lavender: SHADOW_BALL, DARK_PULSE, NIGHT_SLASH, CONFUSE_RAY
+		- Fuchsia: X_SCISSOR, SIGNAL_BEAM, POISON_JAB, SLUDGE_BOMB
+		- Saffron: AURORA_BEAM, FLASH_CANNON, METEOR_MASH, LIGHT_SCREEN
+		- Cinnabar: FLAMETHROWER, DRAGON_PULSE, EXTREME_SPEED, FIRE_PUNCH
+		- Indigo Plateau: HYDRO_PUMP, POWER_GEM
 
 ## Additional changes and features
 
