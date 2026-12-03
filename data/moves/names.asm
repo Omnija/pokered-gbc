@@ -175,7 +175,7 @@ MoveNames::
 ; Dark
 	db "CRUNCH@"
 	db "DARK PULSE@"
-	db "FEINT ATTACK@"
+	db "SUCKER PUNCH@"
 	db "NIGHT SLASH@"
 
 ; Fairy
@@ -190,6 +190,7 @@ MoveNames::
 ; Ice
 	db "ICE FANG@"
 	db "ICICLE CRASH@"
+	db "ICE SHARD@"
 
 ; Grass
 	db "LEAF BLADE@"
@@ -201,6 +202,7 @@ MoveNames::
 ; Bug
 	db "X-SCISSOR@"
 	db "SIGNAL BEAM@"
+	db "U-TURN@"
 
 ; Poison
 	db "POISON JAB@"
@@ -212,6 +214,17 @@ MoveNames::
 
 ; Rock
 	db "POWER GEM@"
+	
+; Flying
+	db "ROOST@"
+	db "AIR SLASH@"
+	
+; Fighting
+	db "MACH PUNCH@"
+	
+; Water
+	db "AQUA JET@"
 ;============================
-; Original Move
+	; fallthrough
+	
 	db "STRUGGLE@"

@@ -44,4 +44,9 @@ INCLUDE "color/data/map_palette_constants.asm"
 ; Adding Pokmon Genders
 ;;;;;;;;;;;;;;;;;;;;;;;;;
 INCLUDE "constants/gender_constants.asm"
-;;;;;;;;;;;;;;;;;;;;;;;;;
+;===============================
+; Adding Move Tutor NPC
+; Modified Mateos tutor system
+;===============================
+INCLUDE "constants/move_tutor_constants.asm"
+;===============================

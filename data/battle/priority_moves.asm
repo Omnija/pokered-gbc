@@ -8,6 +8,8 @@ PriorityMovesList:
 		db WHIRLWIND,	   1
 		db ROAR,		   1
         db COUNTER,        2
+		db ICE_SHARD,	   8
+		db MACH_PUNCH,	   8
 	    db BULLET_PUNCH,   8
 	    db BIDE,           8
         db QUICK_ATTACK,   8

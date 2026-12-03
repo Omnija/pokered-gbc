@@ -136,7 +136,6 @@ ENDC
 SECTION "Battle Engine 2", ROMX
 
 INCLUDE "engine/math/random.asm"	; moved from battle engine 1
-
 INCLUDE "engine/gfx/load_pokedex_tiles.asm"
 INCLUDE "engine/overworld/map_sprites.asm"
 INCLUDE "engine/overworld/emotion_bubbles.asm"
@@ -193,6 +192,9 @@ INCLUDE "engine/battle/move_effects/focus_energy.asm"
 SECTION "Battle Engine 4", ROMX
 
 INCLUDE "engine/battle/move_effects/leech_seed.asm"
+;============================================
+; Adding U Turn Move Effect	
+INCLUDE "engine/battle/move_effects/u_turn.asm"
 
 
 SECTION "Battle Engine 5", ROMX

@@ -53,31 +53,38 @@ ENDM
 ; Adding Move Tutor NPC
 ; Modified Mateos tutor system
 ;===============================
-; Packs 32 tutor move slots (1..32) into 4 bytes (little-endian)
+; Packs tutor move constants into a 32-bit bitmask emitted as 4 bytes (little-endian)
 tutor_flags: MACRO
-n = 0
+; initialize bytes to 0
+_tutor_n = 0
 REPT 4
-_TUTOR_BYTE EQUS "_tutor{d:n}"
+_TUTOR_BYTE EQUS "_tutor{d:_tutor_n}"
 _TUTOR_BYTE = 0
 PURGE _TUTOR_BYTE
-n = n + 1
+_tutor_n = _tutor_n + 1
 ENDR
 
+; set bits of bytes
 REPT _NARG
-n = (\1 - 1) / 8
-i = (\1 - 1) % 8
-_TUTOR_BYTE EQUS "_tutor{d:n}"
-_TUTOR_BYTE = _TUTOR_BYTE | (1 << i)
+	IF DEF(\1_TUTORNUM)
+_tutor_n = (\1_TUTORNUM - 1) / 8
+_tutor_i = (\1_TUTORNUM - 1) % 8
+_TUTOR_BYTE EQUS "_tutor{d:_tutor_n}"
+_TUTOR_BYTE = _TUTOR_BYTE | (1 << _tutor_i)
 PURGE _TUTOR_BYTE
+	ELSE
+		FAIL "\1 is not a Move Tutor move"
+	ENDC
 	SHIFT
 ENDR
 
-n = 0
+; output bytes
+_tutor_n = 0
 REPT 4
-_TUTOR_BYTE EQUS "_tutor{d:n}"
+_TUTOR_BYTE EQUS "_tutor{d:_tutor_n}"
 	db _TUTOR_BYTE
 PURGE _TUTOR_BYTE
-n = n + 1
+_tutor_n = _tutor_n + 1
 ENDR
 ENDM
 ;===============================

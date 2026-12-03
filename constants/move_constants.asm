@@ -182,7 +182,7 @@
 ;Dark
 	const CRUNCH		; Crunch  - phy
 	const DARK_PULSE	; Dark Pulse - spc
-	const FEINT_ATTACK	; Feint Attack  - phy
+	const SUCKER_PUNCH	; Sucker Punch  - phy
 	const NIGHT_SLASH	; Night Slash  - phy
 
 ;Fairy
@@ -197,6 +197,7 @@
 ;Ice
 	const ICE_FANG			; Ice Fang   - phy
 	const ICICLE_CRASH		; Icicle Crash   - phy
+	const ICE_SHARD			; Ice Shard - phy
 	
 ;Grass
 	const LEAF_BLADE		; Leaf Blade   - phy
@@ -208,6 +209,7 @@
 ;Bug
 	const X_SCISSOR			; X Scissor   - phy
 	const SIGNAL_BEAM		; Signal Beam   - spc
+	const U_TURN			; U Turn	- phy
 	
 ;Poison
 	const POISON_JAB		; Poison Jab   - phy
@@ -219,10 +221,17 @@
 ;Rock
 	const POWER_GEM			; Power Gem   - spc	
 
+;Flying
+	const ROOST				; Roost   - status
+	const AIR_SLASH			; Air Slash  - spc
+	
 ;Fighting
-;	const CROSS_CHOP		; Cross Chop   - phy
+	const MACH_PUNCH		; Mach Punch   - phy
+	
+;Water
+	const AQUA_JET			; Aqua jet   - phy
+	
 ; Original Move
-
 NUM_ATTACKS EQU const_value - 1
 
 	const STRUGGLE     ; a5

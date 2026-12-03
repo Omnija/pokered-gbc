@@ -121,6 +121,10 @@ FrameBlockPointers:
 	dw FrameBlock77
 	dw FrameBlock78
 	dw FrameBlock79
+	dw FrameBlock80 ; new move animation bite
+	dw FrameBlock81 ; new move animation bite
+	dw FrameBlock82 ; new move animation bite
+
 
 FrameBlock01:
 	db 9 ; #
@@ -922,11 +926,20 @@ FrameBlock51:
 	dbsprite  8,  3,  0,  0, $35, OAM_VFLIP
 
 FrameBlock52:
-	db 4 ; #
-	dbsprite  0,  0,  0,  0, $2a, 0
-	dbsprite  1,  0,  0,  0, $2b, 0
-	dbsprite  0,  1,  0,  0, $3a, 0
-	dbsprite  1,  1,  0,  0, $3b, 0
+;=============================
+; Adding new MOVE animations
+; Font question mark
+; Replaced 4 block question 
+; mark with charmap ?
+;=============================
+	db 1 ; #
+	dbsprite  0,  0,  0,  0, $b5, 0
+;	db 4 ; #
+;	dbsprite  0,  0,  0,  0, $2a, 0
+;	dbsprite  1,  0,  0,  0, $2b, 0
+;	dbsprite  0,  1,  0,  0, $3a, 0
+;	dbsprite  1,  1,  0,  0, $3b, 0
+;=============================
 
 FrameBlock53:
 	db 3 ; #
@@ -1229,10 +1242,51 @@ FrameBlock78:
 FrameBlock79:
 	db 1 ; #
 	dbsprite  0,  0,  0,  0, $4e, 0
+	
+;=============================
+; Adding new MOVE animations
+; BITE
+;=============================
+; Frame 1: Jaw Wide Open
+FrameBlock80:
+	db 6 ; #
+	; Upper Jaw (4 teeth across)
+	dbsprite  0, -2,  2,  0, $2A, 0
+	dbsprite  1, -2,  2,  0, $2A, 0
+	dbsprite  2, -2,  2,  0, $2A, OAM_HFLIP
+	dbsprite  3, -2,  0,  0, $2A, OAM_HFLIP
+	; Lower Jaw (shifted right by 1 tile)
+	dbsprite  1,  0,  2,  0, $2A, OAM_VFLIP
+	dbsprite  2,  0,  4,  0, $2A, OAM_HFLIP | OAM_VFLIP
+
+; Frame 2: Jaw Closing
+FrameBlock81:
+	db 6 ; #
+	; Upper Jaw
+	dbsprite  0, -1,  2,  0, $2A, 0
+	dbsprite  1, -1,  2,  0, $2A, 0
+	dbsprite  2, -1,  2,  0, $2A, OAM_HFLIP
+	dbsprite  3, -1,  0,  0, $2A, OAM_HFLIP
+	; Lower Jaw
+	dbsprite  1, -1,  2,  2, $2A, OAM_VFLIP
+	dbsprite  2, -1,  4,  2, $2A, OAM_HFLIP | OAM_VFLIP
+
+; Frame 3: Jaw Clamped Shut
+FrameBlock82:
+	db 6 ; #
+	; Upper Jaw
+	dbsprite  0, -1,  2,  3, $2A, 0
+	dbsprite  1, -1,  2,  3, $2A, 0
+	dbsprite  2, -1,  2,  3, $2A, OAM_HFLIP
+	dbsprite  3, -1,  0,  3, $2A, OAM_HFLIP
+	; Lower Jaw
+	dbsprite  1, -1,  2,  1, $2A, OAM_VFLIP
+	dbsprite  2, -1,  4,  1, $2A, OAM_HFLIP | OAM_VFLIP
 
 INCLUDE "data/battle_anims/base_coords.asm"
 
 FrameBlock00:
 	db 0 ; #
+
 
 	db $00 ; unused

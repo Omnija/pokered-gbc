@@ -1688,6 +1688,7 @@ wPlayerBattleStatus3::
 ; bit 1 - light screen
 ; bit 2 - reflect
 ; bit 3 - transformed
+; bit 4 - u turn
 	ds 1
 
 wEnemyStatsToDouble::

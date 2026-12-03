@@ -134,15 +134,6 @@
 		- Stat increase only show after a level up
 	- Deleter/Relearner
 	- City wide MOVE Tutors ⚠️
-		- Pewter: HEADBUTT, BULLET_PUNCH
-		- Cerulean: ICICLE_CRASH, HAZE, WATERFALL, ICE_PUNCH
-		- Vermilion: LOW_KICK, AGILITY, THUNDERPUNCH, SHADOW_PUNCH
-		- Celadon: MOONBLAST, PLAY_ROUGH, RAZOR_LEAF, LEAF_BLADE
-		- Lavender: SHADOW_BALL, DARK_PULSE, NIGHT_SLASH, CONFUSE_RAY
-		- Fuchsia: X_SCISSOR, SIGNAL_BEAM, POISON_JAB, SLUDGE_BOMB
-		- Saffron: AURORA_BEAM, FLASH_CANNON, METEOR_MASH, LIGHT_SCREEN
-		- Cinnabar: FLAMETHROWER, DRAGON_PULSE, EXTREME_SPEED, FIRE_PUNCH
-		- Indigo Plateau: HYDRO_PUMP, POWER_GEM
 
 ## Additional changes and features
 
@@ -184,9 +175,14 @@
 		- Lift Key dropped by rocket grunt
 		- Silph Scope is now dropped by Giovanni
 
-	- Animation move changes
+	- Animation changes
+		- Bite
 		- Agility
 		- Acid Armour
+		- Drill Horn
+		- Confusion [BIG Question Mark]
+			- Question mark font repurposed to make room
+			- Space replacement for punch, kick, needle and bite
 		- Double Edge [Enemy fix]
 		- Tri Attacks with fire,ice and lightning effects
 			- Applies 20% status BRN/FRZ/PAR
@@ -309,7 +305,7 @@
 	[Dark]
 		- Crunch
 		- Dark Pulse
-		- Feint Attack
+		- Sucker Punch
 		- Night Slash
 
 	[Fairy]
@@ -324,6 +320,7 @@
 	[Ice]
 		- Ice Fang
 		- Icicle Crash
+		- Ice Shard
 
 	[Grass]
 		- Leaf Blade
@@ -333,8 +330,9 @@
 		- Shadow Punch
 
 	[Bug]
-		- X-Scissor
+		- X-Scissor [High crit]
 		- Signal Beam
+		- U Turn ⚠️
 
 	[Poison]
 		- Poison Jab
@@ -346,7 +344,17 @@
 
 	[Rock]
 		- Power Gem
-	
+
+	[Flying]
+		- Roost
+		- Air Slash
+
+	[Fighting]
+		- Mach Punch
+
+	[Water]
+		- Aqua Jet
+
 	[Yellow Features]
 		- Bulbasaur, Charmander, and Squirtle: NPC gifts (like Yellow)
 		- Sprites [Yellow & Crystal]

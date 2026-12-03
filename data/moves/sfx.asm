@@ -31,7 +31,8 @@ MoveSoundTable:
 	db SFX_BATTLE_18,          $00, $80 ; HEADBUTT
 	db SFX_BATTLE_1E,          $00, $60 ; HORN_ATTACK
 	db SFX_BATTLE_1E,          $01, $40 ; FURY_ATTACK
-	db SFX_HORN_DRILL,         $00, $a0 ; HORN_DRILL
+	db SFX_BATTLE_2F,          $20, $20 ; HORN_DRILL
+;	db SFX_HORN_DRILL,         $00, $a0 ; HORN_DRILL
 	db SFX_SUPER_EFFECTIVE,    $10, $a0 ; TACKLE
 	db SFX_BATTLE_20,          $00, $c0 ; BODY_SLAM
 	db SFX_BATTLE_14,          $10, $60 ; WRAP
@@ -164,7 +165,6 @@ MoveSoundTable:
 	db SFX_BATTLE_26,          $f0, $ff ; SUPER_FANG
 	db SFX_NOT_VERY_EFFECTIVE, $01, $ff ; SLASH
 	db SFX_BATTLE_2C,          $d8, $04 ; SUBSTITUTE
-	db SFX_BATTLE_0B,          $00, $80 ; STRUGGLE
 	
 ;============================
 ; Adding Types to new moves	
@@ -178,7 +178,7 @@ MoveSoundTable:
 ; Dark
 	db SFX_BATTLE_1E,          $00, $80 ; CRUNCH
 	db SFX_PSYCHIC_M,          $00, $80 ; DARK_PULSE
-	db SFX_BATTLE_25,          $00, $10 ; FEINT_ATTACK
+	db SFX_BATTLE_25,          $00, $10 ; SUCKER PUNCH
 	db SFX_NOT_VERY_EFFECTIVE, $01, $ff ; NIGHT_SLASH
 
 ; Fairy
@@ -193,6 +193,7 @@ MoveSoundTable:
 ; Ice
 	db SFX_BATTLE_1E,          $00, $80 ; ICE_FANG
 	db SFX_BATTLE_22,          $11, $c0 ; ICICLE_CRASH
+	db SFX_BATTLE_25,          $00, $10 ; ICE_SHARD
 
 ; Grass
 	db SFX_NOT_VERY_EFFECTIVE, $10, $a0 ; LEAF_BLADE
@@ -204,6 +205,7 @@ MoveSoundTable:
 ; Bug
 	db SFX_NOT_VERY_EFFECTIVE, $00, $a0 ; X_SCISSOR
 	db SFX_BATTLE_28,          $00, $80 ; SIGNAL_BEAM
+	db SFX_BATTLE_14,          $00, $a0 ; U_TURN
 
 ; Poison
 	db SFX_BATTLE_1B,          $00, $80 ; POISON_JAB
@@ -215,3 +217,18 @@ MoveSoundTable:
 
 ; Rock
 	db SFX_BATTLE_14,          $01, $e0 ; POWER_GEM
+
+; Flying
+	db SFX_BATTLE_33,          $00, $80 ; ROOST
+	db SFX_BATTLE_12,          $00, $a0 ; AIR_SLASH
+	
+; Fighting
+	db SFX_BATTLE_17,          $00, $80 ; MACH_PUNCH
+	
+; Water
+	db SFX_BATTLE_24,          $00, $80 ; AQUA_JET
+;=========================
+	; fallthrough
+	
+	db SFX_BATTLE_0B,          $00, $80 ; STRUGGLE
+	

@@ -178,7 +178,6 @@ _PhysicalSpecialSplit:: ;Determines if a move is Physical or Special
 	db PHYSICAL;SUPER_FANG   EQU $A2
 	db PHYSICAL;SLASH        EQU $A3
 	db STATUS  ;SUBSTITUTE   EQU $A4
-	db PHYSICAL;STRUGGLE     EQU $A5
 ;============================
 ; Adding Types to new moves	
 ;============================
@@ -191,7 +190,7 @@ _PhysicalSpecialSplit:: ;Determines if a move is Physical or Special
 ; Dark
 	db PHYSICAL	; CRUNCH
 	db SPECIAL	; DARK_PULSE
-	db PHYSICAL	; FEINT_ATTACK
+	db PHYSICAL	; SUCKER_PUNCH
 	db PHYSICAL	; NIGHT_SLASH
 
 ; Fairy
@@ -206,6 +205,7 @@ _PhysicalSpecialSplit:: ;Determines if a move is Physical or Special
 ; Ice
 	db PHYSICAL	; ICE_FANG
 	db PHYSICAL	; ICICLE_CRASH
+	db PHYSICAL	; ICE_SHARD
 
 ; Grass
 	db PHYSICAL	; LEAF_BLADE
@@ -217,6 +217,7 @@ _PhysicalSpecialSplit:: ;Determines if a move is Physical or Special
 ; Bug
 	db PHYSICAL	; X_SCISSOR
 	db SPECIAL	; SIGNAL_BEAM
+	db PHYSICAL	; U_TURN
 
 ; Poison
 	db PHYSICAL	; POISON_JAB
@@ -228,5 +229,17 @@ _PhysicalSpecialSplit:: ;Determines if a move is Physical or Special
 
 ; Rock
 	db SPECIAL	; POWER_GEM
-;============================
-    
+	
+; Flying
+	db STATUS	; ROOST
+	db SPECIAL	; AIR_SLASH
+	
+; Fighting
+	db PHYSICAL	; MACH_PUNCH
+	
+; Water
+	db PHYSICAL	; AQUA_JET
+;=========================
+	; fallthrough
+	
+	db PHYSICAL;STRUGGLE     EQU $A5

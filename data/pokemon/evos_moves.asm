@@ -1255,7 +1255,7 @@ UmbreonEvosMoves:
 	db 43, CRUNCH
 	db 48, RAGE
 	db 54, DARK_PULSE
-	db EVOLUTION_MOVE, FEINT_ATTACK
+	db EVOLUTION_MOVE, SUCKER_PUNCH
 	db 0
 
 VulpixEvosMoves:
@@ -2052,7 +2052,7 @@ PersianEvosMoves:
 	db 12, BITE
 	db 17, PAY_DAY
 	db 24, SCREECH
-	db 32, FEINT_ATTACK ; New Move
+	db 32, SUCKER_PUNCH ; New Move
 	db 37, FURY_SWIPES
 	db 51, SLASH
 	db EVOLUTION_MOVE, SWIFT
@@ -2660,7 +2660,7 @@ SkipnekoEvosMoves:
 	db 7, ABSORB
 	db 13, SLEEP_POWDER
 	db 21, BITE
-	db 27, FEINT_ATTACK
+	db 27, SUCKER_PUNCH
 	db 35, AGILITY
 	db 0
 
@@ -2671,7 +2671,7 @@ LeapnekoEvosMoves:
 	db 7, ABSORB
 	db 13, SLEEP_POWDER
 	db 21, BITE
-	db 28, FEINT_ATTACK
+	db 27, SUCKER_PUNCH
 	db 36, AGILITY
 	db 44, LEAF_BLADE
 	db 0
@@ -2791,7 +2791,7 @@ PinpanEvosMoves:
 ; Learnset
 	db 8, QUICK_ATTACK
 	db 15, LEER
-	db 22, FEINT_ATTACK
+	db 27, SUCKER_PUNCH
 	db 29, AGILITY
 	db 37, NIGHT_SLASH
 	db 0
@@ -2802,7 +2802,7 @@ PanhexEvosMoves:
 ; Learnset
 	db 8, QUICK_ATTACK
 	db 15, LEER
-	db 22, FEINT_ATTACK
+	db 27, SUCKER_PUNCH
 	db 30, HYPNOSIS
 	db 38, NIGHT_SLASH
 	db 46, SHADOW_BALL

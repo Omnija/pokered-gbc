@@ -27,7 +27,7 @@ AttackAnimationPointers:
 	dw JumpKickAnim
 	dw RollingKickAnim
 	dw SandAttackAnim
-	dw HeatButtAnim
+	dw HeadButtAnim
 	dw HornAttackAnim
 	dw FuryAttackAnim
 	dw HornDrillAnim
@@ -164,9 +164,9 @@ AttackAnimationPointers:
 	dw SlashAnim
 	dw SubstituteAnim
 	
-;;;;;;;;;;;;;;;;;;	
-; New Type Moves
-;;;;;;;;;;;;;;;;;;	
+;============================
+; Adding Types to new moves	
+;============================
 ;Steel
 	dw MetalClawAnim
 	dw BulletPunchAnim
@@ -175,7 +175,7 @@ AttackAnimationPointers:
 ;Dark
 	dw CrunchAnim
 	dw DarkPulseAnim
-	dw FeintAttackAnim
+	dw SuckerPunchAnim
 	dw NightSlashAnim
 
 ;Fairy
@@ -190,6 +190,7 @@ AttackAnimationPointers:
 ;Ice
 	dw IceFangAnim
 	dw IcicleCrashAnim
+	dw IceShardAnim
 	
 ;Grass
 	dw LeafBladeAnim
@@ -201,6 +202,7 @@ AttackAnimationPointers:
 ;Bug
 	dw XScissorAnim
 	dw SignalBeamAnim
+	dw UTurnAnim
 	
 ;Poison
 	dw PoisonJabAnim
@@ -213,8 +215,17 @@ AttackAnimationPointers:
 ;Rock
 	dw PowerGemAnim
 
-;Fighting
-;	dw CrossChopAnim
+; Flying
+	dw RoostAnim
+	dw AirSlashAnim
+	
+; Fighting
+	dw MachPunchAnim
+	
+; Water
+	dw AquaJetAnim
+;============================	
+	; fallthrough
 	
 	dw StruggleAnim
 	dw ShowPicAnim
@@ -296,6 +307,7 @@ DoubleSlapAnim:
 ;=========================
 ; Adding New Typing Moves
 ;=========================
+MachPunchAnim:
 BulletPunchAnim:
 PlayRoughAnim:
 CometPunchAnim:
@@ -305,6 +317,7 @@ CometPunchAnim:
 ;=========================
 ; Adding New Typing Moves
 ;=========================
+SuckerPunchAnim:
 ShadowPunchAnim:
 MegaPunchAnim:
 	battle_anim MEGA_PUNCH, SUBANIM_04, 1, 6
@@ -332,6 +345,11 @@ ThunderPunchAnim:
 	battle_anim NO_MOVE, SE_RESET_SCREEN_PALETTE
 	db -1 ; end
 
+;=========================
+; Adding New Typing Moves
+;=========================
+DragonClawAnim:	
+MetalClawAnim:
 ScratchAnim:
 	battle_anim SCRATCH, SUBANIM_0F, 0, 6
 	db -1 ; end
@@ -340,10 +358,6 @@ VicegripAnim:
 	battle_anim VICEGRIP, SUBANIM_2A, 0, 8
 	db -1 ; end
 	
-;=========================
-; Adding New Typing Moves
-;=========================
-XScissorAnim:
 GuillotineAnim:
 	battle_anim GUILLOTINE, SUBANIM_2A, 0, 6
 	db -1 ; end
@@ -381,6 +395,10 @@ WhirlwindAnim:
 	battle_anim NO_MOVE, SE_SLIDE_ENEMY_MON_OFF
 	db -1 ; end
 
+;=========================
+; Adding New Typing Moves
+;=========================
+RoostAnim:
 FlyAnim:
 	battle_anim FLY, SUBANIM_04, 1, 6
 	battle_anim NO_MOVE, SE_SHOW_MON_PIC
@@ -426,26 +444,41 @@ SandAttackAnim:
 	battle_anim SAND_ATTACK, SUBANIM_28, 1, 6
 	db -1 ; end
 
-HeatButtAnim:
+HeadButtAnim:
 	battle_anim HEADBUTT, SUBANIM_05, 1, 6
 	db -1 ; end
 
+;=========================
+; Adding New Typing Moves
+;=========================
+IcicleCrashAnim:
 HornAttackAnim:
 	battle_anim HORN_ATTACK, SUBANIM_45, 0, 6
 	battle_anim NO_MOVE, SUBANIM_05, 1, 6
 	db -1 ; end
 
 FuryAttackAnim:
-	battle_anim FURY_ATTACK, SUBANIM_46, 0, 2
-	battle_anim NO_MOVE, SUBANIM_46, 0, 2
+;==================================
+; Removing SubAnim_46 for new one
+;==================================
+	battle_anim FURY_ATTACK, SUBANIM_45, 0, 2
+	battle_anim NO_MOVE, SUBANIM_45, 0, 2
+;	battle_anim FURY_ATTACK, SUBANIM_46, 0, 2
+;	battle_anim NO_MOVE, SUBANIM_46, 0, 2
 	db -1 ; end
 
 HornDrillAnim:
-	battle_anim HORN_DRILL, SUBANIM_05, 1, 2
+;==================================
+; Adding new Horn Drill Animation
+; Reusing SUBANIM_46
+;==================================
+	battle_anim HORN_DRILL, SUBANIM_46, 0, 6
 	battle_anim NO_MOVE, SUBANIM_05, 1, 2
-	battle_anim NO_MOVE, SUBANIM_05, 1, 2
-	battle_anim NO_MOVE, SUBANIM_05, 1, 2
-	battle_anim NO_MOVE, SUBANIM_05, 1, 2
+;	battle_anim HORN_DRILL, SUBANIM_05, 1, 2
+;	battle_anim NO_MOVE, SUBANIM_05, 1, 2
+;	battle_anim NO_MOVE, SUBANIM_05, 1, 2
+;	battle_anim NO_MOVE, SUBANIM_05, 1, 2
+;	battle_anim NO_MOVE, SUBANIM_05, 1, 2
 	db -1 ; end
 
 TackleAnim:
@@ -495,10 +528,18 @@ TailWhipAnim:
 	battle_anim AMNESIA, SE_RESET_MON_POSITION
 	db -1 ; end
 
+;=========================
+; Adding New Typing Moves
+;=========================
+PoisonJabAnim:
 PoisonStingAnim:
 	battle_anim POISON_STING, SUBANIM_00, 0, 6
 	db -1 ; end
 
+;=========================
+; Adding New Typing Moves
+;=========================
+XScissorAnim:
 TwineedleAnim:
 	battle_anim TWINEEDLE, SUBANIM_01, 0, 5
 	battle_anim TWINEEDLE, SUBANIM_01, 0, 5
@@ -521,7 +562,8 @@ LeerAnim:
 IceFangAnim:
 CrunchAnim:
 BiteAnim:
-	battle_anim BITE, SUBANIM_02, 0, 8
+	battle_anim BITE, SUBANIM_56, 0, 5
+;	battle_anim BITE, SUBANIM_02, 0, 8
 	db -1 ; end
 
 GrowlAnim:
@@ -578,7 +620,10 @@ MistAnim:
 	battle_anim SURF, SE_WATER_DROPLETS_EVERYWHERE
 	battle_anim NO_MOVE, SE_RESET_SCREEN_PALETTE
 	db -1 ; end
-
+;=========================
+; Adding New Typing Moves
+;=========================
+AquaJetAnim:
 WaterGunAnim:
 	battle_anim WATER_GUN, SUBANIM_2C, 0, 6
 	db -1 ; end
@@ -598,10 +643,6 @@ IceBeamAnim:
 	battle_anim NO_MOVE, SUBANIM_2F, 0, 16
 	db -1 ; end
 
-;=========================
-; Adding New Typing Moves
-;=========================
-IcicleCrashAnim:
 BlizzardAnim:
 	battle_anim BLIZZARD, SUBANIM_38, 0, 4
 	battle_anim HYDRO_PUMP, SUBANIM_38, 0, 4
@@ -639,7 +680,8 @@ HyperBeamAnim:
 ;=========================
 ; Adding New Typing Moves
 ;=========================
-PoisonJabAnim:
+UTurnAnim:
+IceShardAnim:
 PeckAnim:
 	battle_anim PECK, SUBANIM_01, 0, 8
 	db -1 ; end
@@ -822,7 +864,7 @@ FissureAnim:
 	battle_anim FISSURE, SE_DARK_SCREEN_FLASH
 	battle_anim NO_MOVE, SE_SHAKE_SCREEN
 	db -1 ; end
-
+	
 DigAnim:
 	battle_anim DIG, SUBANIM_04, 1, 6
 	battle_anim NO_MOVE, SE_SLIDE_MON_UP
@@ -833,18 +875,10 @@ ToxicAnim:
 	battle_anim TOXIC, SUBANIM_14, 1, 6
 	db -1 ; end
 
-;=========================
-; Adding New Typing Moves
-;=========================
-ShadowBallAnim:
 ConfusionAnim:
 	battle_anim CONFUSION, SE_FLASH_SCREEN_LONG
 	db -1 ; end
 
-;=========================
-; Adding New Typing Moves
-;=========================
-DarkPulseAnim:
 PsychicAnim:
 	battle_anim PSYCHIC_M, SE_FLASH_SCREEN_LONG
 	battle_anim NO_MOVE, SE_WAVY_SCREEN
@@ -895,7 +929,6 @@ AgilityAnim:
 ; Adding New Typing Moves
 ;=========================
 ExtremeSpeedAnim:
-FeintAttackAnim:
 QuickAttackAnim:
 	battle_anim QUICK_ATTACK, SE_SLIDE_MON_OFF
 	battle_anim NO_MOVE, SUBANIM_04, 1, 6
@@ -940,7 +973,7 @@ DoubleTeamAnim:
 	battle_anim NO_MOVE, SE_SHOW_MON_PIC
 	battle_anim BARRIER, SUBANIM_33, 1, 6
 	db -1 ; end
-
+	
 RecoverAnim:
 	battle_anim RECOVER, SE_BLINK_MON
 	battle_anim NO_MOVE, SE_LIGHT_SCREEN_PALETTE
@@ -1052,6 +1085,10 @@ SelfdestructAnim:
 	battle_anim SELFDESTRUCT, SUBANIM_34, 1, 3
 	db -1 ; end
 
+;=========================
+; Adding New Typing Moves
+;=========================
+ShadowBallAnim:
 EggBombAnim:
 	battle_anim EGG_BOMB, SUBANIM_41, 1, 4
 	battle_anim EGG_BOMB, SUBANIM_42, 1, 4
@@ -1095,6 +1132,10 @@ WaterfallAnim:
 	battle_anim NO_MOVE, SE_SLIDE_MON_UP
 	db -1 ; end
 
+;=========================
+; Adding New Typing Moves
+;=========================
+AirSlashAnim:
 ClampAnim:
 	battle_anim CLAMP, SUBANIM_2A, 0, 8
 	battle_anim CONSTRICT, SUBANIM_23, 0, 6
@@ -1216,6 +1257,10 @@ FlashAnim:
 	battle_anim NO_MOVE, SE_RESET_SCREEN_PALETTE
 	db -1 ; end
 
+;=========================
+; Adding New Typing Moves
+;=========================
+DarkPulseAnim:
 PsywaveAnim:
 	battle_anim SUPERSONIC, SUBANIM_31, 0, 6
 	battle_anim CONFUSION, SE_WAVY_SCREEN
@@ -1299,8 +1344,8 @@ TriAttackAnim:
 	battle_anim NO_MOVE, SUBANIM_2F, 0, 16
 
 	; Electric
-
 	battle_anim NO_MOVE, SUBANIM_2B, 1, 6
+	
 	battle_anim NO_MOVE, SE_DARK_SCREEN_FLASH
 	battle_anim NO_MOVE, SE_RESET_SCREEN_PALETTE
 ;========================================
@@ -1312,11 +1357,6 @@ SuperFangAnim:
 	battle_anim NO_MOVE, SE_RESET_SCREEN_PALETTE
 	db -1 ; end
 
-;=========================
-; Adding New Typing Moves
-;=========================
-DragonClawAnim:	
-MetalClawAnim:
 SlashAnim:
 	battle_anim SLASH, SUBANIM_0F, 0, 6
 	db -1 ; end

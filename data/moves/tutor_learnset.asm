@@ -1,54 +1,56 @@
 ;=============================================================================
-; Move Tutor Move IDs (1..32):
-;  1: HEADBUTT        9: THUNDERPUNCH   17: NIGHT_SLASH    25: METEOR_MASH
-;  2: BULLET_PUNCH   10: SHADOW_PUNCH   18: CONFUSE_RAY    26: LIGHT_SCREEN
-;  3: ICICLE_CRASH   11: MOONBLAST      19: X_SCISSOR      27: FLAMETHROWER
-;  4: HAZE           12: PLAY_ROUGH     20: SIGNAL_BEAM    28: DRAGON_PULSE
-;  5: WATERFALL      13: RAZOR_LEAF     21: POISON_JAB     29: EXTREME_SPEED
-;  6: ICE_PUNCH      14: LEAF_BLADE     22: SLUDGE_BOMB    30: FIRE_PUNCH
-;  7: LOW_KICK       15: SHADOW_BALL    23: AURORA_BEAM    31: HYDRO_PUMP
-;  8: AGILITY        16: DARK_PULSE     24: FLASH_CANNON   32: POWER_GEM
+; Move Tutor Move IDs (1..30):
+;  1: HEADBUTT        11: MOONBLAST       21: ICE_PUNCH
+;  2: MACH_PUNCH      12: PLAY_ROUGH      22: FIRE_PUNCH
+;  3: BULLET_PUNCH    13: LEAF_BLADE      23: THUNDERPUNCH
+;  4: ICE_SHARD       14: SHADOW_BALL     24: SHADOW_PUNCH
+;  5: HAZE            15: DARK_PULSE      25: DRAGON_PULSE
+;  6: WATERFALL       16: NIGHT_SLASH     26: AIR_SLASH
+;  7: AQUA_JET        17: X_SCISSOR       27: ROOST
+;  8: AGILITY         18: SIGNAL_BEAM     28: POWER_GEM
+;  9: FLASH_CANNON    19: POISON_JAB      29: ICICLE_CRASH
+; 10: METEOR_MASH     20: SLUDGE_BOMB     30: LIGHT_SCREEN
 ;=============================================================================
 ; Adding Move Tutor NPC
 ; Modified Mateos tutor system
 ;===============================
 MoveTutorLearnsets::
 	tutor_flags ; 0: Padding
-	tutor_flags 1, 7, 9, 10, 6, 30, 21, 32 ; 1: RHYDON
-	tutor_flags 1, 7, 6, 9, 30, 5, 15 ; 2: KANGASKHAN
+	tutor_flags HEADBUTT, THUNDERPUNCH, ICE_PUNCH, FIRE_PUNCH, POISON_JAB, POWER_GEM ; 1: RHYDON
+	tutor_flags HEADBUTT, ICE_PUNCH, THUNDERPUNCH, FIRE_PUNCH, WATERFALL, SHADOW_BALL ; 2: KANGASKHAN
 	tutor_flags ; 3: NIDORAN_M
 	tutor_flags ; 4: CLEFAIRY
 	tutor_flags ; 5: SPEAROW
 	tutor_flags ; 6: VOLTORB
-	tutor_flags 1, 7, 9, 10, 6, 30, 21, 22, 27, 31 ; 7: NIDOKING
-	tutor_flags 5, 4, 6, 30, 27, 15, 26, 31 ; 8: SLOWBRO
+	tutor_flags HEADBUTT, THUNDERPUNCH, SHADOW_PUNCH, ICE_PUNCH, FIRE_PUNCH, POISON_JAB, SLUDGE_BOMB ; 7: NIDOKING
+	tutor_flags WATERFALL, HAZE, ICE_PUNCH, SHADOW_BALL, LIGHT_SCREEN ; 8: SLOWBRO
 	tutor_flags ; 9: IVYSAUR
-	tutor_flags 1, 13, 14, 22, 15, 26 ; 10: EXEGGUTOR
+	tutor_flags HEADBUTT, LEAF_BLADE, SLUDGE_BOMB, SHADOW_BALL, LIGHT_SCREEN, DRAGON_PULSE ; 10: EXEGGUTOR
 	tutor_flags ; 11: LICKITUNG
 	tutor_flags ; 12: EXEGGCUTE
 	tutor_flags ; 13: GRIMER
-	tutor_flags 15, 16, 17, 18, 21, 22, 6, 9, 30, 10 ; 14: GENGAR
+	tutor_flags SHADOW_BALL, DARK_PULSE, NIGHT_SLASH, POISON_JAB, SLUDGE_BOMB, ICE_PUNCH, THUNDERPUNCH, FIRE_PUNCH, SHADOW_PUNCH ; 14: GENGAR
 	tutor_flags ; 15: NIDORAN_F
-	tutor_flags 1, 7, 9, 10, 6, 30, 21, 22, 27, 31 ; 16: NIDOQUEEN
+	tutor_flags HEADBUTT, THUNDERPUNCH, SHADOW_PUNCH, ICE_PUNCH, FIRE_PUNCH, POISON_JAB, SLUDGE_BOMB ; 16: NIDOQUEEN
 	tutor_flags ; 17: CUBONE
 	tutor_flags ; 18: RHYHORN
-	tutor_flags 5, 31, 3, 23, 4, 28, 26 ; 19: LAPRAS
-	tutor_flags 27, 30, 29, 12, 28, 16, 17 ; 20: ARCANINE
-	tutor_flags 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32 ; 21: MEW
-	tutor_flags 1,5, 31, 28, 27, 6, 32 ; 22: GYARADOS
+	tutor_flags WATERFALL, ICICLE_CRASH, ICE_SHARD, HAZE, DRAGON_PULSE, LIGHT_SCREEN ; 19: LAPRAS
+	tutor_flags FIRE_PUNCH, PLAY_ROUGH, DRAGON_PULSE, DARK_PULSE, NIGHT_SLASH ; 20: ARCANINE
+	tutor_flags ; 21: MEW
+	tutor_flags HEADBUTT, WATERFALL, AQUA_JET, DRAGON_PULSE, ICE_PUNCH ; 22: GYARADOS
 	tutor_flags ; 23: SHELLDER
 	tutor_flags ; 24: TENTACOOL
 	tutor_flags ; 25: GASTLY
 	tutor_flags ; 26: SCYTHER
 	tutor_flags ; 27: STARYU
-	tutor_flags 5, 31, 4, 6, 23, 24, 25 ; 28: BLASTOISE
-	tutor_flags 19, 20, 7, 2, 17, 32 ; 29: PINSIR
+	tutor_flags WATERFALL, AQUA_JET, HAZE, ICE_PUNCH, ; 28: BLASTOISE
+	tutor_flags X_SCISSOR, SIGNAL_BEAM, NIGHT_SLASH, POWER_GEM ; 29: PINSIR
 	tutor_flags ; 30: TANGELA
-	tutor_flags 1, 7, 6, 9, 30, 10, 32 ; 31: LICKILONG
-	tutor_flags 4, 8, 15, 16, 17, 18, 21, 22 ; 32: CROBAT
+	tutor_flags HEADBUTT, ICE_PUNCH, THUNDERPUNCH, FIRE_PUNCH, SHADOW_PUNCH, POWER_GEM ; 31: LICKILONG
+	tutor_flags AGILITY, SHADOW_BALL, DARK_PULSE, NIGHT_SLASH, POISON_JAB, SLUDGE_BOMB, AIR_SLASH	; 32: CROBAT
 	tutor_flags ; 33: GROWLITHE
 	tutor_flags ; 34: ONIX
-	tutor_flags 8, 17, 29 ; 35: FEAROW
+	tutor_flags AGILITY, NIGHT_SLASH, AIR_SLASH, ROOST ; 35: FEAROW
 	tutor_flags ; 36: PIDGEY
 	tutor_flags ; 37: SLOWPOKE
 	tutor_flags ; 38: KADABRA
@@ -56,136 +58,136 @@ MoveTutorLearnsets::
 	tutor_flags ; 40: CHANSEY
 	tutor_flags ; 41: MACHOKE
 	tutor_flags ; 42: MR_MIME
-	tutor_flags 7, 8, 1, 29, 30, 9 ; 43: HITMONLEE
-	tutor_flags 2, 6, 9, 30, 10, 2, 25 ; 44: HITMONCHAN
+	tutor_flags AGILITY, HEADBUTT ; 43: HITMONLEE
+	tutor_flags MACH_PUNCH, BULLET_PUNCH, ICE_PUNCH, THUNDERPUNCH, FIRE_PUNCH, SHADOW_PUNCH, METEOR_MASH ; 44: HITMONCHAN
 	tutor_flags ; 45: ARBOK
-	tutor_flags 19, 20, 13, 14, 22, 26 ; 46: PARASECT
+	tutor_flags X_SCISSOR, SIGNAL_BEAM, LEAF_BLADE, SLUDGE_BOMB, LIGHT_SCREEN ; 46: PARASECT
 	tutor_flags ; 47: PSYDUCK
 	tutor_flags ; 48: DROWZEE
-	tutor_flags 1, 7, 30, 9, 25, 32 ; 49: GOLEM
-	tutor_flags 1, 8, 14, 29 ; 50: SWANDOE
+	tutor_flags HEADBUTT, FIRE_PUNCH, THUNDERPUNCH, POWER_GEM ; 49: GOLEM
+	tutor_flags HEADBUTT, AGILITY, LEAF_BLADE, ROOST, AIR_SLASH ; 50: SWANDOE
 	tutor_flags ; 51: MAGMAR
-	tutor_flags 1, 2, 24, 25, 28, 32 ; 52: STEELIX
+	tutor_flags HEADBUTT, FLASH_CANNON, METEOR_MASH, DRAGON_PULSE, POWER_GEM ; 52: STEELIX
 	tutor_flags ; 53: ELECTABUZZ
-	tutor_flags 24, 25, 26, 20, 8, 32 ; 54: MAGNETON
+	tutor_flags FLASH_CANNON, METEOR_MASH, LIGHT_SCREEN, POWER_GEM ; 54: MAGNETON
 	tutor_flags ; 55: KOFFING
-	tutor_flags 5, 31, 4, 23, 28, 24 ; 56: KINGDRA
+	tutor_flags WATERFALL, AQUA_JET, HAZE, DRAGON_PULSE, FLASH_CANNON ; 56: KINGDRA
 	tutor_flags ; 57: MANKEY
 	tutor_flags ; 58: SEEL
 	tutor_flags ; 59: DIGLETT
-	tutor_flags 1, 29, 27, 9, 6, 16 ; 60: TAUROS
-	tutor_flags 2, 8, 19, 20, 24, 25 ; 61: SCIZOR
-	tutor_flags 1, 13, 14, 22, 21, 32 ; 62: TANGALINE
-	tutor_flags 1, 5, 31, 4, 6, 27, 30, 15, 26 ; 63: SLOWKING
+	tutor_flags ; 60: TAUROS
+	tutor_flags BULLET_PUNCH, X_SCISSOR, SIGNAL_BEAM, METEOR_MASH ; 61: SCIZOR
+	tutor_flags HEADBUTT, LEAF_BLADE, SLUDGE_BOMB, POISON_JAB, POWER_GEM ; 62: TANGALINE
+	tutor_flags HEADBUTT, WATERFALL, HAZE, ICE_PUNCH, SHADOW_BALL, LIGHT_SCREEN ; 63: SLOWKING
 	tutor_flags ; 64: FARFETCHD
 	tutor_flags ; 65: VENONAT
-	tutor_flags 28, 27, 29, 30, 9, 6, 8, 5, 31 ; 66: DRAGONITE
-	tutor_flags 1, 5, 31, 24, 25, 4, 8 ; 67: MURMUDER
-	tutor_flags 5, 31, 4, 6, 23, 11, 12 ; 68: POLITOED
-	tutor_flags 1, 26, 6, 9, 30, 15, 27 ; 69: BLISSEY
+	tutor_flags DRAGON_PULSE, FIRE_PUNCH, THUNDERPUNCH, ICE_PUNCH, WATERFALL, AIR_SLASH, ROOST ; 66: DRAGONITE
+	tutor_flags HEADBUTT, WATERFALL, FLASH_CANNON, METEOR_MASH, HAZE ; 67: MURMUDER
+	tutor_flags WATERFALL, HAZE, ICE_PUNCH ; 68: POLITOED
+	tutor_flags HEADBUTT, LIGHT_SCREEN, ICE_PUNCH, THUNDERPUNCH, FIRE_PUNCH ; 69: BLISSEY
 	tutor_flags ; 70: DODUO
 	tutor_flags ; 71: POLIWAG
-	tutor_flags 3, 23, 6, 15, 26 ; 72: JYNX
-	tutor_flags 27, 30, 8, 26, 32 ; 73: MOLTRES
-	tutor_flags 3, 23, 4, 8, 26, 20 ; 74: ARTICUNO
-	tutor_flags 9, 8, 26, 20, 24 ; 75: ZAPDOS
+	tutor_flags ICICLE_CRASH, ICE_SHARD, ICE_PUNCH, SHADOW_BALL, LIGHT_SCREEN ; 72: JYNX
+	tutor_flags FIRE_PUNCH, AGILITY, AIR_SLASH, ROOST ; 73: MOLTRES
+	tutor_flags ICICLE_CRASH, ICE_SHARD,LIGHT_SCREEN, AIR_SLASH, ROOST ; 74: ARTICUNO
+	tutor_flags AGILITY, AIR_SLASH, ROOST ; 75: ZAPDOS
 	tutor_flags ; 76: DITTO
 	tutor_flags ; 77: MEOWTH
 	tutor_flags ; 78: KRABBY
-	tutor_flags 13, 14, 8, 19, 29 ; 79: LEAFEON
-	tutor_flags 29  ; 80: ESPEON
-	tutor_flags 16, 17, 15, 18, 26, 29  ; 81: UMBREON
+	tutor_flags HEADBUTT, LEAF_BLADE, AGILITY, X_SCISSOR ; 79: LEAFEON
+	tutor_flags HEADBUTT, LIGHT_SCREEN, SHADOW_BALL, SIGNAL_BEAM ; 80: ESPEON
+	tutor_flags HEADBUTT, DARK_PULSE, NIGHT_SLASH, SHADOW_BALL, AGILITY ; 81: UMBREON
 	tutor_flags ; 82: VULPIX
 	tutor_flags ; 83: NINETALES
 	tutor_flags ; 84: PIKACHU
 	tutor_flags ; 85: RAICHU
-	tutor_flags 23, 3, 15, 29  ; 86: GLACEON
-	tutor_flags 1, 11, 12, 26, 29, 15  ; 87: SYLVEON
+	tutor_flags ICE_SHARD, ICICLE_CRASH, HEADBUTT, LIGHT_SCREEN ; 86: GLACEON
+	tutor_flags HEADBUTT, MOONBLAST, PLAY_ROUGH, LIGHT_SCREEN, SHADOW_BALL ; 87: SYLVEON
 	tutor_flags ; 88: DRATINI
 	tutor_flags ; 89: DRAGONAIR
 	tutor_flags ; 90: KABUTO
-	tutor_flags 5, 31, 19, 17, 2, 32 ; 91: KABUTOPS
+	tutor_flags HEADBUTT, WATERFALL, AQUA_JET, X_SCISSOR, NIGHT_SLASH, BULLET_PUNCH, POWER_GEM ; 91: KABUTOPS
 	tutor_flags ; 92: HORSEA
 	tutor_flags ; 93: SEADRA
 	tutor_flags ; 94: HITMON
-	tutor_flags 7, 8, 1, 2, 29 ; 95: HITMONTOP
+	tutor_flags MACH_PUNCH, HEADBUTT, BULLET_PUNCH ; 95: HITMONTOP
 	tutor_flags ; 96: SANDSHREW
 	tutor_flags ; 97: SANDSLASH
 	tutor_flags ; 98: OMANYTE
-	tutor_flags 5, 31, 23, 4, 24, 32 ; 99: OMASTAR
+	tutor_flags HEADBUTT, WATERFALL, HAZE, FLASH_CANNON, POWER_GEM ; 99: OMASTAR
 	tutor_flags ; 100: JIGGLYPUFF
-	tutor_flags 11, 12, 26, 6, 9, 30, 15, 27 ; 101: WIGGLYTUFF
+	tutor_flags MOONBLAST, PLAY_ROUGH, LIGHT_SCREEN, ICE_PUNCH, THUNDERPUNCH, FIRE_PUNCH ; 101: WIGGLYTUFF
 	tutor_flags ; 102: EEVEE
-	tutor_flags 27, 30, 1,29  ; 103: FLAREON
-	tutor_flags 29 ; 104: JOLTEON
-	tutor_flags 5, 31, 4, 1, 29 ; 105: VAPOREON
+	tutor_flags FIRE_PUNCH, HEADBUTT, LIGHT_SCREEN ; 103: FLAREON
+	tutor_flags HEADBUTT, LIGHT_SCREEN, SHADOW_BALL, SIGNAL_BEAM ; 104: JOLTEON
+	tutor_flags WATERFALL, AQUA_JET, HAZE, HEADBUTT, LIGHT_SCREEN ; 105: VAPOREON
 	tutor_flags ; 106: MACHOP
 	tutor_flags ; 107: ZUBAT
 	tutor_flags ; 108: EKANS
 	tutor_flags ; 109: PARAS
 	tutor_flags ; 110: POLIWHIRL
-	tutor_flags 5, 31, 4, 6, 23, 7, 10 ; 111: POLIWRATH
+	tutor_flags WATERFALL, HAZE, ICE_PUNCH, MACH_PUNCH, SHADOW_PUNCH ; 111: POLIWRATH
 	tutor_flags ; 112: WEEDLE
 	tutor_flags ; 113: KAKUNA
-	tutor_flags 8, 19, 21 ; 114: BEEDRILL
+	tutor_flags AGILITY, X_SCISSOR, POISON_JAB ; 114: BEEDRILL
 	tutor_flags ; 115: MANBOO
-	tutor_flags ; 116: DODRIO
-	tutor_flags 7, 1, 9, 6, 30, 10, 17, 8 ; 117: PRIMEAPE
-	tutor_flags 8, 17 ; 118: DUGTRIO
-	tutor_flags 20, 22, 21, 8, 18 ; 119: VENOMOTH
-	tutor_flags 3, 23, 4, 5, 31, 20 ; 120: DEWGONG
+	tutor_flags AIR_SLASH ; 116: DODRIO
+	tutor_flags MACH_PUNCH, HEADBUTT, THUNDERPUNCH, ICE_PUNCH, FIRE_PUNCH, SHADOW_PUNCH, NIGHT_SLASH, AGILITY ; 117: PRIMEAPE
+	tutor_flags AGILITY, NIGHT_SLASH ; 118: DUGTRIO
+	tutor_flags SIGNAL_BEAM, SLUDGE_BOMB, POISON_JAB, AGILITY, AIR_SLASH ; 119: VENOMOTH
+	tutor_flags ICICLE_CRASH, ICE_SHARD, HAZE, WATERFALL, AQUA_JET, SIGNAL_BEAM ; 120: DEWGONG
 	tutor_flags ; 121: SANKOR
-	tutor_flags 1, 5, 15, 16, 17, 18 ; 122: GROTESQUE
+	tutor_flags HEADBUTT, WATERFALL, SHADOW_BALL, DARK_PULSE, NIGHT_SLASH ; 122: GROTESQUE
 	tutor_flags ; 123: CATERPIE
 	tutor_flags ; 124: METAPOD
-	tutor_flags ; 125: BUTTERFREE
-	tutor_flags 7, 1, 6, 9, 30, 10, 2, 25 ; 126: MACHAMP
-	tutor_flags 13, 14, 22, 21 ; 127: DROSERASAUR
-	tutor_flags 5, 31, 4, 6, 23, 26, 15 ; 128: GOLDUCK
-	tutor_flags 15, 26, 6, 9, 30, 10 ; 129: HYPNO
+	tutor_flags AGILITY, AIR_SLASH ; 125: BUTTERFREE
+	tutor_flags MACH_PUNCH, HEADBUTT, ICE_PUNCH, THUNDERPUNCH, FIRE_PUNCH, SHADOW_PUNCH, BULLET_PUNCH, METEOR_MASH ; 126: MACHAMP
+	tutor_flags LEAF_BLADE, SLUDGE_BOMB, POISON_JAB, LIGHT_SCREEN ; 127: DROSERASAUR
+	tutor_flags WATERFALL, AQUA_JET, HAZE, ICE_PUNCH, SHADOW_BALL ; 128: GOLDUCK
+	tutor_flags SHADOW_BALL, LIGHT_SCREEN, ICE_PUNCH, THUNDERPUNCH, FIRE_PUNCH, SHADOW_PUNCH ; 129: HYPNO
 	tutor_flags ; 130: GOLBAT
-	tutor_flags 4, 15, 23, 26 ; 131: MEWTWO
-	tutor_flags 1, 7, 6, 9, 30, 10, 27, 31, 15 ; 132: SNORLAX
+	tutor_flags SHADOW_BALL, LIGHT_SCREEN ; 131: MEWTWO
+	tutor_flags HEADBUTT, ICE_PUNCH, THUNDERPUNCH, FIRE_PUNCH, SHADOW_PUNCH, SHADOW_BALL ; 132: SNORLAX
 	tutor_flags ; 133: MAGIKARP
-	tutor_flags 1, 28, 27, 30, 17 ; 134: CHARILISK
-	tutor_flags 5, 31, 28, 4, 23, 26 ; 135: SPIRITOISE
+	tutor_flags DRAGON_PULSE, FIRE_PUNCH, NIGHT_SLASH ; 134: CHARILISK
+	tutor_flags WATERFALL, AQUA_JET, DRAGON_PULSE, HAZE ; 135: SPIRITOISE
 	tutor_flags ; 136: MUK
-	tutor_flags 1, 5, 7, 31 ; 137: POLIKING
+	tutor_flags HEADBUTT, WATERFALL ; 137: POLIKING
 	tutor_flags ; 138: KINGLER
-	tutor_flags 3, 23, 4, 5, 31, 20, 21, 24, 32 ; 139: CLOYSTER
-	tutor_flags 1, 8, 17, 19, 20, 32 ; 140: KLEAVOR
-	tutor_flags 26, 20, 8, 24 ; 141: ELECTRODE
-	tutor_flags 11, 12, 26 ; 142: CLEFABLE
-	tutor_flags 22, 21, 27, 15, 16, 4 ; 143: WEEZING
-	tutor_flags 8, 12, 17, 16 ; 144: PERSIAN
+	tutor_flags ICICLE_CRASH, ICE_SHARD, HAZE, WATERFALL, SIGNAL_BEAM, POISON_JAB, FLASH_CANNON, POWER_GEM ; 139: CLOYSTER
+	tutor_flags HEADBUTT, AGILITY, NIGHT_SLASH, X_SCISSOR, SIGNAL_BEAM, POWER_GEM ; 140: KLEAVOR
+	tutor_flags LIGHT_SCREEN, SIGNAL_BEAM, FLASH_CANNON ; 141: ELECTRODE
+	tutor_flags MOONBLAST, PLAY_ROUGH, LIGHT_SCREEN ; 142: CLEFABLE
+	tutor_flags SLUDGE_BOMB, POISON_JAB, SHADOW_BALL, DARK_PULSE, HAZE ; 143: WEEZING
+	tutor_flags AGILITY, PLAY_ROUGH, NIGHT_SLASH, DARK_PULSE ; 144: PERSIAN
 	tutor_flags ; 145: MAROWAK
-	tutor_flags 11, 13, 14, 26, 22 ; 146: BELLOSSOM
+	tutor_flags MOONBLAST, LEAF_BLADE, LIGHT_SCREEN, SLUDGE_BOMB ; 146: BELLOSSOM
 	tutor_flags ; 147: HAUNTER
 	tutor_flags ; 148: ABRA
-	tutor_flags 15, 26, 20, 6, 9, 30 ; 149: ALAKAZAM
+	tutor_flags SHADOW_BALL, LIGHT_SCREEN, SIGNAL_BEAM ; 149: ALAKAZAM
 	tutor_flags ; 150: PIDGEOTTO
-	tutor_flags ; 151: PIDGEOT
-	tutor_flags 5, 31, 23, 26, 20, 32, 24 ; 152: STARMIE
+	tutor_flags ROOST, AIR_SLASH ; 151: PIDGEOT
+	tutor_flags WATERFALL, LIGHT_SCREEN, SIGNAL_BEAM, POWER_GEM, FLASH_CANNON ; 152: STARMIE
 	tutor_flags ; 153: BULBASAUR
-	tutor_flags 13, 14, 22, 21 ; 154: VENUSAUR
-	tutor_flags 5, 31, 4, 22, 21, 23 ; 155: TENTACRUEL
-	tutor_flags 1, 7, 6, 9, 30, 12, 26 ; 156: MILTANK
+	tutor_flags LEAF_BLADE, SLUDGE_BOMB, POISON_JAB ; 154: VENUSAUR
+	tutor_flags WATERFALL, HAZE, SLUDGE_BOMB, POISON_JAB ; 155: TENTACRUEL
+	tutor_flags HEADBUTT, ICE_PUNCH, THUNDERPUNCH, FIRE_PUNCH, MACH_PUNCH, PLAY_ROUGH, LIGHT_SCREEN ; 156: MILTANK
 	tutor_flags ; 157: GOLDEEN
-	tutor_flags 5, 31, 4, 8, 21, 1, 23 ; 158: SEAKING
+	tutor_flags AQUA_JET, WATERFALL, HAZE, POISON_JAB, HEADBUTT ; 158: SEAKING
 	tutor_flags ; 159: MOLAEE
-	tutor_flags 1, 5, 4, 6, 23, 31, 32 ; 160: MOLAUGG
-	tutor_flags 5, 31, 24, 2, 17, 3 ; 161: SHARPOON
-	tutor_flags 1, 7, 9, 10, 6, 30, 15, 17 ; 162: ANNIHILAPE
+	tutor_flags AQUA_JET, WATERFALL, HAZE, ICE_SHARD, POWER_GEM ; 160: MOLAUGG
+	tutor_flags WATERFALL, AQUA_JET, FLASH_CANNON, BULLET_PUNCH, NIGHT_SLASH, ICICLE_CRASH, ICE_SHARD ; 161: SHARPOON
+	tutor_flags HEADBUTT, THUNDERPUNCH, SHADOW_PUNCH, ICE_PUNCH, FIRE_PUNCH, SHADOW_BALL, NIGHT_SLASH ; 162: ANNIHILAPE
 	tutor_flags ; 163: PONYTA
-	tutor_flags 27, 8, 29, 21, 12 ; 164: RAPIDASH
+	tutor_flags AGILITY, PLAY_ROUGH ; 164: RAPIDASH
 	tutor_flags ; 165: RATTATA
 	tutor_flags ; 166: RATICATE
 	tutor_flags ; 167: NIDORINO
 	tutor_flags ; 168: NIDORINA
 	tutor_flags ; 169: GEODUDE
 	tutor_flags ; 170: PORYGON
-	tutor_flags 28, 27, 8, 17, 32 ; 171: AERODACTYL
-	tutor_flags 1, 7, 6, 9, 30, 10, 17, 32 ; 172: RIBCLOBBER
+	tutor_flags DRAGON_PULSE, AGILITY, NIGHT_SLASH, POWER_GEM, AIR_SLASH, ROOST ; 171: AERODACTYL
+	tutor_flags HEADBUTT, MACH_PUNCH, ICE_PUNCH, THUNDERPUNCH, FIRE_PUNCH, SHADOW_PUNCH, NIGHT_SLASH, BULLET_PUNCH, POWER_GEM ; 172: RIBCLOBBER
 	tutor_flags ; 173: MAGNEMITE
 	tutor_flags ; 174: GRUBLET
 	tutor_flags ; 175: SIRPUPA
@@ -193,30 +195,29 @@ MoveTutorLearnsets::
 	tutor_flags ; 177: SQUIRTLE
 	tutor_flags ; 178: CHARMELEON
 	tutor_flags ; 179: WARTORTLE
-	tutor_flags 27, 30, 28, 17, 10, 7 ; 180: CHARIZARD
-	tutor_flags 19, 20, 21, 22, 17, 8 ; 181: BARONSECT
+	tutor_flags FIRE_PUNCH, DRAGON_PULSE, NIGHT_SLASH, AIR_SLASH, ROOST ; 180: CHARIZARD
+	tutor_flags MACH_PUNCH, BULLET_PUNCH, X_SCISSOR, POISON_JAB, NIGHT_SLASH, AGILITY ; 181: BARONSECT
 	tutor_flags ; 182: FOSSIL_KABUTOPS
 	tutor_flags ; 183: FOSSIL_AERODACTYL
 	tutor_flags ; 184: MON_GHOST
 	tutor_flags ; 185: ODDISH
 	tutor_flags ; 186: GLOOM
-	tutor_flags 13, 14, 22, 21, 11 ; 187: VILEPLUME
+	tutor_flags LIGHT_SCREEN, SLUDGE_BOMB ; 187: VILEPLUME
 	tutor_flags ; 188: BELLSPROUT
 	tutor_flags ; 189: WEEPINBELL
-	tutor_flags 13, 14, 22, 21 ; 190: VICTREEBEL
+	tutor_flags AGILITY, LEAF_BLADE, SLUDGE_BOMB, POISON_JAB ; 190: VICTREEBEL
 	; Additional pokemon
 	tutor_flags ; 191: HOPNEKO
 	tutor_flags ; 192: SKIPNEKO
-	tutor_flags 1, 8, 13, 14, 17, 12, 29 ; 193: LEAPNEKO
+	tutor_flags AGILITY, LEAF_BLADE, NIGHT_SLASH, PLAY_ROUGH ; 193: LEAPNEKO
 	tutor_flags ; 194: PORYGON2
-	tutor_flags 20, 15, 16, 23, 24, 26 ; 195: PORYGONZ
-	tutor_flags 27, 30, 9, 7, 22, 16, 32 ; 196: MAGMORTAR
-	tutor_flags 9, 7, 6, 30, 10, 26, 24 ; 197: ELECTIVIRE
-	tutor_flags 1, 28, 27, 31, 5, 32 ; 198: MOGURADOS
+	tutor_flags SIGNAL_BEAM, SHADOW_BALL, DARK_PULSE, FLASH_CANNON, LIGHT_SCREEN ; 195: PORYGONZ
+	tutor_flags FIRE_PUNCH, MACH_PUNCH, BULLET_PUNCH ; 196: MAGMORTAR
+	tutor_flags MACH_PUNCH, THUNDERPUNCH, BULLET_PUNCH ; 197: ELECTIVIRE
+	tutor_flags HEADBUTT, DRAGON_PULSE, WATERFALL, AQUA_JET, POWER_GEM ; 198: MOGURADOS
 	tutor_flags ; 199: SNOPUP
-	tutor_flags 1, 3, 4, 23, 6, 29, 16, 17 ; 200: HAILHOWL
+	tutor_flags AQUA_JET, ICICLE_CRASH, ICE_SHARD, HAZE, ICE_PUNCH, DARK_PULSE, NIGHT_SLASH ; 200: HAILHOWL
 	tutor_flags ; 201: SNUBBULL
-	tutor_flags 1, 7, 9, 6, 30, 12, 11, 16, 17 ; 202: GRANBULL
+	tutor_flags AGILITY, MACH_PUNCH, THUNDERPUNCH, ICE_PUNCH, FIRE_PUNCH, PLAY_ROUGH, NIGHT_SLASH ; 202: GRANBULL
 	tutor_flags ; 203: PINPAN
-	tutor_flags 15, 16, 17, 18, 7, 10, 26 ; 204: PANHEX
-	
+	tutor_flags SHADOW_BALL, DARK_PULSE, NIGHT_SLASH, SHADOW_PUNCH, LIGHT_SCREEN ; 204: PANHEX

@@ -1,6 +1,6 @@
-;;;;;;;;;;;;;;;;;;
-; Adding Genders
-;;;;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Adding Pokemon Genders
+;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; See data/gender_ratios.asm
 
 ; Used to define gender ratios

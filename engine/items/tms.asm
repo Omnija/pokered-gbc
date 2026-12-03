@@ -35,9 +35,10 @@ TMToMove:
 
 INCLUDE "data/moves/tmhm_moves.asm"
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Adding Relearner/Tutor/Deleter - Mateo
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;===============================
+; Adding Move Tutor NPC
+; Modified Mateos tutor system
+;===============================
 ; tests if mon [wcf91] can learn move [wMoveNum]
 CanLearnTutor::
     ; Find tutor move index (0–31).
@@ -90,3 +91,4 @@ CanLearnTutor::
     ret
 
 INCLUDE "data/moves/move_tutor.asm"
+;===============================

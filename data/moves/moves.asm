@@ -193,7 +193,8 @@ MoveEnd:
 ; Dark
 	move CRUNCH,          DEFENSE_DOWN_SIDE_EFFECT, 80, DARK,    100, 15 ; Crunch
 	move DARK_PULSE,      FLINCH_SIDE_EFFECT1,      80, DARK,    100, 15 ; Dark Pulse
-	move FEINT_ATTACK,    SWIFT_EFFECT,             60, DARK,    100, 20 ; Feint Attack
+;	move FEINT_ATTACK,    SWIFT_EFFECT,             60, DARK,    100, 20 ; Feint Attack
+	move SUCKER_PUNCH, 	  NO_ADDITIONAL_EFFECT, 	60, DARK,    100,  5 ; Sucker Punch ;80 pwr
 	move NIGHT_SLASH,     NO_ADDITIONAL_EFFECT,     70, DARK,    100, 15 ; Night Slash
 
 ; Fairy
@@ -208,6 +209,7 @@ MoveEnd:
 ; Ice
 	move ICE_FANG,        FLINCH_SIDE_EFFECT1,      65, ICE,     95, 15 ; Ice Fang
 	move ICICLE_CRASH,    FLINCH_SIDE_EFFECT2,      85, ICE,     90, 10 ; Icicle Crash
+	move ICE_SHARD,    	  NO_ADDITIONAL_EFFECT,		40, ICE,     100, 30 ; Ice Shard
 
 ; Grass
 	move LEAF_BLADE,      NO_ADDITIONAL_EFFECT,     90, GRASS,  100, 15 ; Leaf Blade
@@ -219,6 +221,7 @@ MoveEnd:
 ; Bug
 	move X_SCISSOR,       NO_ADDITIONAL_EFFECT,     80, BUG,    100, 15 ; X-Scissor
 	move SIGNAL_BEAM,     CONFUSION_SIDE_EFFECT,    75, BUG,    100, 15 ; Signal Beam
+	move U_TURN,     	  U_TURN_EFFECT,			70, BUG,     100, 20 ; U-turn
 
 ; Poison
 	move POISON_JAB,      POISON_SIDE_EFFECT2,      80, POISON, 100, 20 ; Poison Jab
@@ -230,6 +233,17 @@ MoveEnd:
 
 ; Rock
 	move POWER_GEM,       NO_ADDITIONAL_EFFECT,     80, ROCK,   100, 20 ; Power Gem
-; Original Move
-
+	
+; Flying
+	move ROOST,        HEAL_EFFECT,  				0, FLYING,  100, 10 ; Roost
+	move AIR_SLASH,    FLINCH_SIDE_EFFECT1, 		75, FLYING,  95, 15 ; Air Slash
+	
+; Fighting
+	move MACH_PUNCH,   NO_ADDITIONAL_EFFECT, 		40, FIGHTING, 100, 30 ; Mach Punch	
+	
+; Water
+	move AQUA_JET,     NO_ADDITIONAL_EFFECT, 		40, WATER,   100, 20 ; Aqua Jet
+;=========================	
+	; fallthrough
+	
 	move STRUGGLE,     RECOIL_EFFECT,               50, BIRD, 	      100, 10	; Changed from normal to "Bird" type (Neutral)
