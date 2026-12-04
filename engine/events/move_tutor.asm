@@ -171,7 +171,7 @@ MoveTutorCityScript::
 
 	; wcf91 contains the selected move ID.
 	ld a, [wcf91]
-;	ld [wd11e], a
+	ld [wd11e], a
 	ld [wMoveNum], a
 	call GetMoveName
 	jp DisplayTutorMoveName

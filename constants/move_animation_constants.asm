@@ -133,6 +133,13 @@ FIRST_SE_ID EQU const_value
 	const SUBANIM_54
 	const SUBANIM_55
 	const SUBANIM_56 ; new move animation bite
+	const SUBANIM_57 ; new move animation kick
+	const SUBANIM_58 ; new move animation kick
+	const SUBANIM_59 ; new move animation kick
+	const SUBANIM_5A ; new move animation needle
+	const SUBANIM_5B ; new move animation twin needle
+	const SUBANIM_5C ; new move animation punch
+
 
 ; types of subanimations
 	const_def
@@ -271,6 +278,10 @@ FIRST_SE_ID EQU const_value
 	const FRAMEBLOCK_80 ; new move animation bite
 	const FRAMEBLOCK_81 ; new move animation bite
 	const FRAMEBLOCK_82 ; new move animation bite
+	const FRAMEBLOCK_83 ; new move animation kick
+	const FRAMEBLOCK_84 ; new move animation needle
+	const FRAMEBLOCK_85 ; new move animation twin needle
+	const FRAMEBLOCK_86 ; new move animation punch
 
 ; base coordinates that are part of subanimations
 ; FrameBlockBaseCoords indexes (see data/battle_anims/base_coords.asm)

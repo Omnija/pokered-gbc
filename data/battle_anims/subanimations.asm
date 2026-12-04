@@ -85,7 +85,14 @@ SubanimationPointers:
 	dw Subanimation53
 	dw Subanimation54
 	dw Subanimation55
-	dw Subanimation56 ; new move
+	dw Subanimation56 ; new move bite
+	dw Subanimation57 ; new move kick
+	dw Subanimation58 ; new move kick
+	dw Subanimation59 ; new move needle
+	dw Subanimation5a ; new move twin needle
+	dw Subanimation5b ; new move punch
+	dw Subanimation5c ; new move punch
+
 
 ; format:
 ; subanim type, count
@@ -854,15 +861,13 @@ Subanimation46:
 ;=======================================
 ; Adding NEW Fury Attack for Horn Drill
 ;=======================================
-	subanim SUBANIMTYPE_NORMAL, 8
-	db FRAMEBLOCK_6D, BASECOORD_8B, FRAMEBLOCKMODE_00
-	db FRAMEBLOCK_6D, BASECOORD_9B, FRAMEBLOCKMODE_00
-	db FRAMEBLOCK_6D, BASECOORD_9A, FRAMEBLOCKMODE_00
-	db FRAMEBLOCK_6D, BASECOORD_9B, FRAMEBLOCKMODE_00
-	db FRAMEBLOCK_6D, BASECOORD_9A, FRAMEBLOCKMODE_00
-	db FRAMEBLOCK_6D, BASECOORD_9B, FRAMEBLOCKMODE_00
-	db FRAMEBLOCK_6D, BASECOORD_9A, FRAMEBLOCKMODE_00
-	db FRAMEBLOCK_6D, BASECOORD_8B, FRAMEBLOCKMODE_00
+	subanim SUBANIMTYPE_HFLIP, 6
+	db FRAMEBLOCK_6D, BASECOORD_8B, FRAMEBLOCKMODE_00 ; approach / wind-up
+	db FRAMEBLOCK_6D, BASECOORD_9B, FRAMEBLOCKMODE_00 ; drill strike A
+	db FRAMEBLOCK_6D, BASECOORD_9A, FRAMEBLOCKMODE_00 ; drill strike B
+	db FRAMEBLOCK_6D, BASECOORD_9B, FRAMEBLOCKMODE_00 ; drill strike A
+	db FRAMEBLOCK_6D, BASECOORD_9A, FRAMEBLOCKMODE_00 ; drill strike B
+	db FRAMEBLOCK_6D, BASECOORD_8B, FRAMEBLOCKMODE_00 ; pull-back / finish
 ;	subanim SUBANIMTYPE_HVFLIP, 6
 ;	db FRAMEBLOCK_6D, BASECOORD_8B, FRAMEBLOCKMODE_00
 ;	db FRAMEBLOCK_6D, BASECOORD_84, FRAMEBLOCKMODE_00
@@ -973,10 +978,53 @@ Subanimation54:
 
 ; Bite
 Subanimation56:
-	subanim SUBANIMTYPE_NORMAL, 4
-	db FRAMEBLOCK_80, BASECOORD_9D, FRAMEBLOCKMODE_00 ; wide open
-	db FRAMEBLOCK_81, BASECOORD_9D, FRAMEBLOCKMODE_00 ; closing
-	db FRAMEBLOCK_82, BASECOORD_9D, FRAMEBLOCKMODE_00 ; clamped shut
-	db FRAMEBLOCK_82, BASECOORD_9D, FRAMEBLOCKMODE_00 ; brief hold
+	subanim SUBANIMTYPE_HFLIP, 4
+	db FRAMEBLOCK_80, BASECOORD_9C, FRAMEBLOCKMODE_00 ; wide open
+	db FRAMEBLOCK_81, BASECOORD_9C, FRAMEBLOCKMODE_00 ; closing
+	db FRAMEBLOCK_82, BASECOORD_9C, FRAMEBLOCKMODE_00 ; clamped shut
+	db FRAMEBLOCK_82, BASECOORD_9C, FRAMEBLOCKMODE_00 ; brief hold
 
-	
+; Stomp
+Subanimation57:
+	subanim SUBANIMTYPE_HFLIP, 3
+	db FRAMEBLOCK_83, BASECOORD_9C, FRAMEBLOCKMODE_00 ; heavy plant on target
+	db FRAMEBLOCK_83, BASECOORD_1C, FRAMEBLOCKMODE_00 ; hold weight on impact
+	db FRAMEBLOCK_01, BASECOORD_1C, FRAMEBLOCKMODE_00 ; crush spark
+
+; Double Kick — two distinct kicks (lower strike, then higher strike)
+Subanimation58:
+	subanim SUBANIMTYPE_HFLIP, 4
+	db FRAMEBLOCK_83, BASECOORD_1C, FRAMEBLOCKMODE_00 ; 1st kick
+	db FRAMEBLOCK_01, BASECOORD_1C, FRAMEBLOCKMODE_00 ; 1st hit spark
+	db FRAMEBLOCK_83, BASECOORD_9E, FRAMEBLOCKMODE_00 ; 2nd kick slightly up & right
+	db FRAMEBLOCK_01, BASECOORD_9E, FRAMEBLOCKMODE_00 ; 2nd hit spark
+
+; Needle
+; Single needle / shard projectile (Ice Shard, Pin Missile, Icicle Spear)
+Subanimation59:
+	subanim SUBANIMTYPE_HFLIP, 4
+	db FRAMEBLOCK_84, BASECOORD_8B, FRAMEBLOCKMODE_00 ; launch
+	db FRAMEBLOCK_84, BASECOORD_8D, FRAMEBLOCKMODE_00 ; mid-flight
+	db FRAMEBLOCK_84, BASECOORD_9B, FRAMEBLOCKMODE_00 ; impact
+	db FRAMEBLOCK_01, BASECOORD_9A, FRAMEBLOCKMODE_00 ; hit spark
+
+; Twin parallel needles (Twineedle)
+Subanimation5a:
+	subanim SUBANIMTYPE_HFLIP, 3
+	db FRAMEBLOCK_85, BASECOORD_8B, FRAMEBLOCKMODE_00 ; 
+	db FRAMEBLOCK_85, BASECOORD_1C, FRAMEBLOCKMODE_00 ; 
+	db FRAMEBLOCK_01, BASECOORD_1C, FRAMEBLOCKMODE_00 ; hit spark
+
+; Punch 1x
+Subanimation5b:
+	subanim SUBANIMTYPE_HFLIP, 2
+    db FRAMEBLOCK_86, BASECOORD_1C, FRAMEBLOCKMODE_00 ; fist impact
+	db FRAMEBLOCK_01, BASECOORD_1C, FRAMEBLOCKMODE_00 ; impact spark
+
+; Punch 2x
+Subanimation5c:
+	subanim SUBANIMTYPE_HFLIP, 4
+	db FRAMEBLOCK_86, BASECOORD_1C, FRAMEBLOCKMODE_00 ; jab 1
+	db FRAMEBLOCK_01, BASECOORD_1C, FRAMEBLOCKMODE_00 ; spark 1
+	db FRAMEBLOCK_86, BASECOORD_88, FRAMEBLOCKMODE_00 ; jab 2
+	db FRAMEBLOCK_01, BASECOORD_88, FRAMEBLOCKMODE_00 ; spark 2

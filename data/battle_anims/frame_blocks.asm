@@ -124,7 +124,10 @@ FrameBlockPointers:
 	dw FrameBlock80 ; new move animation bite
 	dw FrameBlock81 ; new move animation bite
 	dw FrameBlock82 ; new move animation bite
-
+	dw FrameBlock83 ; new move animation kick
+	dw FrameBlock84 ; new move animation needle
+	dw FrameBlock85 ; new move animation twin needle
+	dw FrameBlock86 ; new move animation punch
 
 FrameBlock01:
 	db 9 ; #
@@ -1283,10 +1286,41 @@ FrameBlock82:
 	dbsprite  1, -1,  2,  1, $2A, OAM_VFLIP
 	dbsprite  2, -1,  4,  1, $2A, OAM_HFLIP | OAM_VFLIP
 
+;=============================
+; Adding new MOVE animations
+; KICK
+;=============================
+; Forward / diagonal kick foot ($2B)
+FrameBlock83:
+	db 1 ; #
+	dbsprite  0,  0,  0,  0, $2B, 0
+
+;=============================
+; Adding new MOVE animations
+; NEEDLE
+;=============================
+; Single needle / ice shard (Pin Missile, Ice Shard, Icicle Spear, Spike Cannon)
+FrameBlock84:
+	db 1
+	dbsprite  0,  0,  0,  0, $3a, 0
+
+; Dual parallel needles (Twineedle)
+FrameBlock85:
+	db 2
+	dbsprite -1, -1,  0,  0, $3a, 0
+	dbsprite  0,  1,  0,  0, $3a, 0
+	
+;=============================
+; Adding new MOVE animations
+; PUNCH
+;=============================
+FrameBlock86:
+	db 1 ; #
+	dbsprite  0,  0,  0,  0, $3B, 0
+
 INCLUDE "data/battle_anims/base_coords.asm"
 
 FrameBlock00:
 	db 0 ; #
-
 
 	db $00 ; unused

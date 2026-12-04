@@ -100,6 +100,7 @@ RedrawPartyMenu_::
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;		
 	cp a,$06
 	jr z,.moveTutorMenu
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 	
 	push hl
 	ld bc, 14 ; 14 columns to the right

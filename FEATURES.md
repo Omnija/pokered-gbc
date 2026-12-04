@@ -25,6 +25,12 @@
 	- Running Animation Sprites
 	- New Gym Leader Sprites
 
+	- Animations
+		- Bite
+		- Kick
+		- Punch
+		- Needle
+
 ## Quality of Life Features
 
 [New Qol Features]
@@ -176,13 +182,12 @@
 		- Silph Scope is now dropped by Giovanni
 
 	- Animation changes
-		- Bite
 		- Agility
-		- Acid Armour
 		- Drill Horn
+		- Acid Armour
 		- Confusion [BIG Question Mark]
-			- Question mark font repurposed to make room
-			- Space replacement for punch, kick, needle and bite
+			- Question mark font repurposed for 4 smaller gfx
+			- Replaced for punch, kick, needle and bite
 		- Double Edge [Enemy fix]
 		- Tri Attacks with fire,ice and lightning effects
 			- Applies 20% status BRN/FRZ/PAR
@@ -203,7 +208,7 @@
 [New Items]
 
 	- Pokeballs (Net and Dusk)
-	- Everstone [toggleable]
+	- Everstone [Toggleable]
 
 [New Trainers]
 
