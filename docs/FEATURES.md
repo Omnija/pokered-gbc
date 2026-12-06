@@ -31,6 +31,8 @@
 		- Punch
 		- Needle
 
+---
+
 ## Quality of Life Features
 
 [New Qol Features]
@@ -82,6 +84,8 @@
 		- Hold (Select + data)
 	- Pokedex remembers your last position
 
+---
+
 ## Upgrades to new & existing features
 
 [Upgraded Features]
@@ -104,6 +108,8 @@
 	- Crystal Audio Engine & songs
 	- Instant Text option
 	- Display Quantity of items owned in shops
+
+---
 
 ## Features from different generations
 
@@ -140,6 +146,8 @@
 		- Stat increase only show after a level up
 	- Deleter/Relearner
 	- City wide MOVE Tutors ⚠️
+
+---
 
 ## Additional changes and features
 
@@ -366,6 +374,8 @@
 			- Chansey in Pokecenters
 			- Officer Jenny
 
+---
+
 ## Removed or disabled features
 
 	[Removed]
@@ -380,16 +390,5 @@
 			- Trainer [New]
 			- Overworld [Replace any UNUSED]
 		- Thrown pokeballs have individual colours & redesigned
-
-### [ Authors ]
-	- Omnija
-	- Sotaeko
-
-### [ Credits ]
-	- Dannye + FroggestSpirit + Drenn
-	- Rangi42
-	- TheFakeMateo
-	- Jojobear13
-	- Mayze
-	- Pret Community
-	- Forgotten others for resources or ideas
+		
+---

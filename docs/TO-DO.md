@@ -23,6 +23,8 @@
         - Startmenu step counter ❓
         - Learn move comparison
 
+---
+
     [Existing Features]
 
         - U-Turn ⚠️
@@ -41,6 +43,7 @@
 
         -Remove/replace duplicate gen 1 movesets
 
+ ---
     
     [Debatable Features]
         - Movedex
