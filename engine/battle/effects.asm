@@ -1651,3 +1651,15 @@ PlayBattleAnimationGotID:
 	pop de
 	pop hl
 	ret
+
+;============================
+; Adding U-Turn Move Effect	
+;============================
+UTurnEffect:
+	ldh a, [hWhoseTurn]
+	and a
+	ret nz ; player turn only
+
+	callfar HandleUTurnSwitchAuto
+	ret
+;============================

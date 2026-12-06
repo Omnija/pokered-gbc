@@ -5,11 +5,11 @@ IF GEN_2_GRAPHICS
 	db PAL_BULBASAUR
 	db PAL_IVYSAUR
 	db PAL_VENUSAUR
-	db PAL_METAPOD	; New pokemon Droserasaur
+	db PAL_VENUSAUR	; New pokemon Droserasaur
 	db PAL_CHARMANDER
 	db PAL_CHARMELEON
 	db PAL_CHARIZARD
-	db PAL_KINGLER	; New pokemon Charilisk
+	db PAL_CHARMANDER	; New pokemon Charilisk
 	db PAL_SQUIRTLE
 	db PAL_WARTORTLE
 	db PAL_BLASTOISE
@@ -71,7 +71,7 @@ IF GEN_2_GRAPHICS
 	db PAL_POLIWHIRL
 	db PAL_POLIWRATH
 	db PAL_ODDISH		    ; New pokemon POLITOED
-	db PAL_POLIWHIRL		; New pokemon POLIKING
+	db PAL_POLIWRATH		; New pokemon POLIKING
 	db PAL_ABRA
 	db PAL_KADABRA
 	db PAL_ALAKAZAM
@@ -90,11 +90,11 @@ IF GEN_2_GRAPHICS
 	db PAL_RAPIDASH
 	db PAL_SLOWPOKE
 	db PAL_SLOWBRO
-	db PAL_SLOWBRO		; New pokemon SLOWKING	
+	db PAL_SLOWPOKE		; New pokemon SLOWKING	
 	db PAL_MAGNEMITE
 	db PAL_MAGNETON
 	db PAL_FARFETCH_D
-	db PAL_KABUTOPS		; New pokemon SWANDOE
+	db PAL_FARFETCH_D		; New pokemon SWANDOE
 	db PAL_DODUO
 	db PAL_DODRIO
 	db PAL_SEEL
@@ -137,7 +137,7 @@ IF GEN_2_GRAPHICS
 	db PAL_KANGASKHAN
 	db PAL_HORSEA
 	db PAL_SEADRA
-	db PAL_VAPOREON		; New pokemon KINGDRA
+	db PAL_SEADRA		; New pokemon KINGDRA
 	db PAL_GOLDEEN
 	db PAL_SEAKING
 	db PAL_STARYU
@@ -196,14 +196,14 @@ IF GEN_2_GRAPHICS
 	db PAL_DRAGONITE	; New pokemon SIRPUPA
 	db PAL_DRAGONITE	; New pokemon BARONSECT
 	db PAL_ODDISH		; New pokemon HOPNEKO
-	db PAL_ODDISH 		; New pokemon SKIPNEKO
-	db PAL_CLEFABLE		; New pokemon LEAPNEKO
+	db PAL_GLOOM 		; New pokemon SKIPNEKO
+	db PAL_VILEPLUME	; New pokemon LEAPNEKO
 	db PAL_DRAGONAIR	; New pokemon SNOPUP
 	db PAL_DRAGONAIR	; New pokemon HAILHOWL
-	db PAL_CLEFABLE		; New pokemon SNUBBULL
+	db PAL_CLEFAIRY		; New pokemon SNUBBULL
 	db PAL_CLEFABLE		; New pokemon GRANBULL
 	db PAL_HYPNO		; New pokemon PINPAN
-	db PAL_KABUTOPS		; New pokemon PANHEX
+	db PAL_HYPNO		; New pokemon PANHEX
 
 TrainerPalettes: ; Gen II trainer sprites are given their own palettes
 ; Trainers begin

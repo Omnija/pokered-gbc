@@ -337,7 +337,7 @@
 	[Bug]
 		- X-Scissor [High crit]
 		- Signal Beam
-		- U Turn ⚠️
+		- U-Turn [Switches to first active]
 
 	[Poison]
 		- Poison Jab

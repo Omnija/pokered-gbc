@@ -193,7 +193,7 @@ SECTION "Battle Engine 4", ROMX
 
 INCLUDE "engine/battle/move_effects/leech_seed.asm"
 ;============================================
-; Adding U Turn Move Effect	
+; Adding U-Turn Move Effect	
 INCLUDE "engine/battle/move_effects/u_turn.asm"
 
 

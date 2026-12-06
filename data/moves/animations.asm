@@ -390,6 +390,7 @@ ThunderPunchAnim:
 ;==========================
 DragonClawAnim:	
 MetalClawAnim:
+SlashAnim:
 ScratchAnim:
 	battle_anim SCRATCH, SUBANIM_0F, 0, 6
 	db -1 ; end
@@ -415,7 +416,6 @@ SwordsDanceAnim:
 ;==========================
 ; Adding New Typing Moves
 ;==========================
-XScissorAnim:
 NightSlashAnim:
 LeafBladeAnim:
 CutAnim:
@@ -732,10 +732,6 @@ PsyBeamAnim:
 	battle_anim NO_MOVE, SE_FLASH_SCREEN_LONG
 	db -1 ; end
 
-;==========================
-; Adding New Typing Moves
-;==========================
-AquaJetAnim:
 BubbleBeamAnim:
 	battle_anim BUBBLEBEAM, SUBANIM_35, 0, 18
 	db -1 ; end
@@ -760,10 +756,6 @@ HyperBeamAnim:
 	battle_anim NO_MOVE, SE_RESET_SCREEN_PALETTE
 	db -1 ; end
 
-;==========================
-; Adding New Typing Moves
-;==========================
-UTurnAnim:
 PeckAnim:
 	battle_anim PECK, SUBANIM_01, 0, 8
 	db -1 ; end
@@ -814,10 +806,6 @@ SeismicTossAnim:
 	battle_anim NO_MOVE, SE_SHAKE_SCREEN
 	db -1 ; end
 	
-;==========================
-; Adding New Typing Moves
-;==========================
-MeteorMashAnim:
 StrengthAnim:
 	battle_anim LEECH_SEED, SE_MOVE_MON_HORIZONTALLY
 	battle_anim NO_MOVE, SE_RESET_MON_POSITION
@@ -1012,6 +1000,8 @@ AgilityAnim:
 ;==========================
 ; Adding New Typing Moves
 ;==========================
+UTurnAnim:
+AquaJetAnim:
 ExtremeSpeedAnim:
 QuickAttackAnim:
 	battle_anim QUICK_ATTACK, SE_SLIDE_MON_OFF
@@ -1229,7 +1219,11 @@ ClampAnim:
 	battle_anim CONSTRICT, SUBANIM_23, 0, 6
 	battle_anim CONSTRICT, SUBANIM_23, 0, 6
 	db -1 ; end
-
+	
+;==========================
+; Adding New Typing Moves
+;==========================
+MeteorMashAnim:
 SwiftAnim:
 	battle_anim SWIFT, SUBANIM_3F, 1, 3
 	db -1 ; end
@@ -1477,9 +1471,20 @@ SuperFangAnim:
 	battle_anim NO_MOVE, SE_RESET_SCREEN_PALETTE
 	db -1 ; end
 
-SlashAnim:
-	battle_anim SLASH, SUBANIM_0F, 0, 6
+;============================
+; Adding new MOVE animation
+;============================
+XScissorAnim:
+	battle_anim NO_MOVE, SE_DARK_SCREEN_FLASH
+	battle_anim CUT, SUBANIM_5D, 0, 2
+	battle_anim NO_MOVE, SE_DARK_SCREEN_FLASH
+	battle_anim CUT, SUBANIM_16, 0, 4
 	db -1 ; end
+	
+;SlashAnim:
+;	battle_anim SLASH, SUBANIM_0F, 0, 6
+;	db -1 ; end
+;============================
 
 SubstituteAnim:
 	battle_anim SUBSTITUTE, SE_SLIDE_MON_OFF

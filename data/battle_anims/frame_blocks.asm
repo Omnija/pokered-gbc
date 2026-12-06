@@ -128,6 +128,9 @@ FrameBlockPointers:
 	dw FrameBlock84 ; new move animation needle
 	dw FrameBlock85 ; new move animation twin needle
 	dw FrameBlock86 ; new move animation punch
+	dw FrameBlock87 ; new move animation x scissor
+	dw FrameBlock88 ; new move animation x scissor
+	dw FrameBlock89 ; new move animation x scissor
 
 FrameBlock01:
 	db 9 ; #
@@ -1318,6 +1321,24 @@ FrameBlock86:
 	db 1 ; #
 	dbsprite  0,  0,  0,  0, $3B, 0
 
+;=============================
+; Adding new MOVE animations
+; X SCISSOR
+;=============================	
+FrameBlock87:
+	db 2 ; #
+	dbsprite  0,  0,  0,  0, $47, OAM_HFLIP
+	dbsprite  0,  0,  4,  4, $47, OAM_HFLIP
+	
+FrameBlock88:
+	db 2 ; #
+	dbsprite  0,  0,  0,  0, $47, OAM_HFLIP
+	dbsprite  0,  0,  4,  4, $47, OAM_HFLIP
+	
+FrameBlock89:
+	db 1 ; #
+	dbsprite  0, 20,  0,  0, $4d, OAM_HFLIP
+	
 INCLUDE "data/battle_anims/base_coords.asm"
 
 FrameBlock00:

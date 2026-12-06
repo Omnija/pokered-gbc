@@ -25,13 +25,12 @@
 
     [Existing Features]
 
-        [Update/ fix or upgrade]
-        - U-Turn
-        - MOVE animations
-        - MOVE sfx
+        - U-Turn ⚠️
+        - MOVE animations ⚠️
+        - MOVE sfx ⚠️
         - Fishing rod encounters ⚠️
         - Wild day/night encouters ⚠️
-        - Shiny palettes [More diversity]
+        - Shiny palettes ⚠️
         - Pokemon cries
         - Missing party icon
         - Missing Backsprites
@@ -39,6 +38,8 @@
         - Allow HM's to be used with out teaching ✔️
         - MOVE tutors npcs for new moves ⚠️
         - Update/improve MOVE learnsets ⚠️
+
+        -Remove/replace duplicate gen 1 movesets
 
     
     [Debatable Features]
