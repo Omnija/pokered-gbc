@@ -195,6 +195,9 @@ INCLUDE "engine/battle/move_effects/leech_seed.asm"
 ;============================================
 ; Adding U-Turn Move Effect	
 INCLUDE "engine/battle/move_effects/u_turn.asm"
+;============================================
+; Adding Sucker Punch Effect
+INCLUDE "engine/battle/move_effects/sucker_punch.asm"
 
 
 SECTION "Battle Engine 5", ROMX

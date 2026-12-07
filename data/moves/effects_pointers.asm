@@ -90,7 +90,12 @@ MoveEffectPointerTable:
 ;==========================	
 	dw ConfusionSideEffect       ; CONFUSION_SIDE_EFFECT
 	dw TwoToFiveAttacksEffect    ; TWINEEDLE_EFFECT
-	dw NULL                      ; unused effect
+;==========================	
+; New type move effects
+;==========================
+	dw SuckerPunchEffect		 ; SUCKER_PUNCH_EFFECT
+;	dw NULL                      ; unused effect
+;==========================
 	dw SubstituteEffect          ; SUBSTITUTE_EFFECT
 	dw HyperBeamEffect           ; HYPER_BEAM_EFFECT
 	dw RageEffect                ; RAGE_EFFECT

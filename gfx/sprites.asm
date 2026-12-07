@@ -41,7 +41,6 @@ RedBikeSprite::          INCBIN "gfx/sprites/blue_bike.2bpp"
 RedSprite::              INCBIN "gfx/sprites/blue.2bpp"
 RedRunSprite::           INCBIN "gfx/sprites/blue_run.2bpp"
 ENDC
-
 ;============================================================
 ; Adding Female Player - Mateo
 IF DEF(_RED)
@@ -56,9 +55,9 @@ ENDC
 ;============================================================
 
 IF DEF(_RED)
-BlueSprite::             INCBIN "gfx/sprites/blue.2bpp"
+BlueSprite::             INCBIN "gfx/sprites/bluer.2bpp"
 ELSE
-BlueSprite::             INCBIN "gfx/sprites/red.2bpp"
+BlueSprite::             INCBIN "gfx/sprites/redr.2bpp"
 ENDC
 OakSprite::              INCBIN "gfx/sprites/oak.2bpp"
 YoungsterSprite::        INCBIN "gfx/sprites/youngster.2bpp"

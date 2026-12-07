@@ -40,6 +40,7 @@
         - Allow HM's to be used with out teaching ✔️
         - MOVE tutors npcs for new moves ⚠️
         - Update/improve MOVE learnsets ⚠️
+        - Randomize trainer rematch DVs
 
         -Remove/replace duplicate gen 1 movesets
 

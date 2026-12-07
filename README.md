@@ -5,6 +5,8 @@
   <img src="docs/boxart/aurablue.jpg" alt="Pokémon AURA Blue Version" width="350">
 </p>
 
+---
+
 A custom *Pokémon Red* ROM hack built on the [`pokered-gbc`](https://github.com/dannye/pokered-gbc) fork by **dannye** (based on [`pret/pokered`](https://github.com/pret/pokered)). **Pokémon AURA** expands the classic Kanto experience with an enlarged roster—including beta Pokémon and custom recreations—modernized battle mechanics, updated animation and visual grapihics. Designed to be both beginner friendly for newcomers and rewarding for veterans, it introduces a suite of quality-of-life features while staying true to the authentic Game Boy experience.
 
 ---
@@ -30,7 +32,7 @@ A custom *Pokémon Red* ROM hack built on the [`pokered-gbc`](https://github.com
 * **Gen II–IV** — Adds Pokémon genders, individual trainer names/DVs/movesets, learning moves upon evolution, GSC-style menu, item descriptions, and Gen IV overworld poison survival (stops at 1 HP).
 
 ### ✨ Quality of Life Highlights
-* **Key Items & HMs Separated from Bag Space** — Key Items and HMs no longer take up regular inventory slots, and HMs can be used directly from the bag or overworld without needing to teach them first.
+* **Key Items & HMs Separated from Bag Space** — Key Items and HMs no longer take up regular inventory slots, and HMs can be used directly from the bag or teach them to use it in the overworld instead.
 * **Quick Shortcuts & Fishing QoL** — Hold `SELECT + A` for the Bicycle, `SELECT + B` to fish, and immediately re-cast if nothing bites.
 * **Auto-Repel & Bulk Shopping** — Automatic Repel reuse pop-ups when a Repel wears off, plus `+10` / `-10` quantity increments when buying or tossing items.
 * **Expanded Pokédex Pages** — View base stats, full level-up learnsets, and evolution requirements directly inside the Pokédex.
@@ -41,7 +43,7 @@ A custom *Pokémon Red* ROM hack built on the [`pokered-gbc`](https://github.com
 
 ### 🌟 And More!
 
-*...plenty of other secrets, tweaks, and surprises left for you to discover in-game! **Pokémon AURA** is actively in development, and we will continue refining the experience and add new content in future updates.*
+*... plenty of other secrets, tweaks, and surprises left for you to discover in-game! **Pokémon AURA** is actively in development, and we will continue refining the experience and add new content in future updates.*
 
 ---
 
@@ -54,7 +56,7 @@ A custom *Pokémon Red* ROM hack built on the [`pokered-gbc`](https://github.com
 | <img src="docs/screenshots/battle_menu.png" width="240" alt="Battle Menu"> | <img src="docs/screenshots/battle_animations1.png" width="240" alt="Battle Animations 1"> | <img src="docs/screenshots/battle_animations2.png" width="240" alt="Battle Animations 2"> |
 | **Usable Key Items (Bag)** | **Progression Key Items** | **Overworld / Bag HMs** |
 | <img src="docs/screenshots/key_bag.png" width="240" alt="Key Items Bag"> | <img src="docs/screenshots/key_progression.png" width="240" alt="Key Items Progression"> | <img src="docs/screenshots/system_hm.png" width="240" alt="HM System"> |
-| **Extra Stats / Pokédex I** | **Extra Stats / Pokédex II** | **Extra Stats / Pokédex III** |
+| **Extra Stats / Pokédex I** | **Extra Evo / Pokédex II** | **Extra Moves / Pokédex III** |
 | <img src="docs/screenshots/system_extra1.png" width="240" alt="Extra System 1"> | <img src="docs/screenshots/system_extra2.png" width="240" alt="Extra System 2"> | <img src="docs/screenshots/system_extra3.png" width="240" alt="Extra System 3"> |
 | | **Options Menu** | |
 | | <img src="docs/screenshots/system_options.png" width="240" alt="Options Menu"> | |

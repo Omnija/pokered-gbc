@@ -95,7 +95,12 @@
 ;==========================
 	const CONFUSION_SIDE_EFFECT      ; $4C
 	const TWINEEDLE_EFFECT           ; $4D
-	const_skip                       ; $4E
+;==========================	
+; New type move effects
+;==========================
+	const SUCKER_PUNCH_EFFECT        ; $4E: Attack fails if enemy not attacking
+;	const_skip                       ; $4E
+;==========================
 	const SUBSTITUTE_EFFECT          ; $4F
 	const HYPER_BEAM_EFFECT          ; $50
 	const RAGE_EFFECT                ; $51

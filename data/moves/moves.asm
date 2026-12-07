@@ -193,8 +193,7 @@ MoveEnd:
 ; Dark
 	move CRUNCH,          DEFENSE_DOWN_SIDE_EFFECT, 80, DARK,    100, 15 ; Crunch
 	move DARK_PULSE,      FLINCH_SIDE_EFFECT1,      80, DARK,    100, 15 ; Dark Pulse
-;	move FEINT_ATTACK,    SWIFT_EFFECT,             60, DARK,    100, 20 ; Feint Attack
-	move SUCKER_PUNCH, 	  NO_ADDITIONAL_EFFECT, 	60, DARK,    100,  5 ; Sucker Punch ;80 pwr
+	move SUCKER_PUNCH, 	  SUCKER_PUNCH_EFFECT,	 	80, DARK,    100,  5 ; Sucker Punch
 	move NIGHT_SLASH,     NO_ADDITIONAL_EFFECT,     70, DARK,    100, 15 ; Night Slash
 
 ; Fairy

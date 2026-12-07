@@ -16,6 +16,11 @@ SpecialEffects:
 	db ATTACK_TWICE_EFFECT
 	db JUMP_KICK_EFFECT
 	db RECOIL_EFFECT
+;=============================
+; Adding Sucker Punch Effect
+;=============================
+	db SUCKER_PUNCH_EFFECT
+;=============================
 	; fallthrough
 SpecialEffectsCont:
 ; damaging moves whose effect is executed prior to damage calculation

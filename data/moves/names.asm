@@ -185,7 +185,7 @@ MoveNames::
 	db "DISARM VOICE@"
 
 ; Normal
-	db "EXTREME SPEED@"
+	db "EXTREME SPD@"
 
 ; Ice
 	db "ICE FANG@"

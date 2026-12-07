@@ -298,6 +298,7 @@ StruggleAnim:
 ;==========================
 ; Adding New Typing Moves
 ;==========================
+SuckerPunchAnim:
 PoisonJabAnim:
 MachPunchAnim:
 KarateChopAnim:
@@ -337,7 +338,6 @@ CometPunchAnim:
 ;==========================
 ; Adding New Typing Moves
 ;==========================
-SuckerPunchAnim:
 ShadowPunchAnim:
 MegaPunchAnim:
 ;=============================

@@ -4,9 +4,9 @@
 
 [Version Differences]
 
-	- Start/Swim as Red/Blue or Green
-	- Starting locations
-	- Rival Text
+	- Playable as Red/Blue or Green characters
+	- Starting locations in reds or blue house
+	- Rival Text differences
 	- Added trade only pokemon to the wild
 		- Red  - Lickitung &  Mr.Mime [Route 12/21 & 13]
 		- Blue - Farfetch'd & Jynx [Route 12/21 & 13]
@@ -14,16 +14,17 @@
 [Graphic updates and changes]
 
 	- Version title
-	- Sprites + Overworld Sprite
+	- Sprites + Overworld Sprites
 	- Pokedex Menu
 	- Status Screen
 	- Trainer Card
 	- Bill's PC
 	- Restored Japanese Town Map
 	- Restored Celadon Hotel invisible PC
-	- Redesigned Red/Green faceless design
+	- Redesigned player faceless design
 	- Running Animation Sprites
 	- New Gym Leader Sprites
+	- and more...
 
 	- Animations
 		- Bite
@@ -61,7 +62,7 @@
 	- Quantity item increments +10 or -10
 	- Super/Not effective in battle move indicators
 	- Power and Accuracy added to move details
-	- Pokedex Extra Display page
+	- Pokedex Extra display pages
 		- Base stats
 		- Level up moves
 		- Evolutions list

@@ -446,6 +446,7 @@ MainInBattleLoop:
 ;==============================
 	jr c, .enemyMovesFirst
 	jr .playerMovesFirst
+	
 ;	jr .enemyMovesFirst ; if player used Counter and enemy didn't
 ;.playerDidNotUseCounter
 ;	ld a, [wEnemySelectedMove]
@@ -3575,6 +3576,20 @@ PlayerCanExecuteChargingMove:
 	res INVULNERABLE, [hl]
 PlayerCanExecuteMove:
 	call PrintMonName1Text
+	
+;=============================
+; Adding Sucker Punch Effect
+;=============================
+	ld a, [wPlayerMoveEffect]
+	cp SUCKER_PUNCH_EFFECT
+	jr nz, .notPlayerSuckerPunch
+	callfar SuckerPunchEffect
+	ld a, [wMoveMissed]
+	and a
+	jp nz, handleIfPlayerMoveMissed
+.notPlayerSuckerPunch
+;=============================
+	
 	ld hl, DecrementPP
 	ld de, wPlayerSelectedMove ; pointer to the move just used
 	ld b, BANK(DecrementPP)
@@ -4935,7 +4950,8 @@ GetDamageVarsForEnemyAttack:
 .done
 	ld a, $1
 	and a
-	and a
+	;  Remove apparently reduntant
+;	and a
 	ret
 
 ; get stat c of enemy mon
@@ -6256,6 +6272,20 @@ EnemyCanExecuteMove:
 	xor a
 	ld [wMonIsDisobedient], a
 	call PrintMonName1Text
+	
+;=============================
+; Adding Sucker Punch Effect
+;=============================
+	ld a, [wEnemyMoveEffect]
+	cp SUCKER_PUNCH_EFFECT
+	jr nz, .notEnemySuckerPunch
+	callfar SuckerPunchEffect
+	ld a, [wMoveMissed]
+	and a
+	jp nz, handleIfEnemyMoveMissed
+.notEnemySuckerPunch
+;=============================
+	
 	ld a, [wEnemyMoveEffect]
 	ld hl, ResidualEffects1
 	ld de, $1
