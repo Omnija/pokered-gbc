@@ -139,8 +139,14 @@ _NotHealthyEnoughText::
 	prompt
 
 _NewBadgeRequiredText::
-	text "No! A new BADGE"
-	line "is required."
+;====================================
+; Adding HM Use / Teach interceptor
+;====================================
+	text "You need a BADGE"
+	line "to use that move."
+;	text "No! A new BADGE"
+;	line "is required."
+;====================================
 	prompt
 
 _CannotUseItemsHereText::

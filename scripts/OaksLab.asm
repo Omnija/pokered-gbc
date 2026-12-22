@@ -29,6 +29,7 @@ OaksLab_ScriptPointers:
 	dw OaksLabScript16
 	dw OaksLabScript17
 	dw OaksLabScript18
+	dw OaksLabScript19 ; oak rematch
 
 OaksLabScript0:
 	CheckEvent EVENT_OAK_APPEARED_IN_PALLET
@@ -659,8 +660,63 @@ OaksLabScript17:
 	ld [wOaksLabCurScript], a
 	ret
 
+;========================================
+; Adding Prof.Oak post-champion rematch
+;========================================
+; Oak rematch battle cleanup
 OaksLabScript18:
-	ret
+    xor a
+    ld [wIsTrainerBattle], a
+    ld [wGymLeaderNo], a
+    ld [wJoyIgnore], a
+    ld hl, wExtraFlags
+    res 2, [hl]
+    ret
+
+; Oak rematch battle startup
+OaksLabScript19:
+    ld a, [wd730]
+    bit 0, a
+    ret nz
+
+    ld a, 1
+    ld [wIsTrainerBattle], a
+
+    ld a, OPP_PROF_OAK
+    ld [wCurOpponent], a
+
+    ld a, 1
+    ld [wTrainerNo], a
+
+    ; Select Oak's rematch party
+    ld a, 9
+    ld [wGymLeaderNo], a
+
+    ld a, 1
+    ld [wSpriteIndex], a
+    call GetSpritePosition1
+
+    ld hl, OaksLabText_1d3be
+    ld de, OaksLabText_1d3c3
+    call SaveEndBattleTextPointers
+
+    ld hl, wd72d
+    set 6, [hl]
+    set 7, [hl]
+
+    xor a
+    ld [wJoyIgnore], a
+    ld a, PLAYER_DIR_UP
+    ld [wPlayerMovingDirection], a
+
+    ; Continue with cleanup after battle
+    ld a, $12 ; OaksLabScript18
+    ld [wOaksLabCurScript], a
+    ret
+	
+;OaksLabScript18:
+;	ret
+;========================================
 
 OaksLabScript_RemoveParcel:
 	ld hl, wBagItems
@@ -975,6 +1031,39 @@ OaksLabLastMonText:
 OaksLabText32:
 OaksLabText5:
 	text_asm
+	
+;========================================
+; Adding Prof.Oak post-champion rematch
+;========================================
+    ; Post-Champion Oak rematch
+    CheckEvent EVENT_GOT_STARTER
+    jr z, .normalDex
+    CheckEvent EVENT_OAK_GOT_PARCEL
+    jr z, .normalDex
+    CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+    jr z, .normalDex
+	
+    ; Require complete Pokédex
+    ld hl, wPokedexOwned
+    ld b, wPokedexOwnedEnd - wPokedexOwned
+    call CountSetBits
+    ld a, [wNumSetBits]
+    cp NUM_POKEMON_INDEXES
+    jr c, .normalDex
+
+    ; Oak rematch
+    callfar TrainerRematch
+    ld a, [wExtraFlags]
+    bit 2, a
+    jr z, .normalDex
+
+    ld a, $13 ; OaksLabScript19
+    ld [wOaksLabCurScript], a
+    jp TextScriptEnd
+
+.normalDex
+;========================================
+	
 	CheckEvent EVENT_PALLET_AFTER_GETTING_POKEBALLS
 	jr nz, .asm_1d266
 	ld hl, wPokedexOwned
@@ -1243,3 +1332,11 @@ OaksLabText10:
 OaksLabText_1d405:
 	text_far _OaksLabText_1d405
 	text_end
+	
+;========================================
+; Adding Prof.Oak post-champion rematch
+;========================================
+OaksLabOakRematchEndText:
+	text_far _GymLeaderRematchDefeatText
+	text_end
+;========================================

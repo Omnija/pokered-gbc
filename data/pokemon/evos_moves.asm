@@ -1250,12 +1250,12 @@ UmbreonEvosMoves:
 	db 0
 ; Learnset
 	db 16, QUICK_ATTACK
-	db 25, BITE
+;	db 25, BITE
 	db 36, FOCUS_ENERGY
 	db 43, CRUNCH
 	db 48, RAGE
 	db 54, DARK_PULSE
-	db EVOLUTION_MOVE, SUCKER_PUNCH
+	db EVOLUTION_MOVE, BITE
 	db 0
 
 VulpixEvosMoves:
@@ -1929,6 +1929,7 @@ ChariliskEvosMoves:
 	db 46, FLAMETHROWER
 	db 55, FIRE_SPIN
 	db 0
+	
 ;MissingNo86EvosMoves:
 ; Evolutions
 ;	db 0
@@ -1970,7 +1971,7 @@ PolikingEvosMoves:
 	db 35, BODY_SLAM
 	db 41, HARDEN
 	db 48, DOUBLE_EDGE
-	db 56, HYPER_BEAM
+	db 56, ICE_BEAM
 	db 0
 	
 ;MissingNo8AEvosMoves:
@@ -2052,7 +2053,6 @@ PersianEvosMoves:
 	db 12, BITE
 	db 17, PAY_DAY
 	db 24, SCREECH
-	db 32, SUCKER_PUNCH ; New Move
 	db 37, FURY_SWIPES
 	db 51, SLASH
 	db EVOLUTION_MOVE, SWIFT

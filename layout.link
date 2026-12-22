@@ -111,7 +111,9 @@ ROMX $12
 	"Screen Effects"
 	"Maps 8"
 ROMX $13
-	"Pics 6"
+;==========================
+; Moves to use more space
+;	"Pics 6"
 	org $7d04
 	"Maps 9"
 	"Predefs"
@@ -200,8 +202,10 @@ ROMX $2B
 ROMX $2C
 	"bank2C"
 	"Move Names"
-ROMX $31
+ROMX $2D
 	"DMG Sound Engine"
+ROMX $31
+	"Pics 6"
 ROMX $32
 	"Pics 7"
 ROMX $33

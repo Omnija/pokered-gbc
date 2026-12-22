@@ -90,7 +90,12 @@ ChooseRivalName:
 	call ClearScreen
 	call Delay3
 	ld de, Rival1Pic
-	ld b, $13
+;==================================
+; Adding fix Pic 6 bank reference
+;==================================
+	ld b, BANK(Rival1Pic)
+;	ld b, $13
+;==================================
 	call IntroDisplayPicCenteredOrUpperRight
 .done
 	ld hl, HisNameIsText

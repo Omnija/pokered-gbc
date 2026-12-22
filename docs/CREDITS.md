@@ -7,6 +7,15 @@
 	- Jojobear13
     - Marcel
 	- Mayze
+	- Vortyne
 	- Pret Community
-	- Forgotten others for resources and/or ideas
+	- Forgotten others
+		- Resources
+		- Functions
+		- Ideas
 
+---
+
+Note: If your a forgotten creditor, feel free to PM me
+
+---

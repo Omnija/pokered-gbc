@@ -522,9 +522,14 @@ Green1Data:
 
 ProfOakData:
 ; Unused
-	db "OAK@", LEVELS, 66, TAUROS, 67, EXEGGUTOR, 68, ARCANINE, 69, BLASTOISE, 70, GYARADOS, -1
-	db "OAK@", LEVELS, 66, TAUROS, 67, EXEGGUTOR, 68, ARCANINE, 69, VENUSAUR, 70, GYARADOS, -1
-	db "OAK@", LEVELS, 66, TAUROS, 67, EXEGGUTOR, 68, ARCANINE, 69, CHARIZARD, 70, GYARADOS, -1
+ProfOakBlastoiseData:
+	db "@", LEVELS, 100, TAUROS, 100, EXEGGUTOR, 100, ARCANINE, 100, BLASTOISE, 100, GYARADOS, -1
+
+ProfOakVenusaurData:
+	db "@", LEVELS, 100, TAUROS, 100, EXEGGUTOR, 100, ARCANINE, 100, VENUSAUR, 100, GYARADOS, -1
+
+ProfOakCharizardData:
+	db "@", LEVELS, 100, TAUROS, 100, EXEGGUTOR, 100, ARCANINE, 100, CHARIZARD, 100, GYARADOS, -1
 
 ChiefData:
 ; none
@@ -713,7 +718,7 @@ BrockData:
 ; Adding Post-Champion gym rematch
 ;==================================
 BrockRematchData:
-	db "BROCK@", 85, OMASTAR, AERODACTYL, KABUTOPS, GOLEM, PRIMEAPE, ONIX, -1
+	db "BROCK@", 85, OMASTAR, AERODACTYL, KABUTOPS, GOLEM, SANKOR, ONIX, -1
 ;==================================
 
 MistyData:

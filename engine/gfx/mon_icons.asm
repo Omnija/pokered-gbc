@@ -1,4 +1,11 @@
 AnimatePartyMon_ForceSpeed1:
+;================================
+; Adding debug naming sprite fix
+;================================
+    ld a, [wNamingScreenType]
+    cp NAME_MON_SCREEN
+    ret nz
+;================================
 	xor a
 	ld [wCurrentMenuItem], a
 	ld b, a

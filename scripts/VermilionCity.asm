@@ -21,6 +21,17 @@ VermilionCity_Script:
 	ret
 
 .initCityScript
+;==============================
+; Adding SS Anne returns after
+; Obtaining Soul Badge
+;==============================
+	ld a, [wObtainedBadges]
+	bit BIT_SOULBADGE, a
+	jr z, .checkSSAnne
+	ResetEvent EVENT_SS_ANNE_LEFT
+
+.checkSSAnne
+;==============================
 	CheckEventHL EVENT_SS_ANNE_LEFT
 	ret z
 	CheckEventReuseHL EVENT_WALKED_PAST_GUARD_AFTER_SS_ANNE_LEFT

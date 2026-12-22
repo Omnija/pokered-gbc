@@ -509,9 +509,7 @@ AnimateVersionAura:
 	call TitleScreenCopyTileMapToVRAM
 	call Delay3
 
-	;----------------------------------------
 	; Column 0
-	;----------------------------------------
 	ld c, 0
 	call ShowVersionColumn
 	ld a, HIGH(vBGMap0)

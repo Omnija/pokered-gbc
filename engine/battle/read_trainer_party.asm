@@ -60,6 +60,10 @@ ReadTrainer:
 	jr z, .normalTrainerData
 
 	ld a, [wGymLeaderNo]
+	cp 9 ; Professor Oak
+	jr z, .oakRematch
+	
+	
 	dec a
 	cp 8
 	jr nc, .normalTrainerData
@@ -74,6 +78,18 @@ ReadTrainer:
 	ld h, [hl]
 	ld l, a
 	pop bc
+
+	jr .normalTrainerData
+
+.oakRematch
+	ld a, [wPlayerStarter]
+	cp STARTER1 ; Charmander
+	ld hl, ProfOakVenusaurData
+	jr z, .normalTrainerData
+	cp STARTER2 ; Squirtle
+	ld hl, ProfOakCharizardData
+	jr z, .normalTrainerData
+	ld hl, ProfOakBlastoiseData
 
 .normalTrainerData
 ;==========================================

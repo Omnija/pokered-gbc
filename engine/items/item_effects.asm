@@ -2774,18 +2774,18 @@ ItemUseTMHM:
 
 ; HM01 CUT
 .useCut
+	ld a,[wObtainedBadges]
+	bit BIT_CASCADEBADGE,a
+	jp z,.hmNoBadge
+
 	ld a,CUT
 	ld [wLastFieldMoveID],a
 
-;	ld hl,UseHMCutText
-;	call PrintText
-
-	; go directly into Cut; do not return to the HM menu handler
 	predef UsedCut
 
 	xor a
 	ld [wLastFieldMoveID],a
-	
+
 	ld a,3
 	ld [wActionResultOrTookBattleTurn],a
 	ret
@@ -2794,7 +2794,7 @@ ItemUseTMHM:
 .useFly
 	ld a,[wObtainedBadges]
 	bit BIT_THUNDERBADGE,a
-	jr z,.flyNoBadge
+	jp z,.hmNoBadge
 
 	call CheckIfInOutsideMap
 	jr nz,.flyNoMap
@@ -2813,25 +2813,24 @@ ItemUseTMHM:
 	ret
 
 .flyUsed
-    call RestoreScreenTilesAndReloadTilePatterns
-    call LoadGBPal
-    
-    ld a, 3
-    ld [wActionResultOrTookBattleTurn], a
-    ret
+	call RestoreScreenTilesAndReloadTilePatterns
+	call LoadGBPal
+
+	ld a,3
+	ld [wActionResultOrTookBattleTurn],a
+	ret
 
 .flyNoMap
 	ld hl,UseHMCannotUseText
 	call PrintText
-	jp CloseStartMenu
-
-.flyNoBadge
-	ld hl,UseHMFlyNoBadgeText
-	call PrintText
-	jp CloseStartMenu
+	ret
 
 ; HM03 SURF
 .useSurf
+	ld a,[wObtainedBadges]
+	bit BIT_SOULBADGE,a
+	jp z,.hmNoBadge
+
 	ld a,SURFBOARD
 	ld [wcf91],a
 	ld [wPseudoItemID],a
@@ -2842,6 +2841,10 @@ ItemUseTMHM:
 
 ; HM04 STRENGTH
 .useStrength
+	ld a,[wObtainedBadges]
+	bit BIT_RAINBOWBADGE,a
+	jp z,.hmNoBadge
+
 	ld hl,wd728
 	set 0,[hl]
 
@@ -2849,7 +2852,7 @@ ItemUseTMHM:
 	call PrintText
 
 	xor a
-	ld [wLastFieldMoveID], a
+	ld [wLastFieldMoveID],a
 
 	ld a,3
 	ld [wActionResultOrTookBattleTurn],a
@@ -2857,6 +2860,10 @@ ItemUseTMHM:
 
 ; HM05 FLASH
 .useFlash
+	ld a,[wObtainedBadges]
+	bit BIT_BOULDERBADGE,a
+	jp z,.hmNoBadge
+
 	ld a,[wMapPalOffset]
 	and a
 	jr z,.flashNotHere
@@ -2874,9 +2881,16 @@ ItemUseTMHM:
 .flashNotHere
 	ld hl,UseHMCannotUseText
 	call PrintText
-    xor a
 	ld a,3
-    ld [wActionResultOrTookBattleTurn],a
+	ld [wActionResultOrTookBattleTurn],a
+	ret
+
+; Shared HM badge requirement message
+.hmNoBadge
+	ld hl,NewBadgeRequiredText
+	call PrintText
+	ld a,2
+	ld [wActionResultOrTookBattleTurn],a
 	ret
 
 ; NO = teach normally
@@ -2985,7 +2999,7 @@ UseHMCannotUseText:
 ;	text_far _UseHMFlyNoMapText
 ;	text_end
 
-UseHMFlyNoBadgeText:
+NewBadgeRequiredText:
 	text_far _NewBadgeRequiredText
 	text_end
 

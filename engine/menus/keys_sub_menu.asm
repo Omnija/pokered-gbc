@@ -220,6 +220,7 @@ _StartMenu_Keys::
 .partyMenuNotDisplayed
 	pop af
 	ld [wUpdateSpritesEnabled],a
+	call LoadScreenTilesFromBuffer2
 	jp _StartMenu_Keys
 
 	;EXP ALL Toggle

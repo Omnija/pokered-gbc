@@ -785,33 +785,44 @@ DrawAccessWindow:
 	jr nz, .clearRows
 
 	hlcoord 5, 4
-	ld bc, SCREEN_WIDTH
 
 	CheckEvent EVENT_GOT_CARD_KEY
 	jr z, .lift
 	ld de, AccessCard_CARD_KEY
+	push hl
 	call PlaceString
+	pop hl
+	ld bc, SCREEN_WIDTH
 	add hl, bc
 
 .lift
 	CheckEventReuseA EVENT_GOT_LIFT_KEY
 	jr z, .secret
 	ld de, AccessCard_LIFT_KEY
+	push hl
 	call PlaceString
+	pop hl
+	ld bc, SCREEN_WIDTH
 	add hl, bc
 
 .secret
 	CheckEventReuseA EVENT_GOT_SECRET_KEY
 	jr z, .ticket
 	ld de, AccessCard_SECRET_KEY
+	push hl
 	call PlaceString
+	pop hl
+	ld bc, SCREEN_WIDTH
 	add hl, bc
 
 .ticket
 	CheckEventReuseA EVENT_GOT_SS_TICKET
 	jr z, .scope
 	ld de, AccessCard_S_S_TICKET
+	push hl
 	call PlaceString
+	pop hl
+	ld bc, SCREEN_WIDTH
 	add hl, bc
 
 .scope
